@@ -1,8 +1,21 @@
 # Echo Reforged - 游戏设计文档
 
-> **项目状态**: 设计阶段
+> **项目状态**: 设计阶段；MCSK V0 返工候选为 **Needs Owner Decision**
 > **目标引擎**: Godot 4.x
-> **最后更新**: 2025-01-06
+> **当前焦点**: MCSK v0.9.6 / `MCSK-ORC-2026-07-15-r7` 证据边界与 DH-PILOT-04 预注册静态复验；Pilot04 正式实验未运行，生产实现未开始
+> **最后更新**: 2026-07-17
+
+## MCSK V0 运行状态
+
+| 范围 | 归档/内容状态 | 机制或运行结论 | 当前边界 |
+|---|---|---|---|
+| [DH-PILOT-01](docs/theory/mcsk/runs/v0-dh-pilot-01.md) | archive verifier **PASS** | **INCONCLUSIVE** | 当前可复算的内部归档实验 |
+| [DH-PILOT-02](docs/theory/mcsk/runs/v0-dh-pilot-02.md) | archive **PASS** | **INCONCLUSIVE** | 当前可复算的内部归档实验 |
+| [DH-PILOT-03](docs/theory/mcsk/runs/v0-dh-pilot-03.md) | archive **PASS** | **INCONCLUSIVE** | 当前可复算的内部归档实验；限制归因不回写旧批 |
+| [DH-PILOT-04](docs/theory/mcsk/runs/v0-dh-pilot-04-prereg.md) | 静态预注册 **content-ready** | **NOT RUN** | 未创建独立 prereg freeze commit；不是 repository-frozen 或 time-anchored |
+| production | **NOT IMPLEMENTED** | 不适用 | 隔离实验与纸面契约不等于生产系统 |
+
+[MCSK V0 证据基线审计](docs/theory/mcsk/runs/v0-evidence-baseline-audit.md)绑定 Git 归档提交 `72f5ab870a68f63c7cecd394b0c1442485ebac25`。Pilot01–03 只可表述为当前可复算的内部归档实验；目前没有发现独立时间锚，不能称为外部可验证预注册。Pilot04 的完整静态审计 READY 只表示内容候选通过全部静态门，不表示已提交、仓库冻结、时间锚定或机制通过。是否创建独立 prereg freeze commit 仍需 Owner 明确授权。
 
 ## 项目简介
 
@@ -31,6 +44,11 @@
 
 ```
 docs/
+├── theory/                 # 社会涌现理论与验证证据
+│   ├── minimum-complete-society-kernel.md # 当前 MCSK P0 工作理论基线
+│   ├── social-emergence-simulation-framework.md # 广域社会涌现理论地图
+│   └── mcsk/               # K0–K5 证据、纸面切片、反事实与失败台账
+│
 ├── world/                  # 世界观与世界系统
 │   ├── worldview.md        # 核心世界观设定（以太、晶石、晶化）
 │   ├── world-morphing.md   # 世界演变机制（四层模拟）
@@ -40,16 +58,30 @@ docs/
 ├── systems/                # 核心游戏系统
 │   ├── combat.md           # 战斗框架设计
 │   ├── combat-philosophy.md # 战斗哲学（波粒二象性）
-│   └── build-system.md     # 复合 Build 系统设计
+│   ├── build-system.md     # 复合 Build 系统设计
+│   ├── technique-system.md # 功法系统设计
+│   ├── mechanism_atom_engine.md # 机制原子组合框架
+│   └── world-combat-integration.md # 世界与战斗系统整合
 │
-└── narrative/              # 叙事与进度
-    ├── progression.md      # 叙事与传承系统
-    └── cultivation.md      # 炼金到修仙的演进
+├── narrative/              # 叙事与进度
+│   ├── progression.md      # 叙事与传承系统
+│   ├── cultivation.md      # 炼金到修仙的演进
+│   └── story-generation.md # 运行时非 AI 故事生成契约
+│
+└── research/               # 专项分析材料
+    ├── echo-attribute-analysis.md # 属性体系分析
+    └── story-generation/   # 故事模式来源、覆盖与许可台账
+        └── README.md        # 研究基线入口
 ```
 
 ---
 
 ## 快速导航
+
+### 理论基线
+
+- **[minimum-complete-society-kernel.md](docs/theory/minimum-complete-society-kernel.md)**: 当前唯一 MCSK P0 工作理论基线为 v0.9.6 / `MCSK-ORC-2026-07-15-r7`；r7 以通用契约保持跨精细度仍有因果作用的未外显私人状态，并分别覆盖请求/可见线索响应与无请求主动路径，不引入感激值、恩情账或报恩队列。四十一项永久失败记录保留，私人状态的运行形成、保持、候选贡献及目标盲生成仍 `UNPROVEN`，生产实现未完成；v0.9.5/r6 是保留冻结指纹、后由 `AUD-FIDELITY-01` 取代的历史基线，v0.9.4/r5 是未冻结指纹的失败审计草案。
+- **[social-emergence-simulation-framework.md](docs/theory/social-emergence-simulation-framework.md)**: 社会关系、信念、团体、制度、经济、聚落、势力、历史与涌现叙事的广域理论地图；未决专题逐项讨论，不与 MCSK P0 正文竞争。
 
 ### 世界观与背景
 
@@ -66,6 +98,8 @@ docs/
 
 - **[progression.md](docs/narrative/progression.md)**: 了解神话叙事系统、跨周期遗产（永恒之城）等核心进度机制。
 - **[cultivation.md](docs/narrative/cultivation.md)**: 了解从"炼金"到"修仙"的世界演进里程碑和玩家能力扩展。
+- **[story-generation.md](docs/narrative/story-generation.md)**: 运行时只读事件日志、事实/因果契约、受约束未来反补与标准库参考原型。
+- **[故事生成研究基线](docs/research/story-generation/README.md)**: 权威来源台账、许可边界、模式覆盖矩阵、版本化本体与剩余风险。
 
 ---
 

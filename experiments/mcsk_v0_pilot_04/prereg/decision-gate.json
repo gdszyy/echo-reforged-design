@@ -1,0 +1,42 @@
+{
+  "schema_version": "mcsk-v0-dh-pilot-04-owner-gate-v1",
+  "batch_id": "DH-PILOT-04-v1",
+  "review_verdict": "READY",
+  "mechanism_delta": "V4",
+  "owner_decision": "APPROVED",
+  "owner_approval": {
+    "decision": "APPROVED",
+    "authority": "Owner",
+    "decision_text": "批准V4变化",
+    "recorded_date": "2026-07-17",
+    "scope": "V4 generic affordance mechanism delta design freeze only",
+    "formal_batch_authorized": false
+  },
+  "decision_question": "是否批准把普通近侧承托面及 release_held_object 的候选投影与结算映射登记为 V4 通用机制变化，供 PILOT-04 在未来独立 runner 冻结后验证？",
+  "approve_means": [
+    "替代 affordance 只读取对象、位置、身体、路径和时间事实",
+    "同一普通替代操作在 Q ON、Q OFF 和合格非 Q 臂均可出现",
+    "不改变 attention、奖励、候选上限、选择规则、endpoint 或 V1 结算阈值",
+    "本次批准只冻结设计，不授权运行正式 batch"
+  ],
+  "reject_means": "PILOT-04 维持 NEEDS OWNER DECISION；不得用 V3 固定轨零 witness、Q 谱系选择或资源差异伪造主 PASS。",
+  "remaining_gate": null,
+  "v3_evidence": {
+    "existing_primitive": "release_held_object",
+    "missing_capability": "ordinary affordance fact plus arm-invariant candidate projection plus settlement mapping",
+    "constrained_q_on_operation": "move-to-B-view-and-look",
+    "constrained_q_off_operation": "move-to-B-view-and-look",
+    "pilot_03_fixed_rail_q_strata": 24,
+    "pilot_03_fixed_rail_witnesses": 0,
+    "pilot_03_verdict": "INCONCLUSIVE"
+  },
+  "independent_dependency": {
+    "name": "MCSK V0 evidence baseline commit",
+    "audit_status": "COMPLETE",
+    "evidence_commit_sha": "72f5ab870a68f63c7cecd394b0c1442485ebac25",
+    "evidence_commit_parent_sha": "3508e16cd585f3d4451e5b0069fbd2d55cea1114",
+    "evidence_commit_tree_sha": "a841a1c4b1e774034052fae124640bd0b3dc20e2",
+    "evidence_commit_path_count": 8793,
+    "workspace_head_is_not_evidence_commit": "3508e16cd585f3d4451e5b0069fbd2d55cea1114"
+  }
+}
