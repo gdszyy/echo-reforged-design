@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://echo-reforged.local/schemas/story_artifact.schema.json",
+  "title": "StoryArtifact",
+  "type": "object",
+  "required": [
+    "artifact_id",
+    "outcome",
+    "pattern_ref",
+    "fact_bindings",
+    "claims",
+    "template_ref",
+    "medium",
+    "title",
+    "text",
+    "seed_trace",
+    "ruleset_hash",
+    "event_log_hash"
+  ],
+  "properties": {
+    "artifact_id": {"type": "string", "minLength": 1},
+    "outcome": {"type": "string", "enum": ["story", "unfinished_story", "factual_chronicle"]},
+    "pattern_ref": {
+      "type": "object",
+      "required": ["id", "version", "pack_id", "pack_version"],
+      "properties": {
+        "id": {"type": "string"},
+        "version": {"type": "string"},
+        "pack_id": {"type": "string"},
+        "pack_version": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "fact_bindings": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {"type": "string"},
+        "minItems": 1,
+        "uniqueItems": true
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "claim_id",
+          "kind",
+          "text",
+          "modality",
+          "fact_ids",
+          "causal_link_ids",
+          "belief_ids",
+          "cause_fact_ids",
+          "effect_fact_ids"
+        ],
+        "properties": {
+          "claim_id": {"type": "string", "minLength": 1},
+          "kind": {"type": "string", "enum": ["event_fact", "causal_attribution", "record_gap"]},
+          "text": {"type": "string"},
+          "modality": {"type": "string", "enum": ["canonical", "rumor", "disputed", "unknown"]},
+          "fact_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+          "causal_link_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+          "belief_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+          "cause_fact_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+          "effect_fact_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+          "relation": {"type": ["string", "null"]}
+        },
+        "additionalProperties": false
+      }
+    },
+    "template_ref": {
+      "type": "object",
+      "required": ["id", "version"],
+      "properties": {
+        "id": {"type": "string"},
+        "version": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "medium": {"type": "string", "enum": ["ballad", "stele", "gossip"]},
+    "title": {"type": "string"},
+    "text": {"type": "string"},
+    "seed_trace": {
+      "type": "object",
+      "required": ["algorithm", "seed", "decisions"],
+      "properties": {
+        "algorithm": {"const": "sha256-index-v1"},
+        "seed": {"type": ["string", "integer"]},
+        "decisions": {"type": "array", "items": {"type": "object"}}
+      },
+      "additionalProperties": false
+    },
+    "ruleset_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "event_log_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  },
+  "additionalProperties": false
+}

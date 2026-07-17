@@ -1,0 +1,33 @@
+# MCSK V0 evidence is byte-hash bound; never normalize its line endings.
+docs/theory/minimum-complete-society-kernel.md -text whitespace=-blank-at-eol
+docs/theory/social-emergence-simulation-framework.md -text
+docs/theory/mcsk/k0-owner-decisions-evidence.md -text
+docs/theory/mcsk/k1-causal-kernel.md -text
+docs/theory/mcsk/k2-social-reproduction.md -text
+docs/theory/mcsk/k3-mining-town-slice.md -text
+docs/theory/mcsk/k4-verification-counterfactuals.md -text whitespace=-blank-at-eol
+docs/theory/mcsk/k5-owner-review-audit.md -text whitespace=-blank-at-eol
+docs/theory/mcsk/runs/v0-dh-pilot-01.md -text whitespace=-blank-at-eol
+docs/theory/mcsk/runs/v0-dh-pilot-02.md -text
+docs/theory/mcsk/runs/v0-dh-pilot-03.md -text
+docs/theory/mcsk/runs/v0-evidence-baseline-audit.md -text
+docs/narrative/story-generation.md -text
+docs/research/story-generation/** -text
+prototype/narrative_mvp/** -text
+experiments/mcsk_v0/** -text
+experiments/mcsk_v0_pilot_02/** -text
+experiments/mcsk_v0_pilot_03/** -text
+experiments/mcsk_v0/frozen/dh-pilot-01-v1.json whitespace=cr-at-eol
+experiments/mcsk_v0/frozen/negative-gates-v1.json whitespace=cr-at-eol
+experiments/mcsk_v0/results/E0-preflight.json whitespace=cr-at-eol
+experiments/mcsk_v0/results/candidate-ledger.json whitespace=cr-at-eol
+experiments/mcsk_v0/results/codex-acceptance.json whitespace=cr-at-eol
+experiments/mcsk_v0/results/hard-account-summary.json whitespace=cr-at-eol
+docs/research/story-generation/coverage-matrix.md whitespace=-blank-at-eof
+experiments/mcsk_v0/.gitignore whitespace=-blank-at-eof
+experiments/mcsk_v0/mcsk_v0/__init__.py whitespace=-blank-at-eof
+experiments/mcsk_v0/README.md whitespace=-blank-at-eof
+experiments/mcsk_v0/tests/__init__.py whitespace=-blank-at-eof
+experiments/mcsk_v0/tests/test_negative.py whitespace=-blank-at-eof
+prototype/narrative_mvp/tests/test_semantic_goldens.py whitespace=-blank-at-eof
+prototype/narrative_mvp/tools/replay_fixtures.py whitespace=-blank-at-eof

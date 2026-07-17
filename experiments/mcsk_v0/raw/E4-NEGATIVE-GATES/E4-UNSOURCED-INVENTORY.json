@@ -1,0 +1,27 @@
+{
+  "schema_version": "mcsk-v0.1",
+  "batch": "E4-NEGATIVE-GATES",
+  "run_id": "E4-UNSOURCED-INVENTORY",
+  "status": "ENTERED",
+  "expected_rejection_code": "LEDGER-OBJECT-SOURCE",
+  "observed_rejection": {
+    "code": "LEDGER-OBJECT-SOURCE",
+    "stage": "settlement",
+    "message": "object source does not match the hard ledger",
+    "evidence": {
+      "object": "s3",
+      "expected": "A-holding",
+      "actual": "cistern"
+    }
+  },
+  "trajectory_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "hard_account": {},
+  "anchors": {
+    "stopped_at": "settlement"
+  },
+  "events": [],
+  "candidates": [],
+  "attempts": [],
+  "settlements": [],
+  "verdict": "PASS"
+}

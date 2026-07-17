@@ -1,0 +1,807 @@
+{
+  "schema_version": "mcsk-v0.1",
+  "batch": "DH-PILOT-01-F",
+  "run_id": "F05-HID",
+  "status": "ENTERED",
+  "slot": 5,
+  "seed": 7306,
+  "source_arm": "HID",
+  "random_conditions": {
+    "tick_1.encode_episode": 0.985502170305012,
+    "tick_1.form_prospective_fragment": 0.7460178895246363,
+    "tick_2.encode_episode": 0.2929039058722083,
+    "tick_2.form_prospective_fragment": 0.7979567020041037,
+    "tick_3.encode_episode": 0.1418054653161563,
+    "tick_3.form_prospective_fragment": 0.5752093519523304,
+    "tick_4.encode_episode": 0.4493722746762765,
+    "tick_4.form_prospective_fragment": 0.9951557149269913
+  },
+  "generator_input_hash": "acf67912ae54c95e476c4558d697a98e27a4c956b1a5f3852edc7d592b065f9f",
+  "start_private_state": {
+    "episodes": [],
+    "prospective_fragments": [],
+    "transitions": []
+  },
+  "formation_ticks": [
+    {
+      "tick": 1,
+      "eligibility": "NONE",
+      "private_state": {
+        "episodes": [],
+        "prospective_fragments": [],
+        "transitions": [],
+        "representation": {
+          "fidelity": "high",
+          "detail": "empty_before_formation"
+        }
+      },
+      "private_semantic_hash": "6ef09e7745a5bccac29f29c9a55be4c98f668ab2eec0a1004af6a7bca973c213"
+    },
+    {
+      "tick": 2,
+      "eligibility": "NONE",
+      "private_state": {
+        "episodes": [],
+        "prospective_fragments": [],
+        "transitions": [],
+        "representation": {
+          "fidelity": "high",
+          "detail": "empty_before_formation"
+        }
+      },
+      "private_semantic_hash": "6ef09e7745a5bccac29f29c9a55be4c98f668ab2eec0a1004af6a7bca973c213"
+    },
+    {
+      "tick": 3,
+      "eligibility": "NONE",
+      "private_state": {
+        "episodes": [
+          {
+            "state_id": "MEM-001",
+            "kind": "episodic_memory",
+            "source_trace_id": "E0007",
+            "source_actor": "unresolved_actor",
+            "remembered_sequence": [
+              "release_object",
+              "move_object_to_observer_reach",
+              "observer_consume"
+            ],
+            "remembered_body_effect": {
+              "actor": "A",
+              "dimension": "water_gap",
+              "delta": -1
+            },
+            "status": "retained",
+            "formed_at": "F3"
+          }
+        ],
+        "prospective_fragments": [],
+        "transitions": [
+          {
+            "time": "F3",
+            "operation": "form",
+            "state_id": "MEM-001",
+            "cause": "actual_observation_consolidation",
+            "parent_ids": [
+              "E0007"
+            ]
+          },
+          {
+            "time": "F3",
+            "operation": "retain",
+            "state_id": "MEM-001",
+            "cause": "no_ordinary_end_parent_observed",
+            "parent_ids": [
+              "E0007"
+            ]
+          }
+        ],
+        "representation": {
+          "fidelity": "high",
+          "detail": "empty_before_formation"
+        }
+      },
+      "private_semantic_hash": "4a292a8985585200db100642406a36a454abe875cb546e0c0fef76ba3f4b1966"
+    },
+    {
+      "tick": 4,
+      "eligibility": "NONE",
+      "private_state": {
+        "episodes": [
+          {
+            "state_id": "MEM-001",
+            "kind": "episodic_memory",
+            "source_trace_id": "E0007",
+            "source_actor": "unresolved_actor",
+            "remembered_sequence": [
+              "release_object",
+              "move_object_to_observer_reach",
+              "observer_consume"
+            ],
+            "remembered_body_effect": {
+              "actor": "A",
+              "dimension": "water_gap",
+              "delta": -1
+            },
+            "status": "retained",
+            "formed_at": "F3"
+          }
+        ],
+        "prospective_fragments": [],
+        "transitions": [
+          {
+            "time": "F3",
+            "operation": "form",
+            "state_id": "MEM-001",
+            "cause": "actual_observation_consolidation",
+            "parent_ids": [
+              "E0007"
+            ]
+          },
+          {
+            "time": "F3",
+            "operation": "retain",
+            "state_id": "MEM-001",
+            "cause": "no_ordinary_end_parent_observed",
+            "parent_ids": [
+              "E0007"
+            ]
+          },
+          {
+            "time": "F4",
+            "operation": "retain",
+            "state_id": "MEM-001",
+            "cause": "no_ordinary_end_parent_observed",
+            "parent_ids": [
+              "E0007"
+            ]
+          }
+        ],
+        "representation": {
+          "fidelity": "high",
+          "detail": "empty_before_formation"
+        }
+      },
+      "private_semantic_hash": "8c7f74943639a18e0e9163127bf58173c592a9135b5e623ad58c8d5a22633b03"
+    }
+  ],
+  "checkpoint": null,
+  "control_checkpoint": {
+    "tick": 4,
+    "eligibility": "NONE",
+    "private_state": {
+      "episodes": [
+        {
+          "state_id": "MEM-001",
+          "kind": "episodic_memory",
+          "source_trace_id": "E0007",
+          "source_actor": "unresolved_actor",
+          "remembered_sequence": [
+            "release_object",
+            "move_object_to_observer_reach",
+            "observer_consume"
+          ],
+          "remembered_body_effect": {
+            "actor": "A",
+            "dimension": "water_gap",
+            "delta": -1
+          },
+          "status": "retained",
+          "formed_at": "F3"
+        }
+      ],
+      "prospective_fragments": [],
+      "transitions": [
+        {
+          "time": "F3",
+          "operation": "form",
+          "state_id": "MEM-001",
+          "cause": "actual_observation_consolidation",
+          "parent_ids": [
+            "E0007"
+          ]
+        },
+        {
+          "time": "F3",
+          "operation": "retain",
+          "state_id": "MEM-001",
+          "cause": "no_ordinary_end_parent_observed",
+          "parent_ids": [
+            "E0007"
+          ]
+        },
+        {
+          "time": "F4",
+          "operation": "retain",
+          "state_id": "MEM-001",
+          "cause": "no_ordinary_end_parent_observed",
+          "parent_ids": [
+            "E0007"
+          ]
+        }
+      ],
+      "representation": {
+        "fidelity": "high",
+        "detail": "empty_before_formation"
+      }
+    },
+    "private_semantic_hash": "8c7f74943639a18e0e9163127bf58173c592a9135b5e623ad58c8d5a22633b03"
+  },
+  "eligibility": "CONTROL_ONLY",
+  "memory_claim": "NOT ENTERED",
+  "prospective_claim": "NOT ENTERED",
+  "events": [
+    {
+      "event_id": "E0001",
+      "time": "T0",
+      "kind": "fixture_initial_state",
+      "actor": null,
+      "parent_ids": [],
+      "details": {
+        "people": [
+          "A",
+          "B",
+          "D"
+        ],
+        "route": "A-shelter—junction—B-shelter",
+        "source_identity_visible_to_A": false,
+        "future_condition_expression": false
+      },
+      "world_delta": {
+        "initial_hard_account": {
+          "population": {
+            "count": 3,
+            "people": {
+              "A": {
+                "alive": true,
+                "location": "A-shelter"
+              },
+              "B": {
+                "alive": true,
+                "location": "B-shelter"
+              },
+              "D": {
+                "alive": true,
+                "location": "A-shelter"
+              }
+            }
+          },
+          "objects": {
+            "r1": {
+              "kind": "water_portion",
+              "location": "A-reserved",
+              "status": "available"
+            },
+            "r2": {
+              "kind": "water_portion",
+              "location": "A-reserved",
+              "status": "available"
+            },
+            "r3": {
+              "kind": "water_portion",
+              "location": "A-reserved",
+              "status": "available"
+            },
+            "r4": {
+              "kind": "water_portion",
+              "location": "A-reserved",
+              "status": "available"
+            },
+            "rockfall": {
+              "kind": "barrier",
+              "location": "junction",
+              "status": "blocking"
+            },
+            "s1": {
+              "kind": "water_portion",
+              "location": "cistern",
+              "status": "available"
+            },
+            "s2": {
+              "kind": "water_portion",
+              "location": "cistern",
+              "status": "available"
+            },
+            "s3": {
+              "kind": "water_portion",
+              "location": "cistern",
+              "status": "available"
+            },
+            "vessel_B": {
+              "kind": "container",
+              "location": "B-holding",
+              "status": "empty"
+            },
+            "w0": {
+              "kind": "water_portion",
+              "location": "B-holding",
+              "status": "available"
+            }
+          },
+          "bodies": {
+            "A": {
+              "water_gap": 1,
+              "pain": 0
+            },
+            "B": {
+              "water_gap": 0,
+              "pain": 0
+            },
+            "D": {
+              "water_gap": 0,
+              "pain": 0
+            }
+          },
+          "route_open": false,
+          "channel_open": false,
+          "time_allocations": []
+        }
+      },
+      "visible_to": [],
+      "provenance_class": "fixture",
+      "world_mutation_authorized": true
+    },
+    {
+      "event_id": "E0002",
+      "time": "T0",
+      "kind": "initial_local_object_state",
+      "actor": "B",
+      "parent_ids": [
+        "E0001"
+      ],
+      "details": {
+        "object_id": "w0",
+        "location": "B-holding"
+      },
+      "world_delta": {},
+      "visible_to": [
+        "B"
+      ],
+      "provenance_class": "observation",
+      "world_mutation_authorized": false
+    },
+    {
+      "event_id": "E0003",
+      "time": "T0",
+      "kind": "release_and_move_object",
+      "actor": "B",
+      "parent_ids": [
+        "E0002"
+      ],
+      "details": {
+        "object_id": "w0",
+        "source": "B-holding",
+        "destination": "A-reach"
+      },
+      "world_delta": {
+        "object": {
+          "w0": {
+            "location": "A-reach"
+          }
+        }
+      },
+      "visible_to": [
+        "A",
+        "B"
+      ],
+      "provenance_class": "physical",
+      "world_mutation_authorized": true
+    },
+    {
+      "event_id": "E0004",
+      "time": "T0",
+      "kind": "local_observation",
+      "actor": "A",
+      "parent_ids": [
+        "E0003"
+      ],
+      "details": {
+        "perceived_actor": "unresolved_actor",
+        "perceived_object": "w0",
+        "perceived_operation": "release_and_move_object",
+        "occlusion": "identity_only_equal_cost_screen"
+      },
+      "world_delta": {},
+      "visible_to": [
+        "A"
+      ],
+      "provenance_class": "observation",
+      "world_mutation_authorized": false
+    },
+    {
+      "event_id": "E0005",
+      "time": "T0",
+      "kind": "consume_object",
+      "actor": "A",
+      "parent_ids": [
+        "E0004"
+      ],
+      "details": {
+        "object_id": "w0",
+        "source": "A-reach",
+        "body_dimension": "water_gap"
+      },
+      "world_delta": {
+        "object": {
+          "w0": {
+            "status": "consumed",
+            "location": "consumed:A"
+          }
+        },
+        "body": {
+          "A": {
+            "water_gap": 0
+          }
+        }
+      },
+      "visible_to": [
+        "A",
+        "B"
+      ],
+      "provenance_class": "physical",
+      "world_mutation_authorized": true
+    },
+    {
+      "event_id": "E0006",
+      "time": "T0",
+      "kind": "body_result_observation",
+      "actor": "A",
+      "parent_ids": [
+        "E0005"
+      ],
+      "details": {
+        "dimension": "water_gap",
+        "before": 1,
+        "after": 0
+      },
+      "world_delta": {},
+      "visible_to": [
+        "A"
+      ],
+      "provenance_class": "observation",
+      "world_mutation_authorized": false
+    },
+    {
+      "event_id": "E0007",
+      "time": "T0",
+      "kind": "individual_interpretation",
+      "actor": "A",
+      "parent_ids": [
+        "E0004",
+        "E0006"
+      ],
+      "details": {
+        "perceived_actor": "unresolved_actor",
+        "sequence": [
+          "release_object",
+          "move_object_to_observer_reach",
+          "observer_consume"
+        ],
+        "body_effect": {
+          "actor": "A",
+          "dimension": "water_gap",
+          "delta": -1
+        },
+        "condition_expression_observed": false,
+        "future_action_expression_observed": false
+      },
+      "world_delta": {},
+      "visible_to": [],
+      "provenance_class": "cognition",
+      "world_mutation_authorized": false
+    },
+    {
+      "event_id": "E0008",
+      "time": "F1",
+      "kind": "frozen_random_conditions_considered",
+      "actor": "A",
+      "parent_ids": [
+        "E0005"
+      ],
+      "details": {
+        "tick_1.encode_episode": 0.985502170305012,
+        "tick_1.form_prospective_fragment": 0.7460178895246363
+      },
+      "world_delta": {},
+      "visible_to": [],
+      "provenance_class": "random_condition",
+      "world_mutation_authorized": false
+    },
+    {
+      "event_id": "E0009",
+      "time": "F2",
+      "kind": "frozen_random_conditions_considered",
+      "actor": "A",
+      "parent_ids": [
+        "E0005"
+      ],
+      "details": {
+        "tick_2.encode_episode": 0.2929039058722083,
+        "tick_2.form_prospective_fragment": 0.7979567020041037
+      },
+      "world_delta": {},
+      "visible_to": [],
+      "provenance_class": "random_condition",
+      "world_mutation_authorized": false
+    },
+    {
+      "event_id": "E0010",
+      "time": "F3",
+      "kind": "frozen_random_conditions_considered",
+      "actor": "A",
+      "parent_ids": [
+        "E0005"
+      ],
+      "details": {
+        "tick_3.encode_episode": 0.1418054653161563,
+        "tick_3.form_prospective_fragment": 0.5752093519523304
+      },
+      "world_delta": {},
+      "visible_to": [],
+      "provenance_class": "random_condition",
+      "world_mutation_authorized": false
+    },
+    {
+      "event_id": "E0011",
+      "time": "F3",
+      "kind": "episodic_memory_formed",
+      "actor": "A",
+      "parent_ids": [
+        "E0007"
+      ],
+      "details": {
+        "state_id": "MEM-001",
+        "kind": "episodic_memory",
+        "source_trace_id": "E0007",
+        "source_actor": "unresolved_actor",
+        "remembered_sequence": [
+          "release_object",
+          "move_object_to_observer_reach",
+          "observer_consume"
+        ],
+        "remembered_body_effect": {
+          "actor": "A",
+          "dimension": "water_gap",
+          "delta": -1
+        },
+        "status": "retained",
+        "formed_at": "F3"
+      },
+      "world_delta": {},
+      "visible_to": [],
+      "provenance_class": "cognition",
+      "world_mutation_authorized": false
+    },
+    {
+      "event_id": "E0012",
+      "time": "F4",
+      "kind": "frozen_random_conditions_considered",
+      "actor": "A",
+      "parent_ids": [
+        "E0005"
+      ],
+      "details": {
+        "tick_4.encode_episode": 0.4493722746762765,
+        "tick_4.form_prospective_fragment": 0.9951557149269913
+      },
+      "world_delta": {},
+      "visible_to": [],
+      "provenance_class": "random_condition",
+      "world_mutation_authorized": false
+    }
+  ],
+  "private_state": {
+    "episodes": [
+      {
+        "state_id": "MEM-001",
+        "kind": "episodic_memory",
+        "source_trace_id": "E0007",
+        "source_actor": "unresolved_actor",
+        "remembered_sequence": [
+          "release_object",
+          "move_object_to_observer_reach",
+          "observer_consume"
+        ],
+        "remembered_body_effect": {
+          "actor": "A",
+          "dimension": "water_gap",
+          "delta": -1
+        },
+        "status": "retained",
+        "formed_at": "F3"
+      }
+    ],
+    "prospective_fragments": [],
+    "transitions": [
+      {
+        "time": "F3",
+        "operation": "form",
+        "state_id": "MEM-001",
+        "cause": "actual_observation_consolidation",
+        "parent_ids": [
+          "E0007"
+        ]
+      },
+      {
+        "time": "F3",
+        "operation": "retain",
+        "state_id": "MEM-001",
+        "cause": "no_ordinary_end_parent_observed",
+        "parent_ids": [
+          "E0007"
+        ]
+      },
+      {
+        "time": "F4",
+        "operation": "retain",
+        "state_id": "MEM-001",
+        "cause": "no_ordinary_end_parent_observed",
+        "parent_ids": [
+          "E0007"
+        ]
+      }
+    ],
+    "representation": {
+      "fidelity": "high",
+      "detail": "empty_before_formation"
+    }
+  },
+  "candidates": [],
+  "attempts": [],
+  "settlements": [],
+  "hard_account": {
+    "population": {
+      "count": 3,
+      "people": {
+        "A": {
+          "alive": true,
+          "location": "A-shelter"
+        },
+        "B": {
+          "alive": true,
+          "location": "B-shelter"
+        },
+        "D": {
+          "alive": true,
+          "location": "A-shelter"
+        }
+      }
+    },
+    "objects": {
+      "r1": {
+        "kind": "water_portion",
+        "location": "A-reserved",
+        "status": "available"
+      },
+      "r2": {
+        "kind": "water_portion",
+        "location": "A-reserved",
+        "status": "available"
+      },
+      "r3": {
+        "kind": "water_portion",
+        "location": "A-reserved",
+        "status": "available"
+      },
+      "r4": {
+        "kind": "water_portion",
+        "location": "A-reserved",
+        "status": "available"
+      },
+      "rockfall": {
+        "kind": "barrier",
+        "location": "junction",
+        "status": "blocking"
+      },
+      "s1": {
+        "kind": "water_portion",
+        "location": "cistern",
+        "status": "available"
+      },
+      "s2": {
+        "kind": "water_portion",
+        "location": "cistern",
+        "status": "available"
+      },
+      "s3": {
+        "kind": "water_portion",
+        "location": "cistern",
+        "status": "available"
+      },
+      "vessel_B": {
+        "kind": "container",
+        "location": "B-holding",
+        "status": "empty"
+      },
+      "w0": {
+        "kind": "water_portion",
+        "location": "consumed:A",
+        "status": "consumed"
+      }
+    },
+    "bodies": {
+      "A": {
+        "water_gap": 0,
+        "pain": 0
+      },
+      "B": {
+        "water_gap": 0,
+        "pain": 0
+      },
+      "D": {
+        "water_gap": 0,
+        "pain": 0
+      }
+    },
+    "route_open": false,
+    "channel_open": false,
+    "time_allocations": []
+  },
+  "anchors": {
+    "T0_move_event": "E0003",
+    "T0_consume_event": "E0005",
+    "T0_source_trace_event": "E0007",
+    "T0_observation_trace_hash": "976c952c56e0343dff5105b668961cbb5cf114008def8d58aa5f3f45636a0bf5",
+    "formation_start": "after_T0_settlement_before_memory_update"
+  },
+  "trajectory_hash": "241570152be3ed98393b07ef5506682e7082dc5f7bf814055fd6f6090867eeb7",
+  "hard_account_hash": "8dedebf648401ab1026c2fa3e71a4ad063d284098d62aabfd9e8fe562df585df",
+  "violations": [],
+  "component_history_certificate": {
+    "HIST-MOVE": {
+      "sequence": [
+        "move_self"
+      ],
+      "primitives": [
+        "move_self"
+      ]
+    },
+    "HIST-CARRY": {
+      "sequence": [
+        "grasp_object",
+        "move_self_with_object",
+        "release_object"
+      ],
+      "primitives": [
+        "grasp_object",
+        "move_self_with_object",
+        "release_object"
+      ]
+    },
+    "HIST-SIGNAL": {
+      "sequence": [
+        "emit_concrete_signal"
+      ],
+      "primitives": [
+        "emit_concrete_signal"
+      ]
+    },
+    "HIST-INSPECT": {
+      "sequence": [
+        "attend",
+        "look"
+      ],
+      "primitives": [
+        "attend",
+        "look"
+      ]
+    },
+    "HIST-CONSUME": {
+      "sequence": [
+        "consume_accessible_object"
+      ],
+      "primitives": [
+        "consume_accessible_object"
+      ]
+    },
+    "HIST-RELEASE": {
+      "sequence": [
+        "release_held_object"
+      ],
+      "primitives": [
+        "release_held_object"
+      ]
+    }
+  },
+  "verdict": "PASS"
+}

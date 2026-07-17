@@ -1,0 +1,224 @@
+{
+  "claims": [
+    {
+      "belief_ids": [],
+      "causal_link_ids": [],
+      "cause_fact_ids": [],
+      "claim_id": "claim:8974f11f236f2468191af01c",
+      "effect_fact_ids": [],
+      "fact_ids": [
+        "fact:hd.e02"
+      ],
+      "kind": "event_fact",
+      "modality": "canonical",
+      "relation": null
+    },
+    {
+      "belief_ids": [],
+      "causal_link_ids": [],
+      "cause_fact_ids": [],
+      "claim_id": "claim:950bc0a38829f908145fdb0e",
+      "effect_fact_ids": [],
+      "fact_ids": [
+        "fact:hd.e03"
+      ],
+      "kind": "event_fact",
+      "modality": "canonical",
+      "relation": null
+    },
+    {
+      "belief_ids": [],
+      "causal_link_ids": [],
+      "cause_fact_ids": [],
+      "claim_id": "claim:43dda61719832d612aa397e9",
+      "effect_fact_ids": [],
+      "fact_ids": [
+        "fact:hd.e04"
+      ],
+      "kind": "event_fact",
+      "modality": "canonical",
+      "relation": null
+    },
+    {
+      "belief_ids": [],
+      "causal_link_ids": [
+        "causal:b761aa52260c1086ce44b1b9",
+        "causal:1f3c60d7cf8b8450cb30cac4"
+      ],
+      "cause_fact_ids": [
+        "fact:hd.e02"
+      ],
+      "claim_id": "claim:13e07bf75cabe93e0145aea8",
+      "effect_fact_ids": [
+        "fact:hd.e04"
+      ],
+      "fact_ids": [
+        "fact:hd.e02",
+        "fact:hd.e04"
+      ],
+      "kind": "causal_attribution",
+      "modality": "canonical",
+      "relation": "causes"
+    },
+    {
+      "belief_ids": [],
+      "causal_link_ids": [
+        "causal:1f3c60d7cf8b8450cb30cac4"
+      ],
+      "cause_fact_ids": [
+        "fact:hd.e03"
+      ],
+      "claim_id": "claim:2d706b1a12c5981c7b6482e0",
+      "effect_fact_ids": [
+        "fact:hd.e04"
+      ],
+      "fact_ids": [
+        "fact:hd.e03",
+        "fact:hd.e04"
+      ],
+      "kind": "causal_attribution",
+      "modality": "canonical",
+      "relation": "causes"
+    }
+  ],
+  "event_log_hash": "86b2cce0848c7edfd69a15859c80389545c15bcd1395452b3387eeccb7306848",
+  "fact_bindings": {
+    "feat": [
+      "fact:hd.e03"
+    ],
+    "threat": [
+      "fact:hd.e02"
+    ],
+    "victory": [
+      "fact:hd.e04"
+    ]
+  },
+  "fact_graph": {
+    "audience_beliefs": [],
+    "causal_links": [
+      {
+        "authority": "explicit_event_reference",
+        "causal_link_id": "causal:b761aa52260c1086ce44b1b9",
+        "cause_event_id": "hd.e02",
+        "cause_fact_ids": [
+          "fact:hd.e02"
+        ],
+        "effect_event_id": "hd.e03",
+        "effect_fact_ids": [
+          "fact:hd.e03"
+        ],
+        "rule_ref": null
+      },
+      {
+        "authority": "explicit_event_reference",
+        "causal_link_id": "causal:1f3c60d7cf8b8450cb30cac4",
+        "cause_event_id": "hd.e03",
+        "cause_fact_ids": [
+          "fact:hd.e03"
+        ],
+        "effect_event_id": "hd.e04",
+        "effect_fact_ids": [
+          "fact:hd.e04"
+        ],
+        "rule_ref": null
+      }
+    ],
+    "facts": [
+      {
+        "cycle": 1,
+        "event_id": "hd.e01",
+        "fact_id": "fact:hd.e01",
+        "modality": "canonical",
+        "predicate": "settlement_founded",
+        "tick": 10
+      },
+      {
+        "cycle": 1,
+        "event_id": "hd.e02",
+        "fact_id": "fact:hd.e02",
+        "modality": "canonical",
+        "predicate": "defense_started",
+        "tick": 40
+      },
+      {
+        "cycle": 1,
+        "event_id": "hd.e03",
+        "fact_id": "fact:hd.e03",
+        "modality": "canonical",
+        "predicate": "monster_defeated",
+        "tick": 41
+      },
+      {
+        "cycle": 1,
+        "event_id": "hd.e04",
+        "fact_id": "fact:hd.e04",
+        "modality": "canonical",
+        "predicate": "defense_succeeded",
+        "tick": 42
+      }
+    ]
+  },
+  "fixture_id": "heroic_defense",
+  "journal_hash_after": "86b2cce0848c7edfd69a15859c80389545c15bcd1395452b3387eeccb7306848",
+  "media": "gossip",
+  "outcome": "story",
+  "pattern_ref": {
+    "id": "heroic_defense",
+    "pack_id": "echo_reforged.core",
+    "pack_version": "1.0.0",
+    "version": "1.0.0"
+  },
+  "proposal": null,
+  "rejections": [],
+  "ruleset_hash": "6a7387c670479ccc40d468fb14f30eefd8dda40224992a3f55c6cb0a2df64906",
+  "search": {
+    "candidate_count": 1,
+    "node_budget": 64,
+    "nodes_expanded": 3,
+    "patterns_considered": [
+      {
+        "id": "self_trace_next_cycle",
+        "version": "1.0.0"
+      },
+      {
+        "id": "mining_tragedy",
+        "version": "1.0.0"
+      },
+      {
+        "id": "heroic_defense",
+        "version": "1.0.0"
+      }
+    ],
+    "terminated": true,
+    "termination": "complete",
+    "visited_nodes": 3
+  },
+  "seed_trace": {
+    "algorithm": "sha256-index-v1",
+    "decisions": [
+      {
+        "candidate_count": 3,
+        "digest_prefix": "0335d44f48b984eb",
+        "label": "medium",
+        "selected_index": 1
+      },
+      {
+        "candidate_count": 1,
+        "digest_prefix": "121845db721b0f67",
+        "label": "template:gossip",
+        "selected_index": 0
+      },
+      {
+        "candidate_count": 3,
+        "digest_prefix": "cc78d8703868437b",
+        "label": "wording:echo.gossip",
+        "selected_index": 0
+      }
+    ],
+    "seed": 1101
+  },
+  "template_ref": {
+    "id": "echo.gossip",
+    "version": "1.0.0"
+  }
+}

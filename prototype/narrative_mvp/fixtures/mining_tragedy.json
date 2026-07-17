@@ -1,0 +1,78 @@
+{
+  "fixture_id": "mining_tragedy",
+  "description": "Mining precedes a surge without an authoritative causal edge; the collapse chain is explicit.",
+  "seed": 2202,
+  "node_budget": 64,
+  "event_log": {
+    "journal_id": "journal.mining_tragedy",
+    "schema_version": "1.0.0",
+    "events": [
+      {
+        "event_id": "mt.e01",
+        "cycle": 1,
+        "tick": 70,
+        "event_type": "beta_crystal_mined",
+        "actor_ids": ["actor.traveler.c1"],
+        "location_id": "mine.blue_hollow",
+        "cause_event_ids": [],
+        "payload": {
+          "amount": 12,
+          "resource_id": "resource.beta_crystal"
+        }
+      },
+      {
+        "event_id": "mt.e02",
+        "cycle": 1,
+        "tick": 71,
+        "event_type": "alpha_crystal_surge",
+        "actor_ids": [],
+        "location_id": "mine.blue_hollow",
+        "cause_event_ids": [],
+        "payload": {
+          "intensity": 4
+        },
+        "audience_beliefs": [
+          {
+            "audience_id": "settlement.blue_hollow",
+            "about_event_ids": ["mt.e01", "mt.e02"],
+            "relation": "causes",
+            "modality": "believed",
+            "confidence": 0.75
+          }
+        ]
+      },
+      {
+        "event_id": "mt.e03",
+        "cycle": 1,
+        "tick": 72,
+        "event_type": "mine_collapse",
+        "actor_ids": [],
+        "location_id": "mine.blue_hollow",
+        "cause_event_ids": ["mt.e02"],
+        "payload": {
+          "mine_id": "mine.blue_hollow"
+        }
+      },
+      {
+        "event_id": "mt.e04",
+        "cycle": 1,
+        "tick": 73,
+        "event_type": "actor_injured",
+        "actor_ids": ["actor.miner.ves"],
+        "location_id": "mine.blue_hollow",
+        "cause_event_ids": ["mt.e03"],
+        "payload": {
+          "injured_actor_id": "actor.miner.ves"
+        }
+      }
+    ]
+  },
+  "expectations": {
+    "pattern_id": "mining_tragedy",
+    "pattern_version": "1.0.0",
+    "required_fact_event_ids": ["mt.e01", "mt.e02", "mt.e03", "mt.e04"],
+    "uncertain_causal_pair": ["mt.e01", "mt.e02"],
+    "allowed_causal_modalities": ["rumor", "disputed"],
+    "proposal_status": "not_required"
+  }
+}

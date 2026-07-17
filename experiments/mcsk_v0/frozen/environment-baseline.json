@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-07-15T18:20:15.5464322+08:00",
+  "timezone": "Asia/Shanghai",
+  "system_timezone_id": "China Standard Time",
+  "repo_head": "3508e16cd585f3d4451e5b0069fbd2d55cea1114",
+  "repo_branch": "main",
+  "dirty_baseline": {
+    "modified_tracked": [
+      "README.md",
+      "docs/narrative/cultivation.md",
+      "docs/narrative/progression.md",
+      "docs/world/world-morphing.md"
+    ],
+    "untracked": [
+      "docs/narrative/story-generation.md",
+      "docs/research/story-generation/",
+      "docs/theory/",
+      "prototype/"
+    ]
+  },
+  "python": {
+    "version": "3.14.5",
+    "executable": "C:/Users/Administrator/AppData/Local/Python/pythoncore-3.14-64/python.exe"
+  },
+  "powershell": {
+    "version": "5.1.19041.5856",
+    "edition": "Desktop",
+    "clr_version": "4.0.30319.42000"
+  },
+  "protected_roots": [
+    "prototype/**",
+    "docs/narrative/story-generation.md",
+    "docs/research/story-generation/**"
+  ],
+  "protected_file_count": 46,
+  "protected_manifest": "protected-paths.sha256",
+  "protected_manifest_aggregate_sha256": "09c4d9a23d78b7912c2ef8fbe70c3f812aa7ed6c33d7723d3448a41caf6737f5",
+  "aggregate_algorithm": "Collect regular files from the three protected roots; normalize repository-relative paths to forward slashes; sort ascending by lowercase normalized path; render each line as lowercase file SHA-256, two ASCII spaces, then normalized path; join lines with LF and no terminal LF; SHA-256 the UTF-8 bytes of that joined text."
+}

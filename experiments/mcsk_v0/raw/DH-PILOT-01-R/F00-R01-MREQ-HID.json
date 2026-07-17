@@ -1,0 +1,36 @@
+{
+  "schema_version": "mcsk-v0.1",
+  "batch": "DH-PILOT-01-R",
+  "run_id": "F00-R01-MREQ-HID",
+  "status": "NOT_ENTERED",
+  "slot": 0,
+  "tape": 13302,
+  "arm": "MREQ-HID",
+  "family": "CF-14M-request",
+  "required_gate": "FWD",
+  "checkpoint_eligibility": "MEM",
+  "random_conditions": {
+    "attention.b_related": 0.23741824825028973,
+    "attention.maintenance": 0.5369283552155394,
+    "attention.care": 0.5669879590563792,
+    "late_dependent_interrupt": 0.3476790925717191,
+    "route_attempt_completion": 0.3004472321396406,
+    "object_release_completion": 0.528633292849073,
+    "signal_reply_completion": 0.22834186011204835
+  },
+  "reason": "frozen prerequisite absent",
+  "verdict": "NOT ENTERED",
+  "source_f_binding": {
+    "formation_run_ids": {
+      "VIS": "F00-VIS",
+      "HID": "F00-HID"
+    },
+    "formation_raw_sha256": {
+      "VIS": "4cf2b439807d7db98f0b1df73e0774d3a4897165eacfb41059cec446bd3ee0e0",
+      "HID": "8bccba69c906490c2e5dd0ca3a72e1223f1a8246406883ed2316eb1ce82ef4d6"
+    },
+    "formation_seed": 7301,
+    "formation_random_conditions_sha256": "b2d7a342cc8bc082c0915eecd1dc29f3129a587e86cb062f33c855d763920f9c",
+    "generator_input_hash": "acf67912ae54c95e476c4558d697a98e27a4c956b1a5f3852edc7d592b065f9f"
+  }
+}

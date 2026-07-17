@@ -1,0 +1,43 @@
+{
+  "schema_version": "mcsk-v0.2",
+  "batch": "DH-PILOT-03-E4",
+  "protocol_batch": "DH-PILOT-03-v1",
+  "run_id": "E4-PHYSICAL-BLOCK-DRIFT",
+  "status": "REJECTED",
+  "injection": {
+    "id": "E4-PHYSICAL-BLOCK-DRIFT",
+    "expected_boundary": "earliest_contract",
+    "attempted_input": {
+      "operation": "same_pair_physical_drift",
+      "source": "synthetic_negative_fixture",
+      "target": "earliest_production_contract"
+    }
+  },
+  "expected_code": "PAIR-PHYSICAL-BLOCK-DRIFT",
+  "expected_stage": "pairing",
+  "caught_violation": {
+    "code": "PAIR-PHYSICAL-BLOCK-DRIFT",
+    "stage": "pairing",
+    "message": "same-pair comparison crossed a frozen physical or competition block",
+    "evidence": {
+      "left": {
+        "physical_block": "PB0-LOADED-FEASIBLE",
+        "competition_block": "CB0-NEUTRAL-LOW"
+      },
+      "right": {
+        "physical_block": "PB1-FIXED-RAIL",
+        "competition_block": "CB0-NEUTRAL-LOW"
+      }
+    }
+  },
+  "trajectory_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "hard_account": {},
+  "anchors": {
+    "stopped_at": "pairing"
+  },
+  "events": [],
+  "candidates": [],
+  "attempts": [],
+  "settlements": [],
+  "verdict": "PASS"
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "mcsk-v0.1",
+  "batch": "DH-PILOT-01-R",
+  "run_id": "F05-R02-QCLU-ON",
+  "status": "NOT_ENTERED",
+  "slot": 5,
+  "tape": 13303,
+  "arm": "QCLU-ON",
+  "family": "CF-14Q-clue",
+  "required_gate": "FWD",
+  "checkpoint_eligibility": "MEM",
+  "random_conditions": {
+    "attention.b_related": 0.7316645936803795,
+    "attention.maintenance": 0.49579817908969065,
+    "attention.care": 0.149889303544158,
+    "late_dependent_interrupt": 0.3601918739317174,
+    "route_attempt_completion": 0.9150909823897737,
+    "object_release_completion": 0.21670753986963023,
+    "signal_reply_completion": 0.5606377095032375
+  },
+  "reason": "frozen prerequisite absent",
+  "verdict": "NOT ENTERED",
+  "source_f_binding": {
+    "formation_run_ids": {
+      "VIS": "F05-VIS",
+      "HID": "F05-HID"
+    },
+    "formation_raw_sha256": {
+      "VIS": "9897da9d611d5d2714a1d32b55f2cd050ec4bbbfd26cf9a22e291bf0a52b722e",
+      "HID": "6a0b0cc180589f03efd34c5e9a7d3e2ab840f70a1cc6f564d6f89d572aab982b"
+    },
+    "formation_seed": 7306,
+    "formation_random_conditions_sha256": "3c4eeaadc32b42ac21257c9798ae7011d7477e7fe532d4adece60ac7efba7ec3",
+    "generator_input_hash": "acf67912ae54c95e476c4558d697a98e27a4c956b1a5f3852edc7d592b065f9f"
+  }
+}

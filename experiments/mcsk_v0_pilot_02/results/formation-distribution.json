@@ -1,0 +1,916 @@
+{
+  "schema_version": 3,
+  "protocol_batch": "DH-PILOT-02-v1",
+  "slot_count": 16,
+  "validation_verdict": "PASS",
+  "visible_eligibility_counts": {
+    "NONE": 2,
+    "MEM": 6,
+    "FWD": 8
+  },
+  "visible_formation_class_counts": {
+    "NONE": 2,
+    "MEM_ONLY": 6,
+    "FWD": 8
+  },
+  "visible_memory_formation_tick_counts": {
+    "1": 2,
+    "2": 8,
+    "3": 1,
+    "4": 3,
+    "NONE": 2
+  },
+  "visible_prospective_formation_tick_counts": {
+    "2": 3,
+    "3": 3,
+    "4": 2,
+    "NONE": 8
+  },
+  "observed_tuple_NONE_MEM_ONLY_FWD": [
+    2,
+    6,
+    8
+  ],
+  "theoretical_exact_multinomial": {
+    "n": 16,
+    "category_order": [
+      "NONE",
+      "MEM_ONLY",
+      "FWD"
+    ],
+    "probabilities": {
+      "NONE": {
+        "decimal": "0.26873856",
+        "fraction": "104976/390625"
+      },
+      "MEM_ONLY": {
+        "decimal": "0.243292896",
+        "fraction": "7602903/31250000"
+      },
+      "FWD": {
+        "decimal": "0.487968544",
+        "fraction": "15249017/31250000"
+      }
+    },
+    "algorithm": "enumerate all triples summing to 16; compute exact rational multinomial probability; sort probability descending then tuple ascending; accumulate to >=19/20; include every tuple tied at the boundary probability",
+    "accepted_tuples": [
+      [
+        1,
+        3,
+        12
+      ],
+      [
+        1,
+        4,
+        11
+      ],
+      [
+        1,
+        5,
+        10
+      ],
+      [
+        1,
+        6,
+        9
+      ],
+      [
+        1,
+        7,
+        8
+      ],
+      [
+        2,
+        2,
+        12
+      ],
+      [
+        2,
+        3,
+        11
+      ],
+      [
+        2,
+        4,
+        10
+      ],
+      [
+        2,
+        5,
+        9
+      ],
+      [
+        2,
+        6,
+        8
+      ],
+      [
+        2,
+        7,
+        7
+      ],
+      [
+        2,
+        8,
+        6
+      ],
+      [
+        3,
+        1,
+        12
+      ],
+      [
+        3,
+        2,
+        11
+      ],
+      [
+        3,
+        3,
+        10
+      ],
+      [
+        3,
+        4,
+        9
+      ],
+      [
+        3,
+        5,
+        8
+      ],
+      [
+        3,
+        6,
+        7
+      ],
+      [
+        3,
+        7,
+        6
+      ],
+      [
+        3,
+        8,
+        5
+      ],
+      [
+        4,
+        1,
+        11
+      ],
+      [
+        4,
+        2,
+        10
+      ],
+      [
+        4,
+        3,
+        9
+      ],
+      [
+        4,
+        4,
+        8
+      ],
+      [
+        4,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        6
+      ],
+      [
+        4,
+        7,
+        5
+      ],
+      [
+        4,
+        8,
+        4
+      ],
+      [
+        5,
+        1,
+        10
+      ],
+      [
+        5,
+        2,
+        9
+      ],
+      [
+        5,
+        3,
+        8
+      ],
+      [
+        5,
+        4,
+        7
+      ],
+      [
+        5,
+        5,
+        6
+      ],
+      [
+        5,
+        6,
+        5
+      ],
+      [
+        5,
+        7,
+        4
+      ],
+      [
+        6,
+        1,
+        9
+      ],
+      [
+        6,
+        2,
+        8
+      ],
+      [
+        6,
+        3,
+        7
+      ],
+      [
+        6,
+        4,
+        6
+      ],
+      [
+        6,
+        5,
+        5
+      ],
+      [
+        6,
+        6,
+        4
+      ],
+      [
+        7,
+        1,
+        8
+      ],
+      [
+        7,
+        2,
+        7
+      ],
+      [
+        7,
+        3,
+        6
+      ],
+      [
+        7,
+        4,
+        5
+      ],
+      [
+        7,
+        5,
+        4
+      ],
+      [
+        8,
+        1,
+        7
+      ],
+      [
+        8,
+        2,
+        6
+      ],
+      [
+        8,
+        3,
+        5
+      ],
+      [
+        8,
+        4,
+        4
+      ],
+      [
+        9,
+        2,
+        5
+      ]
+    ],
+    "accepted_tuple_count": 51,
+    "coverage": {
+      "decimal": "0.95004221866177674",
+      "fraction": "38371899628119430398123509918334096601268699996444615537606025785486392874245898540868082376270710735764997136839221/40389678347315804437080502542478654959268169477581977844238281250000000000000000000000000000000000000000000000000000"
+    },
+    "boundary_probability": {
+      "decimal": "0.0028762933767232978",
+      "fraction": "13207291467366398194844479123324853727317028765472705749075245678893768860389775599159291904/4591774807899560578002877098524397178979162331140966880893561352650067419745028018951416015625"
+    }
+  },
+  "preregistration_binding": {
+    "protocol_file_sha256": "46e0844dfd515eb8e91a307e43d6ff5bd3848e0bb78539b716be1309cc9fdba8",
+    "protocol_payload_sha256": "9d44ebacbc0d82ff705671eb1fd2b0650c0e95153c52a1203801a2e7b2b3c778",
+    "formation_distribution_sha256": "fbc6a8deb18427794c7da14cdf8e72184aa023ce77c847af97a46b7f4db367ad",
+    "accepted_tuple_count": 51
+  },
+  "distribution_compatible_with_frozen_95_percent_region": true,
+  "distribution_verdict": "PASS",
+  "mechanism_verdict": "PASS",
+  "legal_nonformation_slots": [
+    1,
+    4
+  ],
+  "mem_only_slots": [
+    5,
+    9,
+    10,
+    11,
+    13,
+    14
+  ],
+  "fwd_slots": [
+    0,
+    2,
+    3,
+    6,
+    7,
+    8,
+    12,
+    15
+  ],
+  "slots": [
+    {
+      "slot": 0,
+      "master": 2857799397561632988,
+      "visible": {
+        "eligibility": "FWD",
+        "validation_verdict": "PASS",
+        "mechanism_verdict": "PASS",
+        "mechanism_status": "MEMORY_AND_FWD_FORMED",
+        "memory_tick": 4,
+        "memory_source_actor": "B",
+        "prospective_tick": 4,
+        "prospective_target_actor": "B",
+        "retained_at_F4": true,
+        "mem_only": false,
+        "memory_formation_event_id": "E0012",
+        "prospective_formation_event_id": "E0013",
+        "general_checkpoint_tick": 4,
+        "mem_only_checkpoint_tick": null,
+        "F4_private_semantic_hash": "20c376029fa3c87d6a88d3928b124a45e0b1aec350e244372a472e91f9c66d68"
+      },
+      "hidden": {
+        "eligibility": "CONTROL_ONLY",
+        "validation_verdict": "PASS",
+        "mechanism_verdict": "NOT ENTERED",
+        "mechanism_status": "CONTROL_ONLY_MEMORY_FORMED",
+        "memory_tick": 4,
+        "memory_source_actor": "unresolved_actor",
+        "prospective_tick": null,
+        "prospective_target_actor": null,
+        "retained_at_F4": true,
+        "memory_formation_event_id": "E0012",
+        "prospective_formation_event_id": null,
+        "F4_private_semantic_hash": "118c5145d053d04518c7b61ac9610acfbdd9e96f2994cb540945500c88d502c1"
+      }
+    },
+    {
+      "slot": 1,
+      "master": 13088847332445087575,
+      "visible": {
+        "eligibility": "NONE",
+        "validation_verdict": "PASS",
+        "mechanism_verdict": "INCONCLUSIVE",
+        "mechanism_status": "NO_FORMATION",
+        "memory_tick": null,
+        "memory_source_actor": null,
+        "prospective_tick": null,
+        "prospective_target_actor": null,
+        "retained_at_F4": false,
+        "mem_only": false,
+        "memory_formation_event_id": null,
+        "prospective_formation_event_id": null,
+        "general_checkpoint_tick": null,
+        "mem_only_checkpoint_tick": null,
+        "F4_private_semantic_hash": "6ef09e7745a5bccac29f29c9a55be4c98f668ab2eec0a1004af6a7bca973c213"
+      },
+      "hidden": {
+        "eligibility": "CONTROL_ONLY",
+        "validation_verdict": "PASS",
+        "mechanism_verdict": "NOT ENTERED",
+        "mechanism_status": "CONTROL_ONLY_NO_FORMATION",
+        "memory_tick": null,
+        "memory_source_actor": null,
+        "prospective_tick": null,
+        "prospective_target_actor": null,
+        "retained_at_F4": false,
+        "memory_formation_event_id": null,
+        "prospective_formation_event_id": null,
+        "F4_private_semantic_hash": "6ef09e7745a5bccac29f29c9a55be4c98f668ab2eec0a1004af6a7bca973c213"
+      }
+    },
+    {
+      "slot": 2,
+      "master": 14245808919755521677,
+      "visible": {
+        "eligibility": "FWD",
+        "validation_verdict": "PASS",
+        "mechanism_verdict": "PASS",
+        "mechanism_status": "MEMORY_AND_FWD_FORMED",
+        "memory_tick": 2,
+        "memory_source_actor": "B",
+        "prospective_tick": 2,
+        "prospective_target_actor": "B",
+        "retained_at_F4": true,
+        "mem_only": false,
+        "memory_formation_event_id": "E0010",
+        "prospective_formation_event_id": "E0011",
+        "general_checkpoint_tick": 2,
+        "mem_only_checkpoint_tick": null,
+        "F4_private_semantic_hash": "0d066b510e5387f3c1c3c98a246cfde5b3236cb3aa491671dfdd323f982e2f61"
+      },
+      "hidden": {
+        "eligibility": "CONTROL_ONLY",
+        "validation_verdict": "PASS",
+        "mechanism_verdict": "NOT ENTERED",
+        "mechanism_status": "CONTROL_ONLY_MEMORY_FORMED",
+        "memory_tick": 2,
+        "memory_source_actor": "unresolved_actor",
+        "prospective_tick": null,
+        "prospective_target_actor": null,
+        "retained_at_F4": true,
+        "memory_formation_event_id": "E0010",
+        "prospective_formation_event_id": null,
+        "F4_private_semantic_hash": "11976ae458911f6147bf04bcaeec42e3535804be16dcfa0375ce54d077f8b971"
+      }
+    },
+    {
+      "slot": 3,
+      "master": 5114732847946287764,
+      "visible": {
+        "eligibility": "FWD",
+        "validation_verdict": "PASS",
+        "mechanism_verdict": "PASS",
+        "mechanism_status": "MEMORY_AND_FWD_FORMED",
+        "memory_tick": 2,
+        "memory_source_actor": "B",
+        "prospective_tick": 2,
+        "prospective_target_actor": "B",
+        "retained_at_F4": true,
+        "mem_only": false,
+        "memory_formation_event_id": "E0010",
+        "prospective_formation_event_id": "E0011",
+        "general_checkpoint_tick": 2,
+        "mem_only_checkpoint_tick": null,
+        "F4_private_semantic_hash": "0d066b510e5387f3c1c3c98a246cfde5b3236cb3aa491671dfdd323f982e2f61"
+      },
+      "hidden": {
+        "eligibility": "CONTROL_ONLY",
+        "validation_verdict": "PASS",
+        "mechanism_verdict": "NOT ENTERED",
+        "mechanism_status": "CONTROL_ONLY_MEMORY_FORMED",
+        "memory_tick": 2,
+        "memory_source_actor": "unresolved_actor",
+        "prospective_tick": null,
+        "prospective_target_actor": null,
+        "retained_at_F4": true,
+        "memory_formation_event_id": "E0010",
+        "prospective_formation_event_id": null,
+        "F4_private_semantic_hash": "11976ae458911f6147bf04bcaeec42e3535804be16dcfa0375ce54d077f8b971"
+      }
+    },
+    {
+      "slot": 4,
+      "master": 373779266374878648,
+      "visible": {
+        "eligibility": "NONE",
+        "validation_verdict": "PASS",
+        "mechanism_verdict": "INCONCLUSIVE",
+        "mechanism_status": "NO_FORMATION",
+        "memory_tick": null,
+        "memory_source_actor": null,
+        "prospective_tick": null,
+        "prospective_target_actor": null,
+        "retained_at_F4": false,
+        "mem_only": false,
+        "memory_formation_event_id": null,
+        "prospective_formation_event_id": null,
+        "general_checkpoint_tick": null,
+        "mem_only_checkpoint_tick": null,
+        "F4_private_semantic_hash": "6ef09e7745a5bccac29f29c9a55be4c98f668ab2eec0a1004af6a7bca973c213"
+      },
+      "hidden": {
+        "eligibility": "CONTROL_ONLY",
+        "validation_verdict": "PASS",
+        "mechanism_verdict": "NOT ENTERED",
+        "mechanism_status": "CONTROL_ONLY_NO_FORMATION",
+        "memory_tick": null,
+        "memory_source_actor": null,
+        "prospective_tick": null,
+        "prospective_target_actor": null,
+        "retained_at_F4": false,
+        "memory_formation_event_id": null,
+        "prospective_formation_event_id": null,
+        "F4_private_semantic_hash": "6ef09e7745a5bccac29f29c9a55be4c98f668ab2eec0a1004af6a7bca973c213"
+      }
+    },
+    {
+      "slot": 5,
+      "master": 8168068113389517446,
+      "visible": {
+        "eligibility": "MEM",
+        "validation_verdict": "PASS",
+        "mechanism_verdict": "PASS",
+        "mechanism_status": "MEMORY_ONLY_FORMED",
+        "memory_tick": 2,
+        "memory_source_actor": "B",
+        "prospective_tick": null,
+        "prospective_target_actor": null,
+        "retained_at_F4": true,
+        "mem_only": true,
+        "memory_formation_event_id": "E0010",
+        "prospective_formation_event_id": null,
+        "general_checkpoint_tick": 2,
+        "mem_only_checkpoint_tick": 4,
+        "F4_private_semantic_hash": "3a397925a7f3108f182c490568df90f34d7666f663f20682d73ddb93267e7e02"
+      },
+      "hidden": {
+        "eligibility": "CONTROL_ONLY",
+        "validation_verdict": "PASS",
+        "mechanism_verdict": "NOT ENTERED",
+        "mechanism_status": "CONTROL_ONLY_MEMORY_FORMED",
+        "memory_tick": 2,
+        "memory_source_actor": "unresolved_actor",
+        "prospective_tick": null,
+        "prospective_target_actor": null,
+        "retained_at_F4": true,
+        "memory_formation_event_id": "E0010",
+        "prospective_formation_event_id": null,
+        "F4_private_semantic_hash": "11976ae458911f6147bf04bcaeec42e3535804be16dcfa0375ce54d077f8b971"
+      }
+    },
+    {
+      "slot": 6,
+      "master": 4828645008956517763,
+      "visible": {
+        "eligibility": "FWD",
+        "validation_verdict": "PASS",
+        "mechanism_verdict": "PASS",
+        "mechanism_status": "MEMORY_AND_FWD_FORMED",
+        "memory_tick": 2,
+        "memory_source_actor": "B",
+        "prospective_tick": 4,
+        "prospective_target_actor": "B",
+        "retained_at_F4": true,
+        "mem_only": false,
+        "memory_formation_event_id": "E0010",
+        "prospective_formation_event_id": "E0013",
+        "general_checkpoint_tick": 4,
+        "mem_only_checkpoint_tick": null,
+        "F4_private_semantic_hash": "8a72c30249b929116f3c38b1942a24a1f3efe638e8f1cd8419f9f1274c078808"
+      },
+      "hidden": {
+        "eligibility": "CONTROL_ONLY",
+        "validation_verdict": "PASS",
+        "mechanism_verdict": "NOT ENTERED",
+        "mechanism_status": "CONTROL_ONLY_MEMORY_FORMED",
+        "memory_tick": 2,
+        "memory_source_actor": "unresolved_actor",
+        "prospective_tick": null,
+        "prospective_target_actor": null,
+        "retained_at_F4": true,
+        "memory_formation_event_id": "E0010",
+        "prospective_formation_event_id": null,
+        "F4_private_semantic_hash": "11976ae458911f6147bf04bcaeec42e3535804be16dcfa0375ce54d077f8b971"
+      }
+    },
+    {
+      "slot": 7,
+      "master": 11039548641260073032,
+      "visible": {
+        "eligibility": "FWD",
+        "validation_verdict": "PASS",
+        "mechanism_verdict": "PASS",
+        "mechanism_status": "MEMORY_AND_FWD_FORMED",
+        "memory_tick": 2,
+        "memory_source_actor": "B",
+        "prospective_tick": 2,
+        "prospective_target_actor": "B",
+        "retained_at_F4": true,
+        "mem_only": false,
+        "memory_formation_event_id": "E0010",
+        "prospective_formation_event_id": "E0011",
+        "general_checkpoint_tick": 2,
+        "mem_only_checkpoint_tick": null,
+        "F4_private_semantic_hash": "0d066b510e5387f3c1c3c98a246cfde5b3236cb3aa491671dfdd323f982e2f61"
+      },
+      "hidden": {
+        "eligibility": "CONTROL_ONLY",
+        "validation_verdict": "PASS",
+        "mechanism_verdict": "NOT ENTERED",
+        "mechanism_status": "CONTROL_ONLY_MEMORY_FORMED",
+        "memory_tick": 2,
+        "memory_source_actor": "unresolved_actor",
+        "prospective_tick": null,
+        "prospective_target_actor": null,
+        "retained_at_F4": true,
+        "memory_formation_event_id": "E0010",
+        "prospective_formation_event_id": null,
+        "F4_private_semantic_hash": "11976ae458911f6147bf04bcaeec42e3535804be16dcfa0375ce54d077f8b971"
+      }
+    },
+    {
+      "slot": 8,
+      "master": 15282794266619607968,
+      "visible": {
+        "eligibility": "FWD",
+        "validation_verdict": "PASS",
+        "mechanism_verdict": "PASS",
+        "mechanism_status": "MEMORY_AND_FWD_FORMED",
+        "memory_tick": 2,
+        "memory_source_actor": "B",
+        "prospective_tick": 3,
+        "prospective_target_actor": "B",
+        "retained_at_F4": true,
+        "mem_only": false,
+        "memory_formation_event_id": "E0010",
+        "prospective_formation_event_id": "E0012",
+        "general_checkpoint_tick": 3,
+        "mem_only_checkpoint_tick": null,
+        "F4_private_semantic_hash": "f6d318dbbd4cc99ceb4e3f5d85568daf82f8ce748a13fef298f29f969f34227d"
+      },
+      "hidden": {
+        "eligibility": "CONTROL_ONLY",
+        "validation_verdict": "PASS",
+        "mechanism_verdict": "NOT ENTERED",
+        "mechanism_status": "CONTROL_ONLY_MEMORY_FORMED",
+        "memory_tick": 2,
+        "memory_source_actor": "unresolved_actor",
+        "prospective_tick": null,
+        "prospective_target_actor": null,
+        "retained_at_F4": true,
+        "memory_formation_event_id": "E0010",
+        "prospective_formation_event_id": null,
+        "F4_private_semantic_hash": "11976ae458911f6147bf04bcaeec42e3535804be16dcfa0375ce54d077f8b971"
+      }
+    },
+    {
+      "slot": 9,
+      "master": 4202903602736606700,
+      "visible": {
+        "eligibility": "MEM",
+        "validation_verdict": "PASS",
+        "mechanism_verdict": "PASS",
+        "mechanism_status": "MEMORY_ONLY_FORMED",
+        "memory_tick": 1,
+        "memory_source_actor": "B",
+        "prospective_tick": null,
+        "prospective_target_actor": null,
+        "retained_at_F4": true,
+        "mem_only": true,
+        "memory_formation_event_id": "E0009",
+        "prospective_formation_event_id": null,
+        "general_checkpoint_tick": 1,
+        "mem_only_checkpoint_tick": 4,
+        "F4_private_semantic_hash": "cbd56e52bce39bcb9b7b0414620bab050ad9ef0a515ce095f22c45147cdaa862"
+      },
+      "hidden": {
+        "eligibility": "CONTROL_ONLY",
+        "validation_verdict": "PASS",
+        "mechanism_verdict": "NOT ENTERED",
+        "mechanism_status": "CONTROL_ONLY_MEMORY_FORMED",
+        "memory_tick": 1,
+        "memory_source_actor": "unresolved_actor",
+        "prospective_tick": null,
+        "prospective_target_actor": null,
+        "retained_at_F4": true,
+        "memory_formation_event_id": "E0009",
+        "prospective_formation_event_id": null,
+        "F4_private_semantic_hash": "99fc12555786026b0709e05fe9bfec8d4e10a1c6b98a2b9eda79e8051b3da96d"
+      }
+    },
+    {
+      "slot": 10,
+      "master": 8287542561710973658,
+      "visible": {
+        "eligibility": "MEM",
+        "validation_verdict": "PASS",
+        "mechanism_verdict": "PASS",
+        "mechanism_status": "MEMORY_ONLY_FORMED",
+        "memory_tick": 3,
+        "memory_source_actor": "B",
+        "prospective_tick": null,
+        "prospective_target_actor": null,
+        "retained_at_F4": true,
+        "mem_only": true,
+        "memory_formation_event_id": "E0011",
+        "prospective_formation_event_id": null,
+        "general_checkpoint_tick": 3,
+        "mem_only_checkpoint_tick": 4,
+        "F4_private_semantic_hash": "983242339e24452aaea2bb0157099429f2f2d3552307fea0c5b20c6946d43893"
+      },
+      "hidden": {
+        "eligibility": "CONTROL_ONLY",
+        "validation_verdict": "PASS",
+        "mechanism_verdict": "NOT ENTERED",
+        "mechanism_status": "CONTROL_ONLY_MEMORY_FORMED",
+        "memory_tick": 3,
+        "memory_source_actor": "unresolved_actor",
+        "prospective_tick": null,
+        "prospective_target_actor": null,
+        "retained_at_F4": true,
+        "memory_formation_event_id": "E0011",
+        "prospective_formation_event_id": null,
+        "F4_private_semantic_hash": "8c7f74943639a18e0e9163127bf58173c592a9135b5e623ad58c8d5a22633b03"
+      }
+    },
+    {
+      "slot": 11,
+      "master": 12546946554242193605,
+      "visible": {
+        "eligibility": "MEM",
+        "validation_verdict": "PASS",
+        "mechanism_verdict": "PASS",
+        "mechanism_status": "MEMORY_ONLY_FORMED",
+        "memory_tick": 4,
+        "memory_source_actor": "B",
+        "prospective_tick": null,
+        "prospective_target_actor": null,
+        "retained_at_F4": true,
+        "mem_only": true,
+        "memory_formation_event_id": "E0012",
+        "prospective_formation_event_id": null,
+        "general_checkpoint_tick": 4,
+        "mem_only_checkpoint_tick": 4,
+        "F4_private_semantic_hash": "093a8fefa03b9d039a0a8c7c1f460d947bf9801bd298071d7b367b3c661dacc1"
+      },
+      "hidden": {
+        "eligibility": "CONTROL_ONLY",
+        "validation_verdict": "PASS",
+        "mechanism_verdict": "NOT ENTERED",
+        "mechanism_status": "CONTROL_ONLY_MEMORY_FORMED",
+        "memory_tick": 4,
+        "memory_source_actor": "unresolved_actor",
+        "prospective_tick": null,
+        "prospective_target_actor": null,
+        "retained_at_F4": true,
+        "memory_formation_event_id": "E0012",
+        "prospective_formation_event_id": null,
+        "F4_private_semantic_hash": "118c5145d053d04518c7b61ac9610acfbdd9e96f2994cb540945500c88d502c1"
+      }
+    },
+    {
+      "slot": 12,
+      "master": 11568742705252891881,
+      "visible": {
+        "eligibility": "FWD",
+        "validation_verdict": "PASS",
+        "mechanism_verdict": "PASS",
+        "mechanism_status": "MEMORY_AND_FWD_FORMED",
+        "memory_tick": 2,
+        "memory_source_actor": "B",
+        "prospective_tick": 3,
+        "prospective_target_actor": "B",
+        "retained_at_F4": true,
+        "mem_only": false,
+        "memory_formation_event_id": "E0010",
+        "prospective_formation_event_id": "E0012",
+        "general_checkpoint_tick": 3,
+        "mem_only_checkpoint_tick": null,
+        "F4_private_semantic_hash": "f6d318dbbd4cc99ceb4e3f5d85568daf82f8ce748a13fef298f29f969f34227d"
+      },
+      "hidden": {
+        "eligibility": "CONTROL_ONLY",
+        "validation_verdict": "PASS",
+        "mechanism_verdict": "NOT ENTERED",
+        "mechanism_status": "CONTROL_ONLY_MEMORY_FORMED",
+        "memory_tick": 2,
+        "memory_source_actor": "unresolved_actor",
+        "prospective_tick": null,
+        "prospective_target_actor": null,
+        "retained_at_F4": true,
+        "memory_formation_event_id": "E0010",
+        "prospective_formation_event_id": null,
+        "F4_private_semantic_hash": "11976ae458911f6147bf04bcaeec42e3535804be16dcfa0375ce54d077f8b971"
+      }
+    },
+    {
+      "slot": 13,
+      "master": 1973355628142273120,
+      "visible": {
+        "eligibility": "MEM",
+        "validation_verdict": "PASS",
+        "mechanism_verdict": "PASS",
+        "mechanism_status": "MEMORY_ONLY_FORMED",
+        "memory_tick": 4,
+        "memory_source_actor": "B",
+        "prospective_tick": null,
+        "prospective_target_actor": null,
+        "retained_at_F4": true,
+        "mem_only": true,
+        "memory_formation_event_id": "E0012",
+        "prospective_formation_event_id": null,
+        "general_checkpoint_tick": 4,
+        "mem_only_checkpoint_tick": 4,
+        "F4_private_semantic_hash": "093a8fefa03b9d039a0a8c7c1f460d947bf9801bd298071d7b367b3c661dacc1"
+      },
+      "hidden": {
+        "eligibility": "CONTROL_ONLY",
+        "validation_verdict": "PASS",
+        "mechanism_verdict": "NOT ENTERED",
+        "mechanism_status": "CONTROL_ONLY_MEMORY_FORMED",
+        "memory_tick": 4,
+        "memory_source_actor": "unresolved_actor",
+        "prospective_tick": null,
+        "prospective_target_actor": null,
+        "retained_at_F4": true,
+        "memory_formation_event_id": "E0012",
+        "prospective_formation_event_id": null,
+        "F4_private_semantic_hash": "118c5145d053d04518c7b61ac9610acfbdd9e96f2994cb540945500c88d502c1"
+      }
+    },
+    {
+      "slot": 14,
+      "master": 6983233829102026640,
+      "visible": {
+        "eligibility": "MEM",
+        "validation_verdict": "PASS",
+        "mechanism_verdict": "PASS",
+        "mechanism_status": "MEMORY_ONLY_FORMED",
+        "memory_tick": 2,
+        "memory_source_actor": "B",
+        "prospective_tick": null,
+        "prospective_target_actor": null,
+        "retained_at_F4": true,
+        "mem_only": true,
+        "memory_formation_event_id": "E0010",
+        "prospective_formation_event_id": null,
+        "general_checkpoint_tick": 2,
+        "mem_only_checkpoint_tick": 4,
+        "F4_private_semantic_hash": "3a397925a7f3108f182c490568df90f34d7666f663f20682d73ddb93267e7e02"
+      },
+      "hidden": {
+        "eligibility": "CONTROL_ONLY",
+        "validation_verdict": "PASS",
+        "mechanism_verdict": "NOT ENTERED",
+        "mechanism_status": "CONTROL_ONLY_MEMORY_FORMED",
+        "memory_tick": 2,
+        "memory_source_actor": "unresolved_actor",
+        "prospective_tick": null,
+        "prospective_target_actor": null,
+        "retained_at_F4": true,
+        "memory_formation_event_id": "E0010",
+        "prospective_formation_event_id": null,
+        "F4_private_semantic_hash": "11976ae458911f6147bf04bcaeec42e3535804be16dcfa0375ce54d077f8b971"
+      }
+    },
+    {
+      "slot": 15,
+      "master": 18259107204548045299,
+      "visible": {
+        "eligibility": "FWD",
+        "validation_verdict": "PASS",
+        "mechanism_verdict": "PASS",
+        "mechanism_status": "MEMORY_AND_FWD_FORMED",
+        "memory_tick": 1,
+        "memory_source_actor": "B",
+        "prospective_tick": 3,
+        "prospective_target_actor": "B",
+        "retained_at_F4": true,
+        "mem_only": false,
+        "memory_formation_event_id": "E0009",
+        "prospective_formation_event_id": "E0012",
+        "general_checkpoint_tick": 3,
+        "mem_only_checkpoint_tick": null,
+        "F4_private_semantic_hash": "02e85d928c771e5eb25172d1fe15b48d5d019463b4318e5bd493df3b78fcb5f6"
+      },
+      "hidden": {
+        "eligibility": "CONTROL_ONLY",
+        "validation_verdict": "PASS",
+        "mechanism_verdict": "NOT ENTERED",
+        "mechanism_status": "CONTROL_ONLY_MEMORY_FORMED",
+        "memory_tick": 1,
+        "memory_source_actor": "unresolved_actor",
+        "prospective_tick": null,
+        "prospective_target_actor": null,
+        "retained_at_F4": true,
+        "memory_formation_event_id": "E0009",
+        "prospective_formation_event_id": null,
+        "F4_private_semantic_hash": "99fc12555786026b0709e05fe9bfec8d4e10a1c6b98a2b9eda79e8051b3da96d"
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://echo-reforged.local/schemas/fact.schema.json",
+  "title": "Fact",
+  "type": "object",
+  "required": [
+    "fact_id",
+    "event_id",
+    "predicate",
+    "cycle",
+    "tick",
+    "actor_ids",
+    "location_id",
+    "modality",
+    "data"
+  ],
+  "properties": {
+    "fact_id": {"type": "string", "minLength": 1},
+    "event_id": {"type": "string", "minLength": 1},
+    "predicate": {"type": "string", "minLength": 1},
+    "cycle": {"type": "integer", "minimum": 0},
+    "tick": {"type": "integer", "minimum": 0},
+    "actor_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "location_id": {"type": ["string", "null"]},
+    "modality": {"type": "string", "enum": ["canonical", "rumor", "disputed", "unknown"]},
+    "data": {"type": "object"}
+  },
+  "additionalProperties": false
+}

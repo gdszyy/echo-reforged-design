@@ -1,0 +1,272 @@
+{
+  "claims": [
+    {
+      "belief_ids": [],
+      "causal_link_ids": [],
+      "cause_fact_ids": [],
+      "claim_id": "claim:2c7f304242f820df4f97a03f",
+      "effect_fact_ids": [],
+      "fact_ids": [
+        "fact:mt.e01"
+      ],
+      "kind": "event_fact",
+      "modality": "canonical",
+      "relation": null
+    },
+    {
+      "belief_ids": [],
+      "causal_link_ids": [],
+      "cause_fact_ids": [],
+      "claim_id": "claim:47ec287836639729b465f53c",
+      "effect_fact_ids": [],
+      "fact_ids": [
+        "fact:mt.e02"
+      ],
+      "kind": "event_fact",
+      "modality": "canonical",
+      "relation": null
+    },
+    {
+      "belief_ids": [],
+      "causal_link_ids": [],
+      "cause_fact_ids": [],
+      "claim_id": "claim:6b4c11221510e6ef75f35bd8",
+      "effect_fact_ids": [],
+      "fact_ids": [
+        "fact:mt.e03"
+      ],
+      "kind": "event_fact",
+      "modality": "canonical",
+      "relation": null
+    },
+    {
+      "belief_ids": [],
+      "causal_link_ids": [],
+      "cause_fact_ids": [],
+      "claim_id": "claim:96a7f59f5e34a03290a62887",
+      "effect_fact_ids": [],
+      "fact_ids": [
+        "fact:mt.e04"
+      ],
+      "kind": "event_fact",
+      "modality": "canonical",
+      "relation": null
+    },
+    {
+      "belief_ids": [
+        "belief:2cb9404447da69fdcc5c7c1d"
+      ],
+      "causal_link_ids": [],
+      "cause_fact_ids": [
+        "fact:mt.e01"
+      ],
+      "claim_id": "claim:6c6068f7f51dff4f564928b1",
+      "effect_fact_ids": [
+        "fact:mt.e02"
+      ],
+      "fact_ids": [
+        "fact:mt.e01",
+        "fact:mt.e02"
+      ],
+      "kind": "causal_attribution",
+      "modality": "rumor",
+      "relation": "causes"
+    },
+    {
+      "belief_ids": [],
+      "causal_link_ids": [
+        "causal:53e455d199d0a84f0392f8ba"
+      ],
+      "cause_fact_ids": [
+        "fact:mt.e02"
+      ],
+      "claim_id": "claim:bc82145543add52d007f6e56",
+      "effect_fact_ids": [
+        "fact:mt.e03"
+      ],
+      "fact_ids": [
+        "fact:mt.e02",
+        "fact:mt.e03"
+      ],
+      "kind": "causal_attribution",
+      "modality": "canonical",
+      "relation": "causes"
+    },
+    {
+      "belief_ids": [],
+      "causal_link_ids": [
+        "causal:afc302d3b1538ccac56ec0d7"
+      ],
+      "cause_fact_ids": [
+        "fact:mt.e03"
+      ],
+      "claim_id": "claim:550470e19dd77640f11f1d25",
+      "effect_fact_ids": [
+        "fact:mt.e04"
+      ],
+      "fact_ids": [
+        "fact:mt.e03",
+        "fact:mt.e04"
+      ],
+      "kind": "causal_attribution",
+      "modality": "canonical",
+      "relation": "causes"
+    }
+  ],
+  "event_log_hash": "d3ec52e33f7323341eea9277419a0b4d61656e3eaa9d13c7ef4617e2fdc25ab4",
+  "fact_bindings": {
+    "collapse": [
+      "fact:mt.e03"
+    ],
+    "extraction": [
+      "fact:mt.e01"
+    ],
+    "loss": [
+      "fact:mt.e04"
+    ],
+    "surge": [
+      "fact:mt.e02"
+    ]
+  },
+  "fact_graph": {
+    "audience_beliefs": [
+      {
+        "about_event_ids": [
+          "mt.e01",
+          "mt.e02"
+        ],
+        "audience_id": "settlement.blue_hollow",
+        "belief_id": "belief:2cb9404447da69fdcc5c7c1d",
+        "confidence": 0.75,
+        "fact_ids": [
+          "fact:mt.e01",
+          "fact:mt.e02"
+        ],
+        "modality": "believed",
+        "relation": "causes",
+        "source_event_id": "mt.e02"
+      }
+    ],
+    "causal_links": [
+      {
+        "authority": "explicit_event_reference",
+        "causal_link_id": "causal:53e455d199d0a84f0392f8ba",
+        "cause_event_id": "mt.e02",
+        "cause_fact_ids": [
+          "fact:mt.e02"
+        ],
+        "effect_event_id": "mt.e03",
+        "effect_fact_ids": [
+          "fact:mt.e03"
+        ],
+        "rule_ref": null
+      },
+      {
+        "authority": "explicit_event_reference",
+        "causal_link_id": "causal:afc302d3b1538ccac56ec0d7",
+        "cause_event_id": "mt.e03",
+        "cause_fact_ids": [
+          "fact:mt.e03"
+        ],
+        "effect_event_id": "mt.e04",
+        "effect_fact_ids": [
+          "fact:mt.e04"
+        ],
+        "rule_ref": null
+      }
+    ],
+    "facts": [
+      {
+        "cycle": 1,
+        "event_id": "mt.e01",
+        "fact_id": "fact:mt.e01",
+        "modality": "canonical",
+        "predicate": "beta_crystal_mined",
+        "tick": 70
+      },
+      {
+        "cycle": 1,
+        "event_id": "mt.e02",
+        "fact_id": "fact:mt.e02",
+        "modality": "canonical",
+        "predicate": "alpha_crystal_surge",
+        "tick": 71
+      },
+      {
+        "cycle": 1,
+        "event_id": "mt.e03",
+        "fact_id": "fact:mt.e03",
+        "modality": "canonical",
+        "predicate": "mine_collapse",
+        "tick": 72
+      },
+      {
+        "cycle": 1,
+        "event_id": "mt.e04",
+        "fact_id": "fact:mt.e04",
+        "modality": "canonical",
+        "predicate": "actor_injured",
+        "tick": 73
+      }
+    ]
+  },
+  "fixture_id": "mining_tragedy",
+  "journal_hash_after": "d3ec52e33f7323341eea9277419a0b4d61656e3eaa9d13c7ef4617e2fdc25ab4",
+  "media": "stele",
+  "outcome": "story",
+  "pattern_ref": {
+    "id": "mining_tragedy",
+    "pack_id": "echo_reforged.core",
+    "pack_version": "1.0.0",
+    "version": "1.0.0"
+  },
+  "proposal": null,
+  "rejections": [],
+  "ruleset_hash": "6a7387c670479ccc40d468fb14f30eefd8dda40224992a3f55c6cb0a2df64906",
+  "search": {
+    "candidate_count": 1,
+    "node_budget": 64,
+    "nodes_expanded": 4,
+    "patterns_considered": [
+      {
+        "id": "self_trace_next_cycle",
+        "version": "1.0.0"
+      },
+      {
+        "id": "mining_tragedy",
+        "version": "1.0.0"
+      }
+    ],
+    "terminated": true,
+    "termination": "complete",
+    "visited_nodes": 4
+  },
+  "seed_trace": {
+    "algorithm": "sha256-index-v1",
+    "decisions": [
+      {
+        "candidate_count": 3,
+        "digest_prefix": "34d269653b21b5c8",
+        "label": "medium",
+        "selected_index": 2
+      },
+      {
+        "candidate_count": 1,
+        "digest_prefix": "8b8e4a2627db6405",
+        "label": "template:stele",
+        "selected_index": 0
+      },
+      {
+        "candidate_count": 3,
+        "digest_prefix": "3fc0574e643f627c",
+        "label": "wording:echo.stele",
+        "selected_index": 0
+      }
+    ],
+    "seed": 2202
+  },
+  "template_ref": {
+    "id": "echo.stele",
+    "version": "1.0.0"
+  }
+}

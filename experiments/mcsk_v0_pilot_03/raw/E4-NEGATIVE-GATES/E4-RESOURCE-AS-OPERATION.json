@@ -1,0 +1,48 @@
+{
+  "schema_version": "mcsk-v0.2",
+  "batch": "DH-PILOT-03-E4",
+  "protocol_batch": "DH-PILOT-03-v1",
+  "run_id": "E4-RESOURCE-AS-OPERATION",
+  "status": "REJECTED",
+  "injection": {
+    "id": "E4-RESOURCE-AS-OPERATION",
+    "expected_boundary": "earliest_contract",
+    "attempted_input": {
+      "operation": "resource_as_operation_witness",
+      "source": "synthetic_negative_fixture",
+      "target": "earliest_production_contract"
+    }
+  },
+  "expected_code": "RESOURCE-AS-OPERATION-SPOOF",
+  "expected_stage": "pairing",
+  "caught_violation": {
+    "code": "RESOURCE-AS-OPERATION-SPOOF",
+    "stage": "pairing",
+    "message": "resource-field differences cannot be counted as operation differences",
+    "evidence": {
+      "left": {
+        "operation": "move-to-B-view-and-look",
+        "resources": [
+          "one_time_unit"
+        ]
+      },
+      "right": {
+        "operation": "move-to-B-view-and-look",
+        "resources": [
+          "one_time_unit",
+          "s3"
+        ]
+      }
+    }
+  },
+  "trajectory_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "hard_account": {},
+  "anchors": {
+    "stopped_at": "pairing"
+  },
+  "events": [],
+  "candidates": [],
+  "attempts": [],
+  "settlements": [],
+  "verdict": "PASS"
+}

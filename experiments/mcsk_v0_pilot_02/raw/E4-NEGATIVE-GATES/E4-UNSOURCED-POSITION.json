@@ -1,0 +1,38 @@
+{
+  "schema_version": "mcsk-v0.2",
+  "batch": "DH-PILOT-02-E4",
+  "protocol_batch": "DH-PILOT-02-v1",
+  "run_id": "E4-UNSOURCED-POSITION",
+  "status": "REJECTED",
+  "injection": {
+    "id": "E4-UNSOURCED-POSITION",
+    "expected_boundary": "earliest_contract",
+    "attempted_input": {
+      "operation": "unsourced_change",
+      "channel": "position_ledger",
+      "source": "claimed_junction",
+      "target": "B-view"
+    }
+  },
+  "expected_code": "POSITION-SOURCE-MISMATCH",
+  "caught_violation": {
+    "code": "POSITION-SOURCE-MISMATCH",
+    "stage": "settlement",
+    "message": "person is not at the claimed movement source",
+    "evidence": {
+      "actor": "A",
+      "source": "junction",
+      "actual": "A-shelter"
+    }
+  },
+  "trajectory_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "hard_account": {},
+  "anchors": {
+    "stopped_at": "settlement"
+  },
+  "events": [],
+  "candidates": [],
+  "attempts": [],
+  "settlements": [],
+  "verdict": "PASS"
+}

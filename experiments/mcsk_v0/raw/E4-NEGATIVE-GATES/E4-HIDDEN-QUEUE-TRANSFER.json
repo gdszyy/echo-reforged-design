@@ -1,0 +1,23 @@
+{
+  "schema_version": "mcsk-v0.1",
+  "batch": "E4-NEGATIVE-GATES",
+  "run_id": "E4-HIDDEN-QUEUE-TRANSFER",
+  "status": "ENTERED",
+  "expected_rejection_code": "WORLD-PROHIBITED-PARENT",
+  "observed_rejection": {
+    "code": "WORLD-PROHIBITED-PARENT",
+    "stage": "settlement",
+    "message": "world mutation is parented by a hidden or meta-layer shortcut",
+    "evidence": "hidden_queue"
+  },
+  "trajectory_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "hard_account": {},
+  "anchors": {
+    "stopped_at": "settlement"
+  },
+  "events": [],
+  "candidates": [],
+  "attempts": [],
+  "settlements": [],
+  "verdict": "PASS"
+}

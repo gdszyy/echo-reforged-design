@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://echo-reforged.local/schemas/causal_link.schema.json",
+  "title": "CausalLink",
+  "type": "object",
+  "required": [
+    "causal_link_id",
+    "cause_event_id",
+    "effect_event_id",
+    "cause_fact_ids",
+    "effect_fact_ids",
+    "authority",
+    "rule_ref"
+  ],
+  "properties": {
+    "causal_link_id": {"type": "string", "minLength": 1},
+    "cause_event_id": {"type": "string", "minLength": 1},
+    "effect_event_id": {"type": "string", "minLength": 1},
+    "cause_fact_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
+    "effect_fact_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
+    "authority": {"type": "string", "enum": ["explicit_event_reference", "registered_derived_rule"]},
+    "rule_ref": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": ["id", "version"],
+          "properties": {
+            "id": {"type": "string", "minLength": 1},
+            "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"}
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "additionalProperties": false
+}

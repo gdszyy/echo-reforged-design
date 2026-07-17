@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://echo-reforged.local/schemas/fact_graph.schema.json",
+  "title": "FactGraph",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "journal_id",
+    "event_log_hash",
+    "ruleset_ref",
+    "ruleset_hash",
+    "source_event_ids",
+    "facts",
+    "causal_links",
+    "audience_beliefs",
+    "actor_states",
+    "fact_graph_hash"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "journal_id": {"type": "string", "minLength": 1},
+    "event_log_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "ruleset_ref": {
+      "type": "object",
+      "required": ["id", "version"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"}
+      },
+      "additionalProperties": false
+    },
+    "ruleset_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "source_event_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "facts": {"type": "array", "items": {"$ref": "fact.schema.json"}},
+    "causal_links": {"type": "array", "items": {"$ref": "causal_link.schema.json"}},
+    "audience_beliefs": {"type": "array", "items": {"$ref": "audience_belief.schema.json"}},
+    "actor_states": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["actor_id", "state", "as_of", "source_fact_ids"],
+        "properties": {
+          "actor_id": {"type": "string", "minLength": 1},
+          "state": {"type": "string", "enum": ["dead", "not_recorded_dead"]},
+          "as_of": {
+            "type": "object",
+            "required": ["cycle", "tick"],
+            "properties": {
+              "cycle": {"type": "integer", "minimum": 0},
+              "tick": {"type": "integer", "minimum": 0}
+            },
+            "additionalProperties": false
+          },
+          "source_fact_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true}
+        },
+        "additionalProperties": false
+      }
+    },
+    "fact_graph_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  },
+  "additionalProperties": false
+}

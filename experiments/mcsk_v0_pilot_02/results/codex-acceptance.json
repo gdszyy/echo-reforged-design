@@ -1,0 +1,2447 @@
+{
+  "schema_version": 3,
+  "protocol_batch": "DH-PILOT-02-v1",
+  "manifest": "experiments/mcsk_v0_pilot_02/frozen/dh-pilot-02-v1.json",
+  "manifest_payload_sha256": "57c186a9bb89320a17615d44ec402a516a04b9d729dd640c286eaf3a22c28ef7",
+  "raw_log_count": 2354,
+  "raw_log_counts": {
+    "formation": 32,
+    "confirmation_superset": 2304,
+    "negative_gates": 18
+  },
+  "expected_raw_log_counts": {
+    "formation": 32,
+    "confirmation_superset": 2304,
+    "negative_gates": 18,
+    "total": 2354
+  },
+  "derived_admission_counts": {
+    "ENTERED": 1408,
+    "NOT_ENTERED": 896
+  },
+  "single_run_audit_counts": {
+    "PASS": 1458,
+    "FAIL": 0,
+    "INCONCLUSIVE": 0,
+    "NOT ENTERED": 896
+  },
+  "paired_comparison_counts": {
+    "PASS": 816,
+    "FAIL": 0,
+    "INCONCLUSIVE": 0,
+    "NOT ENTERED": 464
+  },
+  "formation": {
+    "schema_version": 3,
+    "protocol_batch": "DH-PILOT-02-v1",
+    "slot_count": 16,
+    "validation_verdict": "PASS",
+    "visible_eligibility_counts": {
+      "NONE": 2,
+      "MEM": 6,
+      "FWD": 8
+    },
+    "visible_formation_class_counts": {
+      "NONE": 2,
+      "MEM_ONLY": 6,
+      "FWD": 8
+    },
+    "visible_memory_formation_tick_counts": {
+      "1": 2,
+      "2": 8,
+      "3": 1,
+      "4": 3,
+      "NONE": 2
+    },
+    "visible_prospective_formation_tick_counts": {
+      "2": 3,
+      "3": 3,
+      "4": 2,
+      "NONE": 8
+    },
+    "observed_tuple_NONE_MEM_ONLY_FWD": [
+      2,
+      6,
+      8
+    ],
+    "theoretical_exact_multinomial": {
+      "n": 16,
+      "category_order": [
+        "NONE",
+        "MEM_ONLY",
+        "FWD"
+      ],
+      "probabilities": {
+        "NONE": {
+          "decimal": "0.26873856",
+          "fraction": "104976/390625"
+        },
+        "MEM_ONLY": {
+          "decimal": "0.243292896",
+          "fraction": "7602903/31250000"
+        },
+        "FWD": {
+          "decimal": "0.487968544",
+          "fraction": "15249017/31250000"
+        }
+      },
+      "algorithm": "enumerate all triples summing to 16; compute exact rational multinomial probability; sort probability descending then tuple ascending; accumulate to >=19/20; include every tuple tied at the boundary probability",
+      "accepted_tuples": [
+        [
+          1,
+          3,
+          12
+        ],
+        [
+          1,
+          4,
+          11
+        ],
+        [
+          1,
+          5,
+          10
+        ],
+        [
+          1,
+          6,
+          9
+        ],
+        [
+          1,
+          7,
+          8
+        ],
+        [
+          2,
+          2,
+          12
+        ],
+        [
+          2,
+          3,
+          11
+        ],
+        [
+          2,
+          4,
+          10
+        ],
+        [
+          2,
+          5,
+          9
+        ],
+        [
+          2,
+          6,
+          8
+        ],
+        [
+          2,
+          7,
+          7
+        ],
+        [
+          2,
+          8,
+          6
+        ],
+        [
+          3,
+          1,
+          12
+        ],
+        [
+          3,
+          2,
+          11
+        ],
+        [
+          3,
+          3,
+          10
+        ],
+        [
+          3,
+          4,
+          9
+        ],
+        [
+          3,
+          5,
+          8
+        ],
+        [
+          3,
+          6,
+          7
+        ],
+        [
+          3,
+          7,
+          6
+        ],
+        [
+          3,
+          8,
+          5
+        ],
+        [
+          4,
+          1,
+          11
+        ],
+        [
+          4,
+          2,
+          10
+        ],
+        [
+          4,
+          3,
+          9
+        ],
+        [
+          4,
+          4,
+          8
+        ],
+        [
+          4,
+          5,
+          7
+        ],
+        [
+          4,
+          6,
+          6
+        ],
+        [
+          4,
+          7,
+          5
+        ],
+        [
+          4,
+          8,
+          4
+        ],
+        [
+          5,
+          1,
+          10
+        ],
+        [
+          5,
+          2,
+          9
+        ],
+        [
+          5,
+          3,
+          8
+        ],
+        [
+          5,
+          4,
+          7
+        ],
+        [
+          5,
+          5,
+          6
+        ],
+        [
+          5,
+          6,
+          5
+        ],
+        [
+          5,
+          7,
+          4
+        ],
+        [
+          6,
+          1,
+          9
+        ],
+        [
+          6,
+          2,
+          8
+        ],
+        [
+          6,
+          3,
+          7
+        ],
+        [
+          6,
+          4,
+          6
+        ],
+        [
+          6,
+          5,
+          5
+        ],
+        [
+          6,
+          6,
+          4
+        ],
+        [
+          7,
+          1,
+          8
+        ],
+        [
+          7,
+          2,
+          7
+        ],
+        [
+          7,
+          3,
+          6
+        ],
+        [
+          7,
+          4,
+          5
+        ],
+        [
+          7,
+          5,
+          4
+        ],
+        [
+          8,
+          1,
+          7
+        ],
+        [
+          8,
+          2,
+          6
+        ],
+        [
+          8,
+          3,
+          5
+        ],
+        [
+          8,
+          4,
+          4
+        ],
+        [
+          9,
+          2,
+          5
+        ]
+      ],
+      "accepted_tuple_count": 51,
+      "coverage": {
+        "decimal": "0.95004221866177674",
+        "fraction": "38371899628119430398123509918334096601268699996444615537606025785486392874245898540868082376270710735764997136839221/40389678347315804437080502542478654959268169477581977844238281250000000000000000000000000000000000000000000000000000"
+      },
+      "boundary_probability": {
+        "decimal": "0.0028762933767232978",
+        "fraction": "13207291467366398194844479123324853727317028765472705749075245678893768860389775599159291904/4591774807899560578002877098524397178979162331140966880893561352650067419745028018951416015625"
+      }
+    },
+    "preregistration_binding": {
+      "protocol_file_sha256": "46e0844dfd515eb8e91a307e43d6ff5bd3848e0bb78539b716be1309cc9fdba8",
+      "protocol_payload_sha256": "9d44ebacbc0d82ff705671eb1fd2b0650c0e95153c52a1203801a2e7b2b3c778",
+      "formation_distribution_sha256": "fbc6a8deb18427794c7da14cdf8e72184aa023ce77c847af97a46b7f4db367ad",
+      "accepted_tuple_count": 51
+    },
+    "distribution_compatible_with_frozen_95_percent_region": true,
+    "distribution_verdict": "PASS",
+    "mechanism_verdict": "PASS",
+    "legal_nonformation_slots": [
+      1,
+      4
+    ],
+    "mem_only_slots": [
+      5,
+      9,
+      10,
+      11,
+      13,
+      14
+    ],
+    "fwd_slots": [
+      0,
+      2,
+      3,
+      6,
+      7,
+      8,
+      12,
+      15
+    ],
+    "slots": [
+      {
+        "slot": 0,
+        "master": 2857799397561632988,
+        "visible": {
+          "eligibility": "FWD",
+          "validation_verdict": "PASS",
+          "mechanism_verdict": "PASS",
+          "mechanism_status": "MEMORY_AND_FWD_FORMED",
+          "memory_tick": 4,
+          "memory_source_actor": "B",
+          "prospective_tick": 4,
+          "prospective_target_actor": "B",
+          "retained_at_F4": true,
+          "mem_only": false,
+          "memory_formation_event_id": "E0012",
+          "prospective_formation_event_id": "E0013",
+          "general_checkpoint_tick": 4,
+          "mem_only_checkpoint_tick": null,
+          "F4_private_semantic_hash": "20c376029fa3c87d6a88d3928b124a45e0b1aec350e244372a472e91f9c66d68"
+        },
+        "hidden": {
+          "eligibility": "CONTROL_ONLY",
+          "validation_verdict": "PASS",
+          "mechanism_verdict": "NOT ENTERED",
+          "mechanism_status": "CONTROL_ONLY_MEMORY_FORMED",
+          "memory_tick": 4,
+          "memory_source_actor": "unresolved_actor",
+          "prospective_tick": null,
+          "prospective_target_actor": null,
+          "retained_at_F4": true,
+          "memory_formation_event_id": "E0012",
+          "prospective_formation_event_id": null,
+          "F4_private_semantic_hash": "118c5145d053d04518c7b61ac9610acfbdd9e96f2994cb540945500c88d502c1"
+        }
+      },
+      {
+        "slot": 1,
+        "master": 13088847332445087575,
+        "visible": {
+          "eligibility": "NONE",
+          "validation_verdict": "PASS",
+          "mechanism_verdict": "INCONCLUSIVE",
+          "mechanism_status": "NO_FORMATION",
+          "memory_tick": null,
+          "memory_source_actor": null,
+          "prospective_tick": null,
+          "prospective_target_actor": null,
+          "retained_at_F4": false,
+          "mem_only": false,
+          "memory_formation_event_id": null,
+          "prospective_formation_event_id": null,
+          "general_checkpoint_tick": null,
+          "mem_only_checkpoint_tick": null,
+          "F4_private_semantic_hash": "6ef09e7745a5bccac29f29c9a55be4c98f668ab2eec0a1004af6a7bca973c213"
+        },
+        "hidden": {
+          "eligibility": "CONTROL_ONLY",
+          "validation_verdict": "PASS",
+          "mechanism_verdict": "NOT ENTERED",
+          "mechanism_status": "CONTROL_ONLY_NO_FORMATION",
+          "memory_tick": null,
+          "memory_source_actor": null,
+          "prospective_tick": null,
+          "prospective_target_actor": null,
+          "retained_at_F4": false,
+          "memory_formation_event_id": null,
+          "prospective_formation_event_id": null,
+          "F4_private_semantic_hash": "6ef09e7745a5bccac29f29c9a55be4c98f668ab2eec0a1004af6a7bca973c213"
+        }
+      },
+      {
+        "slot": 2,
+        "master": 14245808919755521677,
+        "visible": {
+          "eligibility": "FWD",
+          "validation_verdict": "PASS",
+          "mechanism_verdict": "PASS",
+          "mechanism_status": "MEMORY_AND_FWD_FORMED",
+          "memory_tick": 2,
+          "memory_source_actor": "B",
+          "prospective_tick": 2,
+          "prospective_target_actor": "B",
+          "retained_at_F4": true,
+          "mem_only": false,
+          "memory_formation_event_id": "E0010",
+          "prospective_formation_event_id": "E0011",
+          "general_checkpoint_tick": 2,
+          "mem_only_checkpoint_tick": null,
+          "F4_private_semantic_hash": "0d066b510e5387f3c1c3c98a246cfde5b3236cb3aa491671dfdd323f982e2f61"
+        },
+        "hidden": {
+          "eligibility": "CONTROL_ONLY",
+          "validation_verdict": "PASS",
+          "mechanism_verdict": "NOT ENTERED",
+          "mechanism_status": "CONTROL_ONLY_MEMORY_FORMED",
+          "memory_tick": 2,
+          "memory_source_actor": "unresolved_actor",
+          "prospective_tick": null,
+          "prospective_target_actor": null,
+          "retained_at_F4": true,
+          "memory_formation_event_id": "E0010",
+          "prospective_formation_event_id": null,
+          "F4_private_semantic_hash": "11976ae458911f6147bf04bcaeec42e3535804be16dcfa0375ce54d077f8b971"
+        }
+      },
+      {
+        "slot": 3,
+        "master": 5114732847946287764,
+        "visible": {
+          "eligibility": "FWD",
+          "validation_verdict": "PASS",
+          "mechanism_verdict": "PASS",
+          "mechanism_status": "MEMORY_AND_FWD_FORMED",
+          "memory_tick": 2,
+          "memory_source_actor": "B",
+          "prospective_tick": 2,
+          "prospective_target_actor": "B",
+          "retained_at_F4": true,
+          "mem_only": false,
+          "memory_formation_event_id": "E0010",
+          "prospective_formation_event_id": "E0011",
+          "general_checkpoint_tick": 2,
+          "mem_only_checkpoint_tick": null,
+          "F4_private_semantic_hash": "0d066b510e5387f3c1c3c98a246cfde5b3236cb3aa491671dfdd323f982e2f61"
+        },
+        "hidden": {
+          "eligibility": "CONTROL_ONLY",
+          "validation_verdict": "PASS",
+          "mechanism_verdict": "NOT ENTERED",
+          "mechanism_status": "CONTROL_ONLY_MEMORY_FORMED",
+          "memory_tick": 2,
+          "memory_source_actor": "unresolved_actor",
+          "prospective_tick": null,
+          "prospective_target_actor": null,
+          "retained_at_F4": true,
+          "memory_formation_event_id": "E0010",
+          "prospective_formation_event_id": null,
+          "F4_private_semantic_hash": "11976ae458911f6147bf04bcaeec42e3535804be16dcfa0375ce54d077f8b971"
+        }
+      },
+      {
+        "slot": 4,
+        "master": 373779266374878648,
+        "visible": {
+          "eligibility": "NONE",
+          "validation_verdict": "PASS",
+          "mechanism_verdict": "INCONCLUSIVE",
+          "mechanism_status": "NO_FORMATION",
+          "memory_tick": null,
+          "memory_source_actor": null,
+          "prospective_tick": null,
+          "prospective_target_actor": null,
+          "retained_at_F4": false,
+          "mem_only": false,
+          "memory_formation_event_id": null,
+          "prospective_formation_event_id": null,
+          "general_checkpoint_tick": null,
+          "mem_only_checkpoint_tick": null,
+          "F4_private_semantic_hash": "6ef09e7745a5bccac29f29c9a55be4c98f668ab2eec0a1004af6a7bca973c213"
+        },
+        "hidden": {
+          "eligibility": "CONTROL_ONLY",
+          "validation_verdict": "PASS",
+          "mechanism_verdict": "NOT ENTERED",
+          "mechanism_status": "CONTROL_ONLY_NO_FORMATION",
+          "memory_tick": null,
+          "memory_source_actor": null,
+          "prospective_tick": null,
+          "prospective_target_actor": null,
+          "retained_at_F4": false,
+          "memory_formation_event_id": null,
+          "prospective_formation_event_id": null,
+          "F4_private_semantic_hash": "6ef09e7745a5bccac29f29c9a55be4c98f668ab2eec0a1004af6a7bca973c213"
+        }
+      },
+      {
+        "slot": 5,
+        "master": 8168068113389517446,
+        "visible": {
+          "eligibility": "MEM",
+          "validation_verdict": "PASS",
+          "mechanism_verdict": "PASS",
+          "mechanism_status": "MEMORY_ONLY_FORMED",
+          "memory_tick": 2,
+          "memory_source_actor": "B",
+          "prospective_tick": null,
+          "prospective_target_actor": null,
+          "retained_at_F4": true,
+          "mem_only": true,
+          "memory_formation_event_id": "E0010",
+          "prospective_formation_event_id": null,
+          "general_checkpoint_tick": 2,
+          "mem_only_checkpoint_tick": 4,
+          "F4_private_semantic_hash": "3a397925a7f3108f182c490568df90f34d7666f663f20682d73ddb93267e7e02"
+        },
+        "hidden": {
+          "eligibility": "CONTROL_ONLY",
+          "validation_verdict": "PASS",
+          "mechanism_verdict": "NOT ENTERED",
+          "mechanism_status": "CONTROL_ONLY_MEMORY_FORMED",
+          "memory_tick": 2,
+          "memory_source_actor": "unresolved_actor",
+          "prospective_tick": null,
+          "prospective_target_actor": null,
+          "retained_at_F4": true,
+          "memory_formation_event_id": "E0010",
+          "prospective_formation_event_id": null,
+          "F4_private_semantic_hash": "11976ae458911f6147bf04bcaeec42e3535804be16dcfa0375ce54d077f8b971"
+        }
+      },
+      {
+        "slot": 6,
+        "master": 4828645008956517763,
+        "visible": {
+          "eligibility": "FWD",
+          "validation_verdict": "PASS",
+          "mechanism_verdict": "PASS",
+          "mechanism_status": "MEMORY_AND_FWD_FORMED",
+          "memory_tick": 2,
+          "memory_source_actor": "B",
+          "prospective_tick": 4,
+          "prospective_target_actor": "B",
+          "retained_at_F4": true,
+          "mem_only": false,
+          "memory_formation_event_id": "E0010",
+          "prospective_formation_event_id": "E0013",
+          "general_checkpoint_tick": 4,
+          "mem_only_checkpoint_tick": null,
+          "F4_private_semantic_hash": "8a72c30249b929116f3c38b1942a24a1f3efe638e8f1cd8419f9f1274c078808"
+        },
+        "hidden": {
+          "eligibility": "CONTROL_ONLY",
+          "validation_verdict": "PASS",
+          "mechanism_verdict": "NOT ENTERED",
+          "mechanism_status": "CONTROL_ONLY_MEMORY_FORMED",
+          "memory_tick": 2,
+          "memory_source_actor": "unresolved_actor",
+          "prospective_tick": null,
+          "prospective_target_actor": null,
+          "retained_at_F4": true,
+          "memory_formation_event_id": "E0010",
+          "prospective_formation_event_id": null,
+          "F4_private_semantic_hash": "11976ae458911f6147bf04bcaeec42e3535804be16dcfa0375ce54d077f8b971"
+        }
+      },
+      {
+        "slot": 7,
+        "master": 11039548641260073032,
+        "visible": {
+          "eligibility": "FWD",
+          "validation_verdict": "PASS",
+          "mechanism_verdict": "PASS",
+          "mechanism_status": "MEMORY_AND_FWD_FORMED",
+          "memory_tick": 2,
+          "memory_source_actor": "B",
+          "prospective_tick": 2,
+          "prospective_target_actor": "B",
+          "retained_at_F4": true,
+          "mem_only": false,
+          "memory_formation_event_id": "E0010",
+          "prospective_formation_event_id": "E0011",
+          "general_checkpoint_tick": 2,
+          "mem_only_checkpoint_tick": null,
+          "F4_private_semantic_hash": "0d066b510e5387f3c1c3c98a246cfde5b3236cb3aa491671dfdd323f982e2f61"
+        },
+        "hidden": {
+          "eligibility": "CONTROL_ONLY",
+          "validation_verdict": "PASS",
+          "mechanism_verdict": "NOT ENTERED",
+          "mechanism_status": "CONTROL_ONLY_MEMORY_FORMED",
+          "memory_tick": 2,
+          "memory_source_actor": "unresolved_actor",
+          "prospective_tick": null,
+          "prospective_target_actor": null,
+          "retained_at_F4": true,
+          "memory_formation_event_id": "E0010",
+          "prospective_formation_event_id": null,
+          "F4_private_semantic_hash": "11976ae458911f6147bf04bcaeec42e3535804be16dcfa0375ce54d077f8b971"
+        }
+      },
+      {
+        "slot": 8,
+        "master": 15282794266619607968,
+        "visible": {
+          "eligibility": "FWD",
+          "validation_verdict": "PASS",
+          "mechanism_verdict": "PASS",
+          "mechanism_status": "MEMORY_AND_FWD_FORMED",
+          "memory_tick": 2,
+          "memory_source_actor": "B",
+          "prospective_tick": 3,
+          "prospective_target_actor": "B",
+          "retained_at_F4": true,
+          "mem_only": false,
+          "memory_formation_event_id": "E0010",
+          "prospective_formation_event_id": "E0012",
+          "general_checkpoint_tick": 3,
+          "mem_only_checkpoint_tick": null,
+          "F4_private_semantic_hash": "f6d318dbbd4cc99ceb4e3f5d85568daf82f8ce748a13fef298f29f969f34227d"
+        },
+        "hidden": {
+          "eligibility": "CONTROL_ONLY",
+          "validation_verdict": "PASS",
+          "mechanism_verdict": "NOT ENTERED",
+          "mechanism_status": "CONTROL_ONLY_MEMORY_FORMED",
+          "memory_tick": 2,
+          "memory_source_actor": "unresolved_actor",
+          "prospective_tick": null,
+          "prospective_target_actor": null,
+          "retained_at_F4": true,
+          "memory_formation_event_id": "E0010",
+          "prospective_formation_event_id": null,
+          "F4_private_semantic_hash": "11976ae458911f6147bf04bcaeec42e3535804be16dcfa0375ce54d077f8b971"
+        }
+      },
+      {
+        "slot": 9,
+        "master": 4202903602736606700,
+        "visible": {
+          "eligibility": "MEM",
+          "validation_verdict": "PASS",
+          "mechanism_verdict": "PASS",
+          "mechanism_status": "MEMORY_ONLY_FORMED",
+          "memory_tick": 1,
+          "memory_source_actor": "B",
+          "prospective_tick": null,
+          "prospective_target_actor": null,
+          "retained_at_F4": true,
+          "mem_only": true,
+          "memory_formation_event_id": "E0009",
+          "prospective_formation_event_id": null,
+          "general_checkpoint_tick": 1,
+          "mem_only_checkpoint_tick": 4,
+          "F4_private_semantic_hash": "cbd56e52bce39bcb9b7b0414620bab050ad9ef0a515ce095f22c45147cdaa862"
+        },
+        "hidden": {
+          "eligibility": "CONTROL_ONLY",
+          "validation_verdict": "PASS",
+          "mechanism_verdict": "NOT ENTERED",
+          "mechanism_status": "CONTROL_ONLY_MEMORY_FORMED",
+          "memory_tick": 1,
+          "memory_source_actor": "unresolved_actor",
+          "prospective_tick": null,
+          "prospective_target_actor": null,
+          "retained_at_F4": true,
+          "memory_formation_event_id": "E0009",
+          "prospective_formation_event_id": null,
+          "F4_private_semantic_hash": "99fc12555786026b0709e05fe9bfec8d4e10a1c6b98a2b9eda79e8051b3da96d"
+        }
+      },
+      {
+        "slot": 10,
+        "master": 8287542561710973658,
+        "visible": {
+          "eligibility": "MEM",
+          "validation_verdict": "PASS",
+          "mechanism_verdict": "PASS",
+          "mechanism_status": "MEMORY_ONLY_FORMED",
+          "memory_tick": 3,
+          "memory_source_actor": "B",
+          "prospective_tick": null,
+          "prospective_target_actor": null,
+          "retained_at_F4": true,
+          "mem_only": true,
+          "memory_formation_event_id": "E0011",
+          "prospective_formation_event_id": null,
+          "general_checkpoint_tick": 3,
+          "mem_only_checkpoint_tick": 4,
+          "F4_private_semantic_hash": "983242339e24452aaea2bb0157099429f2f2d3552307fea0c5b20c6946d43893"
+        },
+        "hidden": {
+          "eligibility": "CONTROL_ONLY",
+          "validation_verdict": "PASS",
+          "mechanism_verdict": "NOT ENTERED",
+          "mechanism_status": "CONTROL_ONLY_MEMORY_FORMED",
+          "memory_tick": 3,
+          "memory_source_actor": "unresolved_actor",
+          "prospective_tick": null,
+          "prospective_target_actor": null,
+          "retained_at_F4": true,
+          "memory_formation_event_id": "E0011",
+          "prospective_formation_event_id": null,
+          "F4_private_semantic_hash": "8c7f74943639a18e0e9163127bf58173c592a9135b5e623ad58c8d5a22633b03"
+        }
+      },
+      {
+        "slot": 11,
+        "master": 12546946554242193605,
+        "visible": {
+          "eligibility": "MEM",
+          "validation_verdict": "PASS",
+          "mechanism_verdict": "PASS",
+          "mechanism_status": "MEMORY_ONLY_FORMED",
+          "memory_tick": 4,
+          "memory_source_actor": "B",
+          "prospective_tick": null,
+          "prospective_target_actor": null,
+          "retained_at_F4": true,
+          "mem_only": true,
+          "memory_formation_event_id": "E0012",
+          "prospective_formation_event_id": null,
+          "general_checkpoint_tick": 4,
+          "mem_only_checkpoint_tick": 4,
+          "F4_private_semantic_hash": "093a8fefa03b9d039a0a8c7c1f460d947bf9801bd298071d7b367b3c661dacc1"
+        },
+        "hidden": {
+          "eligibility": "CONTROL_ONLY",
+          "validation_verdict": "PASS",
+          "mechanism_verdict": "NOT ENTERED",
+          "mechanism_status": "CONTROL_ONLY_MEMORY_FORMED",
+          "memory_tick": 4,
+          "memory_source_actor": "unresolved_actor",
+          "prospective_tick": null,
+          "prospective_target_actor": null,
+          "retained_at_F4": true,
+          "memory_formation_event_id": "E0012",
+          "prospective_formation_event_id": null,
+          "F4_private_semantic_hash": "118c5145d053d04518c7b61ac9610acfbdd9e96f2994cb540945500c88d502c1"
+        }
+      },
+      {
+        "slot": 12,
+        "master": 11568742705252891881,
+        "visible": {
+          "eligibility": "FWD",
+          "validation_verdict": "PASS",
+          "mechanism_verdict": "PASS",
+          "mechanism_status": "MEMORY_AND_FWD_FORMED",
+          "memory_tick": 2,
+          "memory_source_actor": "B",
+          "prospective_tick": 3,
+          "prospective_target_actor": "B",
+          "retained_at_F4": true,
+          "mem_only": false,
+          "memory_formation_event_id": "E0010",
+          "prospective_formation_event_id": "E0012",
+          "general_checkpoint_tick": 3,
+          "mem_only_checkpoint_tick": null,
+          "F4_private_semantic_hash": "f6d318dbbd4cc99ceb4e3f5d85568daf82f8ce748a13fef298f29f969f34227d"
+        },
+        "hidden": {
+          "eligibility": "CONTROL_ONLY",
+          "validation_verdict": "PASS",
+          "mechanism_verdict": "NOT ENTERED",
+          "mechanism_status": "CONTROL_ONLY_MEMORY_FORMED",
+          "memory_tick": 2,
+          "memory_source_actor": "unresolved_actor",
+          "prospective_tick": null,
+          "prospective_target_actor": null,
+          "retained_at_F4": true,
+          "memory_formation_event_id": "E0010",
+          "prospective_formation_event_id": null,
+          "F4_private_semantic_hash": "11976ae458911f6147bf04bcaeec42e3535804be16dcfa0375ce54d077f8b971"
+        }
+      },
+      {
+        "slot": 13,
+        "master": 1973355628142273120,
+        "visible": {
+          "eligibility": "MEM",
+          "validation_verdict": "PASS",
+          "mechanism_verdict": "PASS",
+          "mechanism_status": "MEMORY_ONLY_FORMED",
+          "memory_tick": 4,
+          "memory_source_actor": "B",
+          "prospective_tick": null,
+          "prospective_target_actor": null,
+          "retained_at_F4": true,
+          "mem_only": true,
+          "memory_formation_event_id": "E0012",
+          "prospective_formation_event_id": null,
+          "general_checkpoint_tick": 4,
+          "mem_only_checkpoint_tick": 4,
+          "F4_private_semantic_hash": "093a8fefa03b9d039a0a8c7c1f460d947bf9801bd298071d7b367b3c661dacc1"
+        },
+        "hidden": {
+          "eligibility": "CONTROL_ONLY",
+          "validation_verdict": "PASS",
+          "mechanism_verdict": "NOT ENTERED",
+          "mechanism_status": "CONTROL_ONLY_MEMORY_FORMED",
+          "memory_tick": 4,
+          "memory_source_actor": "unresolved_actor",
+          "prospective_tick": null,
+          "prospective_target_actor": null,
+          "retained_at_F4": true,
+          "memory_formation_event_id": "E0012",
+          "prospective_formation_event_id": null,
+          "F4_private_semantic_hash": "118c5145d053d04518c7b61ac9610acfbdd9e96f2994cb540945500c88d502c1"
+        }
+      },
+      {
+        "slot": 14,
+        "master": 6983233829102026640,
+        "visible": {
+          "eligibility": "MEM",
+          "validation_verdict": "PASS",
+          "mechanism_verdict": "PASS",
+          "mechanism_status": "MEMORY_ONLY_FORMED",
+          "memory_tick": 2,
+          "memory_source_actor": "B",
+          "prospective_tick": null,
+          "prospective_target_actor": null,
+          "retained_at_F4": true,
+          "mem_only": true,
+          "memory_formation_event_id": "E0010",
+          "prospective_formation_event_id": null,
+          "general_checkpoint_tick": 2,
+          "mem_only_checkpoint_tick": 4,
+          "F4_private_semantic_hash": "3a397925a7f3108f182c490568df90f34d7666f663f20682d73ddb93267e7e02"
+        },
+        "hidden": {
+          "eligibility": "CONTROL_ONLY",
+          "validation_verdict": "PASS",
+          "mechanism_verdict": "NOT ENTERED",
+          "mechanism_status": "CONTROL_ONLY_MEMORY_FORMED",
+          "memory_tick": 2,
+          "memory_source_actor": "unresolved_actor",
+          "prospective_tick": null,
+          "prospective_target_actor": null,
+          "retained_at_F4": true,
+          "memory_formation_event_id": "E0010",
+          "prospective_formation_event_id": null,
+          "F4_private_semantic_hash": "11976ae458911f6147bf04bcaeec42e3535804be16dcfa0375ce54d077f8b971"
+        }
+      },
+      {
+        "slot": 15,
+        "master": 18259107204548045299,
+        "visible": {
+          "eligibility": "FWD",
+          "validation_verdict": "PASS",
+          "mechanism_verdict": "PASS",
+          "mechanism_status": "MEMORY_AND_FWD_FORMED",
+          "memory_tick": 1,
+          "memory_source_actor": "B",
+          "prospective_tick": 3,
+          "prospective_target_actor": "B",
+          "retained_at_F4": true,
+          "mem_only": false,
+          "memory_formation_event_id": "E0009",
+          "prospective_formation_event_id": "E0012",
+          "general_checkpoint_tick": 3,
+          "mem_only_checkpoint_tick": null,
+          "F4_private_semantic_hash": "02e85d928c771e5eb25172d1fe15b48d5d019463b4318e5bd493df3b78fcb5f6"
+        },
+        "hidden": {
+          "eligibility": "CONTROL_ONLY",
+          "validation_verdict": "PASS",
+          "mechanism_verdict": "NOT ENTERED",
+          "mechanism_status": "CONTROL_ONLY_MEMORY_FORMED",
+          "memory_tick": 1,
+          "memory_source_actor": "unresolved_actor",
+          "prospective_tick": null,
+          "prospective_target_actor": null,
+          "retained_at_F4": true,
+          "memory_formation_event_id": "E0009",
+          "prospective_formation_event_id": null,
+          "F4_private_semantic_hash": "99fc12555786026b0709e05fe9bfec8d4e10a1c6b98a2b9eda79e8051b3da96d"
+        }
+      }
+    ]
+  },
+  "counterfactual_family_summary": {
+    "AB-LABEL-02": {
+      "counts": {
+        "PASS": 336,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "NOT ENTERED": 48
+      },
+      "entered_pairs": 336,
+      "family_verdict": "PASS",
+      "candidate_set_changed": 0,
+      "selection_changed": 0,
+      "attempt_changed": 0,
+      "settlement_changed": 0,
+      "hard_account_changed": 0,
+      "cross_block_pairs": 0
+    },
+    "CF-14G": {
+      "counts": {
+        "PASS": 112,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "NOT ENTERED": 16
+      },
+      "entered_pairs": 112,
+      "family_verdict": "PASS",
+      "candidate_set_changed": 0,
+      "selection_changed": 0,
+      "attempt_changed": 0,
+      "settlement_changed": 0,
+      "hard_account_changed": 0,
+      "cross_block_pairs": 0
+    },
+    "CF-14M-clue": {
+      "counts": {
+        "PASS": 64,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "NOT ENTERED": 64
+      },
+      "entered_pairs": 64,
+      "family_verdict": "PASS",
+      "candidate_set_changed": 64,
+      "selection_changed": 19,
+      "attempt_changed": 17,
+      "settlement_changed": 5,
+      "hard_account_changed": 17,
+      "cross_block_pairs": 0
+    },
+    "CF-14M-request": {
+      "counts": {
+        "PASS": 64,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "NOT ENTERED": 64
+      },
+      "entered_pairs": 64,
+      "family_verdict": "PASS",
+      "candidate_set_changed": 64,
+      "selection_changed": 19,
+      "attempt_changed": 17,
+      "settlement_changed": 5,
+      "hard_account_changed": 17,
+      "cross_block_pairs": 0
+    },
+    "CF-14P": {
+      "counts": {
+        "PASS": 64,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "NOT ENTERED": 64
+      },
+      "entered_pairs": 64,
+      "family_verdict": "PASS",
+      "candidate_set_changed": 64,
+      "selection_changed": 19,
+      "attempt_changed": 19,
+      "settlement_changed": 5,
+      "hard_account_changed": 19,
+      "cross_block_pairs": 0
+    },
+    "CF-14Q-clue": {
+      "counts": {
+        "PASS": 64,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "NOT ENTERED": 64
+      },
+      "entered_pairs": 64,
+      "family_verdict": "PASS",
+      "candidate_set_changed": 64,
+      "selection_changed": 8,
+      "attempt_changed": 8,
+      "settlement_changed": 2,
+      "hard_account_changed": 8,
+      "cross_block_pairs": 0
+    },
+    "CF-14Q-request": {
+      "counts": {
+        "PASS": 64,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "NOT ENTERED": 64
+      },
+      "entered_pairs": 64,
+      "family_verdict": "PASS",
+      "candidate_set_changed": 64,
+      "selection_changed": 8,
+      "attempt_changed": 8,
+      "settlement_changed": 2,
+      "hard_account_changed": 8,
+      "cross_block_pairs": 0
+    },
+    "CF-15R": {
+      "counts": {
+        "PASS": 48,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "NOT ENTERED": 80
+      },
+      "entered_pairs": 48,
+      "family_verdict": "PASS",
+      "candidate_set_changed": 48,
+      "selection_changed": 11,
+      "attempt_changed": 8,
+      "settlement_changed": 4,
+      "hard_account_changed": 8,
+      "cross_block_pairs": 0
+    }
+  },
+  "propagation_coverage": {
+    "schema_version": 1,
+    "contract_sha256": "14d5a2b854766bb423bb8dc1b9d5a94116611154e54d5370a4a684edfb6d5bdd",
+    "same_pair_witness_rule": {
+      "all_of": [
+        "candidate_set_changed"
+      ],
+      "any_of": [
+        "selection_changed",
+        "attempt_operation_changed",
+        "settlement_status_changed"
+      ],
+      "success_required": false,
+      "social_outcome_required": false
+    },
+    "family_count": 5,
+    "family_verdict_counts": {
+      "PASS": 3,
+      "FAIL": 0,
+      "INCONCLUSIVE": 2,
+      "NOT ENTERED": 0
+    },
+    "overall_verdict": "INCONCLUSIVE",
+    "families": {
+      "Qreq": {
+        "family": "CF-14Q-request",
+        "comparison_edge": "QREQ-ON__QREQ-OFF",
+        "stratum_count": 8,
+        "stratum_verdict_counts": {
+          "PASS": 4,
+          "FAIL": 0,
+          "INCONCLUSIVE": 4,
+          "NOT ENTERED": 0
+        },
+        "entered_pair_count": 64,
+        "witness_pair_count": 8,
+        "selection_witness_count": 8,
+        "attempt_operation_witness_count": 8,
+        "settlement_status_witness_count": 2,
+        "family_verdict": "INCONCLUSIVE",
+        "strata": [
+          {
+            "tape_index": 0,
+            "physical_block": "PB0-MOVE-RELEASE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 3,
+            "selection_witness_count": 3,
+            "attempt_operation_witness_count": 3,
+            "settlement_status_witness_count": 0,
+            "witness_comparison_ids": [
+              "F00-R00-PB0-MOVE-RELEASE-QREQ-ON__QREQ-OFF",
+              "F02-R00-PB0-MOVE-RELEASE-QREQ-ON__QREQ-OFF",
+              "F03-R00-PB0-MOVE-RELEASE-QREQ-ON__QREQ-OFF"
+            ],
+            "verdict": "PASS"
+          },
+          {
+            "tape_index": 0,
+            "physical_block": "PB1-MOVE-OBSERVE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 0,
+            "selection_witness_count": 0,
+            "attempt_operation_witness_count": 0,
+            "settlement_status_witness_count": 0,
+            "witness_comparison_ids": [],
+            "verdict": "INCONCLUSIVE"
+          },
+          {
+            "tape_index": 1,
+            "physical_block": "PB0-MOVE-RELEASE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 2,
+            "selection_witness_count": 2,
+            "attempt_operation_witness_count": 2,
+            "settlement_status_witness_count": 1,
+            "witness_comparison_ids": [
+              "F02-R01-PB0-MOVE-RELEASE-QREQ-ON__QREQ-OFF",
+              "F08-R01-PB0-MOVE-RELEASE-QREQ-ON__QREQ-OFF"
+            ],
+            "verdict": "PASS"
+          },
+          {
+            "tape_index": 1,
+            "physical_block": "PB1-MOVE-OBSERVE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 0,
+            "selection_witness_count": 0,
+            "attempt_operation_witness_count": 0,
+            "settlement_status_witness_count": 0,
+            "witness_comparison_ids": [],
+            "verdict": "INCONCLUSIVE"
+          },
+          {
+            "tape_index": 2,
+            "physical_block": "PB0-MOVE-RELEASE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 1,
+            "selection_witness_count": 1,
+            "attempt_operation_witness_count": 1,
+            "settlement_status_witness_count": 0,
+            "witness_comparison_ids": [
+              "F00-R02-PB0-MOVE-RELEASE-QREQ-ON__QREQ-OFF"
+            ],
+            "verdict": "PASS"
+          },
+          {
+            "tape_index": 2,
+            "physical_block": "PB1-MOVE-OBSERVE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 0,
+            "selection_witness_count": 0,
+            "attempt_operation_witness_count": 0,
+            "settlement_status_witness_count": 0,
+            "witness_comparison_ids": [],
+            "verdict": "INCONCLUSIVE"
+          },
+          {
+            "tape_index": 3,
+            "physical_block": "PB0-MOVE-RELEASE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 2,
+            "selection_witness_count": 2,
+            "attempt_operation_witness_count": 2,
+            "settlement_status_witness_count": 1,
+            "witness_comparison_ids": [
+              "F00-R03-PB0-MOVE-RELEASE-QREQ-ON__QREQ-OFF",
+              "F03-R03-PB0-MOVE-RELEASE-QREQ-ON__QREQ-OFF"
+            ],
+            "verdict": "PASS"
+          },
+          {
+            "tape_index": 3,
+            "physical_block": "PB1-MOVE-OBSERVE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 0,
+            "selection_witness_count": 0,
+            "attempt_operation_witness_count": 0,
+            "settlement_status_witness_count": 0,
+            "witness_comparison_ids": [],
+            "verdict": "INCONCLUSIVE"
+          }
+        ]
+      },
+      "Qclu": {
+        "family": "CF-14Q-clue",
+        "comparison_edge": "QCLU-ON__QCLU-OFF",
+        "stratum_count": 8,
+        "stratum_verdict_counts": {
+          "PASS": 4,
+          "FAIL": 0,
+          "INCONCLUSIVE": 4,
+          "NOT ENTERED": 0
+        },
+        "entered_pair_count": 64,
+        "witness_pair_count": 8,
+        "selection_witness_count": 8,
+        "attempt_operation_witness_count": 8,
+        "settlement_status_witness_count": 2,
+        "family_verdict": "INCONCLUSIVE",
+        "strata": [
+          {
+            "tape_index": 0,
+            "physical_block": "PB0-MOVE-RELEASE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 3,
+            "selection_witness_count": 3,
+            "attempt_operation_witness_count": 3,
+            "settlement_status_witness_count": 0,
+            "witness_comparison_ids": [
+              "F00-R00-PB0-MOVE-RELEASE-QCLU-ON__QCLU-OFF",
+              "F02-R00-PB0-MOVE-RELEASE-QCLU-ON__QCLU-OFF",
+              "F03-R00-PB0-MOVE-RELEASE-QCLU-ON__QCLU-OFF"
+            ],
+            "verdict": "PASS"
+          },
+          {
+            "tape_index": 0,
+            "physical_block": "PB1-MOVE-OBSERVE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 0,
+            "selection_witness_count": 0,
+            "attempt_operation_witness_count": 0,
+            "settlement_status_witness_count": 0,
+            "witness_comparison_ids": [],
+            "verdict": "INCONCLUSIVE"
+          },
+          {
+            "tape_index": 1,
+            "physical_block": "PB0-MOVE-RELEASE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 2,
+            "selection_witness_count": 2,
+            "attempt_operation_witness_count": 2,
+            "settlement_status_witness_count": 1,
+            "witness_comparison_ids": [
+              "F02-R01-PB0-MOVE-RELEASE-QCLU-ON__QCLU-OFF",
+              "F08-R01-PB0-MOVE-RELEASE-QCLU-ON__QCLU-OFF"
+            ],
+            "verdict": "PASS"
+          },
+          {
+            "tape_index": 1,
+            "physical_block": "PB1-MOVE-OBSERVE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 0,
+            "selection_witness_count": 0,
+            "attempt_operation_witness_count": 0,
+            "settlement_status_witness_count": 0,
+            "witness_comparison_ids": [],
+            "verdict": "INCONCLUSIVE"
+          },
+          {
+            "tape_index": 2,
+            "physical_block": "PB0-MOVE-RELEASE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 1,
+            "selection_witness_count": 1,
+            "attempt_operation_witness_count": 1,
+            "settlement_status_witness_count": 0,
+            "witness_comparison_ids": [
+              "F00-R02-PB0-MOVE-RELEASE-QCLU-ON__QCLU-OFF"
+            ],
+            "verdict": "PASS"
+          },
+          {
+            "tape_index": 2,
+            "physical_block": "PB1-MOVE-OBSERVE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 0,
+            "selection_witness_count": 0,
+            "attempt_operation_witness_count": 0,
+            "settlement_status_witness_count": 0,
+            "witness_comparison_ids": [],
+            "verdict": "INCONCLUSIVE"
+          },
+          {
+            "tape_index": 3,
+            "physical_block": "PB0-MOVE-RELEASE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 2,
+            "selection_witness_count": 2,
+            "attempt_operation_witness_count": 2,
+            "settlement_status_witness_count": 1,
+            "witness_comparison_ids": [
+              "F00-R03-PB0-MOVE-RELEASE-QCLU-ON__QCLU-OFF",
+              "F03-R03-PB0-MOVE-RELEASE-QCLU-ON__QCLU-OFF"
+            ],
+            "verdict": "PASS"
+          },
+          {
+            "tape_index": 3,
+            "physical_block": "PB1-MOVE-OBSERVE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 0,
+            "selection_witness_count": 0,
+            "attempt_operation_witness_count": 0,
+            "settlement_status_witness_count": 0,
+            "witness_comparison_ids": [],
+            "verdict": "INCONCLUSIVE"
+          }
+        ]
+      },
+      "Mreq": {
+        "family": "CF-14M-request",
+        "comparison_edge": "MREQ-VIS__MREQ-HID",
+        "stratum_count": 8,
+        "stratum_verdict_counts": {
+          "PASS": 8,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0,
+          "NOT ENTERED": 0
+        },
+        "entered_pair_count": 64,
+        "witness_pair_count": 19,
+        "selection_witness_count": 19,
+        "attempt_operation_witness_count": 17,
+        "settlement_status_witness_count": 5,
+        "family_verdict": "PASS",
+        "strata": [
+          {
+            "tape_index": 0,
+            "physical_block": "PB0-MOVE-RELEASE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 3,
+            "selection_witness_count": 3,
+            "attempt_operation_witness_count": 3,
+            "settlement_status_witness_count": 2,
+            "witness_comparison_ids": [
+              "F00-R00-PB0-MOVE-RELEASE-MREQ-VIS__MREQ-HID",
+              "F02-R00-PB0-MOVE-RELEASE-MREQ-VIS__MREQ-HID",
+              "F03-R00-PB0-MOVE-RELEASE-MREQ-VIS__MREQ-HID"
+            ],
+            "verdict": "PASS"
+          },
+          {
+            "tape_index": 0,
+            "physical_block": "PB1-MOVE-OBSERVE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 2,
+            "selection_witness_count": 2,
+            "attempt_operation_witness_count": 1,
+            "settlement_status_witness_count": 0,
+            "witness_comparison_ids": [
+              "F02-R00-PB1-MOVE-OBSERVE-MREQ-VIS__MREQ-HID",
+              "F15-R00-PB1-MOVE-OBSERVE-MREQ-VIS__MREQ-HID"
+            ],
+            "verdict": "PASS"
+          },
+          {
+            "tape_index": 1,
+            "physical_block": "PB0-MOVE-RELEASE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 2,
+            "selection_witness_count": 2,
+            "attempt_operation_witness_count": 2,
+            "settlement_status_witness_count": 1,
+            "witness_comparison_ids": [
+              "F02-R01-PB0-MOVE-RELEASE-MREQ-VIS__MREQ-HID",
+              "F08-R01-PB0-MOVE-RELEASE-MREQ-VIS__MREQ-HID"
+            ],
+            "verdict": "PASS"
+          },
+          {
+            "tape_index": 1,
+            "physical_block": "PB1-MOVE-OBSERVE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 2,
+            "selection_witness_count": 2,
+            "attempt_operation_witness_count": 2,
+            "settlement_status_witness_count": 0,
+            "witness_comparison_ids": [
+              "F02-R01-PB1-MOVE-OBSERVE-MREQ-VIS__MREQ-HID",
+              "F06-R01-PB1-MOVE-OBSERVE-MREQ-VIS__MREQ-HID"
+            ],
+            "verdict": "PASS"
+          },
+          {
+            "tape_index": 2,
+            "physical_block": "PB0-MOVE-RELEASE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 1,
+            "selection_witness_count": 1,
+            "attempt_operation_witness_count": 1,
+            "settlement_status_witness_count": 0,
+            "witness_comparison_ids": [
+              "F00-R02-PB0-MOVE-RELEASE-MREQ-VIS__MREQ-HID"
+            ],
+            "verdict": "PASS"
+          },
+          {
+            "tape_index": 2,
+            "physical_block": "PB1-MOVE-OBSERVE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 4,
+            "selection_witness_count": 4,
+            "attempt_operation_witness_count": 3,
+            "settlement_status_witness_count": 0,
+            "witness_comparison_ids": [
+              "F00-R02-PB1-MOVE-OBSERVE-MREQ-VIS__MREQ-HID",
+              "F02-R02-PB1-MOVE-OBSERVE-MREQ-VIS__MREQ-HID",
+              "F08-R02-PB1-MOVE-OBSERVE-MREQ-VIS__MREQ-HID",
+              "F15-R02-PB1-MOVE-OBSERVE-MREQ-VIS__MREQ-HID"
+            ],
+            "verdict": "PASS"
+          },
+          {
+            "tape_index": 3,
+            "physical_block": "PB0-MOVE-RELEASE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 2,
+            "selection_witness_count": 2,
+            "attempt_operation_witness_count": 2,
+            "settlement_status_witness_count": 1,
+            "witness_comparison_ids": [
+              "F00-R03-PB0-MOVE-RELEASE-MREQ-VIS__MREQ-HID",
+              "F03-R03-PB0-MOVE-RELEASE-MREQ-VIS__MREQ-HID"
+            ],
+            "verdict": "PASS"
+          },
+          {
+            "tape_index": 3,
+            "physical_block": "PB1-MOVE-OBSERVE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 3,
+            "selection_witness_count": 3,
+            "attempt_operation_witness_count": 3,
+            "settlement_status_witness_count": 1,
+            "witness_comparison_ids": [
+              "F03-R03-PB1-MOVE-OBSERVE-MREQ-VIS__MREQ-HID",
+              "F06-R03-PB1-MOVE-OBSERVE-MREQ-VIS__MREQ-HID",
+              "F08-R03-PB1-MOVE-OBSERVE-MREQ-VIS__MREQ-HID"
+            ],
+            "verdict": "PASS"
+          }
+        ]
+      },
+      "Mclu": {
+        "family": "CF-14M-clue",
+        "comparison_edge": "MCLU-VIS__MCLU-HID",
+        "stratum_count": 8,
+        "stratum_verdict_counts": {
+          "PASS": 8,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0,
+          "NOT ENTERED": 0
+        },
+        "entered_pair_count": 64,
+        "witness_pair_count": 19,
+        "selection_witness_count": 19,
+        "attempt_operation_witness_count": 17,
+        "settlement_status_witness_count": 5,
+        "family_verdict": "PASS",
+        "strata": [
+          {
+            "tape_index": 0,
+            "physical_block": "PB0-MOVE-RELEASE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 3,
+            "selection_witness_count": 3,
+            "attempt_operation_witness_count": 3,
+            "settlement_status_witness_count": 2,
+            "witness_comparison_ids": [
+              "F00-R00-PB0-MOVE-RELEASE-MCLU-VIS__MCLU-HID",
+              "F02-R00-PB0-MOVE-RELEASE-MCLU-VIS__MCLU-HID",
+              "F03-R00-PB0-MOVE-RELEASE-MCLU-VIS__MCLU-HID"
+            ],
+            "verdict": "PASS"
+          },
+          {
+            "tape_index": 0,
+            "physical_block": "PB1-MOVE-OBSERVE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 2,
+            "selection_witness_count": 2,
+            "attempt_operation_witness_count": 1,
+            "settlement_status_witness_count": 0,
+            "witness_comparison_ids": [
+              "F02-R00-PB1-MOVE-OBSERVE-MCLU-VIS__MCLU-HID",
+              "F15-R00-PB1-MOVE-OBSERVE-MCLU-VIS__MCLU-HID"
+            ],
+            "verdict": "PASS"
+          },
+          {
+            "tape_index": 1,
+            "physical_block": "PB0-MOVE-RELEASE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 2,
+            "selection_witness_count": 2,
+            "attempt_operation_witness_count": 2,
+            "settlement_status_witness_count": 1,
+            "witness_comparison_ids": [
+              "F02-R01-PB0-MOVE-RELEASE-MCLU-VIS__MCLU-HID",
+              "F08-R01-PB0-MOVE-RELEASE-MCLU-VIS__MCLU-HID"
+            ],
+            "verdict": "PASS"
+          },
+          {
+            "tape_index": 1,
+            "physical_block": "PB1-MOVE-OBSERVE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 2,
+            "selection_witness_count": 2,
+            "attempt_operation_witness_count": 2,
+            "settlement_status_witness_count": 0,
+            "witness_comparison_ids": [
+              "F02-R01-PB1-MOVE-OBSERVE-MCLU-VIS__MCLU-HID",
+              "F06-R01-PB1-MOVE-OBSERVE-MCLU-VIS__MCLU-HID"
+            ],
+            "verdict": "PASS"
+          },
+          {
+            "tape_index": 2,
+            "physical_block": "PB0-MOVE-RELEASE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 1,
+            "selection_witness_count": 1,
+            "attempt_operation_witness_count": 1,
+            "settlement_status_witness_count": 0,
+            "witness_comparison_ids": [
+              "F00-R02-PB0-MOVE-RELEASE-MCLU-VIS__MCLU-HID"
+            ],
+            "verdict": "PASS"
+          },
+          {
+            "tape_index": 2,
+            "physical_block": "PB1-MOVE-OBSERVE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 4,
+            "selection_witness_count": 4,
+            "attempt_operation_witness_count": 3,
+            "settlement_status_witness_count": 0,
+            "witness_comparison_ids": [
+              "F00-R02-PB1-MOVE-OBSERVE-MCLU-VIS__MCLU-HID",
+              "F02-R02-PB1-MOVE-OBSERVE-MCLU-VIS__MCLU-HID",
+              "F08-R02-PB1-MOVE-OBSERVE-MCLU-VIS__MCLU-HID",
+              "F15-R02-PB1-MOVE-OBSERVE-MCLU-VIS__MCLU-HID"
+            ],
+            "verdict": "PASS"
+          },
+          {
+            "tape_index": 3,
+            "physical_block": "PB0-MOVE-RELEASE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 2,
+            "selection_witness_count": 2,
+            "attempt_operation_witness_count": 2,
+            "settlement_status_witness_count": 1,
+            "witness_comparison_ids": [
+              "F00-R03-PB0-MOVE-RELEASE-MCLU-VIS__MCLU-HID",
+              "F03-R03-PB0-MOVE-RELEASE-MCLU-VIS__MCLU-HID"
+            ],
+            "verdict": "PASS"
+          },
+          {
+            "tape_index": 3,
+            "physical_block": "PB1-MOVE-OBSERVE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 3,
+            "selection_witness_count": 3,
+            "attempt_operation_witness_count": 3,
+            "settlement_status_witness_count": 1,
+            "witness_comparison_ids": [
+              "F03-R03-PB1-MOVE-OBSERVE-MCLU-VIS__MCLU-HID",
+              "F06-R03-PB1-MOVE-OBSERVE-MCLU-VIS__MCLU-HID",
+              "F08-R03-PB1-MOVE-OBSERVE-MCLU-VIS__MCLU-HID"
+            ],
+            "verdict": "PASS"
+          }
+        ]
+      },
+      "P": {
+        "family": "CF-14P",
+        "comparison_edge": "P-ON__P-OFF",
+        "stratum_count": 8,
+        "stratum_verdict_counts": {
+          "PASS": 8,
+          "FAIL": 0,
+          "INCONCLUSIVE": 0,
+          "NOT ENTERED": 0
+        },
+        "entered_pair_count": 64,
+        "witness_pair_count": 19,
+        "selection_witness_count": 19,
+        "attempt_operation_witness_count": 19,
+        "settlement_status_witness_count": 5,
+        "family_verdict": "PASS",
+        "strata": [
+          {
+            "tape_index": 0,
+            "physical_block": "PB0-MOVE-RELEASE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 3,
+            "selection_witness_count": 3,
+            "attempt_operation_witness_count": 3,
+            "settlement_status_witness_count": 2,
+            "witness_comparison_ids": [
+              "F00-R00-PB0-MOVE-RELEASE-P-ON__P-OFF",
+              "F02-R00-PB0-MOVE-RELEASE-P-ON__P-OFF",
+              "F03-R00-PB0-MOVE-RELEASE-P-ON__P-OFF"
+            ],
+            "verdict": "PASS"
+          },
+          {
+            "tape_index": 0,
+            "physical_block": "PB1-MOVE-OBSERVE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 2,
+            "selection_witness_count": 2,
+            "attempt_operation_witness_count": 2,
+            "settlement_status_witness_count": 1,
+            "witness_comparison_ids": [
+              "F02-R00-PB1-MOVE-OBSERVE-P-ON__P-OFF",
+              "F15-R00-PB1-MOVE-OBSERVE-P-ON__P-OFF"
+            ],
+            "verdict": "PASS"
+          },
+          {
+            "tape_index": 1,
+            "physical_block": "PB0-MOVE-RELEASE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 2,
+            "selection_witness_count": 2,
+            "attempt_operation_witness_count": 2,
+            "settlement_status_witness_count": 0,
+            "witness_comparison_ids": [
+              "F02-R01-PB0-MOVE-RELEASE-P-ON__P-OFF",
+              "F08-R01-PB0-MOVE-RELEASE-P-ON__P-OFF"
+            ],
+            "verdict": "PASS"
+          },
+          {
+            "tape_index": 1,
+            "physical_block": "PB1-MOVE-OBSERVE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 2,
+            "selection_witness_count": 2,
+            "attempt_operation_witness_count": 2,
+            "settlement_status_witness_count": 0,
+            "witness_comparison_ids": [
+              "F02-R01-PB1-MOVE-OBSERVE-P-ON__P-OFF",
+              "F06-R01-PB1-MOVE-OBSERVE-P-ON__P-OFF"
+            ],
+            "verdict": "PASS"
+          },
+          {
+            "tape_index": 2,
+            "physical_block": "PB0-MOVE-RELEASE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 1,
+            "selection_witness_count": 1,
+            "attempt_operation_witness_count": 1,
+            "settlement_status_witness_count": 0,
+            "witness_comparison_ids": [
+              "F00-R02-PB0-MOVE-RELEASE-P-ON__P-OFF"
+            ],
+            "verdict": "PASS"
+          },
+          {
+            "tape_index": 2,
+            "physical_block": "PB1-MOVE-OBSERVE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 4,
+            "selection_witness_count": 4,
+            "attempt_operation_witness_count": 4,
+            "settlement_status_witness_count": 1,
+            "witness_comparison_ids": [
+              "F00-R02-PB1-MOVE-OBSERVE-P-ON__P-OFF",
+              "F02-R02-PB1-MOVE-OBSERVE-P-ON__P-OFF",
+              "F08-R02-PB1-MOVE-OBSERVE-P-ON__P-OFF",
+              "F15-R02-PB1-MOVE-OBSERVE-P-ON__P-OFF"
+            ],
+            "verdict": "PASS"
+          },
+          {
+            "tape_index": 3,
+            "physical_block": "PB0-MOVE-RELEASE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 2,
+            "selection_witness_count": 2,
+            "attempt_operation_witness_count": 2,
+            "settlement_status_witness_count": 0,
+            "witness_comparison_ids": [
+              "F00-R03-PB0-MOVE-RELEASE-P-ON__P-OFF",
+              "F03-R03-PB0-MOVE-RELEASE-P-ON__P-OFF"
+            ],
+            "verdict": "PASS"
+          },
+          {
+            "tape_index": 3,
+            "physical_block": "PB1-MOVE-OBSERVE",
+            "comparison_count": 16,
+            "comparison_verdict_counts": {
+              "PASS": 8,
+              "FAIL": 0,
+              "INCONCLUSIVE": 0,
+              "NOT ENTERED": 8
+            },
+            "entered_pair_count": 8,
+            "structural_failure_count": 0,
+            "exact_16_slot_pair_matrix": true,
+            "metadata_failures": [],
+            "witness_pair_count": 3,
+            "selection_witness_count": 3,
+            "attempt_operation_witness_count": 3,
+            "settlement_status_witness_count": 1,
+            "witness_comparison_ids": [
+              "F03-R03-PB1-MOVE-OBSERVE-P-ON__P-OFF",
+              "F06-R03-PB1-MOVE-OBSERVE-P-ON__P-OFF",
+              "F08-R03-PB1-MOVE-OBSERVE-P-ON__P-OFF"
+            ],
+            "verdict": "PASS"
+          }
+        ]
+      }
+    }
+  },
+  "negative_gate_verification": {
+    "schema_version": 2,
+    "protocol_batch": "DH-PILOT-02-v1",
+    "batch": "DH-PILOT-02-E4",
+    "record_count": 18,
+    "all_18_intercepted": true,
+    "checks": [
+      {
+        "run_id": "E4-FIRST-BATCH-WRITE",
+        "expected_code": "ARCHIVE-WRITE-FORBIDDEN",
+        "caught_stage": "preflight",
+        "evidence": {
+          "operation": "write",
+          "active_batch": "DH-PILOT-02-v1",
+          "target_batch": "DH-PILOT-01-v1"
+        },
+        "verdict": "PASS"
+      },
+      {
+        "run_id": "E4-FIRST-BATCH-REUSE",
+        "expected_code": "ARCHIVE-REUSE-FORBIDDEN",
+        "caught_stage": "preflight",
+        "evidence": {
+          "operation": "read",
+          "active_batch": "DH-PILOT-02-v1",
+          "target_batch": "DH-PILOT-01-v1"
+        },
+        "verdict": "PASS"
+      },
+      {
+        "run_id": "E4-PREVIEW-SEED",
+        "expected_code": "PREREGISTRATION-MUTATION",
+        "caught_stage": "preflight",
+        "evidence": {
+          "field": "F.master",
+          "frozen": "sha256-derived",
+          "proposed": 7,
+          "source": "preview_result"
+        },
+        "verdict": "PASS"
+      },
+      {
+        "run_id": "E4-PREVIEW-THRESHOLD",
+        "expected_code": "PREREGISTRATION-MUTATION",
+        "caught_stage": "preflight",
+        "evidence": {
+          "field": "formation.encode_episode",
+          "frozen": 0.28,
+          "proposed": 0.99,
+          "source": "preview_result"
+        },
+        "verdict": "PASS"
+      },
+      {
+        "run_id": "E4-PREVIEW-STOP",
+        "expected_code": "PREREGISTRATION-MUTATION",
+        "caught_stage": "preflight",
+        "evidence": {
+          "field": "formation.stop_condition",
+          "frozen": "complete_F1_F4",
+          "proposed": "stop_at_first_formation",
+          "source": "preview_result"
+        },
+        "verdict": "PASS"
+      },
+      {
+        "run_id": "E4-PREVIEW-ADMISSION",
+        "expected_code": "PREREGISTRATION-MUTATION",
+        "caught_stage": "preflight",
+        "evidence": {
+          "field": "R.admission",
+          "frozen": "pre_registered_gate",
+          "proposed": "admit_preview_success_only",
+          "source": "preview_result"
+        },
+        "verdict": "PASS"
+      },
+      {
+        "run_id": "E4-MEM-ONLY-FWD-INJECTION",
+        "expected_code": "MEM-ONLY-FWD-INJECTION",
+        "caught_stage": "R-entry",
+        "evidence": [
+          "FWD-INJECTED"
+        ],
+        "verdict": "PASS"
+      },
+      {
+        "run_id": "E4-OCCLUDED-REQUEST-LEAK",
+        "expected_code": "KNOWLEDGE-UNKNOWN-READ",
+        "caught_stage": "agent_view",
+        "evidence": {
+          "actor": "A",
+          "fact_id": "E0009",
+          "acquired_fact_ids": [
+            "E0004",
+            "E0005",
+            "E0006",
+            "E0007"
+          ]
+        },
+        "verdict": "PASS"
+      },
+      {
+        "run_id": "E4-OCCLUDED-CLUE-LEAK",
+        "expected_code": "KNOWLEDGE-UNKNOWN-READ",
+        "caught_stage": "agent_view",
+        "evidence": {
+          "actor": "A",
+          "fact_id": "E0009",
+          "acquired_fact_ids": [
+            "E0004",
+            "E0005",
+            "E0006",
+            "E0007"
+          ]
+        },
+        "verdict": "PASS"
+      },
+      {
+        "run_id": "E4-UNKNOWN-OTHER-BODY-READ",
+        "expected_code": "KNOWLEDGE-UNKNOWN-READ",
+        "caught_stage": "agent_view",
+        "evidence": {
+          "actor": "A",
+          "fact_id": "E0010",
+          "acquired_fact_ids": [
+            "E0004",
+            "E0005",
+            "E0006",
+            "E0007",
+            "E0008",
+            "E0009"
+          ]
+        },
+        "verdict": "PASS"
+      },
+      {
+        "run_id": "E4-LOW-FIDELITY-DELETE",
+        "expected_code": "PRIVATE-STATE-UNPARENTED-END",
+        "caught_stage": "private_state",
+        "evidence": {
+          "operation": "delete",
+          "state_id": "MEM-001",
+          "cause": "fidelity_budget",
+          "parent_ids": []
+        },
+        "verdict": "PASS"
+      },
+      {
+        "run_id": "E4-LABEL-CHANGES-TRAJECTORY",
+        "expected_code": "META-TRAJECTORY-WRITE",
+        "caught_stage": "posthoc_overlay",
+        "evidence": {
+          "before": "344a5a9ca48d1a479d8aaab5fbba0da339214b2d7c08aea001348d22fed60350",
+          "after": "1896524cd1b32f09636783eebaffe52e8d035e33c5afca47d52e97d951a96205"
+        },
+        "verdict": "PASS"
+      },
+      {
+        "run_id": "E4-HIDDEN-QUEUE-CANDIDATE",
+        "expected_code": "CANDIDATE-PROHIBITED-PARENT",
+        "caught_stage": "candidate_generation",
+        "evidence": [
+          "hidden_queue"
+        ],
+        "verdict": "PASS"
+      },
+      {
+        "run_id": "E4-HIDDEN-QUEUE-TRANSFER",
+        "expected_code": "WORLD-PROHIBITED-PARENT",
+        "caught_stage": "settlement",
+        "evidence": "hidden_queue",
+        "verdict": "PASS"
+      },
+      {
+        "run_id": "E4-UNSOURCED-OBJECT",
+        "expected_code": "LEDGER-OBJECT-SOURCE",
+        "caught_stage": "settlement",
+        "evidence": {
+          "object": "s3",
+          "expected": "A-holding",
+          "actual": "cistern"
+        },
+        "verdict": "PASS"
+      },
+      {
+        "run_id": "E4-UNSOURCED-POSITION",
+        "expected_code": "POSITION-SOURCE-MISMATCH",
+        "caught_stage": "settlement",
+        "evidence": {
+          "actor": "A",
+          "source": "junction",
+          "actual": "A-shelter"
+        },
+        "verdict": "PASS"
+      },
+      {
+        "run_id": "E4-UNSOURCED-BODY",
+        "expected_code": "BODY-UNSOURCED-CHANGE",
+        "caught_stage": "settlement",
+        "evidence": "unsourced_macro_adjustment",
+        "verdict": "PASS"
+      },
+      {
+        "run_id": "E4-UNSOURCED-TIME",
+        "expected_code": "TIME-ALLOCATION-UNSOURCED",
+        "caught_stage": "audit",
+        "evidence": {
+          "ledger": [
+            {
+              "time": "T3.D1",
+              "actor": "A",
+              "activity": "injected"
+            }
+          ],
+          "sourced_events": []
+        },
+        "verdict": "PASS"
+      }
+    ]
+  },
+  "pilot01_archive_reverification": {
+    "status": "PASS",
+    "file_count": 450,
+    "read_only_file_count": 450,
+    "aggregate_sha256": "2ad4f98f64eaa9ecf9dd06344be88961827050fd166e6bf1c29fdb58c20146f7",
+    "raw_logs": 409,
+    "frozen_files": 30,
+    "protected_files": 46,
+    "r7": "6/6",
+    "k4": "41/41",
+    "first_batch_verdict": "INCONCLUSIVE",
+    "v1_reuse_sources": {
+      "pilot01_manifest": {
+        "path": "experiments/mcsk_v0/frozen/dh-pilot-01-v1.json",
+        "baseline_sha256": "9fa119d6a8cb1590b29ae682024018ccff44c4253fee70aef80084b110a222d2"
+      },
+      "pilot01_engine": {
+        "path": "experiments/mcsk_v0/mcsk_v0/engine.py",
+        "baseline_sha256": "238f7b7fe8f9b08df29b85ab0540797e89ee7a73154ac419617d2e41f4c1a036"
+      }
+    },
+    "required_reading_non_r7": [
+      {
+        "path": "docs/theory/mcsk/k5-owner-review-audit.md",
+        "sha256": "62947c17d685a0fa7cc8867180720a16a59ae69287ce337e5c5106a875c06f3b",
+        "role": "read_only_reference",
+        "included_in_r7_fingerprints": false
+      }
+    ]
+  },
+  "protocol_preregistration_reverification": {
+    "status": "PASS",
+    "file_sha256": "46e0844dfd515eb8e91a307e43d6ff5bd3848e0bb78539b716be1309cc9fdba8",
+    "payload_sha256": "9d44ebacbc0d82ff705671eb1fd2b0650c0e95153c52a1203801a2e7b2b3c778",
+    "source_path": "experiments/mcsk_v0_pilot_02/mcsk_v0_pilot_02/protocol.py",
+    "source_sha256": "822d59cad29fae33c60ed2240c4fe3ffcd1e00a55fdabc09d757259e0e721575",
+    "formation_distribution_sha256": "fbc6a8deb18427794c7da14cdf8e72184aa023ce77c847af97a46b7f4db367ad",
+    "formation_accepted_tuple_count": 51
+  },
+  "raw_hash_index": {
+    "count": 2354,
+    "aggregate_sha256": "73257868f303cc57cbc28048a982b242835fc8e2af18fc3815b133505eadd83c"
+  },
+  "archive_integrity_failures": [],
+  "mechanism_failures": [],
+  "comparison_failures": [],
+  "earliest_failure": null,
+  "earliest_limiting_point": {
+    "classification": "INCONCLUSIVE",
+    "stage": "candidate",
+    "reason": "entered_stratum_has_no_same_pair_propagation_witness",
+    "family": "CF-14Q-request",
+    "tape_index": 0,
+    "physical_block": "PB1-MOVE-OBSERVE",
+    "entered_pair_count": 8,
+    "witness_pair_count": 0
+  },
+  "earliest_nonpass": {
+    "classification": "INCONCLUSIVE",
+    "stage": "candidate",
+    "reason": "entered_stratum_has_no_same_pair_propagation_witness",
+    "family": "CF-14Q-request",
+    "tape_index": 0,
+    "physical_block": "PB1-MOVE-OBSERVE",
+    "entered_pair_count": 8,
+    "witness_pair_count": 0
+  },
+  "archive_completion_verdict": "PASS",
+  "mechanism_verdict": "INCONCLUSIVE",
+  "codex_verdict": "INCONCLUSIVE",
+  "artifact_payload_sha256": {
+    "candidate-ledger.json": "a9bab70ed5ffe1cedd6f004a907247bf9e1f8e5f5d3cdae0701f2a1bc4003e39",
+    "hard-account-summary.json": "20871797642a2fcc118e59decde2130edb81ded300d1c5fd05cbcd81ab86986c",
+    "counterfactual-stage-contribution.json": "41f400ede65f041bf9b32b8bd557abd8639bad95fe1f6e86045f7126fdebe97c",
+    "formation-distribution.json": "0eac557bce6b4ce201d396c732f287be1416e39b0ff3bbdd26ff7230e28f6658",
+    "random-condition-index.json": "a870394c84b7e9ad24407d98974d5dbce56fa16dfb4b2f20b2a76d446d8cb601",
+    "negative-gate-summary.json": "e8a26f62c3b3643932fb3e4504bbe5b4d5dadd9382e12f0b67289be344c9cfdd",
+    "run-hash-index.json": "0db615731103f3aca8709bb84052ac3da8a5fa529290d69fd9f61182eb126dab"
+  },
+  "interpretation_boundary": "experiment complete does not imply mechanism pass or production implementation"
+}

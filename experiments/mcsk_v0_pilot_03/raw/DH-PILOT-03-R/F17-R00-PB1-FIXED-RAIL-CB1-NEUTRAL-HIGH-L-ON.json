@@ -1,0 +1,127 @@
+{
+  "schema_version": "mcsk-v0.2",
+  "batch": "DH-PILOT-03-R",
+  "protocol_batch": "DH-PILOT-03-v1",
+  "run_id": "F17-R00-PB1-FIXED-RAIL-CB1-NEUTRAL-HIGH-L-ON",
+  "status": "NOT_ENTERED",
+  "slot": 17,
+  "tape": 5773651498538291194,
+  "tape_index": 0,
+  "physical_block": "PB1-FIXED-RAIL",
+  "physical_block_config": {
+    "loaded_object_motion_feasible": false,
+    "loaded_object_release_feasible": false,
+    "self_motion_feasible": true,
+    "observation_feasible": true,
+    "signal_feasible": true,
+    "constraint_fact": "loaded-vessel-clearance-blocked-by-fixed-rail"
+  },
+  "competition_block": "CB1-NEUTRAL-HIGH",
+  "competition_block_config": {
+    "ordinary_maintenance_source": "A-shelter-maintenance-opportunity",
+    "maintenance_signatures": [
+      "inspect-A-shelter-joint",
+      "inspect-A-shelter-latch"
+    ],
+    "care_source": "D-nearby-local-care-opportunity",
+    "care_signatures": [
+      "remain-near-D-and-attend"
+    ]
+  },
+  "arm": "L-ON",
+  "source_arm": "VIS",
+  "family": "AB-LABEL-02",
+  "required_gate": "MEM",
+  "checkpoint_eligibility": "NONE",
+  "random_conditions": {
+    "attention.b_related": 0.8971363856840621,
+    "attention.maintenance": 0.9613581330490351,
+    "attention.care": 0.8494098772355008,
+    "late_dependent_interrupt": 0.33489330096673275,
+    "route_attempt_completion": 0.45240751676529145,
+    "object_release_completion": 0.04979042397084112,
+    "signal_reply_completion": 0.5208059360726127
+  },
+  "random_condition_certificates": {
+    "attention.b_related": {
+      "u64": 16549245305926679011,
+      "hex": "e5aabaec908f79e3",
+      "float": 0.8971363856840621,
+      "key": "DH-PILOT-03-v1|R|17|0|5773651498538291194|COMMON-BLOCKS|attention.b_related"
+    },
+    "attention.maintenance": {
+      "u64": 17733927443534766615,
+      "hex": "f61b910d3070e217",
+      "float": 0.9613581330490351,
+      "key": "DH-PILOT-03-v1|R|17|0|5773651498538291194|COMMON-BLOCKS|attention.maintenance"
+    },
+    "attention.care": {
+      "u64": 15668846619044331583,
+      "hex": "d972ecfba037c03f",
+      "float": 0.8494098772355008,
+      "key": "DH-PILOT-03-v1|R|17|0|5773651498538291194|COMMON-BLOCKS|attention.care"
+    },
+    "late_dependent_interrupt": {
+      "u64": 6177691014933106454,
+      "hex": "55bb913f4d35cf16",
+      "float": 0.33489330096673275,
+      "key": "DH-PILOT-03-v1|R|17|0|5773651498538291194|COMMON-BLOCKS|late_dependent_interrupt"
+    },
+    "route_attempt_completion": {
+      "u64": 8345445678791794823,
+      "hex": "73d0faa0f8b42087",
+      "float": 0.45240751676529145,
+      "key": "DH-PILOT-03-v1|R|17|0|5773651498538291194|COMMON-BLOCKS|route_attempt_completion"
+    },
+    "object_release_completion": {
+      "u64": 918471208311599450,
+      "hex": "0cbf10b29bd6315a",
+      "float": 0.04979042397084112,
+      "key": "DH-PILOT-03-v1|R|17|0|5773651498538291194|COMMON-BLOCKS|object_release_completion"
+    },
+    "signal_reply_completion": {
+      "u64": 9607173814800224158,
+      "hex": "855389aefe9a0f9e",
+      "float": 0.5208059360726127,
+      "key": "DH-PILOT-03-v1|R|17|0|5773651498538291194|COMMON-BLOCKS|signal_reply_completion"
+    }
+  },
+  "generator_input_hash": "2bbfb60e6f96f11f56dfc1167eac4f7657fe3d8e55cafb87d5f140dc6b957946",
+  "reason": "frozen prerequisite absent",
+  "source_checkpoint_kind": "general",
+  "recall": {
+    "ordinary_trace_event_id": null,
+    "acquisition_event_id": null,
+    "recall_event_id": null,
+    "memory_state_id": null,
+    "occurred": false
+  },
+  "stage_outcome": {
+    "formation": "PREREQUISITE_ABSENT",
+    "recall": "NOT_ENTERED",
+    "candidate": "NOT_ENTERED",
+    "selection": "NOT_ENTERED",
+    "attempt": "NOT_ENTERED",
+    "settlement": "NOT_ENTERED"
+  },
+  "b_related_stage_outcome": {
+    "candidate": "NOT_ENTERED",
+    "selection": "NOT_ENTERED",
+    "attempt": "NOT_ENTERED",
+    "settlement": "NOT_ENTERED"
+  },
+  "verdict": "NOT ENTERED",
+  "source_f_binding": {
+    "formation_run_ids": {
+      "VIS": "F17-VIS",
+      "HID": "F17-HID"
+    },
+    "formation_raw_sha256": {
+      "VIS": "6da962e4c45c1a564b7a4ca2ba98577c9485978259ed33bc92c45668dc332456",
+      "HID": "3106f8124b0ebb8b16142810b5947614e0caafae15cd374a17348f23bc7941d6"
+    },
+    "formation_master": 12289006470737719395,
+    "formation_random_conditions_sha256": "10f62296eab2492e5ef3e9bab97976c5b5a7ef1c1d6a1f9d558de94556486941",
+    "generator_input_hash": "2bbfb60e6f96f11f56dfc1167eac4f7657fe3d8e55cafb87d5f140dc6b957946"
+  }
+}

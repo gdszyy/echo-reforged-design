@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "echo_reforged.core",
+  "version": "1.0.0",
+  "event_types": [
+    "settlement_founded",
+    "defense_started",
+    "defense_succeeded",
+    "defense_failed",
+    "monster_defeated",
+    "beta_crystal_mined",
+    "alpha_crystal_surge",
+    "mine_collapse",
+    "actor_injured",
+    "actor_died",
+    "migration_started",
+    "migration_arrived",
+    "migration_abandoned",
+    "relic_discovered",
+    "clue_discovered"
+  ],
+  "ruleset": {
+    "id": "echo_reforged.runtime_story_rules",
+    "version": "1.0.0",
+    "derived_causal_rules": []
+  },
+  "patterns": [
+    {
+      "id": "self_trace_next_cycle",
+      "version": "1.0.0",
+      "priority": 400,
+      "outcome": "story",
+      "roles": [
+        {
+          "name": "legacy",
+          "event_types": ["actor_died"]
+        },
+        {
+          "name": "relic",
+          "event_types": ["relic_discovered"]
+        },
+        {
+          "name": "clue",
+          "event_types": ["clue_discovered"]
+        }
+      ],
+      "constraints": [
+        {
+          "type": "cycle_order",
+          "before": "legacy",
+          "after": "relic",
+          "min_cycle_delta": 1
+        },
+        {"type": "same_location", "roles": ["legacy", "relic"]},
+        {
+          "type": "payload_references",
+          "role": "relic",
+          "references": "legacy",
+          "field": "prior_event_ids"
+        },
+        {
+          "type": "payload_references",
+          "role": "clue",
+          "references": "legacy",
+          "field": "referenced_event_ids"
+        },
+        {
+          "type": "payload_references",
+          "role": "clue",
+          "references": "relic",
+          "field": "referenced_event_ids"
+        },
+        {
+          "type": "causal",
+          "from": "relic",
+          "to": "clue",
+          "on_missing": "reject"
+        }
+      ],
+      "allowed_media": ["ballad", "stele", "gossip"],
+      "template_slots": ["subject", "location", "event_summary"],
+      "proposal": null
+    },
+    {
+      "id": "mining_tragedy",
+      "version": "1.0.0",
+      "priority": 300,
+      "outcome": "story",
+      "roles": [
+        {"name": "extraction", "event_types": ["beta_crystal_mined"]},
+        {"name": "surge", "event_types": ["alpha_crystal_surge"]},
+        {"name": "collapse", "event_types": ["mine_collapse"]},
+        {"name": "loss", "event_types": ["actor_injured", "actor_died"]}
+      ],
+      "constraints": [
+        {"type": "same_location", "roles": ["extraction", "surge"]},
+        {"type": "same_location", "roles": ["surge", "collapse"]},
+        {"type": "same_location", "roles": ["collapse", "loss"]},
+        {"type": "causal", "from": "extraction", "to": "surge", "on_missing": "rumor"},
+        {"type": "causal", "from": "surge", "to": "collapse", "on_missing": "rumor"},
+        {"type": "causal", "from": "collapse", "to": "loss", "on_missing": "rumor"}
+      ],
+      "allowed_media": ["ballad", "stele", "gossip"],
+      "template_slots": ["subject", "location", "event_summary"],
+      "proposal": null
+    },
+    {
+      "id": "heroic_defense",
+      "version": "1.0.0",
+      "priority": 200,
+      "outcome": "story",
+      "roles": [
+        {"name": "threat", "event_types": ["defense_started"]},
+        {"name": "feat", "event_types": ["monster_defeated"]},
+        {"name": "victory", "event_types": ["defense_succeeded"]}
+      ],
+      "constraints": [
+        {"type": "same_location", "roles": ["threat", "victory"]},
+        {"type": "same_location", "roles": ["feat", "victory"]},
+        {"type": "shares_actor", "roles": ["feat", "victory"]},
+        {"type": "causal", "from": "threat", "to": "victory", "on_missing": "rumor"},
+        {"type": "causal", "from": "feat", "to": "victory", "on_missing": "rumor"}
+      ],
+      "allowed_media": ["ballad", "stele", "gossip"],
+      "template_slots": ["subject", "location", "event_summary"],
+      "proposal": null
+    },
+    {
+      "id": "unfinished_migration",
+      "version": "1.0.0",
+      "priority": 100,
+      "outcome": "unfinished_story",
+      "roles": [
+        {"name": "departure", "event_types": ["migration_started"]}
+      ],
+      "constraints": [
+        {
+          "type": "no_later_event",
+          "role": "departure",
+          "event_types": ["migration_arrived", "migration_abandoned"],
+          "match": "actor_or_location"
+        }
+      ],
+      "allowed_media": ["ballad", "stele", "gossip"],
+      "template_slots": ["subject", "location", "event_summary"],
+      "proposal": {
+        "proposal_type": "encounter",
+        "actor_role": "departure",
+        "requires_actor_action": true
+      }
+    }
+  ],
+  "fallback_patterns": [
+    {
+      "id": "factual_chronicle",
+      "version": "1.0.0",
+      "outcome": "factual_chronicle",
+      "trigger": "no_legal_pattern",
+      "allowed_media": ["ballad", "stele", "gossip"],
+      "template_slots": ["subject", "location", "event_summary"]
+    }
+  ],
+  "templates": [
+    {
+      "id": "echo.ballad",
+      "version": "1.0.0",
+      "medium": "ballad",
+      "required_slots": ["subject", "location", "event_summary"],
+      "text_variants": [
+        "A song remembers {subject} at {location}: {event_summary}",
+        "The refrain names {subject} and {location}: {event_summary}",
+        "Through the hall they sing of {subject} at {location}: {event_summary}"
+      ]
+    },
+    {
+      "id": "echo.stele",
+      "version": "1.0.0",
+      "medium": "stele",
+      "required_slots": ["subject", "location", "event_summary"],
+      "text_variants": [
+        "The stone records {subject} at {location}: {event_summary}",
+        "Weathered marks preserve {subject} and {location}: {event_summary}",
+        "An inscription places {subject} at {location}: {event_summary}"
+      ]
+    },
+    {
+      "id": "echo.gossip",
+      "version": "1.0.0",
+      "medium": "gossip",
+      "required_slots": ["subject", "location", "event_summary"],
+      "text_variants": [
+        "People mention {subject} when speaking of {location}: {event_summary}",
+        "Around the fire, talk turns to {subject} at {location}: {event_summary}",
+        "A quiet voice recalls {subject} and {location}: {event_summary}"
+      ]
+    }
+  ]
+}

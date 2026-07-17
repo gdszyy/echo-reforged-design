@@ -1,0 +1,34 @@
+{
+  "fixture_id": "unfinished_migration",
+  "description": "A migration has started but no arrival or abandonment is recorded.",
+  "seed": 3303,
+  "node_budget": 64,
+  "event_log": {
+    "journal_id": "journal.unfinished_migration",
+    "schema_version": "1.0.0",
+    "events": [
+      {
+        "event_id": "um.e01",
+        "cycle": 1,
+        "tick": 90,
+        "event_type": "migration_started",
+        "actor_ids": ["actor.guide.sela", "group.ash_caravan"],
+        "location_id": "settlement.ashbank",
+        "cause_event_ids": [],
+        "payload": {
+          "destination_id": "settlement.north_lantern",
+          "group_id": "group.ash_caravan",
+          "leader_actor_id": "actor.guide.sela"
+        }
+      }
+    ]
+  },
+  "expectations": {
+    "pattern_id": "unfinished_migration",
+    "pattern_version": "1.0.0",
+    "required_fact_event_ids": ["um.e01"],
+    "forbidden_past_event_types": ["migration_arrived", "migration_abandoned"],
+    "proposal_time_scope": "future_only",
+    "proposal_status": "pending_simulation_validation"
+  }
+}

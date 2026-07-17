@@ -1,0 +1,71 @@
+{
+  "fixture_id": "heroic_defense",
+  "description": "A recorded defense whose decisive links are explicit in the journal.",
+  "seed": 1101,
+  "node_budget": 64,
+  "event_log": {
+    "journal_id": "journal.heroic_defense",
+    "schema_version": "1.0.0",
+    "events": [
+      {
+        "event_id": "hd.e01",
+        "cycle": 1,
+        "tick": 10,
+        "event_type": "settlement_founded",
+        "actor_ids": ["settlement.reedwall"],
+        "location_id": "tile.reedwall",
+        "cause_event_ids": [],
+        "payload": {
+          "settlement_id": "settlement.reedwall"
+        }
+      },
+      {
+        "event_id": "hd.e02",
+        "cycle": 1,
+        "tick": 40,
+        "event_type": "defense_started",
+        "actor_ids": ["actor.traveler.c1", "settlement.reedwall"],
+        "location_id": "tile.reedwall",
+        "cause_event_ids": [],
+        "payload": {
+          "defender_id": "actor.traveler.c1",
+          "settlement_id": "settlement.reedwall",
+          "threat_id": "creature.glass_maw"
+        }
+      },
+      {
+        "event_id": "hd.e03",
+        "cycle": 1,
+        "tick": 41,
+        "event_type": "monster_defeated",
+        "actor_ids": ["actor.traveler.c1", "creature.glass_maw"],
+        "location_id": "tile.reedwall",
+        "cause_event_ids": ["hd.e02"],
+        "payload": {
+          "defeated_actor_id": "creature.glass_maw",
+          "defeated_by_actor_id": "actor.traveler.c1"
+        }
+      },
+      {
+        "event_id": "hd.e04",
+        "cycle": 1,
+        "tick": 42,
+        "event_type": "defense_succeeded",
+        "actor_ids": ["actor.traveler.c1", "settlement.reedwall"],
+        "location_id": "tile.reedwall",
+        "cause_event_ids": ["hd.e03"],
+        "payload": {
+          "defender_id": "actor.traveler.c1",
+          "settlement_id": "settlement.reedwall"
+        }
+      }
+    ]
+  },
+  "expectations": {
+    "pattern_id": "heroic_defense",
+    "pattern_version": "1.0.0",
+    "required_fact_event_ids": ["hd.e02", "hd.e03", "hd.e04"],
+    "allowed_media": ["ballad", "stele", "gossip"],
+    "proposal_status": "not_required"
+  }
+}

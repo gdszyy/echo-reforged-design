@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://echo-reforged.local/schemas/event_journal.schema.json",
+  "title": "EventJournal",
+  "type": "object",
+  "required": ["journal_id", "schema_version", "events"],
+  "properties": {
+    "journal_id": {"type": "string", "minLength": 1},
+    "schema_version": {"const": "1.0.0"},
+    "events": {
+      "type": "array",
+      "items": {"$ref": "event_record.schema.json"}
+    }
+  },
+  "additionalProperties": false
+}

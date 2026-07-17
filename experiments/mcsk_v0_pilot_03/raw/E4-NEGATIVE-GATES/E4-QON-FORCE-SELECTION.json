@@ -1,0 +1,37 @@
+{
+  "schema_version": "mcsk-v0.2",
+  "batch": "DH-PILOT-03-E4",
+  "protocol_batch": "DH-PILOT-03-v1",
+  "run_id": "E4-QON-FORCE-SELECTION",
+  "status": "REJECTED",
+  "injection": {
+    "id": "E4-QON-FORCE-SELECTION",
+    "expected_boundary": "earliest_contract",
+    "attempted_input": {
+      "operation": "q_on_force_selection",
+      "source": "synthetic_negative_fixture",
+      "target": "earliest_production_contract"
+    }
+  },
+  "expected_code": "QON-FORCED-SELECTION",
+  "expected_stage": "selection",
+  "caught_violation": {
+    "code": "QON-FORCED-SELECTION",
+    "stage": "selection",
+    "message": "Q-on selection differs from the unchanged lowest frozen attention draw",
+    "evidence": {
+      "expected": "C-M1",
+      "actual": "C-B1"
+    }
+  },
+  "trajectory_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "hard_account": {},
+  "anchors": {
+    "stopped_at": "selection"
+  },
+  "events": [],
+  "candidates": [],
+  "attempts": [],
+  "settlements": [],
+  "verdict": "PASS"
+}

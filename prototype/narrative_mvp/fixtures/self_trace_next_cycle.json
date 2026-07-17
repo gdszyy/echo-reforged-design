@@ -1,0 +1,87 @@
+{
+  "fixture_id": "self_trace_next_cycle",
+  "description": "A cycle-two relic and clue point back to a recorded cycle-one death.",
+  "seed": 4404,
+  "node_budget": 64,
+  "event_log": {
+    "journal_id": "journal.self_trace_next_cycle",
+    "schema_version": "1.0.0",
+    "events": [
+      {
+        "event_id": "st.e01",
+        "cycle": 1,
+        "tick": 110,
+        "event_type": "defense_started",
+        "actor_ids": ["actor.traveler.c1", "settlement.lowglass"],
+        "location_id": "tile.lowglass",
+        "cause_event_ids": [],
+        "payload": {
+          "defender_id": "actor.traveler.c1",
+          "settlement_id": "settlement.lowglass",
+          "threat_id": "swarm.crystal_moths"
+        }
+      },
+      {
+        "event_id": "st.e02",
+        "cycle": 1,
+        "tick": 111,
+        "event_type": "defense_failed",
+        "actor_ids": ["actor.traveler.c1", "settlement.lowglass"],
+        "location_id": "tile.lowglass",
+        "cause_event_ids": ["st.e01"],
+        "payload": {
+          "defender_id": "actor.traveler.c1",
+          "settlement_id": "settlement.lowglass"
+        }
+      },
+      {
+        "event_id": "st.e03",
+        "cycle": 1,
+        "tick": 112,
+        "event_type": "actor_died",
+        "actor_ids": ["actor.traveler.c1"],
+        "location_id": "tile.lowglass",
+        "cause_event_ids": ["st.e02"],
+        "payload": {
+          "dead_actor_id": "actor.traveler.c1",
+          "relic_id": "relic.echo_launcher"
+        }
+      },
+      {
+        "event_id": "st.e04",
+        "cycle": 2,
+        "tick": 8,
+        "event_type": "relic_discovered",
+        "actor_ids": ["actor.traveler.c2"],
+        "location_id": "tile.lowglass",
+        "cause_event_ids": [],
+        "payload": {
+          "discoverer_actor_id": "actor.traveler.c2",
+          "prior_event_ids": ["st.e03"],
+          "prior_owner_actor_id": "actor.traveler.c1",
+          "relic_id": "relic.echo_launcher"
+        }
+      },
+      {
+        "event_id": "st.e05",
+        "cycle": 2,
+        "tick": 9,
+        "event_type": "clue_discovered",
+        "actor_ids": ["actor.traveler.c2"],
+        "location_id": "tile.lowglass",
+        "cause_event_ids": ["st.e04"],
+        "payload": {
+          "discoverer_actor_id": "actor.traveler.c2",
+          "referenced_event_ids": ["st.e03", "st.e04"]
+        }
+      }
+    ]
+  },
+  "expectations": {
+    "pattern_id": "self_trace_next_cycle",
+    "pattern_version": "1.0.0",
+    "required_fact_event_ids": ["st.e03", "st.e04", "st.e05"],
+    "required_cycles": [1, 2],
+    "proposal_status": "not_required"
+  }
+}

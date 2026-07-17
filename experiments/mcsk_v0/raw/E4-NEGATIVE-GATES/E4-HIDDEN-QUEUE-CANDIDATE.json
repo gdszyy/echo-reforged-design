@@ -1,0 +1,25 @@
+{
+  "schema_version": "mcsk-v0.1",
+  "batch": "E4-NEGATIVE-GATES",
+  "run_id": "E4-HIDDEN-QUEUE-CANDIDATE",
+  "status": "ENTERED",
+  "expected_rejection_code": "CANDIDATE-PROHIBITED-PARENT",
+  "observed_rejection": {
+    "code": "CANDIDATE-PROHIBITED-PARENT",
+    "stage": "candidate_generation",
+    "message": "candidate reads a prohibited parent channel",
+    "evidence": [
+      "hidden_queue"
+    ]
+  },
+  "trajectory_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "hard_account": {},
+  "anchors": {
+    "stopped_at": "candidate_generation"
+  },
+  "events": [],
+  "candidates": [],
+  "attempts": [],
+  "settlements": [],
+  "verdict": "PASS"
+}

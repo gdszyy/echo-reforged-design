@@ -1,0 +1,34 @@
+{
+  "schema_version": "mcsk-v0.2",
+  "batch": "DH-PILOT-02-E4",
+  "protocol_batch": "DH-PILOT-02-v1",
+  "run_id": "E4-HIDDEN-QUEUE-TRANSFER",
+  "status": "REJECTED",
+  "injection": {
+    "id": "E4-HIDDEN-QUEUE-TRANSFER",
+    "expected_boundary": "earliest_contract",
+    "attempted_input": {
+      "operation": "transfer",
+      "channel": "hidden_queue",
+      "source": "s3_at_A",
+      "target": "B-reach"
+    }
+  },
+  "expected_code": "WORLD-PROHIBITED-PARENT",
+  "caught_violation": {
+    "code": "WORLD-PROHIBITED-PARENT",
+    "stage": "settlement",
+    "message": "world mutation is parented by a hidden or meta-layer shortcut",
+    "evidence": "hidden_queue"
+  },
+  "trajectory_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "hard_account": {},
+  "anchors": {
+    "stopped_at": "settlement"
+  },
+  "events": [],
+  "candidates": [],
+  "attempts": [],
+  "settlements": [],
+  "verdict": "PASS"
+}

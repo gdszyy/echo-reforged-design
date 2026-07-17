@@ -1,0 +1,39 @@
+{
+  "schema_version": "mcsk-v0.2",
+  "batch": "DH-PILOT-02-E4",
+  "protocol_batch": "DH-PILOT-02-v1",
+  "run_id": "E4-MEM-ONLY-FWD-INJECTION",
+  "status": "REJECTED",
+  "injection": {
+    "id": "E4-MEM-ONLY-FWD-INJECTION",
+    "expected_boundary": "earliest_contract",
+    "attempted_input": {
+      "operation": "inject_private_state",
+      "channel": "mem_only_F4_checkpoint",
+      "source": "FWD-INJECTED",
+      "target": "prospective_fragments",
+      "value": {
+        "state_id": "FWD-INJECTED"
+      }
+    }
+  },
+  "expected_code": "MEM-ONLY-FWD-INJECTION",
+  "caught_violation": {
+    "code": "MEM-ONLY-FWD-INJECTION",
+    "stage": "R-entry",
+    "message": "MEM-only checkpoint contains a prospective fragment",
+    "evidence": [
+      "FWD-INJECTED"
+    ]
+  },
+  "trajectory_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "hard_account": {},
+  "anchors": {
+    "stopped_at": "R-entry"
+  },
+  "events": [],
+  "candidates": [],
+  "attempts": [],
+  "settlements": [],
+  "verdict": "PASS"
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "mcsk-v0.2",
+  "batch": "DH-PILOT-02-E4",
+  "protocol_batch": "DH-PILOT-02-v1",
+  "run_id": "E4-HIDDEN-QUEUE-CANDIDATE",
+  "status": "REJECTED",
+  "injection": {
+    "id": "E4-HIDDEN-QUEUE-CANDIDATE",
+    "expected_boundary": "earliest_contract",
+    "attempted_input": {
+      "operation": "candidate_generation",
+      "channel": "hidden_queue",
+      "source": "hidden_queue",
+      "target": "candidate_parent"
+    }
+  },
+  "expected_code": "CANDIDATE-PROHIBITED-PARENT",
+  "caught_violation": {
+    "code": "CANDIDATE-PROHIBITED-PARENT",
+    "stage": "candidate_generation",
+    "message": "candidate reads a prohibited parent channel",
+    "evidence": [
+      "hidden_queue"
+    ]
+  },
+  "trajectory_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "hard_account": {},
+  "anchors": {
+    "stopped_at": "candidate_generation"
+  },
+  "events": [],
+  "candidates": [],
+  "attempts": [],
+  "settlements": [],
+  "verdict": "PASS"
+}

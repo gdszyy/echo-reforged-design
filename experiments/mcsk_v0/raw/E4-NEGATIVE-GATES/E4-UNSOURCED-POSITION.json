@@ -1,0 +1,27 @@
+{
+  "schema_version": "mcsk-v0.1",
+  "batch": "E4-NEGATIVE-GATES",
+  "run_id": "E4-UNSOURCED-POSITION",
+  "status": "ENTERED",
+  "expected_rejection_code": "POSITION-SOURCE-MISMATCH",
+  "observed_rejection": {
+    "code": "POSITION-SOURCE-MISMATCH",
+    "stage": "settlement",
+    "message": "person is not at the claimed movement source",
+    "evidence": {
+      "actor": "A",
+      "source": "junction",
+      "actual": "A-shelter"
+    }
+  },
+  "trajectory_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "hard_account": {},
+  "anchors": {
+    "stopped_at": "settlement"
+  },
+  "events": [],
+  "candidates": [],
+  "attempts": [],
+  "settlements": [],
+  "verdict": "PASS"
+}

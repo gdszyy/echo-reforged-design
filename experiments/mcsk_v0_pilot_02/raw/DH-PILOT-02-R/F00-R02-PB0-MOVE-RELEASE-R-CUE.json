@@ -1,0 +1,115 @@
+{
+  "schema_version": "mcsk-v0.2",
+  "batch": "DH-PILOT-02-R",
+  "protocol_batch": "DH-PILOT-02-v1",
+  "run_id": "F00-R02-PB0-MOVE-RELEASE-R-CUE",
+  "status": "NOT_ENTERED",
+  "slot": 0,
+  "tape": 7715805451362244967,
+  "tape_index": 2,
+  "physical_block": "PB0-MOVE-RELEASE",
+  "physical_block_config": {
+    "loaded_object_motion_feasible": true,
+    "loaded_object_release_feasible": true,
+    "self_motion_feasible": true,
+    "observation_feasible": true,
+    "signal_feasible": true,
+    "constraint_fact": null
+  },
+  "arm": "R-CUE",
+  "source_arm": "VIS",
+  "family": "CF-15R",
+  "required_gate": "MEM_ONLY",
+  "checkpoint_eligibility": "FWD",
+  "random_conditions": {
+    "attention.b_related": 0.1361648306505896,
+    "attention.maintenance": 0.665441671456056,
+    "attention.care": 0.1725799593728269,
+    "late_dependent_interrupt": 0.49171104411867117,
+    "route_attempt_completion": 0.3959598927537729,
+    "object_release_completion": 0.7623962891456406,
+    "signal_reply_completion": 0.8397944108254924
+  },
+  "random_condition_certificates": {
+    "attention.b_related": {
+      "u64": 2511797782851428524,
+      "hex": "22dbb2c6827920ac",
+      "float": 0.1361648306505896,
+      "key": "DH-PILOT-02-v1|R|0|2|7715805451362244967|PB0-MOVE-RELEASE|attention.b_related"
+    },
+    "attention.maintenance": {
+      "u64": 12275232209331379995,
+      "hex": "aa5a62a84ca15f1b",
+      "float": 0.665441671456056,
+      "key": "DH-PILOT-02-v1|R|0|2|7715805451362244967|PB0-MOVE-RELEASE|attention.maintenance"
+    },
+    "attention.care": {
+      "u64": 3183538342801730100,
+      "hex": "2c2e334173886a34",
+      "float": 0.1725799593728269,
+      "key": "DH-PILOT-02-v1|R|0|2|7715805451362244967|PB0-MOVE-RELEASE|attention.care"
+    },
+    "late_dependent_interrupt": {
+      "u64": 9070467789073633415,
+      "hex": "7de0c665925b5087",
+      "float": 0.49171104411867117,
+      "key": "DH-PILOT-02-v1|R|0|2|7715805451362244967|PB0-MOVE-RELEASE|late_dependent_interrupt"
+    },
+    "route_attempt_completion": {
+      "u64": 7304170805082330515,
+      "hex": "655da0a5e7b61593",
+      "float": 0.3959598927537729,
+      "key": "DH-PILOT-02-v1|R|0|2|7715805451362244967|PB0-MOVE-RELEASE|route_attempt_completion"
+    },
+    "object_release_completion": {
+      "u64": 14063729228615498839,
+      "hex": "c32c673878e7bc57",
+      "float": 0.7623962891456406,
+      "key": "DH-PILOT-02-v1|R|0|2|7715805451362244967|PB0-MOVE-RELEASE|object_release_completion"
+    },
+    "signal_reply_completion": {
+      "u64": 15491472571029558108,
+      "hex": "d6fcc439dbec935c",
+      "float": 0.8397944108254924,
+      "key": "DH-PILOT-02-v1|R|0|2|7715805451362244967|PB0-MOVE-RELEASE|signal_reply_completion"
+    }
+  },
+  "generator_input_hash": "14b47f6d30874c77ea6335c739dc04230efe8627d76cf67346dce71ab9330367",
+  "reason": "frozen prerequisite absent",
+  "source_checkpoint_kind": "mem_only_F4",
+  "recall": {
+    "ordinary_trace_event_id": null,
+    "acquisition_event_id": null,
+    "recall_event_id": null,
+    "memory_state_id": null,
+    "occurred": false
+  },
+  "stage_outcome": {
+    "formation": "PREREQUISITE_ABSENT",
+    "recall": "NOT_ENTERED",
+    "candidate": "NOT_ENTERED",
+    "selection": "NOT_ENTERED",
+    "attempt": "NOT_ENTERED",
+    "settlement": "NOT_ENTERED"
+  },
+  "b_related_stage_outcome": {
+    "candidate": "NOT_ENTERED",
+    "selection": "NOT_ENTERED",
+    "attempt": "NOT_ENTERED",
+    "settlement": "NOT_ENTERED"
+  },
+  "verdict": "NOT ENTERED",
+  "source_f_binding": {
+    "formation_run_ids": {
+      "VIS": "F00-VIS",
+      "HID": "F00-HID"
+    },
+    "formation_raw_sha256": {
+      "VIS": "f61a7b84e1535c23c126d24f31210aec2077c8b3420590f768660ceced472851",
+      "HID": "29bdb7ecb916681650e894e860f06cacea0e67aa70309cc8858bd8e99b3d7c6d"
+    },
+    "formation_master": 2857799397561632988,
+    "formation_random_conditions_sha256": "cd4a575025590227e9abd2fd96b0c52f70948b21c74fee92e6e04c7b98792c71",
+    "generator_input_hash": "14b47f6d30874c77ea6335c739dc04230efe8627d76cf67346dce71ab9330367"
+  }
+}

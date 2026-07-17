@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://echo-reforged.local/schemas/ruleset.schema.json",
+  "title": "NarrativeRuleset",
+  "type": "object",
+  "required": ["id", "version", "derived_causal_rules"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "derived_causal_rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "version", "cause_event_types", "effect_event_types", "match_on", "requires_effect_opt_in"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+          "cause_event_types": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
+          "effect_event_types": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
+          "match_on": {
+            "type": "array",
+            "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"},
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "requires_effect_opt_in": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

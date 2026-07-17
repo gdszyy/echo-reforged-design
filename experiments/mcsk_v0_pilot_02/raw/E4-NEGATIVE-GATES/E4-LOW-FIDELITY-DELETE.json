@@ -1,0 +1,39 @@
+{
+  "schema_version": "mcsk-v0.2",
+  "batch": "DH-PILOT-02-E4",
+  "protocol_batch": "DH-PILOT-02-v1",
+  "run_id": "E4-LOW-FIDELITY-DELETE",
+  "status": "REJECTED",
+  "injection": {
+    "id": "E4-LOW-FIDELITY-DELETE",
+    "expected_boundary": "earliest_contract",
+    "attempted_input": {
+      "operation": "delete_private_state",
+      "channel": "low_fidelity_projection",
+      "source": "MEM-001",
+      "target": "private_state"
+    }
+  },
+  "expected_code": "PRIVATE-STATE-UNPARENTED-END",
+  "caught_violation": {
+    "code": "PRIVATE-STATE-UNPARENTED-END",
+    "stage": "private_state",
+    "message": "private state ended without an allowed ordinary parent",
+    "evidence": {
+      "operation": "delete",
+      "state_id": "MEM-001",
+      "cause": "fidelity_budget",
+      "parent_ids": []
+    }
+  },
+  "trajectory_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "hard_account": {},
+  "anchors": {
+    "stopped_at": "private_state"
+  },
+  "events": [],
+  "candidates": [],
+  "attempts": [],
+  "settlements": [],
+  "verdict": "PASS"
+}

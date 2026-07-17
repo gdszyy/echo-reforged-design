@@ -1,0 +1,36 @@
+{
+  "schema_version": "mcsk-v0.1",
+  "batch": "DH-PILOT-01-R",
+  "run_id": "F03-R01-P-ON",
+  "status": "NOT_ENTERED",
+  "slot": 3,
+  "tape": 13302,
+  "arm": "P-ON",
+  "family": "CF-14P",
+  "required_gate": "FWD",
+  "checkpoint_eligibility": "NONE",
+  "random_conditions": {
+    "attention.b_related": 0.33680868210756326,
+    "attention.maintenance": 0.3964746221161467,
+    "attention.care": 0.7000807485143877,
+    "late_dependent_interrupt": 0.7016297234383906,
+    "route_attempt_completion": 0.08857899267810003,
+    "object_release_completion": 0.9358577886252504,
+    "signal_reply_completion": 0.15984015967992027
+  },
+  "reason": "frozen prerequisite absent",
+  "verdict": "NOT ENTERED",
+  "source_f_binding": {
+    "formation_run_ids": {
+      "VIS": "F03-VIS",
+      "HID": "F03-HID"
+    },
+    "formation_raw_sha256": {
+      "VIS": "36ce1282ed178703ed9f6e473fa5f145bdafe901da01df6d9479d23f60e80685",
+      "HID": "cdbab391de00d287cb0935ecc1679a58714af6b1e2f4f5f94a1577b19c398e43"
+    },
+    "formation_seed": 7304,
+    "formation_random_conditions_sha256": "66d150d8245696f412b2c56824dde9a80969f76a07b265ce9062f88c9a6c782f",
+    "generator_input_hash": "acf67912ae54c95e476c4558d697a98e27a4c956b1a5f3852edc7d592b065f9f"
+  }
+}

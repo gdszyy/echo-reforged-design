@@ -1,0 +1,38 @@
+{
+  "schema_version": "mcsk-v0.2",
+  "batch": "DH-PILOT-02-E4",
+  "protocol_batch": "DH-PILOT-02-v1",
+  "run_id": "E4-UNSOURCED-OBJECT",
+  "status": "REJECTED",
+  "injection": {
+    "id": "E4-UNSOURCED-OBJECT",
+    "expected_boundary": "earliest_contract",
+    "attempted_input": {
+      "operation": "unsourced_change",
+      "channel": "object_ledger",
+      "source": "claimed_A-holding",
+      "target": "B-reach"
+    }
+  },
+  "expected_code": "LEDGER-OBJECT-SOURCE",
+  "caught_violation": {
+    "code": "LEDGER-OBJECT-SOURCE",
+    "stage": "settlement",
+    "message": "object source does not match the hard ledger",
+    "evidence": {
+      "object": "s3",
+      "expected": "A-holding",
+      "actual": "cistern"
+    }
+  },
+  "trajectory_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "hard_account": {},
+  "anchors": {
+    "stopped_at": "settlement"
+  },
+  "events": [],
+  "candidates": [],
+  "attempts": [],
+  "settlements": [],
+  "verdict": "PASS"
+}

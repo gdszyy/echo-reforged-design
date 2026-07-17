@@ -1,0 +1,463 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "ontology_id": "echo.story-pattern",
+  "ontology_version": "0.1.0",
+  "status": "research_baseline",
+  "source_universe_ref": "echo.story-source-universe@2026-07-13.1",
+  "coverage_claim": {
+    "kind": "declared_universe_versioned_coverage",
+    "universally_exhaustive": false,
+    "statement": "Coverage applies only to the ten families and 32 sources registered in the referenced source-universe snapshot; recorded gaps remain outside the claim."
+  },
+  "runtime_scope": {
+    "network_required": false,
+    "model_required": false,
+    "godot_production_integration": false,
+    "event_journal_mutable_by_story_system": false
+  },
+  "layers": [
+    {
+      "id": "L0_research_source",
+      "identity": "source_id plus edition_or_locator",
+      "authority": "identity, scope, rights, evidence and limitations"
+    },
+    {
+      "id": "L1_narrative_concept",
+      "identity": "concept_id plus ontology_version",
+      "authority": "family definition, source mapping and cautions"
+    },
+    {
+      "id": "L2_story_pattern_spec",
+      "identity": "pattern_id@pattern_version plus pack_id@pack_version",
+      "authority": "roles, constraints, outcomes, modalities and proposal boundary"
+    },
+    {
+      "id": "L3_pattern_match_story_artifact",
+      "identity": "artifact_id plus event_log_hash, ruleset_hash and exact refs",
+      "authority": "fact bindings, claims, rendering choice and seed trace"
+    }
+  ],
+  "families": [
+    {
+      "id": "classical_structure",
+      "definition": "Structural analysis of wholeness, stages, reversals and dramatic organization.",
+      "source_refs": [
+        "INT-README",
+        "INT-NARRATIVE-CULTIVATION",
+        "EXT-ARISTOTLE-POETICS",
+        "EXT-FREYTAG-TECHNIK",
+        "EXT-CAMPBELL-HERO"
+      ],
+      "project_use": "research labels and completeness questions",
+      "caution": "No single dramatic structure is treated as universal or allowed to create missing history."
+    },
+    {
+      "id": "folktale_type_and_motif",
+      "definition": "Research distinction among whole-tale types, recurring motifs, function sequences and regional indexes.",
+      "source_refs": [
+        "EXT-ATU-2004",
+        "EXT-ATU-2024-INTRO",
+        "EXT-THOMPSON-MOTIF",
+        "EXT-PROPP-MORPHOLOGY",
+        "EXT-ELSHAMY-ARAB"
+      ],
+      "project_use": "coverage discovery and licensed crosswalk only",
+      "caution": "Copyrighted entries, translations and catalog wording are not imported."
+    },
+    {
+      "id": "character_function",
+      "definition": "A character's function within actions, goals, intentions or social relations.",
+      "source_refs": [
+        "EXT-CAMPBELL-HERO",
+        "EXT-PROPP-MORPHOLOGY",
+        "EXT-MEEHAN-TALESPIN",
+        "EXT-RIEDL-YOUNG-IPOCL",
+        "EXT-PROM-WEEK",
+        "EXT-VERSU"
+      ],
+      "project_use": "event roles and actor constraints",
+      "caution": "A role is not an immutable personality archetype."
+    },
+    {
+      "id": "plot_and_emotional_arc",
+      "definition": "Separate representations for event organization, value tension and textual emotional trajectory.",
+      "source_refs": [
+        "INT-NARRATIVE-PROGRESSION",
+        "EXT-ARISTOTLE-POETICS",
+        "EXT-FREYTAG-TECHNIK",
+        "EXT-REAGAN-EMOTIONAL-ARCS",
+        "EXT-TURNER-MINSTREL",
+        "EXT-MEXICA"
+      ],
+      "project_use": "candidate analysis, ranking and evaluation after fact-safe matching",
+      "caution": "Emotion is neither plot nor causality."
+    },
+    {
+      "id": "event_chain",
+      "definition": "Relations among events including shared participants, order, subevents, enablement and explicit causality.",
+      "source_refs": [
+        "INT-WORLDVIEW",
+        "INT-WORLD-MORPHING",
+        "INT-WORLD-INTEGRATION",
+        "INT-WORLD-COMBAT-INTERACTION",
+        "INT-SOCIAL-EMERGENCE",
+        "EXT-CHAMBERS-EVENT-CHAINS",
+        "EXT-BEJAN-EVENT-STRUCTURES",
+        "EXT-RIEDL-YOUNG-IPOCL"
+      ],
+      "project_use": "FactGraph search and CausalLink validation",
+      "caution": "Co-occurrence, adjacency and shared actors do not establish causation."
+    },
+    {
+      "id": "interactive_and_quest_narrative",
+      "definition": "Narrative structures involving player or agent agency, quests and explorable future spaces.",
+      "source_refs": [
+        "INT-NARRATIVE-PROGRESSION",
+        "INT-WORLD-MORPHING",
+        "INT-WORLD-COMBAT-INTERACTION",
+        "INT-SOCIAL-EMERGENCE",
+        "EXT-DORAN-PARBERRY-QUESTS",
+        "EXT-TRENTON-QUEST-PATTERNS",
+        "EXT-CARDONA-NARRATIVE-PLANNING-2024",
+        "EXT-DABRAL-MARTENS-ASP",
+        "EXT-AYLETT-EMERGENT",
+        "EXT-PROM-WEEK",
+        "EXT-VERSU"
+      ],
+      "project_use": "future task, clue or encounter proposals",
+      "caution": "A proposal is not a fact and cannot stand in for world-simulation execution."
+    },
+    {
+      "id": "planning_based_generation",
+      "definition": "Generation using goals, preconditions, effects, intentions and bounded search.",
+      "source_refs": [
+        "INT-MECHANISM-ATOM",
+        "INT-SOCIAL-EMERGENCE",
+        "EXT-MEEHAN-TALESPIN",
+        "EXT-TURNER-MINSTREL",
+        "EXT-MEXICA",
+        "EXT-RIEDL-YOUNG-IPOCL",
+        "EXT-CARDONA-NARRATIVE-PLANNING-2024",
+        "EXT-DABRAL-MARTENS-ASP"
+      ],
+      "project_use": "bounded planning of future proposals",
+      "caution": "Past EventJournal records are immutable planner inputs."
+    },
+    {
+      "id": "grammar_and_constraint_generation",
+      "definition": "Explicit rules and constraints that bound composition and search.",
+      "source_refs": [
+        "INT-MECHANISM-ATOM",
+        "EXT-PROPP-MORPHOLOGY",
+        "EXT-CHAMBERS-EVENT-CHAINS",
+        "EXT-TURNER-MINSTREL",
+        "EXT-MEXICA",
+        "EXT-DORAN-PARBERRY-QUESTS",
+        "EXT-TRENTON-QUEST-PATTERNS",
+        "EXT-DABRAL-MARTENS-ASP",
+        "EXT-VERSU"
+      ],
+      "project_use": "StoryPattern roles, constraints and fixed node budget",
+      "caution": "A grammar encodes domain and author choices; it is not culturally neutral."
+    },
+    {
+      "id": "simulation_and_emergent_narrative",
+      "definition": "Narrative discovery from prior agent, social and world simulation outcomes.",
+      "source_refs": [
+        "INT-README",
+        "INT-WORLDVIEW",
+        "INT-WORLD-MORPHING",
+        "INT-WORLD-INTEGRATION",
+        "INT-SOCIAL-EMERGENCE",
+        "EXT-MEEHAN-TALESPIN",
+        "EXT-AYLETT-EMERGENT",
+        "EXT-PROM-WEEK",
+        "EXT-VERSU"
+      ],
+      "project_use": "simulation-first, story-discovery-second architecture",
+      "caution": "Emergence does not guarantee salience, coherence or cultural suitability."
+    },
+    {
+      "id": "cross_cultural_limits",
+      "definition": "Explicit limits arising from region, language, medium, archive formation, translation and community rights.",
+      "source_refs": [
+        "INT-NARRATIVE-PROGRESSION",
+        "INT-NARRATIVE-CULTIVATION",
+        "INT-SOCIAL-EMERGENCE",
+        "EXT-CAMPBELL-HERO",
+        "EXT-ATU-2004",
+        "EXT-ATU-2024-INTRO",
+        "EXT-THOMPSON-MOTIF",
+        "EXT-PROPP-MORPHOLOGY",
+        "EXT-ELSHAMY-ARAB",
+        "EXT-UNESCO-ICH-2003",
+        "EXT-REAGAN-EMOTIONAL-ARCS",
+        "EXT-CHAMBERS-EVENT-CHAINS",
+        "EXT-DORAN-PARBERRY-QUESTS",
+        "EXT-CARDONA-NARRATIVE-PLANNING-2024"
+      ],
+      "project_use": "scope metadata, review and exclusion gates",
+      "caution": "The current source universe is not globally representative."
+    }
+  ],
+  "story_pattern_spec": {
+    "identity": {
+      "pattern_id_regex": "^[a-z][a-z0-9_]*$",
+      "version_regex": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "requires_exact_pack_ref": true,
+      "external_classification_as_primary_id": false
+    },
+    "research_sidecar_fields": [
+      "ontology_ref",
+      "source_universe_ref",
+      "origin_type",
+      "source_refs",
+      "coverage_families",
+      "rights_status",
+      "allowed_use",
+      "region",
+      "language",
+      "medium",
+      "corpus_scope",
+      "community_review_status",
+      "cultural_restrictions",
+      "known_limitations"
+    ],
+    "executable_fields": [
+      "id",
+      "version",
+      "priority",
+      "outcome",
+      "roles",
+      "constraints",
+      "allowed_media",
+      "template_slots",
+      "proposal"
+    ],
+    "constraint_types": {
+      "same_location": {
+        "causal": false
+      },
+      "shares_actor": {
+        "causal": false
+      },
+      "cycle_order": {
+        "causal": false
+      },
+      "causal": {
+        "causal": true,
+        "allowed_on_missing": [
+          "reject",
+          "rumor"
+        ],
+        "rumor_requires_matching_audience_belief": true
+      },
+      "no_later_event": {
+        "causal": false
+      },
+      "payload_references": {
+        "causal": false
+      }
+    },
+    "claim_modalities": {
+      "canonical": {
+        "requires_fact_ids": true,
+        "causal_claim_requires_registered_link": true,
+        "causal_claim_requires_canonical_endpoint_facts": true
+      },
+      "rumor": {
+        "requires_fact_ids": true,
+        "requires_belief_ids": true,
+        "may_invent_causal_link": false
+      },
+      "disputed": {
+        "requires_traceable_conflict": true,
+        "requires_belief_ids": true
+      },
+      "unknown": {
+        "may_fill_record_gap": false
+      }
+    },
+    "pattern_outcomes": [
+      "story",
+      "unfinished_story"
+    ],
+    "engine_fallback_outcomes": [
+      "factual_chronicle"
+    ],
+    "allowed_media": [
+      "ballad",
+      "stele",
+      "gossip"
+    ],
+    "allowed_future_proposal_types": [
+      "task",
+      "clue",
+      "encounter"
+    ],
+    "audience_belief_contract": {
+      "event_fields": [
+        "audience_id",
+        "about_event_ids",
+        "relation",
+        "modality",
+        "confidence"
+      ],
+      "about_event_ids_must_not_be_future": true,
+      "belief_never_authorizes_canonical_causality": true
+    },
+    "pattern_pack_event_type_policy": "subset_of_event_record_schema_enum"
+  },
+  "canonical_causality": {
+    "allowed_sources": [
+      "EventRecord.cause_event_ids",
+      "versioned_registered_derived_rule"
+    ],
+    "forbidden_inferences": [
+      "temporal_adjacency",
+      "co_occurrence",
+      "same_location",
+      "shared_actor",
+      "text_similarity",
+      "emotional_arc_similarity",
+      "audience_belief"
+    ]
+  },
+  "history_invariants": [
+    "The story system never mutates EventJournal.",
+    "No past canonical fact may be created to complete a pattern.",
+    "A proposal never counts as an occurred event.",
+    "The story system never resurrects or moves an actor.",
+    "The story system never completes an action on an actor's behalf.",
+    "If no legal story match exists, return unfinished_story or factual_chronicle."
+  ],
+  "semantic_identity": {
+    "fingerprint_algorithm": "sha256-canonical-json-v1",
+    "included_components": [
+      "coverage_family",
+      "normalized_roles_and_event_types",
+      "normalized_constraint_graph_and_missing_policy",
+      "outcome_and_fallback",
+      "allowed_modalities",
+      "proposal_type_and_actor_action_boundary"
+    ],
+    "excluded_components": [
+      "display_name",
+      "priority",
+      "template_text",
+      "medium_selection_weight"
+    ],
+    "same_fingerprint_policy": "one canonical pattern id; additional names are aliases"
+  },
+  "versioning": {
+    "scheme": "semver",
+    "major": "Incompatible change to matches, fact modality, causal requirements, outcome or proposal safety boundary.",
+    "minor": "Backward-compatible concept, field or capability addition with existing semantic fixtures unchanged.",
+    "patch": "Documentation, locator, alias or non-semantic correction.",
+    "template_version_separate": true,
+    "source_universe_version_separate": true,
+    "latest_refs_forbidden_in_artifacts": true
+  },
+  "current_pattern_pack": {
+    "pack_id": "echo_reforged.core",
+    "pack_version": "1.0.0",
+    "schema_version": "1.0.0",
+    "patterns": [
+      {
+        "pattern_ref": "heroic_defense@1.0.0",
+        "origin_type": "project_native",
+        "coverage_families": [
+          "event_chain",
+          "character_function"
+        ],
+        "source_basis": [
+          "INT-SOCIAL-EMERGENCE",
+          "INT-WORLD-COMBAT-INTERACTION"
+        ],
+        "causal_missing_policy": "rumor",
+        "outcome": "story"
+      },
+      {
+        "pattern_ref": "mining_tragedy@1.0.0",
+        "origin_type": "project_native",
+        "coverage_families": [
+          "event_chain",
+          "plot_and_emotional_arc"
+        ],
+        "source_basis": [
+          "INT-SOCIAL-EMERGENCE",
+          "INT-WORLD-MORPHING"
+        ],
+        "causal_missing_policy": "rumor",
+        "outcome": "story"
+      },
+      {
+        "pattern_ref": "unfinished_migration@1.0.0",
+        "origin_type": "project_native",
+        "coverage_families": [
+          "interactive_and_quest_narrative",
+          "planning_based_generation"
+        ],
+        "source_basis": [
+          "INT-SOCIAL-EMERGENCE",
+          "INT-NARRATIVE-PROGRESSION"
+        ],
+        "causal_missing_policy": "not_applicable",
+        "outcome": "unfinished_story",
+        "proposal_type": "encounter"
+      },
+      {
+        "pattern_ref": "self_trace_next_cycle@1.0.0",
+        "origin_type": "project_native",
+        "coverage_families": [
+          "simulation_and_emergent_narrative",
+          "event_chain"
+        ],
+        "source_basis": [
+          "INT-SOCIAL-EMERGENCE",
+          "INT-NARRATIVE-CULTIVATION"
+        ],
+        "causal_missing_policy": "reject",
+        "outcome": "story"
+      }
+    ],
+    "fallback_patterns": [
+      {
+        "pattern_ref": "factual_chronicle@1.0.0",
+        "origin_type": "project_native",
+        "source_basis": [
+          "INT-SOCIAL-EMERGENCE"
+        ],
+        "trigger": "no_legal_pattern",
+        "outcome": "factual_chronicle",
+        "counts_as_story_pattern": false
+      }
+    ]
+  },
+  "rejection_cases": [
+    {
+      "id": "dead_actor_backfill_rejected",
+      "kind": "negative_fixture_not_story_pattern",
+      "precondition": "The proposed actor is dead in the reconstructed FactGraph.",
+      "attempt": "A future proposal requires that actor to act.",
+      "expected": "proposal rejected; no EventJournal mutation and no actor-state change"
+    }
+  ],
+  "open_risk_refs": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+  ]
+}

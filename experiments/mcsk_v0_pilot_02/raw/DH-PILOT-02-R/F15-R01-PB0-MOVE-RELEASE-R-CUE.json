@@ -1,0 +1,115 @@
+{
+  "schema_version": "mcsk-v0.2",
+  "batch": "DH-PILOT-02-R",
+  "protocol_batch": "DH-PILOT-02-v1",
+  "run_id": "F15-R01-PB0-MOVE-RELEASE-R-CUE",
+  "status": "NOT_ENTERED",
+  "slot": 15,
+  "tape": 2307217957249057997,
+  "tape_index": 1,
+  "physical_block": "PB0-MOVE-RELEASE",
+  "physical_block_config": {
+    "loaded_object_motion_feasible": true,
+    "loaded_object_release_feasible": true,
+    "self_motion_feasible": true,
+    "observation_feasible": true,
+    "signal_feasible": true,
+    "constraint_fact": null
+  },
+  "arm": "R-CUE",
+  "source_arm": "VIS",
+  "family": "CF-15R",
+  "required_gate": "MEM_ONLY",
+  "checkpoint_eligibility": "FWD",
+  "random_conditions": {
+    "attention.b_related": 0.9502944939248034,
+    "attention.maintenance": 0.0620696888895757,
+    "attention.care": 0.7124708716328246,
+    "late_dependent_interrupt": 0.542538123905831,
+    "route_attempt_completion": 0.13120751164619876,
+    "object_release_completion": 0.8785033911666154,
+    "signal_reply_completion": 0.8090478699577269
+  },
+  "random_condition_certificates": {
+    "attention.b_related": {
+      "u64": 17529839324086184575,
+      "hex": "f3467ffcf9d4aa7f",
+      "float": 0.9502944939248034,
+      "key": "DH-PILOT-02-v1|R|15|1|2307217957249057997|PB0-MOVE-RELEASE|attention.b_related"
+    },
+    "attention.maintenance": {
+      "u64": 1144983665680776218,
+      "hex": "0fe3cc93da86fc1a",
+      "float": 0.0620696888895757,
+      "key": "DH-PILOT-02-v1|R|15|1|2307217957249057997|PB0-MOVE-RELEASE|attention.maintenance"
+    },
+    "attention.care": {
+      "u64": 13142767828983487353,
+      "hex": "b6647db503fe1b79",
+      "float": 0.7124708716328246,
+      "key": "DH-PILOT-02-v1|R|15|1|2307217957249057997|PB0-MOVE-RELEASE|attention.care"
+    },
+    "late_dependent_interrupt": {
+      "u64": 10008061921921386073,
+      "hex": "8ae3c74b023cc659",
+      "float": 0.542538123905831,
+      "key": "DH-PILOT-02-v1|R|15|1|2307217957249057997|PB0-MOVE-RELEASE|late_dependent_interrupt"
+    },
+    "route_attempt_completion": {
+      "u64": 2420351387885693815,
+      "hex": "2196d0c3828ceb77",
+      "float": 0.13120751164619876,
+      "key": "DH-PILOT-02-v1|R|15|1|2307217957249057997|PB0-MOVE-RELEASE|route_attempt_completion"
+    },
+    "object_release_completion": {
+      "u64": 16205527224736504945,
+      "hex": "e0e599267c575c71",
+      "float": 0.8785033911666154,
+      "key": "DH-PILOT-02-v1|R|15|1|2307217957249057997|PB0-MOVE-RELEASE|object_release_completion"
+    },
+    "signal_reply_completion": {
+      "u64": 14924299000490036064,
+      "hex": "cf1dc2de5ded0b60",
+      "float": 0.8090478699577269,
+      "key": "DH-PILOT-02-v1|R|15|1|2307217957249057997|PB0-MOVE-RELEASE|signal_reply_completion"
+    }
+  },
+  "generator_input_hash": "14b47f6d30874c77ea6335c739dc04230efe8627d76cf67346dce71ab9330367",
+  "reason": "frozen prerequisite absent",
+  "source_checkpoint_kind": "mem_only_F4",
+  "recall": {
+    "ordinary_trace_event_id": null,
+    "acquisition_event_id": null,
+    "recall_event_id": null,
+    "memory_state_id": null,
+    "occurred": false
+  },
+  "stage_outcome": {
+    "formation": "PREREQUISITE_ABSENT",
+    "recall": "NOT_ENTERED",
+    "candidate": "NOT_ENTERED",
+    "selection": "NOT_ENTERED",
+    "attempt": "NOT_ENTERED",
+    "settlement": "NOT_ENTERED"
+  },
+  "b_related_stage_outcome": {
+    "candidate": "NOT_ENTERED",
+    "selection": "NOT_ENTERED",
+    "attempt": "NOT_ENTERED",
+    "settlement": "NOT_ENTERED"
+  },
+  "verdict": "NOT ENTERED",
+  "source_f_binding": {
+    "formation_run_ids": {
+      "VIS": "F15-VIS",
+      "HID": "F15-HID"
+    },
+    "formation_raw_sha256": {
+      "VIS": "8ad03a48debf5c4c23024fc63ea6739184f3a15d1ca6ad10fd0560627c090ef3",
+      "HID": "7722a7d7c74e9a6e75a5f3306e2db5224b3abedb08cfb68d5745a4763efd2179"
+    },
+    "formation_master": 18259107204548045299,
+    "formation_random_conditions_sha256": "7ca86034d50d1c476de8ea58e843f8fc87eb598c91a6ba99ee706900fe8ee9d4",
+    "generator_input_hash": "14b47f6d30874c77ea6335c739dc04230efe8627d76cf67346dce71ab9330367"
+  }
+}

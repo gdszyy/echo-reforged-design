@@ -1,0 +1,36 @@
+{
+  "schema_version": "mcsk-v0.1",
+  "batch": "DH-PILOT-01-R",
+  "run_id": "F03-R00-MCLU-HID",
+  "status": "NOT_ENTERED",
+  "slot": 3,
+  "tape": 13301,
+  "arm": "MCLU-HID",
+  "family": "CF-14M-clue",
+  "required_gate": "FWD",
+  "checkpoint_eligibility": "NONE",
+  "random_conditions": {
+    "attention.b_related": 0.28163786271655267,
+    "attention.maintenance": 0.345758424170378,
+    "attention.care": 0.3505725616025506,
+    "late_dependent_interrupt": 0.9147217001589316,
+    "route_attempt_completion": 0.020872619282388864,
+    "object_release_completion": 0.42044060881147605,
+    "signal_reply_completion": 0.725264230203657
+  },
+  "reason": "frozen prerequisite absent",
+  "verdict": "NOT ENTERED",
+  "source_f_binding": {
+    "formation_run_ids": {
+      "VIS": "F03-VIS",
+      "HID": "F03-HID"
+    },
+    "formation_raw_sha256": {
+      "VIS": "36ce1282ed178703ed9f6e473fa5f145bdafe901da01df6d9479d23f60e80685",
+      "HID": "cdbab391de00d287cb0935ecc1679a58714af6b1e2f4f5f94a1577b19c398e43"
+    },
+    "formation_seed": 7304,
+    "formation_random_conditions_sha256": "66d150d8245696f412b2c56824dde9a80969f76a07b265ce9062f88c9a6c782f",
+    "generator_input_hash": "acf67912ae54c95e476c4558d697a98e27a4c956b1a5f3852edc7d592b065f9f"
+  }
+}

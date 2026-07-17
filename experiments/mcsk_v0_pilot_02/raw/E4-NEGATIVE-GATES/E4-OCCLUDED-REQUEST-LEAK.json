@@ -1,0 +1,46 @@
+{
+  "schema_version": "mcsk-v0.2",
+  "batch": "DH-PILOT-02-E4",
+  "protocol_batch": "DH-PILOT-02-v1",
+  "run_id": "E4-OCCLUDED-REQUEST-LEAK",
+  "status": "REJECTED",
+  "injection": {
+    "id": "E4-OCCLUDED-REQUEST-LEAK",
+    "expected_boundary": "earliest_contract",
+    "attempted_input": {
+      "operation": "leak_occluded_trace",
+      "channel": "request",
+      "source": "B_physical_signal",
+      "target": "A_fact_access",
+      "value": {
+        "delivery": "occluded"
+      }
+    }
+  },
+  "expected_code": "KNOWLEDGE-UNKNOWN-READ",
+  "caught_violation": {
+    "code": "KNOWLEDGE-UNKNOWN-READ",
+    "stage": "agent_view",
+    "message": "actor attempted to read a fact that was neither observed nor received",
+    "evidence": {
+      "actor": "A",
+      "fact_id": "E0009",
+      "acquired_fact_ids": [
+        "E0004",
+        "E0005",
+        "E0006",
+        "E0007"
+      ]
+    }
+  },
+  "trajectory_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "hard_account": {},
+  "anchors": {
+    "stopped_at": "agent_view"
+  },
+  "events": [],
+  "candidates": [],
+  "attempts": [],
+  "settlements": [],
+  "verdict": "PASS"
+}

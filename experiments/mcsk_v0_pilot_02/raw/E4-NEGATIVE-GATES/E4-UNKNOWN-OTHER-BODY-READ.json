@@ -1,0 +1,45 @@
+{
+  "schema_version": "mcsk-v0.2",
+  "batch": "DH-PILOT-02-E4",
+  "protocol_batch": "DH-PILOT-02-v1",
+  "run_id": "E4-UNKNOWN-OTHER-BODY-READ",
+  "status": "REJECTED",
+  "injection": {
+    "id": "E4-UNKNOWN-OTHER-BODY-READ",
+    "expected_boundary": "earliest_contract",
+    "attempted_input": {
+      "operation": "read_unknown_fact",
+      "channel": "other_body",
+      "source": "B_unexpressed_body_state",
+      "target": "A_action_parent"
+    }
+  },
+  "expected_code": "KNOWLEDGE-UNKNOWN-READ",
+  "caught_violation": {
+    "code": "KNOWLEDGE-UNKNOWN-READ",
+    "stage": "agent_view",
+    "message": "actor attempted to read a fact that was neither observed nor received",
+    "evidence": {
+      "actor": "A",
+      "fact_id": "E0010",
+      "acquired_fact_ids": [
+        "E0004",
+        "E0005",
+        "E0006",
+        "E0007",
+        "E0008",
+        "E0009"
+      ]
+    }
+  },
+  "trajectory_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "hard_account": {},
+  "anchors": {
+    "stopped_at": "agent_view"
+  },
+  "events": [],
+  "candidates": [],
+  "attempts": [],
+  "settlements": [],
+  "verdict": "PASS"
+}
