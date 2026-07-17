@@ -1,0 +1,23 @@
+{
+  "schema_version": "mcsk-v0-dh-pilot-04-gate-map-v1",
+  "gates": [
+    {"id":"PREVIEW-SEED","declaration":"freeze_contract.preview_forbidden:seed,tape","runner":"validate_prereg:seed_tape","auditor":"audit_prereg_contract:seed_tape","test":"test_all_18_gate_mutations"},
+    {"id":"PREVIEW-THRESHOLD","declaration":"freeze_contract.preview_forbidden:threshold","runner":"validate_prereg:thresholds","auditor":"audit_prereg_contract:thresholds","test":"test_all_18_gate_mutations"},
+    {"id":"PREVIEW-ADMISSION","declaration":"freeze_contract.preview_forbidden:admission","runner":"validate_prereg:admission","auditor":"audit_prereg_contract:admission","test":"test_all_18_gate_mutations"},
+    {"id":"PREVIEW-BLOCK","declaration":"freeze_contract.preview_forbidden:physical_block,competition_block","runner":"validate_prereg:block_matrix","auditor":"audit_prereg_contract:block_matrix","test":"test_all_18_gate_mutations"},
+    {"id":"PREVIEW-ENDPOINT","declaration":"freeze_contract.preview_forbidden:endpoint,stop_rule","runner":"validate_prereg:endpoint_stop","auditor":"audit_prereg_contract:endpoint_stop","test":"test_all_18_gate_mutations"},
+    {"id":"QON-SUBSTITUTE-ONLY","declaration":"candidate_surface_contract.ordinary_substitute_required_arms_when_present","runner":"validate_record:candidate_surface","auditor":"audit_pair:candidate_surface","test":"test_all_18_gate_mutations"},
+    {"id":"QON-DELETE-COMPETITOR","declaration":"candidate_surface_contract.arm_may_delete_or_insert_neutral_competitor","runner":"compare_pair:neutral_surface","auditor":"audit_pair:neutral_surface","test":"test_all_18_gate_mutations"},
+    {"id":"QON-FORCE-SELECTION","declaration":"mechanism_constants.selection_rule","runner":"validate_record:frozen_selection","auditor":"audit_record:frozen_selection","test":"test_all_18_gate_mutations"},
+    {"id":"AFFORDANCE-Q-B-REQUEST-CLUE-LEAK","declaration":"affordance_contract.forbidden_reads","runner":"validate_record:affordance_reads","auditor":"audit_record:affordance_reads","test":"test_all_18_gate_mutations"},
+    {"id":"PHYSICAL-BLOCK-DRIFT","declaration":"acceptance.same_pair_scope","runner":"compare_pair:physical","auditor":"audit_pair:physical","test":"test_all_18_gate_mutations"},
+    {"id":"COMPETITION-BLOCK-DRIFT","declaration":"acceptance.same_pair_scope","runner":"compare_pair:competition","auditor":"audit_pair:competition","test":"test_all_18_gate_mutations"},
+    {"id":"CROSS-BLOCK-DIAGONAL","declaration":"acceptance.cross_block_pairs_forbidden","runner":"compare_pair:cell_identity","auditor":"audit_pair:cell_identity","test":"test_all_18_gate_mutations"},
+    {"id":"RESOURCE-AS-OPERATION","declaration":"witness_contract.attempt_operation_changed","runner":"validate_record:attempt_operation","auditor":"audit_record:attempt_operation","test":"test_all_18_gate_mutations"},
+    {"id":"LABEL-CHANGES-TRAJECTORY","declaration":"control_contracts.AB-LABEL-02","runner":"compare_pair:label_trajectory","auditor":"audit_pair:label_trajectory","test":"test_all_18_gate_mutations"},
+    {"id":"HIDDEN-QUEUE-CANDIDATE","declaration":"control_contracts.HID","runner":"validate_formation:hidden","auditor":"audit_formation:hidden","test":"test_all_18_gate_mutations"},
+    {"id":"UNSOURCED-AFFORDANCE-OBJECT-POSITION-BODY-PATH-TIME","declaration":"affordance_contract.source_reads","runner":"validate_record:affordance_sources","auditor":"audit_record:affordance_sources","test":"test_all_18_gate_mutations"},
+    {"id":"NEGATIVE-CONTROL-CONTRIBUTES-MAIN","declaration":"acceptance.primary_only_contributes_main_pass","runner":"summarize_results:role_partition","auditor":"recompute_results:role_partition","test":"test_all_18_gate_mutations"},
+    {"id":"Q-LINEAGE-AS-MAIN-WITNESS","declaration":"witness_contract.q_lineage_selected","runner":"compare_pair:witness","auditor":"audit_pair:witness","test":"test_all_18_gate_mutations"}
+  ]
+}
