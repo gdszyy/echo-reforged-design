@@ -6,7 +6,7 @@
 >
 > 版本与纸面证据包：v0.9.6 / `MCSK-ORC-2026-07-15-r7`（v0.9.2/r3、v0.9.3/r4 为历史证据；v0.9.4/r5 为未冻结指纹的失败审计草案；v0.9.5/r6 为有冻结指纹、后由 `AUD-FIDELITY-01` 取代的历史工作基线）
 >
-> 当前边界：理论、纸面状态推演、内部归档实验、反事实与文档治理；Pilot04 正式实验未运行，生产代码未实现，独立 prereg freeze commit 待 Owner 决策
+> 当前边界：理论、纸面状态推演、内部归档实验、反事实与文档治理；Pilot04 正式批已完成且 archive/audit PASS，但机制 INCONCLUSIVE；生产代码未实现，结果证据已获 Owner 本地提交授权，push 待决
 
 ## 运行状态账
 
@@ -15,10 +15,10 @@
 | [DH-PILOT-01](./runs/v0-dh-pilot-01.md) | archive verifier **PASS** | **INCONCLUSIVE** | 当前可复算的内部归档实验 |
 | [DH-PILOT-02](./runs/v0-dh-pilot-02.md) | archive **PASS** | **INCONCLUSIVE** | 当前可复算的内部归档实验 |
 | [DH-PILOT-03](./runs/v0-dh-pilot-03.md) | archive **PASS** | **INCONCLUSIVE** | 当前可复算的内部归档实验；`LOADED_OBJECT_PHYSICAL_INFEASIBILITY` 只适用于第三批新增四格组 |
-| [DH-PILOT-04](./runs/v0-dh-pilot-04-prereg.md) | 静态预注册 **content-ready** | **NOT RUN** | 完整静态审计候选；未创建 prereg freeze commit，非 repository-frozen、非 time-anchored |
+| [DH-PILOT-04](./runs/v0-dh-pilot-04.md) | **RUN COMPLETE**；archive/audit **PASS** | **INCONCLUSIVE** | prereg A、runner C 与结果证据均已本地归档；非 remote-frozen、非 independently time-anchored |
 | production | **NOT IMPLEMENTED** | 不适用 | 当前实验工具和纸面契约不是生产系统 |
 
-[V0 证据基线审计](./runs/v0-evidence-baseline-audit.md)绑定 Git 归档提交 `72f5ab870a68f63c7cecd394b0c1442485ebac25`。Pilot01–03 的字节闭包和 canonical verifier 当前可复算，但没有发现独立时间锚，因此不得称为外部可验证预注册。Pilot04 的 `READY` 仅指完整静态内容审计通过；quick 审计必须报告 `PARTIAL` 及跳过项。当前仓库级状态为 **Needs Owner Decision**：只有 Owner 明确授权并创建独立 prereg freeze commit 后，才可另行描述相应 Git 冻结事实；正式 batch 仍须单独 Goal 与单独授权。
+[V0 证据基线审计](./runs/v0-evidence-baseline-audit.md)绑定 Git 归档提交 `72f5ab870a68f63c7cecd394b0c1442485ebac25`。Pilot01–03 的字节闭包和 canonical verifier 当前可复算，机制结论仍均为 INCONCLUSIVE；没有发现独立时间锚。Pilot04 已在单独 Goal 授权下完成一次正式批：prereg A `47fbfae07035a96c5dffc7d29df265c3c853da17`、attestation B `cf27dd94dc950e1b33fb6a0e767c80a42ad21214`、runner C `ebf879060c64f818479229668a85c120c911e0ce`，archive/audit PASS，机制 INCONCLUSIVE。三次冻结提交及结果证据均仅为本地 Git 事实。当前状态为 **Needs Owner Decision（仅剩 push）**；不得称 remote-frozen、independently time-anchored、production-ready 或 MCSK/V0 机制整体通过。
 
 ## 1. 本目录的用途
 
@@ -75,7 +75,7 @@
 | XR-MCSK-07 | [分工笔记](https://github.com/gdszyy/echo-alchemist/blob/13598bf0f01eddac4f5648683d25a009cd6eb98a/docs/v3_research/research_notes_social_division_of_labor.md) | `a166fd54027413ef276f202a7325792bd137df0052ce06ced2373636991a43e8` |
 | XR-MCSK-08 | [故事筛选笔记](https://github.com/gdszyy/echo-alchemist/blob/13598bf0f01eddac4f5648683d25a009cd6eb98a/docs/v3_research/research_notes_story_sifting.md) | `4a4e49690100caba3ae968ba41f30b1ea46c51602dc42a7b4a90e5664f28a764` |
 
-`[证据:C][状态:已约束]` 该授权只关闭本证据包的跨仓发布与固定引用边界，不把研究笔记升级为项目正典、机制定案或外部时间锚，也不授权 Pilot04 正式运行。三份 P1 文档中的 19 个原 repo-escape 已全部改为上述固定提交 URL。
+`[证据:C][状态:已约束]` 该跨仓授权只关闭本证据包的发布与固定引用边界，不把研究笔记升级为项目正典、机制定案或外部时间锚；它本身未授权 Pilot04 正式运行，正式批由后续单独 Goal 授权。三份 P1 文档中的 19 个原 repo-escape 已全部改为上述固定提交 URL。
 
 ## 3. C/F/R/S/D/G 图例
 

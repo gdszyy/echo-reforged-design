@@ -1,0 +1,9 @@
+{
+  "attempt_number": 1,
+  "batch_id": "DH-PILOT-04-v1",
+  "commit_c": "ebf879060c64f818479229668a85c120c911e0ce",
+  "formal": true,
+  "schema_version": "mcsk-v0-dh-pilot-04-formal-start-v1",
+  "started_utc": "2026-07-17T14:46:37.272206+00:00",
+  "write_once": true
+}

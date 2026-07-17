@@ -1,8 +1,8 @@
 # Echo Reforged - 游戏设计文档
 
-> **项目状态**: 设计阶段；DH-PILOT-04 预注册已本地 repository-frozen，正式运行尚未开始
+> **项目状态**: 设计阶段；DH-PILOT-04 正式批已完成且独立审计通过，结果证据已获 Owner 本地提交授权
 > **目标引擎**: Godot 4.x
-> **当前焦点**: MCSK v0.9.6 / `MCSK-ORC-2026-07-15-r7` 证据边界与 DH-PILOT-04 隔离 runner；Pilot04 正式实验未运行，生产实现未开始
+> **当前焦点**: DH-PILOT-04 本地证据归档；push 仍待 Owner 决策，机制结论 INCONCLUSIVE，生产实现未开始
 > **最后更新**: 2026-07-17
 
 ## MCSK V0 运行状态
@@ -12,10 +12,10 @@
 | [DH-PILOT-01](docs/theory/mcsk/runs/v0-dh-pilot-01.md) | archive verifier **PASS** | **INCONCLUSIVE** | 当前可复算的内部归档实验 |
 | [DH-PILOT-02](docs/theory/mcsk/runs/v0-dh-pilot-02.md) | archive **PASS** | **INCONCLUSIVE** | 当前可复算的内部归档实验 |
 | [DH-PILOT-03](docs/theory/mcsk/runs/v0-dh-pilot-03.md) | archive **PASS** | **INCONCLUSIVE** | 当前可复算的内部归档实验；限制归因不回写旧批 |
-| [DH-PILOT-04](docs/theory/mcsk/runs/v0-dh-pilot-04-prereg.md) | prereg **repository-frozen**（`47fbfae07035a96c5dffc7d29df265c3c853da17`） | **NOT RUN** | 仅本地 Git 冻结；不是 remote-frozen 或 independently time-anchored |
+| [DH-PILOT-04](docs/theory/mcsk/runs/v0-dh-pilot-04.md) | **RUN COMPLETE**；archive/audit **PASS** | **INCONCLUSIVE** | prereg/runner 与结果证据均已本地归档；非 remote-frozen 或 independently time-anchored |
 | production | **NOT IMPLEMENTED** | 不适用 | 隔离实验与纸面契约不等于生产系统 |
 
-[MCSK V0 证据基线审计](docs/theory/mcsk/runs/v0-evidence-baseline-audit.md)绑定 Git 归档提交 `72f5ab870a68f63c7cecd394b0c1442485ebac25`。Pilot01–03 只可表述为当前可复算的内部归档实验；目前没有发现独立时间锚，不能称为外部可验证预注册。Pilot04 的 19 文件预注册已由本地 Git commit `47fbfae07035a96c5dffc7d29df265c3c853da17` repository-frozen；该状态不等于 remote-frozen 或 independently time-anchored，且不表示正式 batch 已运行或机制通过。
+[MCSK V0 证据基线审计](docs/theory/mcsk/runs/v0-evidence-baseline-audit.md)绑定 Git 归档提交 `72f5ab870a68f63c7cecd394b0c1442485ebac25`。Pilot01–03 的归档字节和机制 INCONCLUSIVE 结论保持不变。Pilot04 prereg A 为 `47fbfae07035a96c5dffc7d29df265c3c853da17`，attestation B 为 `cf27dd94dc950e1b33fb6a0e767c80a42ad21214`，runner freeze C 为 `ebf879060c64f818479229668a85c120c911e0ce`；三者仅为本地 Git 事实。正式结果只支持本批机制 INCONCLUSIVE，不支持 MCSK/V0 整体通过。Owner 已明确授权本地提交结果证据；push 仍未授权。
 
 ## 项目简介
 
