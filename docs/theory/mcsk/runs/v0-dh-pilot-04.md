@@ -1,12 +1,12 @@
 # MCSK V0：DH-PILOT-04 正式运行与独立审计报告
 
 > 批次：`DH-PILOT-04-v1`
-> 当前状态：**Needs Owner Decision（仅剩 push）**
+> 当前状态：**DRAFT PR REVIEW PENDING**
 > 运行状态：**RUN COMPLETE**；正式 batch 恰好 1 次
 > archive/audit：**PASS**
 > mechanism verdict：**INCONCLUSIVE**
 > production：**NOT IMPLEMENTED**
-> 证据状态：随本报告完成本地 evidence commit；非 remote-frozen、非 independently time-anchored
+> 证据状态：evidence commit 已发布至远程分支并进入 Draft PR #1；非 independently time-anchored
 
 ## 1. 结论
 
@@ -14,7 +14,7 @@
 
 两个主 Q family 的 32 个 primary strata 都满足 `entered=17`、`candidate_changed=17`，但 `witness=0`。按冻结口径，这不是 FAIL，也不是 PASS，而是 **INCONCLUSIVE**。本结果只适用于单次隔离 Pilot04；不得外推为 MCSK/V0 机制整体通过。
 
-## 2. 本地冻结链
+## 2. 冻结与发布链
 
 | 角色 | 完整 SHA | 内容与边界 |
 |---|---|---|
@@ -23,8 +23,9 @@
 | prereg attestation B | `cf27dd94dc950e1b33fb6a0e767c80a42ad21214` | 仅更新根状态入口并绑定 A |
 | runner freeze C | `ebf879060c64f818479229668a85c120c911e0ce` | 10 文件隔离 runner/verifier surface |
 | C tree | `fddce4081e1490e51e0dfe7262187fbd410e55ad` | 正式 manifest 绑定的 runner tree |
+| formal evidence | `75fba310d2103f99e9050b899e4f195f41263e5f` | 一次正式 batch 的 raw/results/manifest/log/environment/hash 与独立审计 |
 
-A、B、C 均为本地提交。未 push、未 tag、未建 PR、未 release；没有独立时间锚。
+A、B、C 与 formal evidence commit 均已由远程分支 `codex/dh-pilot-04-formal-run` 引用，并进入 [Draft PR #1](https://github.com/gdszyy/echo-reforged-design/pull/1)。远程分支可变，不等于独立时间锚；未 tag、未 release。
 
 runner C 自检前曾拒绝两个无效本地候选：`c82bf34313482865afd10af7481f6be7efcfb716` 暴露 binary Git blob 被错误 strip，`698a002b01c9088e54a3d5e8b94240dda6bd2c86` 暴露 decision-gate 字段路径假设。两次均发生在 `formal/` 与 `RUN-STARTED.json` 创建之前；按最早失效契约修复、全门复跑并 amend 后，最终 C preflight 才 PASS。未处理由 amend 产生的 dangling objects。
 
@@ -159,17 +160,17 @@ python -B experiments/mcsk_v0_pilot_04_execution/verifier.py experiments/mcsk_v0
 | `git diff --check` | 0 | PASS |
 | postflight | 0 | C 后 runner/冻结输入/历史漂移 0；formal marker 1；新增副产物 0 |
 
-Owner 已在后续消息明确“提交”，因此本报告、两个状态入口与 `formal/` 完整证据进入同一 local evidence commit；push 仍未授权。
+Owner 已在后续消息依次明确“提交”“push”“回写并建 Draft PR”。本报告、两个状态入口与 `formal/` 完整证据已进入 formal evidence commit，随后发布至远程分支并建立 Draft PR #1。
 
 ## 10. 五层验收
 
 | 层 | 验收对象 | 状态 | 边界 |
 |---|---|---|---|
-| L1 | prereg freeze A + attestation B | PASS | 本地 repository-frozen；非 remote/time anchor |
+| L1 | prereg freeze A + attestation B | PASS | repository-frozen 且由远程分支引用；非独立时间锚 |
 | L2 | isolated runner/verifier freeze C | PASS | 仅 Pilot04；不接 production |
 | L3 | one-and-only formal batch | PASS | 15,424 conditions；无重跑/删样/早停 |
 | L4 | raw→results 独立复算 | PASS | archive/audit PASS；mechanism INCONCLUSIVE |
-| L5 | 历史、生产与发布边界 | PASS | Pilot01–03/K0–K5 漂移 0；production NOT IMPLEMENTED；不外推；未发布 |
+| L5 | 历史、生产与发布边界 | PASS | Pilot01–03/K0–K5 漂移 0；production NOT IMPLEMENTED；不外推；仅远程分支与 Draft PR，未 tag/release |
 
 ## 11. 本地 evidence commit 文件表
 
@@ -186,10 +187,12 @@ Owner 已在后续消息明确“提交”，因此本报告、两个状态入�
 
 合计 17 个文件：3 modified、14 new；`formal/` 共 13 文件、47,931,164 bytes。`.gitattributes` 仅保证这些正式证据的 Git blob 保留原始字节，并使 `git diff --check` 正确识别 CRLF；不修改任何正式证据内容。每个正式证据文件的逐项大小与 SHA 以 `hashes.sha256` 和本报告第 8 节为准。
 
-## 12. Owner 决策记录与剩余请求
+## 12. Owner 决策与远程发布记录
 
-Owner 已明确回复“提交”，因此本地 evidence commit 获得授权并由本提交完成。
+Owner 决策链已经闭合：
 
-当前仍保持 **Needs Owner Decision（仅剩 push）**。请 Owner 决定是否 push 当前分支。
+1. “提交”：授权 formal evidence commit `75fba310d2103f99e9050b899e4f195f41263e5f`；
+2. “push”：授权发布远程分支 `codex/dh-pilot-04-formal-run`；
+3. “回写并建 Draft PR”：授权本状态回写与 [Draft PR #1](https://github.com/gdszyy/echo-reforged-design/pull/1)。
 
-在进一步明确授权前不 push、不 tag、不建 PR、不 release。
+当前状态为 **DRAFT PR REVIEW PENDING**。PR 相对 `main` 包含完整 5-commit evidence chain；其中 evidence baseline commit 带入此前尚未进入 `main` 的 Pilot01–03 归档，因此差异体量较大，但 merge-base 为 `main` 当前 HEAD。合并必须使用 merge commit，禁止 squash/rebase，以保留 manifest/audit 绑定的 A/B/C 完整 SHA 与祖先关系。未授权 tag 或 release。
