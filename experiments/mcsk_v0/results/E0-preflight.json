@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "checkpoint": "E0",
+  "manifest": "experiments/mcsk_v0/frozen/dh-pilot-01-v1.json",
+  "generator_input_hash": "acf67912ae54c95e476c4558d697a98e27a4c956b1a5f3852edc7d592b065f9f",
+  "checks": {
+    "static_run_superset": {
+      "status": "PASS",
+      "formation": 16,
+      "confirmation_superset": 384,
+      "negative_gates": 9,
+      "count": 409
+    },
+    "complete_random_conditions": {
+      "status": "PASS",
+      "named_draws": 232
+    },
+    "r7_six_fingerprints": {
+      "status": "PASS",
+      "matches": 6
+    },
+    "k4_permanent_failure_ledger": {
+      "status": "PASS",
+      "rows": 41,
+      "unique": 41
+    },
+    "protected_baseline": {
+      "status": "PASS",
+      "files": 46,
+      "aggregate": "09c4d9a23d78b7912c2ef8fbe70c3f812aa7ed6c33d7723d3448a41caf6737f5"
+    },
+    "frozen_implementation": {
+      "status": "PASS",
+      "files": 30
+    },
+    "engine_meta_isolation": {
+      "status": "PASS",
+      "audit_tokens_read": 0,
+      "overlay_parameters": 0
+    },
+    "arm_projection": {
+      "status": "PASS",
+      "arms": 16
+    },
+    "no_result_proxy": {
+      "status": "PASS",
+      "numeric_result_evaluation": false
+    },
+    "formal_outputs_absent": {
+      "status": "PASS",
+      "raw_logs": 0
+    }
+  },
+  "verdict": "PASS"
+}

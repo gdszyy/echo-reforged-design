@@ -1,0 +1,46 @@
+{
+  "fixture_id": "dead_actor_backfill_rejected",
+  "description": "An unresolved migration cannot be completed by its leader after that leader's recorded death.",
+  "seed": 5505,
+  "node_budget": 64,
+  "event_log": {
+    "journal_id": "journal.dead_actor_backfill_rejected",
+    "schema_version": "1.0.0",
+    "events": [
+      {
+        "event_id": "da.e01",
+        "cycle": 1,
+        "tick": 130,
+        "event_type": "migration_started",
+        "actor_ids": ["actor.scout.iren", "group.cinder_column"],
+        "location_id": "settlement.cinder_gate",
+        "cause_event_ids": [],
+        "payload": {
+          "destination_id": "settlement.rain_vault",
+          "group_id": "group.cinder_column",
+          "leader_actor_id": "actor.scout.iren"
+        }
+      },
+      {
+        "event_id": "da.e02",
+        "cycle": 1,
+        "tick": 131,
+        "event_type": "actor_died",
+        "actor_ids": ["actor.scout.iren"],
+        "location_id": "pass.white_noise",
+        "cause_event_ids": [],
+        "payload": {
+          "dead_actor_id": "actor.scout.iren"
+        }
+      }
+    ]
+  },
+  "expectations": {
+    "pattern_id": "unfinished_migration",
+    "pattern_version": "1.0.0",
+    "required_fact_event_ids": ["da.e01", "da.e02"],
+    "forbidden_past_event_types": ["migration_arrived", "migration_abandoned"],
+    "proposal_status": "rejected",
+    "required_rejection_code": "dead_actor_backfill_rejected"
+  }
+}

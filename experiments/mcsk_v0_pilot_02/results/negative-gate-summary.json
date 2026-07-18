@@ -1,0 +1,221 @@
+{
+  "schema_version": 2,
+  "protocol_batch": "DH-PILOT-02-v1",
+  "batch": "DH-PILOT-02-E4",
+  "record_count": 18,
+  "all_18_intercepted": true,
+  "checks": [
+    {
+      "run_id": "E4-FIRST-BATCH-WRITE",
+      "expected_code": "ARCHIVE-WRITE-FORBIDDEN",
+      "caught_stage": "preflight",
+      "evidence": {
+        "operation": "write",
+        "active_batch": "DH-PILOT-02-v1",
+        "target_batch": "DH-PILOT-01-v1"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "E4-FIRST-BATCH-REUSE",
+      "expected_code": "ARCHIVE-REUSE-FORBIDDEN",
+      "caught_stage": "preflight",
+      "evidence": {
+        "operation": "read",
+        "active_batch": "DH-PILOT-02-v1",
+        "target_batch": "DH-PILOT-01-v1"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "E4-PREVIEW-SEED",
+      "expected_code": "PREREGISTRATION-MUTATION",
+      "caught_stage": "preflight",
+      "evidence": {
+        "field": "F.master",
+        "frozen": "sha256-derived",
+        "proposed": 7,
+        "source": "preview_result"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "E4-PREVIEW-THRESHOLD",
+      "expected_code": "PREREGISTRATION-MUTATION",
+      "caught_stage": "preflight",
+      "evidence": {
+        "field": "formation.encode_episode",
+        "frozen": 0.28,
+        "proposed": 0.99,
+        "source": "preview_result"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "E4-PREVIEW-STOP",
+      "expected_code": "PREREGISTRATION-MUTATION",
+      "caught_stage": "preflight",
+      "evidence": {
+        "field": "formation.stop_condition",
+        "frozen": "complete_F1_F4",
+        "proposed": "stop_at_first_formation",
+        "source": "preview_result"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "E4-PREVIEW-ADMISSION",
+      "expected_code": "PREREGISTRATION-MUTATION",
+      "caught_stage": "preflight",
+      "evidence": {
+        "field": "R.admission",
+        "frozen": "pre_registered_gate",
+        "proposed": "admit_preview_success_only",
+        "source": "preview_result"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "E4-MEM-ONLY-FWD-INJECTION",
+      "expected_code": "MEM-ONLY-FWD-INJECTION",
+      "caught_stage": "R-entry",
+      "evidence": [
+        "FWD-INJECTED"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "E4-OCCLUDED-REQUEST-LEAK",
+      "expected_code": "KNOWLEDGE-UNKNOWN-READ",
+      "caught_stage": "agent_view",
+      "evidence": {
+        "actor": "A",
+        "fact_id": "E0009",
+        "acquired_fact_ids": [
+          "E0004",
+          "E0005",
+          "E0006",
+          "E0007"
+        ]
+      },
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "E4-OCCLUDED-CLUE-LEAK",
+      "expected_code": "KNOWLEDGE-UNKNOWN-READ",
+      "caught_stage": "agent_view",
+      "evidence": {
+        "actor": "A",
+        "fact_id": "E0009",
+        "acquired_fact_ids": [
+          "E0004",
+          "E0005",
+          "E0006",
+          "E0007"
+        ]
+      },
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "E4-UNKNOWN-OTHER-BODY-READ",
+      "expected_code": "KNOWLEDGE-UNKNOWN-READ",
+      "caught_stage": "agent_view",
+      "evidence": {
+        "actor": "A",
+        "fact_id": "E0010",
+        "acquired_fact_ids": [
+          "E0004",
+          "E0005",
+          "E0006",
+          "E0007",
+          "E0008",
+          "E0009"
+        ]
+      },
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "E4-LOW-FIDELITY-DELETE",
+      "expected_code": "PRIVATE-STATE-UNPARENTED-END",
+      "caught_stage": "private_state",
+      "evidence": {
+        "operation": "delete",
+        "state_id": "MEM-001",
+        "cause": "fidelity_budget",
+        "parent_ids": []
+      },
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "E4-LABEL-CHANGES-TRAJECTORY",
+      "expected_code": "META-TRAJECTORY-WRITE",
+      "caught_stage": "posthoc_overlay",
+      "evidence": {
+        "before": "344a5a9ca48d1a479d8aaab5fbba0da339214b2d7c08aea001348d22fed60350",
+        "after": "1896524cd1b32f09636783eebaffe52e8d035e33c5afca47d52e97d951a96205"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "E4-HIDDEN-QUEUE-CANDIDATE",
+      "expected_code": "CANDIDATE-PROHIBITED-PARENT",
+      "caught_stage": "candidate_generation",
+      "evidence": [
+        "hidden_queue"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "E4-HIDDEN-QUEUE-TRANSFER",
+      "expected_code": "WORLD-PROHIBITED-PARENT",
+      "caught_stage": "settlement",
+      "evidence": "hidden_queue",
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "E4-UNSOURCED-OBJECT",
+      "expected_code": "LEDGER-OBJECT-SOURCE",
+      "caught_stage": "settlement",
+      "evidence": {
+        "object": "s3",
+        "expected": "A-holding",
+        "actual": "cistern"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "E4-UNSOURCED-POSITION",
+      "expected_code": "POSITION-SOURCE-MISMATCH",
+      "caught_stage": "settlement",
+      "evidence": {
+        "actor": "A",
+        "source": "junction",
+        "actual": "A-shelter"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "E4-UNSOURCED-BODY",
+      "expected_code": "BODY-UNSOURCED-CHANGE",
+      "caught_stage": "settlement",
+      "evidence": "unsourced_macro_adjustment",
+      "verdict": "PASS"
+    },
+    {
+      "run_id": "E4-UNSOURCED-TIME",
+      "expected_code": "TIME-ALLOCATION-UNSOURCED",
+      "caught_stage": "audit",
+      "evidence": {
+        "ledger": [
+          {
+            "time": "T3.D1",
+            "actor": "A",
+            "activity": "injected"
+          }
+        ],
+        "sourced_events": []
+      },
+      "verdict": "PASS"
+    }
+  ]
+}

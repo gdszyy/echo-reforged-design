@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://echo-reforged.local/schemas/fallback_pattern.schema.json",
+  "title": "FallbackPattern",
+  "type": "object",
+  "required": ["id", "version", "outcome", "trigger", "allowed_media", "template_slots"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "outcome": {"const": "factual_chronicle"},
+    "trigger": {"const": "no_legal_pattern"},
+    "allowed_media": {
+      "type": "array",
+      "items": {"type": "string", "enum": ["ballad", "stele", "gossip"]},
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "template_slots": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": "mcsk-v0-dh-pilot-04-execution-contract-v1",
+  "batch_id": "DH-PILOT-04-v1",
+  "prereg_commit_a": "47fbfae07035a96c5dffc7d29df265c3c853da17",
+  "attestation_commit_b": "cf27dd94dc950e1b33fb6a0e767c80a42ad21214",
+  "evidence_baseline_commit": "72f5ab870a68f63c7cecd394b0c1442485ebac25",
+  "formal_output": "experiments/mcsk_v0_pilot_04_execution/formal",
+  "expected_prereg_payload_sha256": "f6f8ba5a117410418a9666215f315af8639f3a4d6feb3676a78345c7b05a8e6e",
+  "critical_frozen_inputs": {
+    "experiments/mcsk_v0_pilot_04/README.md": "2b12d07e01e2a731a4625cfeb5ab622880ed593d4bda55d98574d82f507b9e17",
+    "experiments/mcsk_v0_pilot_04/audit_prereg.py": "04283efea35d996258e516e8bf31e7e4a3d536eaebede201b6a601ae281517f2",
+    "experiments/mcsk_v0_pilot_04/frozen/protocol-preregistration.json": "5c69faa1661f584f854e9febaf14ab1f108816623cd491374c86f74e6eb4c881",
+    "experiments/mcsk_v0_pilot_04/prereg/decision-gate.json": "b1279110003a17cda9c9006268fa0475ad827a48ffc26717ca2f5b2211a69102",
+    "experiments/mcsk_v0_pilot_04/protocol.py": "77bb14ae422830f7a51e31b62c2024cf038149b2afd52fdfd2a24f4cc6bfa320",
+    "experiments/mcsk_v0_pilot_04/tests/__init__.py": "157a505dc9e395e5eb3351734f51cee7772a5f330b0cea4017858c8159e9ac9e",
+    "experiments/mcsk_v0_pilot_04/tests/test_audit_prereg.py": "ed765088808c5d9dbb8b1861810d51418f228d96fae44322e79d42179f8fcf88",
+    "experiments/mcsk_v0_pilot_04/tests/test_protocol.py": "604cae68824660f73013fb5a4f30f40cae45c5852bc05fa27dfad5eeb7f8f095"
+  },
+  "runner_surface": [
+    "experiments/mcsk_v0_pilot_04_execution/README.md",
+    "experiments/mcsk_v0_pilot_04_execution/execution-contract.json",
+    "experiments/mcsk_v0_pilot_04_execution/gate-map.json",
+    "experiments/mcsk_v0_pilot_04_execution/owner-authorization.md",
+    "experiments/mcsk_v0_pilot_04_execution/runner.py",
+    "experiments/mcsk_v0_pilot_04_execution/verifier.py",
+    "experiments/mcsk_v0_pilot_04_execution/fixtures/smoke-spec.json",
+    "experiments/mcsk_v0_pilot_04_execution/tests/__init__.py",
+    "experiments/mcsk_v0_pilot_04_execution/tests/test_runner.py",
+    "experiments/mcsk_v0_pilot_04_execution/tests/test_verifier.py"
+  ],
+  "formal_counts": {
+    "formation": 64,
+    "recall": 15360,
+    "total": 15424,
+    "comparisons": 9216,
+    "q_comparisons": 3072,
+    "q_strata": 96,
+    "primary_q_strata": 32
+  },
+  "formal_rules": {
+    "all_conditions_required": true,
+    "no_early_stop": true,
+    "single_attempt": true,
+    "production_status": "NOT IMPLEMENTED",
+    "result_evidence_commit_policy": "OWNER_DECISION_REQUIRED"
+  }
+}

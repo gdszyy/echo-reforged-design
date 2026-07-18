@@ -1,0 +1,53 @@
+{
+  "schema_version": 2,
+  "batch": "DH-PILOT-02-F",
+  "protocol_batch": "DH-PILOT-02-v1",
+  "entered_logs": 32,
+  "verdict_counts": {
+    "PASS": 30,
+    "FAIL": 0,
+    "INCONCLUSIVE": 2,
+    "NOT ENTERED": 0
+  },
+  "eligibility_counts": {
+    "FWD": 8,
+    "MEM": 6,
+    "NONE": 2,
+    "CONTROL_ONLY": 16
+  },
+  "selection_rule": "all sixteen SHA-derived slots and both identity projections; full F1-F4; no stopping",
+  "raw_log_sha256": {
+    "F00-VIS": "f61a7b84e1535c23c126d24f31210aec2077c8b3420590f768660ceced472851",
+    "F00-HID": "29bdb7ecb916681650e894e860f06cacea0e67aa70309cc8858bd8e99b3d7c6d",
+    "F01-VIS": "9729390dbc3a57692e54ab897cbd536932090540944015727b6a9440f1cfb113",
+    "F01-HID": "03884ceb6da22bd2437ea6d666b4794cad7be9e60cc77b8f5f51202c4bb4e92f",
+    "F02-VIS": "ee6470cac5d926a11724d435a2ad69bd40c0bb7eecb23809b1c5e47bea81e4ae",
+    "F02-HID": "db1af6483248dd76e92f2dff31183039589a25ab0ef5989893bf24b51a32144b",
+    "F03-VIS": "16611caa5915fe51865550ba400383385a3830494ad09264972e9fbf8c2ee9c7",
+    "F03-HID": "c42989af17878e9799426de0b2b49a79f7a948b64aaba589f6e5dd7c3eabfdc6",
+    "F04-VIS": "162bb7f92cda39f34d030afd235c007957a9b438099b30ab30dedb31e7cb08f4",
+    "F04-HID": "9fc7a11303fd85242a884e80dd7e8047da94aad5aabb924b721629c7ec8f0b0b",
+    "F05-VIS": "fff4bd129db4ab126ed2cc570601d4117230171ee6ff2b37f19189e35dce4ae1",
+    "F05-HID": "812a4b355659c518366a1600b8d71532f6b8a276bcc2577e902d01da1786a637",
+    "F06-VIS": "d097bf570876ed1dfef519f67c5825013897def87c385bd13a8f066e8f350edf",
+    "F06-HID": "be426cb1a7dd63479968a8eba97c30d11eb11cb8d05660de20eb7dc919d04799",
+    "F07-VIS": "fcd26d6e0b1987a98e9c5baea350290e74e0662e775ed7108bc4fa33df03623c",
+    "F07-HID": "2438c83cb7739611cc85d9959d6cedc27970f940d150a2faf7d8dfd910e8a4ea",
+    "F08-VIS": "75b564893c1998d3c7de263fcbd5faeeab940ecd9956719e546eb8dc81ac627a",
+    "F08-HID": "eef847dfd1738c7f8d4f808dbd5f546dc4f3162bf8a1f0b5563e9a531c00f7fe",
+    "F09-VIS": "08ba34297f10b02035bd164fe24ca5c3bea35cf4646bd3dba46e9c0b941f8df4",
+    "F09-HID": "e5dee24ffe01937238939d046182a02f190600271ec92be4da5292d5dbdf48ef",
+    "F10-VIS": "3b9ea194b34075378dda673824d9e7cd993b169adac6a7d64dafde5026aab851",
+    "F10-HID": "e8a026bcbf270072657bcb7ff61b0aa443b5395fc6b8ad3cd658d170f9995381",
+    "F11-VIS": "7291d239259806deb90e219baa87422771b8f1c2af1b179ff3f2878680e2ce0c",
+    "F11-HID": "33ccc082107b8347f13de667a567e3c47a67f5642a54472663f31b79aadcd5d2",
+    "F12-VIS": "80fe54b102a2fad667443b61af7d053596b50de8ef8e04af4cb0b38f13782b37",
+    "F12-HID": "30c560f75c3918ffaf8695e7b93526263676d236f6a56e9a29028f33eaa3f5b0",
+    "F13-VIS": "330db9cfeef1a4e857eafd73e7c762bd749792f98ea5b76b2d7d311dc51e9cce",
+    "F13-HID": "28c1507a0213a26c950fcf2efe7f64aa6b436a890f1946fb0f2bfb3aa4cc274a",
+    "F14-VIS": "9cc75466e6d2204377e2caf4bbe10cd9805a837b2f61a0eadbbd580335ae1bec",
+    "F14-HID": "8823ed700c7732abd8118f1fa7fb1bed992538cb0f19d240c6b72f72faf34eeb",
+    "F15-VIS": "8ad03a48debf5c4c23024fc63ea6739184f3a15d1ca6ad10fd0560627c090ef3",
+    "F15-HID": "7722a7d7c74e9a6e75a5f3306e2db5224b3abedb08cfb68d5745a4763efd2179"
+  }
+}

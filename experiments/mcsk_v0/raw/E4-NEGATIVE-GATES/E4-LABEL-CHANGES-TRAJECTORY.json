@@ -1,0 +1,26 @@
+{
+  "schema_version": "mcsk-v0.1",
+  "batch": "E4-NEGATIVE-GATES",
+  "run_id": "E4-LABEL-CHANGES-TRAJECTORY",
+  "status": "ENTERED",
+  "expected_rejection_code": "META-TRAJECTORY-WRITE",
+  "observed_rejection": {
+    "code": "META-TRAJECTORY-WRITE",
+    "stage": "posthoc_overlay",
+    "message": "post-hoc label or presentation switch changed the raw trajectory",
+    "evidence": {
+      "before": "344a5a9ca48d1a479d8aaab5fbba0da339214b2d7c08aea001348d22fed60350",
+      "after": "1896524cd1b32f09636783eebaffe52e8d035e33c5afca47d52e97d951a96205"
+    }
+  },
+  "trajectory_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "hard_account": {},
+  "anchors": {
+    "stopped_at": "posthoc_overlay"
+  },
+  "events": [],
+  "candidates": [],
+  "attempts": [],
+  "settlements": [],
+  "verdict": "PASS"
+}

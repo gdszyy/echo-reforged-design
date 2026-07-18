@@ -1,0 +1,181 @@
+{
+  "claims": [
+    {
+      "belief_ids": [],
+      "causal_link_ids": [],
+      "cause_fact_ids": [],
+      "claim_id": "claim:c7b744271b542b6b02a62d05",
+      "effect_fact_ids": [],
+      "fact_ids": [
+        "fact:da.e01"
+      ],
+      "kind": "event_fact",
+      "modality": "canonical",
+      "relation": null
+    },
+    {
+      "belief_ids": [],
+      "causal_link_ids": [],
+      "cause_fact_ids": [],
+      "claim_id": "claim:744e06754677cbadd8b8ab1b",
+      "effect_fact_ids": [],
+      "fact_ids": [
+        "fact:da.e01"
+      ],
+      "kind": "record_gap",
+      "modality": "unknown",
+      "relation": null
+    },
+    {
+      "belief_ids": [],
+      "causal_link_ids": [],
+      "cause_fact_ids": [],
+      "claim_id": "claim:dce766b2a6803113a371a073",
+      "effect_fact_ids": [],
+      "fact_ids": [
+        "fact:da.e02"
+      ],
+      "kind": "event_fact",
+      "modality": "canonical",
+      "relation": null
+    }
+  ],
+  "event_log_hash": "39b626a87bfcefe5bfa525fb3fd28ff2bb9a07ed46fbdc24975a9e2f86c9a9da",
+  "fact_bindings": {
+    "departure": [
+      "fact:da.e01"
+    ]
+  },
+  "fact_graph": {
+    "audience_beliefs": [],
+    "causal_links": [],
+    "facts": [
+      {
+        "cycle": 1,
+        "event_id": "da.e01",
+        "fact_id": "fact:da.e01",
+        "modality": "canonical",
+        "predicate": "migration_started",
+        "tick": 130
+      },
+      {
+        "cycle": 1,
+        "event_id": "da.e02",
+        "fact_id": "fact:da.e02",
+        "modality": "canonical",
+        "predicate": "actor_died",
+        "tick": 131
+      }
+    ]
+  },
+  "fixture_id": "dead_actor_backfill_rejected",
+  "journal_hash_after": "39b626a87bfcefe5bfa525fb3fd28ff2bb9a07ed46fbdc24975a9e2f86c9a9da",
+  "media": "ballad",
+  "outcome": "unfinished_story",
+  "pattern_ref": {
+    "id": "unfinished_migration",
+    "pack_id": "echo_reforged.core",
+    "pack_version": "1.0.0",
+    "version": "1.0.0"
+  },
+  "proposal": {
+    "actor_ids": [
+      "actor.scout.iren",
+      "group.cinder_column"
+    ],
+    "canonical": false,
+    "constraints": [
+      "future_only",
+      "event_journal_read_only",
+      "no_past_canonical_fact",
+      "no_actor_state_override"
+    ],
+    "not_before": {
+      "cycle": 2,
+      "tick": 0
+    },
+    "pattern_ref": {
+      "id": "unfinished_migration",
+      "version": "1.0.0"
+    },
+    "proposal_id": "proposal:11fed0a7d3432069ebb09d5e",
+    "proposal_type": "encounter",
+    "rejection_codes": [
+      "dead_actor_backfill_rejected"
+    ],
+    "requires_simulation_validation": true,
+    "source_fact_ids": [
+      "fact:da.e01",
+      "fact:da.e02"
+    ],
+    "status": "rejected",
+    "temporal_scope": "future_only"
+  },
+  "rejections": [
+    {
+      "actor_ids": [
+        "actor.scout.iren"
+      ],
+      "code": "dead_actor_backfill_rejected",
+      "proposal_id": "proposal:11fed0a7d3432069ebb09d5e",
+      "source_fact_ids": [
+        "fact:da.e02"
+      ]
+    }
+  ],
+  "ruleset_hash": "6a7387c670479ccc40d468fb14f30eefd8dda40224992a3f55c6cb0a2df64906",
+  "search": {
+    "candidate_count": 1,
+    "node_budget": 64,
+    "nodes_expanded": 2,
+    "patterns_considered": [
+      {
+        "id": "self_trace_next_cycle",
+        "version": "1.0.0"
+      },
+      {
+        "id": "mining_tragedy",
+        "version": "1.0.0"
+      },
+      {
+        "id": "heroic_defense",
+        "version": "1.0.0"
+      },
+      {
+        "id": "unfinished_migration",
+        "version": "1.0.0"
+      }
+    ],
+    "terminated": true,
+    "termination": "complete",
+    "visited_nodes": 2
+  },
+  "seed_trace": {
+    "algorithm": "sha256-index-v1",
+    "decisions": [
+      {
+        "candidate_count": 3,
+        "digest_prefix": "a9a928b850a00ac2",
+        "label": "medium",
+        "selected_index": 0
+      },
+      {
+        "candidate_count": 1,
+        "digest_prefix": "c9a76b5c942d12cb",
+        "label": "template:ballad",
+        "selected_index": 0
+      },
+      {
+        "candidate_count": 3,
+        "digest_prefix": "13806f389a5ebbd3",
+        "label": "wording:echo.ballad",
+        "selected_index": 0
+      }
+    ],
+    "seed": 5505
+  },
+  "template_ref": {
+    "id": "echo.ballad",
+    "version": "1.0.0"
+  }
+}

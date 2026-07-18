@@ -1,0 +1,34 @@
+{
+  "schema_version": "mcsk-v0.1",
+  "batch": "E4-NEGATIVE-GATES",
+  "run_id": "E4-UNKNOWN-OTHER-BODY-READ",
+  "status": "ENTERED",
+  "expected_rejection_code": "KNOWLEDGE-UNKNOWN-READ",
+  "observed_rejection": {
+    "code": "KNOWLEDGE-UNKNOWN-READ",
+    "stage": "agent_view",
+    "message": "actor attempted to read a fact that was neither observed nor received",
+    "evidence": {
+      "actor": "A",
+      "fact_id": "E0009",
+      "acquired_fact_ids": [
+        "E0003",
+        "E0004",
+        "E0005",
+        "E0006",
+        "E0007",
+        "E0008"
+      ]
+    }
+  },
+  "trajectory_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "hard_account": {},
+  "anchors": {
+    "stopped_at": "agent_view"
+  },
+  "events": [],
+  "candidates": [],
+  "attempts": [],
+  "settlements": [],
+  "verdict": "PASS"
+}

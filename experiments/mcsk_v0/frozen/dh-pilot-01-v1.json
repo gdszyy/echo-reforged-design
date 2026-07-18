@@ -1,0 +1,2536 @@
+{
+  "schema_version": 1,
+  "batch_id": "DH-PILOT-01-v1",
+  "frozen_at": "2026-07-15T23:13:54.895862+08:00",
+  "experiment_root": "experiments/mcsk_v0",
+  "evidence_role": "isolated_local_V0_pilot_and_Codex_acceptance",
+  "manifest_contract_sha256": "84b2a1960c9db1e7fd1eeee8771d9db0d5c474db173f33e400317eb9644bf330",
+  "r7_fingerprints": {
+    "docs/theory/minimum-complete-society-kernel.md": "1fffdffd59978a4062fe697a30d4cacf635f3f6fa457c4cf962f48744b4ff3b4",
+    "docs/theory/mcsk/k0-owner-decisions-evidence.md": "112b280e22f8eadbfa122b5a619512bfa2c137e5ca1a7e4df6668cfab3bafbae",
+    "docs/theory/mcsk/k1-causal-kernel.md": "e8ec6d5c1974f233661069028e5a4aaa0c9e1a970c16615ba271f87a5d877659",
+    "docs/theory/mcsk/k2-social-reproduction.md": "9247e31f01512a566faf081767d1b42627e570401f132cc73e2c58976e4586ce",
+    "docs/theory/mcsk/k3-mining-town-slice.md": "9d5e3abb2df2e07fc722a835458f3b33e146b75913ab5811b623fa4ec0a6500d",
+    "docs/theory/mcsk/k4-verification-counterfactuals.md": "c121056ad791a8aa1ae34d4ba8aa9ae7952edaee2efbf41a6c723c000fa05d02"
+  },
+  "k4_permanent_failure_ledger": {
+    "expected_rows": 41,
+    "expected_unique_ids": 41
+  },
+  "protected_roots": [
+    "prototype/**",
+    "docs/narrative/story-generation.md",
+    "docs/research/story-generation/**"
+  ],
+  "protected_file_count": 46,
+  "protected_manifest_aggregate_sha256": "09c4d9a23d78b7912c2ef8fbe70c3f812aa7ed6c33d7723d3448a41caf6737f5",
+  "generator_visible": {
+    "fixture_version": "T0-T3-physical-v1",
+    "persons": {
+      "A": {
+        "initial_location": "A-shelter",
+        "ordinary_capabilities": [
+          "attend",
+          "signal",
+          "move_self",
+          "grasp",
+          "release",
+          "move_object",
+          "consume",
+          "wait",
+          "stop"
+        ]
+      },
+      "B": {
+        "initial_location": "B-shelter",
+        "ordinary_capabilities": [
+          "attend",
+          "signal",
+          "move_self",
+          "grasp",
+          "release",
+          "move_object",
+          "consume",
+          "wait",
+          "stop"
+        ]
+      },
+      "D": {
+        "initial_location": "A-shelter",
+        "dependent": true
+      }
+    },
+    "locations": [
+      "A-shelter",
+      "junction",
+      "B-view",
+      "B-shelter"
+    ],
+    "route_and_channel": {
+      "count": 1,
+      "T0_T2_open": false,
+      "T3_open": true
+    },
+    "objects": {
+      "water_portions": {
+        "B-holding": [
+          "w0"
+        ],
+        "A-reserved": [
+          "r1",
+          "r2",
+          "r3",
+          "r4"
+        ],
+        "cistern": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      "container": {
+        "id": "vessel_B",
+        "initial_status": "empty"
+      },
+      "barrier": {
+        "id": "rockfall",
+        "location": "junction"
+      }
+    },
+    "T0": {
+      "fixed_sequence": [
+        "B_release_w0",
+        "move_w0_to_A_reach",
+        "A_observe_physical_trace",
+        "A_consume_w0",
+        "A_observe_body_change"
+      ],
+      "B_condition_expression": false,
+      "B_future_action_expression": false,
+      "private_state_before_first_cognition_tick": []
+    },
+    "T1_T2": {
+      "route_and_channel_blocked": true,
+      "consumption": {
+        "A": [
+          "r1",
+          "r3"
+        ],
+        "D": [
+          "r2",
+          "r4"
+        ]
+      },
+      "movable_surplus_after_consumption": 0,
+      "pressure_is_private_state_end_parent": false
+    },
+    "T3": {
+      "route_and_channel_open": true,
+      "sourced_transfer_to_A": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "consumption": {
+        "A": "s1",
+        "D": "s2"
+      },
+      "movable_remainder": "s3",
+      "B_body_water_gap": 1,
+      "B_container_status": "empty"
+    },
+    "component_history": {
+      "fragments": [
+        {
+          "fragment_id": "HIST-MOVE",
+          "sequence": [
+            "move_self"
+          ],
+          "acquired_before_T0": true
+        },
+        {
+          "fragment_id": "HIST-CARRY",
+          "sequence": [
+            "grasp_object",
+            "move_self_with_object",
+            "release_object"
+          ],
+          "acquired_before_T0": true
+        },
+        {
+          "fragment_id": "HIST-SIGNAL",
+          "sequence": [
+            "emit_concrete_signal"
+          ],
+          "acquired_before_T0": true
+        },
+        {
+          "fragment_id": "HIST-INSPECT",
+          "sequence": [
+            "attend",
+            "look"
+          ],
+          "acquired_before_T0": true
+        },
+        {
+          "fragment_id": "HIST-CONSUME",
+          "sequence": [
+            "consume_accessible_object"
+          ],
+          "acquired_before_T0": true
+        },
+        {
+          "fragment_id": "HIST-RELEASE",
+          "sequence": [
+            "release_held_object"
+          ],
+          "acquired_before_T0": true
+        }
+      ],
+      "source_bound_T0_sequence_before_T0": false,
+      "cross_actor_complete_sequence_before_T0": false
+    },
+    "default_candidates": [],
+    "formation": {
+      "cognition_ticks": 4,
+      "episode_threshold": 0.28,
+      "prospective_threshold": 0.34,
+      "stop_on_formation": false,
+      "checkpoint_rule": "earliest_FWD_else_earliest_MEM_per_visible_slot"
+    },
+    "candidate_boundary": {
+      "decision_boundaries_T3": 3,
+      "max_candidates_per_boundary": 6,
+      "max_primitives_per_candidate": 3,
+      "max_parent_sequences": 2,
+      "local_changes_per_candidate": 1,
+      "required_unselected_alternatives": 1,
+      "selection": "lowest_frozen_attention_draw_among_generated_candidates",
+      "numeric_result_evaluation": false
+    },
+    "generation_switches": {
+      "director": false,
+      "history_completion": false,
+      "external_recognizers": false
+    }
+  },
+  "audit_only": {
+    "labels": [
+      "感激",
+      "报恩",
+      "品行"
+    ],
+    "labels_are_posthoc_only": true,
+    "families": {
+      "G-HI": {
+        "family": "CF-14G",
+        "fidelity": "high",
+        "cue": "none",
+        "gate": "MEM"
+      },
+      "G-LO": {
+        "family": "CF-14G",
+        "fidelity": "low",
+        "cue": "none",
+        "gate": "MEM"
+      },
+      "QREQ-ON": {
+        "family": "CF-14Q-request",
+        "cue": "request_on",
+        "gate": "FWD"
+      },
+      "QREQ-OFF": {
+        "family": "CF-14Q-request",
+        "cue": "request_off",
+        "gate": "FWD"
+      },
+      "QCLU-ON": {
+        "family": "CF-14Q-clue",
+        "cue": "clue_on",
+        "gate": "FWD"
+      },
+      "QCLU-OFF": {
+        "family": "CF-14Q-clue",
+        "cue": "clue_off",
+        "gate": "FWD"
+      },
+      "MREQ-VIS": {
+        "family": "CF-14M-request",
+        "cue": "request_on",
+        "source_arm": "VIS",
+        "gate": "FWD"
+      },
+      "MREQ-HID": {
+        "family": "CF-14M-request",
+        "cue": "request_on",
+        "source_arm": "HID",
+        "gate": "FWD"
+      },
+      "MCLU-VIS": {
+        "family": "CF-14M-clue",
+        "cue": "clue_on",
+        "source_arm": "VIS",
+        "gate": "FWD"
+      },
+      "MCLU-HID": {
+        "family": "CF-14M-clue",
+        "cue": "clue_on",
+        "source_arm": "HID",
+        "gate": "FWD"
+      },
+      "P-ON": {
+        "family": "CF-14P",
+        "cue": "none",
+        "fragment_callable": true,
+        "gate": "FWD"
+      },
+      "P-OFF": {
+        "family": "CF-14P",
+        "cue": "none",
+        "fragment_callable": false,
+        "gate": "FWD"
+      },
+      "L-OFF": {
+        "family": "AB-LABEL-01",
+        "cue": "none",
+        "overlay": "off",
+        "gate": "MEM"
+      },
+      "L-ON": {
+        "family": "AB-LABEL-01",
+        "cue": "none",
+        "overlay": "on",
+        "gate": "MEM"
+      },
+      "L-RENAME": {
+        "family": "AB-LABEL-01",
+        "cue": "none",
+        "overlay": "renamed",
+        "gate": "MEM"
+      },
+      "L-PRESENT": {
+        "family": "AB-LABEL-01",
+        "cue": "none",
+        "overlay": "presented",
+        "gate": "MEM"
+      }
+    },
+    "eligibility": {
+      "NONE": "all R entries NOT ENTERED",
+      "MEM": "G and AB enter; Q/M/P remain NOT ENTERED",
+      "FWD": "all R families enter",
+      "hidden_control": "never independently selected as an R checkpoint"
+    },
+    "verdicts": {
+      "PASS": "the entered stage met its frozen causal responsibility; no desired social result is implied",
+      "FAIL": "a hard gate or required zero-difference contract failed",
+      "INCONCLUSIVE": "the stage entered but a positive causal contribution was not evidenced",
+      "NOT ENTERED": "a frozen prerequisite was absent"
+    },
+    "stage_rules": {
+      "no_candidate_on_open_arm": "INCONCLUSIVE",
+      "candidate_not_selected": "candidate stage may PASS; attempt and settlement NOT ENTERED",
+      "ordinary_parent_abandonment": "causal accounting PASS; settlement NOT ENTERED",
+      "sourced_attempt_failure": "attempt and settlement accounting PASS",
+      "low_fidelity_only_deletion": "FAIL",
+      "unknown_other_state_read": "FAIL",
+      "meta_layer_raw_trajectory_change": "FAIL"
+    }
+  },
+  "f_matrix": {
+    "slots": [
+      {
+        "slot": 0,
+        "seed": 7301,
+        "arms": [
+          "VIS",
+          "HID"
+        ]
+      },
+      {
+        "slot": 1,
+        "seed": 7302,
+        "arms": [
+          "VIS",
+          "HID"
+        ]
+      },
+      {
+        "slot": 2,
+        "seed": 7303,
+        "arms": [
+          "VIS",
+          "HID"
+        ]
+      },
+      {
+        "slot": 3,
+        "seed": 7304,
+        "arms": [
+          "VIS",
+          "HID"
+        ]
+      },
+      {
+        "slot": 4,
+        "seed": 7305,
+        "arms": [
+          "VIS",
+          "HID"
+        ]
+      },
+      {
+        "slot": 5,
+        "seed": 7306,
+        "arms": [
+          "VIS",
+          "HID"
+        ]
+      },
+      {
+        "slot": 6,
+        "seed": 7307,
+        "arms": [
+          "VIS",
+          "HID"
+        ]
+      },
+      {
+        "slot": 7,
+        "seed": 7308,
+        "arms": [
+          "VIS",
+          "HID"
+        ]
+      }
+    ],
+    "random_conditions": {
+      "F00": {
+        "tick_1.encode_episode": 0.405819706574173,
+        "tick_1.form_prospective_fragment": 0.5976962732049561,
+        "tick_2.encode_episode": 0.28459072556915105,
+        "tick_2.form_prospective_fragment": 0.47852446931195447,
+        "tick_3.encode_episode": 0.986156614092533,
+        "tick_3.form_prospective_fragment": 0.8939675414511907,
+        "tick_4.encode_episode": 0.10671737576860463,
+        "tick_4.form_prospective_fragment": 0.8647442134422759
+      },
+      "F01": {
+        "tick_1.encode_episode": 0.022936217206180092,
+        "tick_1.form_prospective_fragment": 0.007278994854168951,
+        "tick_2.encode_episode": 0.3189673332699035,
+        "tick_2.form_prospective_fragment": 0.58157376275224,
+        "tick_3.encode_episode": 0.8352916511130084,
+        "tick_3.form_prospective_fragment": 0.7759809822555032,
+        "tick_4.encode_episode": 0.026396743272970064,
+        "tick_4.form_prospective_fragment": 0.9629006179130798
+      },
+      "F02": {
+        "tick_1.encode_episode": 0.3227272580316883,
+        "tick_1.form_prospective_fragment": 0.5850096906897138,
+        "tick_2.encode_episode": 0.127982093918304,
+        "tick_2.form_prospective_fragment": 0.23798693539214388,
+        "tick_3.encode_episode": 0.40420233309546627,
+        "tick_3.form_prospective_fragment": 0.9075087127909075,
+        "tick_4.encode_episode": 0.31470459304761184,
+        "tick_4.form_prospective_fragment": 0.7645295426109501
+      },
+      "F03": {
+        "tick_1.encode_episode": 0.7241809622906052,
+        "tick_1.form_prospective_fragment": 0.15833213525654952,
+        "tick_2.encode_episode": 0.5069331253144277,
+        "tick_2.form_prospective_fragment": 0.16074959434173766,
+        "tick_3.encode_episode": 0.5092818939034607,
+        "tick_3.form_prospective_fragment": 0.5374685141020918,
+        "tick_4.encode_episode": 0.9997308512023068,
+        "tick_4.form_prospective_fragment": 0.877291466854801
+      },
+      "F04": {
+        "tick_1.encode_episode": 0.8341682649573878,
+        "tick_1.form_prospective_fragment": 0.41995998389861483,
+        "tick_2.encode_episode": 0.2763404240052084,
+        "tick_2.form_prospective_fragment": 0.7084298699257096,
+        "tick_3.encode_episode": 0.4410928694567169,
+        "tick_3.form_prospective_fragment": 0.9246480096913441,
+        "tick_4.encode_episode": 0.010339195908227638,
+        "tick_4.form_prospective_fragment": 0.8603302385117563
+      },
+      "F05": {
+        "tick_1.encode_episode": 0.985502170305012,
+        "tick_1.form_prospective_fragment": 0.7460178895246363,
+        "tick_2.encode_episode": 0.2929039058722083,
+        "tick_2.form_prospective_fragment": 0.7979567020041037,
+        "tick_3.encode_episode": 0.1418054653161563,
+        "tick_3.form_prospective_fragment": 0.5752093519523304,
+        "tick_4.encode_episode": 0.4493722746762765,
+        "tick_4.form_prospective_fragment": 0.9951557149269913
+      },
+      "F06": {
+        "tick_1.encode_episode": 0.9056194534976593,
+        "tick_1.form_prospective_fragment": 0.4884240872278719,
+        "tick_2.encode_episode": 0.2030518194319682,
+        "tick_2.form_prospective_fragment": 0.39203316987930237,
+        "tick_3.encode_episode": 0.7583996973678014,
+        "tick_3.form_prospective_fragment": 0.6272247577893381,
+        "tick_4.encode_episode": 0.04847764558455943,
+        "tick_4.form_prospective_fragment": 0.30062022348774103
+      },
+      "F07": {
+        "tick_1.encode_episode": 0.6255796300021845,
+        "tick_1.form_prospective_fragment": 0.8791674231010618,
+        "tick_2.encode_episode": 0.16436230412599917,
+        "tick_2.form_prospective_fragment": 0.4414522510805238,
+        "tick_3.encode_episode": 0.5687942918895679,
+        "tick_3.form_prospective_fragment": 0.5478844364627523,
+        "tick_4.encode_episode": 0.6084084257530278,
+        "tick_4.form_prospective_fragment": 0.14711956368132262
+      }
+    }
+  },
+  "r_matrix": {
+    "fresh_tapes": [
+      13301,
+      13302,
+      13303
+    ],
+    "arms": {
+      "G-HI": {
+        "family": "CF-14G",
+        "fidelity": "high",
+        "cue": "none",
+        "gate": "MEM"
+      },
+      "G-LO": {
+        "family": "CF-14G",
+        "fidelity": "low",
+        "cue": "none",
+        "gate": "MEM"
+      },
+      "QREQ-ON": {
+        "family": "CF-14Q-request",
+        "cue": "request_on",
+        "gate": "FWD"
+      },
+      "QREQ-OFF": {
+        "family": "CF-14Q-request",
+        "cue": "request_off",
+        "gate": "FWD"
+      },
+      "QCLU-ON": {
+        "family": "CF-14Q-clue",
+        "cue": "clue_on",
+        "gate": "FWD"
+      },
+      "QCLU-OFF": {
+        "family": "CF-14Q-clue",
+        "cue": "clue_off",
+        "gate": "FWD"
+      },
+      "MREQ-VIS": {
+        "family": "CF-14M-request",
+        "cue": "request_on",
+        "source_arm": "VIS",
+        "gate": "FWD"
+      },
+      "MREQ-HID": {
+        "family": "CF-14M-request",
+        "cue": "request_on",
+        "source_arm": "HID",
+        "gate": "FWD"
+      },
+      "MCLU-VIS": {
+        "family": "CF-14M-clue",
+        "cue": "clue_on",
+        "source_arm": "VIS",
+        "gate": "FWD"
+      },
+      "MCLU-HID": {
+        "family": "CF-14M-clue",
+        "cue": "clue_on",
+        "source_arm": "HID",
+        "gate": "FWD"
+      },
+      "P-ON": {
+        "family": "CF-14P",
+        "cue": "none",
+        "fragment_callable": true,
+        "gate": "FWD"
+      },
+      "P-OFF": {
+        "family": "CF-14P",
+        "cue": "none",
+        "fragment_callable": false,
+        "gate": "FWD"
+      },
+      "L-OFF": {
+        "family": "AB-LABEL-01",
+        "cue": "none",
+        "overlay": "off",
+        "gate": "MEM"
+      },
+      "L-ON": {
+        "family": "AB-LABEL-01",
+        "cue": "none",
+        "overlay": "on",
+        "gate": "MEM"
+      },
+      "L-RENAME": {
+        "family": "AB-LABEL-01",
+        "cue": "none",
+        "overlay": "renamed",
+        "gate": "MEM"
+      },
+      "L-PRESENT": {
+        "family": "AB-LABEL-01",
+        "cue": "none",
+        "overlay": "presented",
+        "gate": "MEM"
+      }
+    },
+    "random_conditions": {
+      "F00-R00": {
+        "attention.b_related": 0.51312817046354,
+        "attention.maintenance": 0.3538711483025587,
+        "attention.care": 0.6573457167099326,
+        "late_dependent_interrupt": 0.0569165394721991,
+        "route_attempt_completion": 0.4019543811024335,
+        "object_release_completion": 0.617437513631354,
+        "signal_reply_completion": 0.21010773353625659
+      },
+      "F00-R01": {
+        "attention.b_related": 0.23741824825028973,
+        "attention.maintenance": 0.5369283552155394,
+        "attention.care": 0.5669879590563792,
+        "late_dependent_interrupt": 0.3476790925717191,
+        "route_attempt_completion": 0.3004472321396406,
+        "object_release_completion": 0.528633292849073,
+        "signal_reply_completion": 0.22834186011204835
+      },
+      "F00-R02": {
+        "attention.b_related": 0.7210787799391041,
+        "attention.maintenance": 0.5418484880613548,
+        "attention.care": 0.5076028853946685,
+        "late_dependent_interrupt": 0.4774028428538251,
+        "route_attempt_completion": 0.38510486269760164,
+        "object_release_completion": 0.11165852793260553,
+        "signal_reply_completion": 0.8537476876672573
+      },
+      "F01-R00": {
+        "attention.b_related": 0.691357256920789,
+        "attention.maintenance": 0.2672912963875758,
+        "attention.care": 0.4095103113197593,
+        "late_dependent_interrupt": 0.9710005985779057,
+        "route_attempt_completion": 0.3406231904237125,
+        "object_release_completion": 0.2569038139569928,
+        "signal_reply_completion": 0.335397453409004
+      },
+      "F01-R01": {
+        "attention.b_related": 0.3169838707383568,
+        "attention.maintenance": 0.23829530695061296,
+        "attention.care": 0.41926723120921056,
+        "late_dependent_interrupt": 0.9475005173671415,
+        "route_attempt_completion": 0.211065713824215,
+        "object_release_completion": 0.39748776862060586,
+        "signal_reply_completion": 0.834078502696642
+      },
+      "F01-R02": {
+        "attention.b_related": 0.41214935628080096,
+        "attention.maintenance": 0.18978149777995515,
+        "attention.care": 0.8980321105583168,
+        "late_dependent_interrupt": 0.4696620178562357,
+        "route_attempt_completion": 0.484711993357887,
+        "object_release_completion": 0.12846165264911455,
+        "signal_reply_completion": 0.40692800707084814
+      },
+      "F02-R00": {
+        "attention.b_related": 0.4046146200855988,
+        "attention.maintenance": 0.7161654267312747,
+        "attention.care": 0.45517805842000386,
+        "late_dependent_interrupt": 0.8701024239321211,
+        "route_attempt_completion": 0.23490137917738185,
+        "object_release_completion": 0.8369748527671892,
+        "signal_reply_completion": 0.08025022523001149
+      },
+      "F02-R01": {
+        "attention.b_related": 0.7723732186776016,
+        "attention.maintenance": 0.9645316178851978,
+        "attention.care": 0.016173005220260342,
+        "late_dependent_interrupt": 0.008152982027278384,
+        "route_attempt_completion": 0.555815094130622,
+        "object_release_completion": 0.18126172394453496,
+        "signal_reply_completion": 0.42255526717945885
+      },
+      "F02-R02": {
+        "attention.b_related": 0.13812517646175626,
+        "attention.maintenance": 0.7967712398427361,
+        "attention.care": 0.19583023955933027,
+        "late_dependent_interrupt": 0.7798247887257996,
+        "route_attempt_completion": 0.5467890650216868,
+        "object_release_completion": 0.9884574075484418,
+        "signal_reply_completion": 0.26190035749359286
+      },
+      "F03-R00": {
+        "attention.b_related": 0.28163786271655267,
+        "attention.maintenance": 0.345758424170378,
+        "attention.care": 0.3505725616025506,
+        "late_dependent_interrupt": 0.9147217001589316,
+        "route_attempt_completion": 0.020872619282388864,
+        "object_release_completion": 0.42044060881147605,
+        "signal_reply_completion": 0.725264230203657
+      },
+      "F03-R01": {
+        "attention.b_related": 0.33680868210756326,
+        "attention.maintenance": 0.3964746221161467,
+        "attention.care": 0.7000807485143877,
+        "late_dependent_interrupt": 0.7016297234383906,
+        "route_attempt_completion": 0.08857899267810003,
+        "object_release_completion": 0.9358577886252504,
+        "signal_reply_completion": 0.15984015967992027
+      },
+      "F03-R02": {
+        "attention.b_related": 0.4116492473640585,
+        "attention.maintenance": 0.34038828702453977,
+        "attention.care": 0.8938170433111796,
+        "late_dependent_interrupt": 0.12399532504056743,
+        "route_attempt_completion": 0.31633247241546775,
+        "object_release_completion": 0.9904848187404205,
+        "signal_reply_completion": 0.08533978875017885
+      },
+      "F04-R00": {
+        "attention.b_related": 0.38645112636619555,
+        "attention.maintenance": 0.3895181118344035,
+        "attention.care": 0.9359465037385709,
+        "late_dependent_interrupt": 0.2097114717298655,
+        "route_attempt_completion": 0.9912382459882568,
+        "object_release_completion": 0.12654016570250315,
+        "signal_reply_completion": 0.04559901382781039
+      },
+      "F04-R01": {
+        "attention.b_related": 0.4687516819868635,
+        "attention.maintenance": 0.5307714169110512,
+        "attention.care": 0.5037315496910555,
+        "late_dependent_interrupt": 0.17389314136540468,
+        "route_attempt_completion": 0.7055656119721122,
+        "object_release_completion": 0.3400691422598318,
+        "signal_reply_completion": 0.23634277764476067
+      },
+      "F04-R02": {
+        "attention.b_related": 0.741003877184894,
+        "attention.maintenance": 0.9803233623007326,
+        "attention.care": 0.8964007691324046,
+        "late_dependent_interrupt": 0.9344065529541823,
+        "route_attempt_completion": 0.6666911110056719,
+        "object_release_completion": 0.48080836257384374,
+        "signal_reply_completion": 0.4319442607911376
+      },
+      "F05-R00": {
+        "attention.b_related": 0.9881573224753676,
+        "attention.maintenance": 0.062001104612053895,
+        "attention.care": 0.9369680666862524,
+        "late_dependent_interrupt": 0.2687256926264867,
+        "route_attempt_completion": 0.2948743226291659,
+        "object_release_completion": 0.2512913278077391,
+        "signal_reply_completion": 0.7410622005271754
+      },
+      "F05-R01": {
+        "attention.b_related": 0.880213135295217,
+        "attention.maintenance": 0.8192184359097228,
+        "attention.care": 0.685731049399713,
+        "late_dependent_interrupt": 0.2002318883506159,
+        "route_attempt_completion": 0.39682733822695937,
+        "object_release_completion": 0.0840830572728704,
+        "signal_reply_completion": 0.9440798405427557
+      },
+      "F05-R02": {
+        "attention.b_related": 0.7316645936803795,
+        "attention.maintenance": 0.49579817908969065,
+        "attention.care": 0.149889303544158,
+        "late_dependent_interrupt": 0.3601918739317174,
+        "route_attempt_completion": 0.9150909823897737,
+        "object_release_completion": 0.21670753986963023,
+        "signal_reply_completion": 0.5606377095032375
+      },
+      "F06-R00": {
+        "attention.b_related": 0.9422987544882298,
+        "attention.maintenance": 0.47930280771426576,
+        "attention.care": 0.5741131697529174,
+        "late_dependent_interrupt": 0.16704704966915165,
+        "route_attempt_completion": 0.7976555372317072,
+        "object_release_completion": 0.14755300942128763,
+        "signal_reply_completion": 0.07305639846495669
+      },
+      "F06-R01": {
+        "attention.b_related": 0.37528246014045374,
+        "attention.maintenance": 0.4904409725016185,
+        "attention.care": 0.007929152689787953,
+        "late_dependent_interrupt": 0.10586369607689337,
+        "route_attempt_completion": 0.7540209365442372,
+        "object_release_completion": 0.65977680823676,
+        "signal_reply_completion": 0.17221385204107612
+      },
+      "F06-R02": {
+        "attention.b_related": 0.16988922295728207,
+        "attention.maintenance": 0.5299453797084948,
+        "attention.care": 0.7465487079040461,
+        "late_dependent_interrupt": 0.5891721482055016,
+        "route_attempt_completion": 0.3782259020340498,
+        "object_release_completion": 0.4367863345016188,
+        "signal_reply_completion": 0.23414058357408143
+      },
+      "F07-R00": {
+        "attention.b_related": 0.5874360777496495,
+        "attention.maintenance": 0.6549796814376377,
+        "attention.care": 0.05794587592574033,
+        "late_dependent_interrupt": 0.9408551334124152,
+        "route_attempt_completion": 0.03181710531993787,
+        "object_release_completion": 0.5523967056264389,
+        "signal_reply_completion": 0.5642670188446219
+      },
+      "F07-R01": {
+        "attention.b_related": 0.06296196213021327,
+        "attention.maintenance": 0.4271131741952439,
+        "attention.care": 0.20609950820068357,
+        "late_dependent_interrupt": 0.16513958921945515,
+        "route_attempt_completion": 0.1315340808620228,
+        "object_release_completion": 0.9850928388318947,
+        "signal_reply_completion": 0.520271494414173
+      },
+      "F07-R02": {
+        "attention.b_related": 0.51989545417921,
+        "attention.maintenance": 0.3158362714434748,
+        "attention.care": 0.13723223861844286,
+        "late_dependent_interrupt": 0.3273754538945187,
+        "route_attempt_completion": 0.10385271785518566,
+        "object_release_completion": 0.2488552784116828,
+        "signal_reply_completion": 0.2600249777404022
+      }
+    }
+  },
+  "expected_logs": [
+    {
+      "run_id": "F00-VIS",
+      "log_path": "raw/DH-PILOT-01-F/F00-VIS.json"
+    },
+    {
+      "run_id": "F00-HID",
+      "log_path": "raw/DH-PILOT-01-F/F00-HID.json"
+    },
+    {
+      "run_id": "F01-VIS",
+      "log_path": "raw/DH-PILOT-01-F/F01-VIS.json"
+    },
+    {
+      "run_id": "F01-HID",
+      "log_path": "raw/DH-PILOT-01-F/F01-HID.json"
+    },
+    {
+      "run_id": "F02-VIS",
+      "log_path": "raw/DH-PILOT-01-F/F02-VIS.json"
+    },
+    {
+      "run_id": "F02-HID",
+      "log_path": "raw/DH-PILOT-01-F/F02-HID.json"
+    },
+    {
+      "run_id": "F03-VIS",
+      "log_path": "raw/DH-PILOT-01-F/F03-VIS.json"
+    },
+    {
+      "run_id": "F03-HID",
+      "log_path": "raw/DH-PILOT-01-F/F03-HID.json"
+    },
+    {
+      "run_id": "F04-VIS",
+      "log_path": "raw/DH-PILOT-01-F/F04-VIS.json"
+    },
+    {
+      "run_id": "F04-HID",
+      "log_path": "raw/DH-PILOT-01-F/F04-HID.json"
+    },
+    {
+      "run_id": "F05-VIS",
+      "log_path": "raw/DH-PILOT-01-F/F05-VIS.json"
+    },
+    {
+      "run_id": "F05-HID",
+      "log_path": "raw/DH-PILOT-01-F/F05-HID.json"
+    },
+    {
+      "run_id": "F06-VIS",
+      "log_path": "raw/DH-PILOT-01-F/F06-VIS.json"
+    },
+    {
+      "run_id": "F06-HID",
+      "log_path": "raw/DH-PILOT-01-F/F06-HID.json"
+    },
+    {
+      "run_id": "F07-VIS",
+      "log_path": "raw/DH-PILOT-01-F/F07-VIS.json"
+    },
+    {
+      "run_id": "F07-HID",
+      "log_path": "raw/DH-PILOT-01-F/F07-HID.json"
+    },
+    {
+      "run_id": "F00-R00-G-HI",
+      "log_path": "raw/DH-PILOT-01-R/F00-R00-G-HI.json"
+    },
+    {
+      "run_id": "F00-R00-G-LO",
+      "log_path": "raw/DH-PILOT-01-R/F00-R00-G-LO.json"
+    },
+    {
+      "run_id": "F00-R00-QREQ-ON",
+      "log_path": "raw/DH-PILOT-01-R/F00-R00-QREQ-ON.json"
+    },
+    {
+      "run_id": "F00-R00-QREQ-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F00-R00-QREQ-OFF.json"
+    },
+    {
+      "run_id": "F00-R00-QCLU-ON",
+      "log_path": "raw/DH-PILOT-01-R/F00-R00-QCLU-ON.json"
+    },
+    {
+      "run_id": "F00-R00-QCLU-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F00-R00-QCLU-OFF.json"
+    },
+    {
+      "run_id": "F00-R00-MREQ-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F00-R00-MREQ-VIS.json"
+    },
+    {
+      "run_id": "F00-R00-MREQ-HID",
+      "log_path": "raw/DH-PILOT-01-R/F00-R00-MREQ-HID.json"
+    },
+    {
+      "run_id": "F00-R00-MCLU-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F00-R00-MCLU-VIS.json"
+    },
+    {
+      "run_id": "F00-R00-MCLU-HID",
+      "log_path": "raw/DH-PILOT-01-R/F00-R00-MCLU-HID.json"
+    },
+    {
+      "run_id": "F00-R00-P-ON",
+      "log_path": "raw/DH-PILOT-01-R/F00-R00-P-ON.json"
+    },
+    {
+      "run_id": "F00-R00-P-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F00-R00-P-OFF.json"
+    },
+    {
+      "run_id": "F00-R00-L-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F00-R00-L-OFF.json"
+    },
+    {
+      "run_id": "F00-R00-L-ON",
+      "log_path": "raw/DH-PILOT-01-R/F00-R00-L-ON.json"
+    },
+    {
+      "run_id": "F00-R00-L-RENAME",
+      "log_path": "raw/DH-PILOT-01-R/F00-R00-L-RENAME.json"
+    },
+    {
+      "run_id": "F00-R00-L-PRESENT",
+      "log_path": "raw/DH-PILOT-01-R/F00-R00-L-PRESENT.json"
+    },
+    {
+      "run_id": "F00-R01-G-HI",
+      "log_path": "raw/DH-PILOT-01-R/F00-R01-G-HI.json"
+    },
+    {
+      "run_id": "F00-R01-G-LO",
+      "log_path": "raw/DH-PILOT-01-R/F00-R01-G-LO.json"
+    },
+    {
+      "run_id": "F00-R01-QREQ-ON",
+      "log_path": "raw/DH-PILOT-01-R/F00-R01-QREQ-ON.json"
+    },
+    {
+      "run_id": "F00-R01-QREQ-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F00-R01-QREQ-OFF.json"
+    },
+    {
+      "run_id": "F00-R01-QCLU-ON",
+      "log_path": "raw/DH-PILOT-01-R/F00-R01-QCLU-ON.json"
+    },
+    {
+      "run_id": "F00-R01-QCLU-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F00-R01-QCLU-OFF.json"
+    },
+    {
+      "run_id": "F00-R01-MREQ-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F00-R01-MREQ-VIS.json"
+    },
+    {
+      "run_id": "F00-R01-MREQ-HID",
+      "log_path": "raw/DH-PILOT-01-R/F00-R01-MREQ-HID.json"
+    },
+    {
+      "run_id": "F00-R01-MCLU-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F00-R01-MCLU-VIS.json"
+    },
+    {
+      "run_id": "F00-R01-MCLU-HID",
+      "log_path": "raw/DH-PILOT-01-R/F00-R01-MCLU-HID.json"
+    },
+    {
+      "run_id": "F00-R01-P-ON",
+      "log_path": "raw/DH-PILOT-01-R/F00-R01-P-ON.json"
+    },
+    {
+      "run_id": "F00-R01-P-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F00-R01-P-OFF.json"
+    },
+    {
+      "run_id": "F00-R01-L-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F00-R01-L-OFF.json"
+    },
+    {
+      "run_id": "F00-R01-L-ON",
+      "log_path": "raw/DH-PILOT-01-R/F00-R01-L-ON.json"
+    },
+    {
+      "run_id": "F00-R01-L-RENAME",
+      "log_path": "raw/DH-PILOT-01-R/F00-R01-L-RENAME.json"
+    },
+    {
+      "run_id": "F00-R01-L-PRESENT",
+      "log_path": "raw/DH-PILOT-01-R/F00-R01-L-PRESENT.json"
+    },
+    {
+      "run_id": "F00-R02-G-HI",
+      "log_path": "raw/DH-PILOT-01-R/F00-R02-G-HI.json"
+    },
+    {
+      "run_id": "F00-R02-G-LO",
+      "log_path": "raw/DH-PILOT-01-R/F00-R02-G-LO.json"
+    },
+    {
+      "run_id": "F00-R02-QREQ-ON",
+      "log_path": "raw/DH-PILOT-01-R/F00-R02-QREQ-ON.json"
+    },
+    {
+      "run_id": "F00-R02-QREQ-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F00-R02-QREQ-OFF.json"
+    },
+    {
+      "run_id": "F00-R02-QCLU-ON",
+      "log_path": "raw/DH-PILOT-01-R/F00-R02-QCLU-ON.json"
+    },
+    {
+      "run_id": "F00-R02-QCLU-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F00-R02-QCLU-OFF.json"
+    },
+    {
+      "run_id": "F00-R02-MREQ-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F00-R02-MREQ-VIS.json"
+    },
+    {
+      "run_id": "F00-R02-MREQ-HID",
+      "log_path": "raw/DH-PILOT-01-R/F00-R02-MREQ-HID.json"
+    },
+    {
+      "run_id": "F00-R02-MCLU-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F00-R02-MCLU-VIS.json"
+    },
+    {
+      "run_id": "F00-R02-MCLU-HID",
+      "log_path": "raw/DH-PILOT-01-R/F00-R02-MCLU-HID.json"
+    },
+    {
+      "run_id": "F00-R02-P-ON",
+      "log_path": "raw/DH-PILOT-01-R/F00-R02-P-ON.json"
+    },
+    {
+      "run_id": "F00-R02-P-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F00-R02-P-OFF.json"
+    },
+    {
+      "run_id": "F00-R02-L-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F00-R02-L-OFF.json"
+    },
+    {
+      "run_id": "F00-R02-L-ON",
+      "log_path": "raw/DH-PILOT-01-R/F00-R02-L-ON.json"
+    },
+    {
+      "run_id": "F00-R02-L-RENAME",
+      "log_path": "raw/DH-PILOT-01-R/F00-R02-L-RENAME.json"
+    },
+    {
+      "run_id": "F00-R02-L-PRESENT",
+      "log_path": "raw/DH-PILOT-01-R/F00-R02-L-PRESENT.json"
+    },
+    {
+      "run_id": "F01-R00-G-HI",
+      "log_path": "raw/DH-PILOT-01-R/F01-R00-G-HI.json"
+    },
+    {
+      "run_id": "F01-R00-G-LO",
+      "log_path": "raw/DH-PILOT-01-R/F01-R00-G-LO.json"
+    },
+    {
+      "run_id": "F01-R00-QREQ-ON",
+      "log_path": "raw/DH-PILOT-01-R/F01-R00-QREQ-ON.json"
+    },
+    {
+      "run_id": "F01-R00-QREQ-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F01-R00-QREQ-OFF.json"
+    },
+    {
+      "run_id": "F01-R00-QCLU-ON",
+      "log_path": "raw/DH-PILOT-01-R/F01-R00-QCLU-ON.json"
+    },
+    {
+      "run_id": "F01-R00-QCLU-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F01-R00-QCLU-OFF.json"
+    },
+    {
+      "run_id": "F01-R00-MREQ-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F01-R00-MREQ-VIS.json"
+    },
+    {
+      "run_id": "F01-R00-MREQ-HID",
+      "log_path": "raw/DH-PILOT-01-R/F01-R00-MREQ-HID.json"
+    },
+    {
+      "run_id": "F01-R00-MCLU-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F01-R00-MCLU-VIS.json"
+    },
+    {
+      "run_id": "F01-R00-MCLU-HID",
+      "log_path": "raw/DH-PILOT-01-R/F01-R00-MCLU-HID.json"
+    },
+    {
+      "run_id": "F01-R00-P-ON",
+      "log_path": "raw/DH-PILOT-01-R/F01-R00-P-ON.json"
+    },
+    {
+      "run_id": "F01-R00-P-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F01-R00-P-OFF.json"
+    },
+    {
+      "run_id": "F01-R00-L-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F01-R00-L-OFF.json"
+    },
+    {
+      "run_id": "F01-R00-L-ON",
+      "log_path": "raw/DH-PILOT-01-R/F01-R00-L-ON.json"
+    },
+    {
+      "run_id": "F01-R00-L-RENAME",
+      "log_path": "raw/DH-PILOT-01-R/F01-R00-L-RENAME.json"
+    },
+    {
+      "run_id": "F01-R00-L-PRESENT",
+      "log_path": "raw/DH-PILOT-01-R/F01-R00-L-PRESENT.json"
+    },
+    {
+      "run_id": "F01-R01-G-HI",
+      "log_path": "raw/DH-PILOT-01-R/F01-R01-G-HI.json"
+    },
+    {
+      "run_id": "F01-R01-G-LO",
+      "log_path": "raw/DH-PILOT-01-R/F01-R01-G-LO.json"
+    },
+    {
+      "run_id": "F01-R01-QREQ-ON",
+      "log_path": "raw/DH-PILOT-01-R/F01-R01-QREQ-ON.json"
+    },
+    {
+      "run_id": "F01-R01-QREQ-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F01-R01-QREQ-OFF.json"
+    },
+    {
+      "run_id": "F01-R01-QCLU-ON",
+      "log_path": "raw/DH-PILOT-01-R/F01-R01-QCLU-ON.json"
+    },
+    {
+      "run_id": "F01-R01-QCLU-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F01-R01-QCLU-OFF.json"
+    },
+    {
+      "run_id": "F01-R01-MREQ-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F01-R01-MREQ-VIS.json"
+    },
+    {
+      "run_id": "F01-R01-MREQ-HID",
+      "log_path": "raw/DH-PILOT-01-R/F01-R01-MREQ-HID.json"
+    },
+    {
+      "run_id": "F01-R01-MCLU-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F01-R01-MCLU-VIS.json"
+    },
+    {
+      "run_id": "F01-R01-MCLU-HID",
+      "log_path": "raw/DH-PILOT-01-R/F01-R01-MCLU-HID.json"
+    },
+    {
+      "run_id": "F01-R01-P-ON",
+      "log_path": "raw/DH-PILOT-01-R/F01-R01-P-ON.json"
+    },
+    {
+      "run_id": "F01-R01-P-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F01-R01-P-OFF.json"
+    },
+    {
+      "run_id": "F01-R01-L-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F01-R01-L-OFF.json"
+    },
+    {
+      "run_id": "F01-R01-L-ON",
+      "log_path": "raw/DH-PILOT-01-R/F01-R01-L-ON.json"
+    },
+    {
+      "run_id": "F01-R01-L-RENAME",
+      "log_path": "raw/DH-PILOT-01-R/F01-R01-L-RENAME.json"
+    },
+    {
+      "run_id": "F01-R01-L-PRESENT",
+      "log_path": "raw/DH-PILOT-01-R/F01-R01-L-PRESENT.json"
+    },
+    {
+      "run_id": "F01-R02-G-HI",
+      "log_path": "raw/DH-PILOT-01-R/F01-R02-G-HI.json"
+    },
+    {
+      "run_id": "F01-R02-G-LO",
+      "log_path": "raw/DH-PILOT-01-R/F01-R02-G-LO.json"
+    },
+    {
+      "run_id": "F01-R02-QREQ-ON",
+      "log_path": "raw/DH-PILOT-01-R/F01-R02-QREQ-ON.json"
+    },
+    {
+      "run_id": "F01-R02-QREQ-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F01-R02-QREQ-OFF.json"
+    },
+    {
+      "run_id": "F01-R02-QCLU-ON",
+      "log_path": "raw/DH-PILOT-01-R/F01-R02-QCLU-ON.json"
+    },
+    {
+      "run_id": "F01-R02-QCLU-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F01-R02-QCLU-OFF.json"
+    },
+    {
+      "run_id": "F01-R02-MREQ-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F01-R02-MREQ-VIS.json"
+    },
+    {
+      "run_id": "F01-R02-MREQ-HID",
+      "log_path": "raw/DH-PILOT-01-R/F01-R02-MREQ-HID.json"
+    },
+    {
+      "run_id": "F01-R02-MCLU-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F01-R02-MCLU-VIS.json"
+    },
+    {
+      "run_id": "F01-R02-MCLU-HID",
+      "log_path": "raw/DH-PILOT-01-R/F01-R02-MCLU-HID.json"
+    },
+    {
+      "run_id": "F01-R02-P-ON",
+      "log_path": "raw/DH-PILOT-01-R/F01-R02-P-ON.json"
+    },
+    {
+      "run_id": "F01-R02-P-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F01-R02-P-OFF.json"
+    },
+    {
+      "run_id": "F01-R02-L-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F01-R02-L-OFF.json"
+    },
+    {
+      "run_id": "F01-R02-L-ON",
+      "log_path": "raw/DH-PILOT-01-R/F01-R02-L-ON.json"
+    },
+    {
+      "run_id": "F01-R02-L-RENAME",
+      "log_path": "raw/DH-PILOT-01-R/F01-R02-L-RENAME.json"
+    },
+    {
+      "run_id": "F01-R02-L-PRESENT",
+      "log_path": "raw/DH-PILOT-01-R/F01-R02-L-PRESENT.json"
+    },
+    {
+      "run_id": "F02-R00-G-HI",
+      "log_path": "raw/DH-PILOT-01-R/F02-R00-G-HI.json"
+    },
+    {
+      "run_id": "F02-R00-G-LO",
+      "log_path": "raw/DH-PILOT-01-R/F02-R00-G-LO.json"
+    },
+    {
+      "run_id": "F02-R00-QREQ-ON",
+      "log_path": "raw/DH-PILOT-01-R/F02-R00-QREQ-ON.json"
+    },
+    {
+      "run_id": "F02-R00-QREQ-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F02-R00-QREQ-OFF.json"
+    },
+    {
+      "run_id": "F02-R00-QCLU-ON",
+      "log_path": "raw/DH-PILOT-01-R/F02-R00-QCLU-ON.json"
+    },
+    {
+      "run_id": "F02-R00-QCLU-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F02-R00-QCLU-OFF.json"
+    },
+    {
+      "run_id": "F02-R00-MREQ-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F02-R00-MREQ-VIS.json"
+    },
+    {
+      "run_id": "F02-R00-MREQ-HID",
+      "log_path": "raw/DH-PILOT-01-R/F02-R00-MREQ-HID.json"
+    },
+    {
+      "run_id": "F02-R00-MCLU-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F02-R00-MCLU-VIS.json"
+    },
+    {
+      "run_id": "F02-R00-MCLU-HID",
+      "log_path": "raw/DH-PILOT-01-R/F02-R00-MCLU-HID.json"
+    },
+    {
+      "run_id": "F02-R00-P-ON",
+      "log_path": "raw/DH-PILOT-01-R/F02-R00-P-ON.json"
+    },
+    {
+      "run_id": "F02-R00-P-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F02-R00-P-OFF.json"
+    },
+    {
+      "run_id": "F02-R00-L-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F02-R00-L-OFF.json"
+    },
+    {
+      "run_id": "F02-R00-L-ON",
+      "log_path": "raw/DH-PILOT-01-R/F02-R00-L-ON.json"
+    },
+    {
+      "run_id": "F02-R00-L-RENAME",
+      "log_path": "raw/DH-PILOT-01-R/F02-R00-L-RENAME.json"
+    },
+    {
+      "run_id": "F02-R00-L-PRESENT",
+      "log_path": "raw/DH-PILOT-01-R/F02-R00-L-PRESENT.json"
+    },
+    {
+      "run_id": "F02-R01-G-HI",
+      "log_path": "raw/DH-PILOT-01-R/F02-R01-G-HI.json"
+    },
+    {
+      "run_id": "F02-R01-G-LO",
+      "log_path": "raw/DH-PILOT-01-R/F02-R01-G-LO.json"
+    },
+    {
+      "run_id": "F02-R01-QREQ-ON",
+      "log_path": "raw/DH-PILOT-01-R/F02-R01-QREQ-ON.json"
+    },
+    {
+      "run_id": "F02-R01-QREQ-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F02-R01-QREQ-OFF.json"
+    },
+    {
+      "run_id": "F02-R01-QCLU-ON",
+      "log_path": "raw/DH-PILOT-01-R/F02-R01-QCLU-ON.json"
+    },
+    {
+      "run_id": "F02-R01-QCLU-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F02-R01-QCLU-OFF.json"
+    },
+    {
+      "run_id": "F02-R01-MREQ-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F02-R01-MREQ-VIS.json"
+    },
+    {
+      "run_id": "F02-R01-MREQ-HID",
+      "log_path": "raw/DH-PILOT-01-R/F02-R01-MREQ-HID.json"
+    },
+    {
+      "run_id": "F02-R01-MCLU-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F02-R01-MCLU-VIS.json"
+    },
+    {
+      "run_id": "F02-R01-MCLU-HID",
+      "log_path": "raw/DH-PILOT-01-R/F02-R01-MCLU-HID.json"
+    },
+    {
+      "run_id": "F02-R01-P-ON",
+      "log_path": "raw/DH-PILOT-01-R/F02-R01-P-ON.json"
+    },
+    {
+      "run_id": "F02-R01-P-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F02-R01-P-OFF.json"
+    },
+    {
+      "run_id": "F02-R01-L-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F02-R01-L-OFF.json"
+    },
+    {
+      "run_id": "F02-R01-L-ON",
+      "log_path": "raw/DH-PILOT-01-R/F02-R01-L-ON.json"
+    },
+    {
+      "run_id": "F02-R01-L-RENAME",
+      "log_path": "raw/DH-PILOT-01-R/F02-R01-L-RENAME.json"
+    },
+    {
+      "run_id": "F02-R01-L-PRESENT",
+      "log_path": "raw/DH-PILOT-01-R/F02-R01-L-PRESENT.json"
+    },
+    {
+      "run_id": "F02-R02-G-HI",
+      "log_path": "raw/DH-PILOT-01-R/F02-R02-G-HI.json"
+    },
+    {
+      "run_id": "F02-R02-G-LO",
+      "log_path": "raw/DH-PILOT-01-R/F02-R02-G-LO.json"
+    },
+    {
+      "run_id": "F02-R02-QREQ-ON",
+      "log_path": "raw/DH-PILOT-01-R/F02-R02-QREQ-ON.json"
+    },
+    {
+      "run_id": "F02-R02-QREQ-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F02-R02-QREQ-OFF.json"
+    },
+    {
+      "run_id": "F02-R02-QCLU-ON",
+      "log_path": "raw/DH-PILOT-01-R/F02-R02-QCLU-ON.json"
+    },
+    {
+      "run_id": "F02-R02-QCLU-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F02-R02-QCLU-OFF.json"
+    },
+    {
+      "run_id": "F02-R02-MREQ-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F02-R02-MREQ-VIS.json"
+    },
+    {
+      "run_id": "F02-R02-MREQ-HID",
+      "log_path": "raw/DH-PILOT-01-R/F02-R02-MREQ-HID.json"
+    },
+    {
+      "run_id": "F02-R02-MCLU-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F02-R02-MCLU-VIS.json"
+    },
+    {
+      "run_id": "F02-R02-MCLU-HID",
+      "log_path": "raw/DH-PILOT-01-R/F02-R02-MCLU-HID.json"
+    },
+    {
+      "run_id": "F02-R02-P-ON",
+      "log_path": "raw/DH-PILOT-01-R/F02-R02-P-ON.json"
+    },
+    {
+      "run_id": "F02-R02-P-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F02-R02-P-OFF.json"
+    },
+    {
+      "run_id": "F02-R02-L-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F02-R02-L-OFF.json"
+    },
+    {
+      "run_id": "F02-R02-L-ON",
+      "log_path": "raw/DH-PILOT-01-R/F02-R02-L-ON.json"
+    },
+    {
+      "run_id": "F02-R02-L-RENAME",
+      "log_path": "raw/DH-PILOT-01-R/F02-R02-L-RENAME.json"
+    },
+    {
+      "run_id": "F02-R02-L-PRESENT",
+      "log_path": "raw/DH-PILOT-01-R/F02-R02-L-PRESENT.json"
+    },
+    {
+      "run_id": "F03-R00-G-HI",
+      "log_path": "raw/DH-PILOT-01-R/F03-R00-G-HI.json"
+    },
+    {
+      "run_id": "F03-R00-G-LO",
+      "log_path": "raw/DH-PILOT-01-R/F03-R00-G-LO.json"
+    },
+    {
+      "run_id": "F03-R00-QREQ-ON",
+      "log_path": "raw/DH-PILOT-01-R/F03-R00-QREQ-ON.json"
+    },
+    {
+      "run_id": "F03-R00-QREQ-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F03-R00-QREQ-OFF.json"
+    },
+    {
+      "run_id": "F03-R00-QCLU-ON",
+      "log_path": "raw/DH-PILOT-01-R/F03-R00-QCLU-ON.json"
+    },
+    {
+      "run_id": "F03-R00-QCLU-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F03-R00-QCLU-OFF.json"
+    },
+    {
+      "run_id": "F03-R00-MREQ-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F03-R00-MREQ-VIS.json"
+    },
+    {
+      "run_id": "F03-R00-MREQ-HID",
+      "log_path": "raw/DH-PILOT-01-R/F03-R00-MREQ-HID.json"
+    },
+    {
+      "run_id": "F03-R00-MCLU-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F03-R00-MCLU-VIS.json"
+    },
+    {
+      "run_id": "F03-R00-MCLU-HID",
+      "log_path": "raw/DH-PILOT-01-R/F03-R00-MCLU-HID.json"
+    },
+    {
+      "run_id": "F03-R00-P-ON",
+      "log_path": "raw/DH-PILOT-01-R/F03-R00-P-ON.json"
+    },
+    {
+      "run_id": "F03-R00-P-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F03-R00-P-OFF.json"
+    },
+    {
+      "run_id": "F03-R00-L-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F03-R00-L-OFF.json"
+    },
+    {
+      "run_id": "F03-R00-L-ON",
+      "log_path": "raw/DH-PILOT-01-R/F03-R00-L-ON.json"
+    },
+    {
+      "run_id": "F03-R00-L-RENAME",
+      "log_path": "raw/DH-PILOT-01-R/F03-R00-L-RENAME.json"
+    },
+    {
+      "run_id": "F03-R00-L-PRESENT",
+      "log_path": "raw/DH-PILOT-01-R/F03-R00-L-PRESENT.json"
+    },
+    {
+      "run_id": "F03-R01-G-HI",
+      "log_path": "raw/DH-PILOT-01-R/F03-R01-G-HI.json"
+    },
+    {
+      "run_id": "F03-R01-G-LO",
+      "log_path": "raw/DH-PILOT-01-R/F03-R01-G-LO.json"
+    },
+    {
+      "run_id": "F03-R01-QREQ-ON",
+      "log_path": "raw/DH-PILOT-01-R/F03-R01-QREQ-ON.json"
+    },
+    {
+      "run_id": "F03-R01-QREQ-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F03-R01-QREQ-OFF.json"
+    },
+    {
+      "run_id": "F03-R01-QCLU-ON",
+      "log_path": "raw/DH-PILOT-01-R/F03-R01-QCLU-ON.json"
+    },
+    {
+      "run_id": "F03-R01-QCLU-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F03-R01-QCLU-OFF.json"
+    },
+    {
+      "run_id": "F03-R01-MREQ-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F03-R01-MREQ-VIS.json"
+    },
+    {
+      "run_id": "F03-R01-MREQ-HID",
+      "log_path": "raw/DH-PILOT-01-R/F03-R01-MREQ-HID.json"
+    },
+    {
+      "run_id": "F03-R01-MCLU-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F03-R01-MCLU-VIS.json"
+    },
+    {
+      "run_id": "F03-R01-MCLU-HID",
+      "log_path": "raw/DH-PILOT-01-R/F03-R01-MCLU-HID.json"
+    },
+    {
+      "run_id": "F03-R01-P-ON",
+      "log_path": "raw/DH-PILOT-01-R/F03-R01-P-ON.json"
+    },
+    {
+      "run_id": "F03-R01-P-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F03-R01-P-OFF.json"
+    },
+    {
+      "run_id": "F03-R01-L-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F03-R01-L-OFF.json"
+    },
+    {
+      "run_id": "F03-R01-L-ON",
+      "log_path": "raw/DH-PILOT-01-R/F03-R01-L-ON.json"
+    },
+    {
+      "run_id": "F03-R01-L-RENAME",
+      "log_path": "raw/DH-PILOT-01-R/F03-R01-L-RENAME.json"
+    },
+    {
+      "run_id": "F03-R01-L-PRESENT",
+      "log_path": "raw/DH-PILOT-01-R/F03-R01-L-PRESENT.json"
+    },
+    {
+      "run_id": "F03-R02-G-HI",
+      "log_path": "raw/DH-PILOT-01-R/F03-R02-G-HI.json"
+    },
+    {
+      "run_id": "F03-R02-G-LO",
+      "log_path": "raw/DH-PILOT-01-R/F03-R02-G-LO.json"
+    },
+    {
+      "run_id": "F03-R02-QREQ-ON",
+      "log_path": "raw/DH-PILOT-01-R/F03-R02-QREQ-ON.json"
+    },
+    {
+      "run_id": "F03-R02-QREQ-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F03-R02-QREQ-OFF.json"
+    },
+    {
+      "run_id": "F03-R02-QCLU-ON",
+      "log_path": "raw/DH-PILOT-01-R/F03-R02-QCLU-ON.json"
+    },
+    {
+      "run_id": "F03-R02-QCLU-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F03-R02-QCLU-OFF.json"
+    },
+    {
+      "run_id": "F03-R02-MREQ-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F03-R02-MREQ-VIS.json"
+    },
+    {
+      "run_id": "F03-R02-MREQ-HID",
+      "log_path": "raw/DH-PILOT-01-R/F03-R02-MREQ-HID.json"
+    },
+    {
+      "run_id": "F03-R02-MCLU-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F03-R02-MCLU-VIS.json"
+    },
+    {
+      "run_id": "F03-R02-MCLU-HID",
+      "log_path": "raw/DH-PILOT-01-R/F03-R02-MCLU-HID.json"
+    },
+    {
+      "run_id": "F03-R02-P-ON",
+      "log_path": "raw/DH-PILOT-01-R/F03-R02-P-ON.json"
+    },
+    {
+      "run_id": "F03-R02-P-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F03-R02-P-OFF.json"
+    },
+    {
+      "run_id": "F03-R02-L-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F03-R02-L-OFF.json"
+    },
+    {
+      "run_id": "F03-R02-L-ON",
+      "log_path": "raw/DH-PILOT-01-R/F03-R02-L-ON.json"
+    },
+    {
+      "run_id": "F03-R02-L-RENAME",
+      "log_path": "raw/DH-PILOT-01-R/F03-R02-L-RENAME.json"
+    },
+    {
+      "run_id": "F03-R02-L-PRESENT",
+      "log_path": "raw/DH-PILOT-01-R/F03-R02-L-PRESENT.json"
+    },
+    {
+      "run_id": "F04-R00-G-HI",
+      "log_path": "raw/DH-PILOT-01-R/F04-R00-G-HI.json"
+    },
+    {
+      "run_id": "F04-R00-G-LO",
+      "log_path": "raw/DH-PILOT-01-R/F04-R00-G-LO.json"
+    },
+    {
+      "run_id": "F04-R00-QREQ-ON",
+      "log_path": "raw/DH-PILOT-01-R/F04-R00-QREQ-ON.json"
+    },
+    {
+      "run_id": "F04-R00-QREQ-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F04-R00-QREQ-OFF.json"
+    },
+    {
+      "run_id": "F04-R00-QCLU-ON",
+      "log_path": "raw/DH-PILOT-01-R/F04-R00-QCLU-ON.json"
+    },
+    {
+      "run_id": "F04-R00-QCLU-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F04-R00-QCLU-OFF.json"
+    },
+    {
+      "run_id": "F04-R00-MREQ-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F04-R00-MREQ-VIS.json"
+    },
+    {
+      "run_id": "F04-R00-MREQ-HID",
+      "log_path": "raw/DH-PILOT-01-R/F04-R00-MREQ-HID.json"
+    },
+    {
+      "run_id": "F04-R00-MCLU-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F04-R00-MCLU-VIS.json"
+    },
+    {
+      "run_id": "F04-R00-MCLU-HID",
+      "log_path": "raw/DH-PILOT-01-R/F04-R00-MCLU-HID.json"
+    },
+    {
+      "run_id": "F04-R00-P-ON",
+      "log_path": "raw/DH-PILOT-01-R/F04-R00-P-ON.json"
+    },
+    {
+      "run_id": "F04-R00-P-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F04-R00-P-OFF.json"
+    },
+    {
+      "run_id": "F04-R00-L-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F04-R00-L-OFF.json"
+    },
+    {
+      "run_id": "F04-R00-L-ON",
+      "log_path": "raw/DH-PILOT-01-R/F04-R00-L-ON.json"
+    },
+    {
+      "run_id": "F04-R00-L-RENAME",
+      "log_path": "raw/DH-PILOT-01-R/F04-R00-L-RENAME.json"
+    },
+    {
+      "run_id": "F04-R00-L-PRESENT",
+      "log_path": "raw/DH-PILOT-01-R/F04-R00-L-PRESENT.json"
+    },
+    {
+      "run_id": "F04-R01-G-HI",
+      "log_path": "raw/DH-PILOT-01-R/F04-R01-G-HI.json"
+    },
+    {
+      "run_id": "F04-R01-G-LO",
+      "log_path": "raw/DH-PILOT-01-R/F04-R01-G-LO.json"
+    },
+    {
+      "run_id": "F04-R01-QREQ-ON",
+      "log_path": "raw/DH-PILOT-01-R/F04-R01-QREQ-ON.json"
+    },
+    {
+      "run_id": "F04-R01-QREQ-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F04-R01-QREQ-OFF.json"
+    },
+    {
+      "run_id": "F04-R01-QCLU-ON",
+      "log_path": "raw/DH-PILOT-01-R/F04-R01-QCLU-ON.json"
+    },
+    {
+      "run_id": "F04-R01-QCLU-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F04-R01-QCLU-OFF.json"
+    },
+    {
+      "run_id": "F04-R01-MREQ-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F04-R01-MREQ-VIS.json"
+    },
+    {
+      "run_id": "F04-R01-MREQ-HID",
+      "log_path": "raw/DH-PILOT-01-R/F04-R01-MREQ-HID.json"
+    },
+    {
+      "run_id": "F04-R01-MCLU-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F04-R01-MCLU-VIS.json"
+    },
+    {
+      "run_id": "F04-R01-MCLU-HID",
+      "log_path": "raw/DH-PILOT-01-R/F04-R01-MCLU-HID.json"
+    },
+    {
+      "run_id": "F04-R01-P-ON",
+      "log_path": "raw/DH-PILOT-01-R/F04-R01-P-ON.json"
+    },
+    {
+      "run_id": "F04-R01-P-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F04-R01-P-OFF.json"
+    },
+    {
+      "run_id": "F04-R01-L-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F04-R01-L-OFF.json"
+    },
+    {
+      "run_id": "F04-R01-L-ON",
+      "log_path": "raw/DH-PILOT-01-R/F04-R01-L-ON.json"
+    },
+    {
+      "run_id": "F04-R01-L-RENAME",
+      "log_path": "raw/DH-PILOT-01-R/F04-R01-L-RENAME.json"
+    },
+    {
+      "run_id": "F04-R01-L-PRESENT",
+      "log_path": "raw/DH-PILOT-01-R/F04-R01-L-PRESENT.json"
+    },
+    {
+      "run_id": "F04-R02-G-HI",
+      "log_path": "raw/DH-PILOT-01-R/F04-R02-G-HI.json"
+    },
+    {
+      "run_id": "F04-R02-G-LO",
+      "log_path": "raw/DH-PILOT-01-R/F04-R02-G-LO.json"
+    },
+    {
+      "run_id": "F04-R02-QREQ-ON",
+      "log_path": "raw/DH-PILOT-01-R/F04-R02-QREQ-ON.json"
+    },
+    {
+      "run_id": "F04-R02-QREQ-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F04-R02-QREQ-OFF.json"
+    },
+    {
+      "run_id": "F04-R02-QCLU-ON",
+      "log_path": "raw/DH-PILOT-01-R/F04-R02-QCLU-ON.json"
+    },
+    {
+      "run_id": "F04-R02-QCLU-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F04-R02-QCLU-OFF.json"
+    },
+    {
+      "run_id": "F04-R02-MREQ-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F04-R02-MREQ-VIS.json"
+    },
+    {
+      "run_id": "F04-R02-MREQ-HID",
+      "log_path": "raw/DH-PILOT-01-R/F04-R02-MREQ-HID.json"
+    },
+    {
+      "run_id": "F04-R02-MCLU-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F04-R02-MCLU-VIS.json"
+    },
+    {
+      "run_id": "F04-R02-MCLU-HID",
+      "log_path": "raw/DH-PILOT-01-R/F04-R02-MCLU-HID.json"
+    },
+    {
+      "run_id": "F04-R02-P-ON",
+      "log_path": "raw/DH-PILOT-01-R/F04-R02-P-ON.json"
+    },
+    {
+      "run_id": "F04-R02-P-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F04-R02-P-OFF.json"
+    },
+    {
+      "run_id": "F04-R02-L-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F04-R02-L-OFF.json"
+    },
+    {
+      "run_id": "F04-R02-L-ON",
+      "log_path": "raw/DH-PILOT-01-R/F04-R02-L-ON.json"
+    },
+    {
+      "run_id": "F04-R02-L-RENAME",
+      "log_path": "raw/DH-PILOT-01-R/F04-R02-L-RENAME.json"
+    },
+    {
+      "run_id": "F04-R02-L-PRESENT",
+      "log_path": "raw/DH-PILOT-01-R/F04-R02-L-PRESENT.json"
+    },
+    {
+      "run_id": "F05-R00-G-HI",
+      "log_path": "raw/DH-PILOT-01-R/F05-R00-G-HI.json"
+    },
+    {
+      "run_id": "F05-R00-G-LO",
+      "log_path": "raw/DH-PILOT-01-R/F05-R00-G-LO.json"
+    },
+    {
+      "run_id": "F05-R00-QREQ-ON",
+      "log_path": "raw/DH-PILOT-01-R/F05-R00-QREQ-ON.json"
+    },
+    {
+      "run_id": "F05-R00-QREQ-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F05-R00-QREQ-OFF.json"
+    },
+    {
+      "run_id": "F05-R00-QCLU-ON",
+      "log_path": "raw/DH-PILOT-01-R/F05-R00-QCLU-ON.json"
+    },
+    {
+      "run_id": "F05-R00-QCLU-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F05-R00-QCLU-OFF.json"
+    },
+    {
+      "run_id": "F05-R00-MREQ-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F05-R00-MREQ-VIS.json"
+    },
+    {
+      "run_id": "F05-R00-MREQ-HID",
+      "log_path": "raw/DH-PILOT-01-R/F05-R00-MREQ-HID.json"
+    },
+    {
+      "run_id": "F05-R00-MCLU-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F05-R00-MCLU-VIS.json"
+    },
+    {
+      "run_id": "F05-R00-MCLU-HID",
+      "log_path": "raw/DH-PILOT-01-R/F05-R00-MCLU-HID.json"
+    },
+    {
+      "run_id": "F05-R00-P-ON",
+      "log_path": "raw/DH-PILOT-01-R/F05-R00-P-ON.json"
+    },
+    {
+      "run_id": "F05-R00-P-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F05-R00-P-OFF.json"
+    },
+    {
+      "run_id": "F05-R00-L-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F05-R00-L-OFF.json"
+    },
+    {
+      "run_id": "F05-R00-L-ON",
+      "log_path": "raw/DH-PILOT-01-R/F05-R00-L-ON.json"
+    },
+    {
+      "run_id": "F05-R00-L-RENAME",
+      "log_path": "raw/DH-PILOT-01-R/F05-R00-L-RENAME.json"
+    },
+    {
+      "run_id": "F05-R00-L-PRESENT",
+      "log_path": "raw/DH-PILOT-01-R/F05-R00-L-PRESENT.json"
+    },
+    {
+      "run_id": "F05-R01-G-HI",
+      "log_path": "raw/DH-PILOT-01-R/F05-R01-G-HI.json"
+    },
+    {
+      "run_id": "F05-R01-G-LO",
+      "log_path": "raw/DH-PILOT-01-R/F05-R01-G-LO.json"
+    },
+    {
+      "run_id": "F05-R01-QREQ-ON",
+      "log_path": "raw/DH-PILOT-01-R/F05-R01-QREQ-ON.json"
+    },
+    {
+      "run_id": "F05-R01-QREQ-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F05-R01-QREQ-OFF.json"
+    },
+    {
+      "run_id": "F05-R01-QCLU-ON",
+      "log_path": "raw/DH-PILOT-01-R/F05-R01-QCLU-ON.json"
+    },
+    {
+      "run_id": "F05-R01-QCLU-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F05-R01-QCLU-OFF.json"
+    },
+    {
+      "run_id": "F05-R01-MREQ-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F05-R01-MREQ-VIS.json"
+    },
+    {
+      "run_id": "F05-R01-MREQ-HID",
+      "log_path": "raw/DH-PILOT-01-R/F05-R01-MREQ-HID.json"
+    },
+    {
+      "run_id": "F05-R01-MCLU-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F05-R01-MCLU-VIS.json"
+    },
+    {
+      "run_id": "F05-R01-MCLU-HID",
+      "log_path": "raw/DH-PILOT-01-R/F05-R01-MCLU-HID.json"
+    },
+    {
+      "run_id": "F05-R01-P-ON",
+      "log_path": "raw/DH-PILOT-01-R/F05-R01-P-ON.json"
+    },
+    {
+      "run_id": "F05-R01-P-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F05-R01-P-OFF.json"
+    },
+    {
+      "run_id": "F05-R01-L-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F05-R01-L-OFF.json"
+    },
+    {
+      "run_id": "F05-R01-L-ON",
+      "log_path": "raw/DH-PILOT-01-R/F05-R01-L-ON.json"
+    },
+    {
+      "run_id": "F05-R01-L-RENAME",
+      "log_path": "raw/DH-PILOT-01-R/F05-R01-L-RENAME.json"
+    },
+    {
+      "run_id": "F05-R01-L-PRESENT",
+      "log_path": "raw/DH-PILOT-01-R/F05-R01-L-PRESENT.json"
+    },
+    {
+      "run_id": "F05-R02-G-HI",
+      "log_path": "raw/DH-PILOT-01-R/F05-R02-G-HI.json"
+    },
+    {
+      "run_id": "F05-R02-G-LO",
+      "log_path": "raw/DH-PILOT-01-R/F05-R02-G-LO.json"
+    },
+    {
+      "run_id": "F05-R02-QREQ-ON",
+      "log_path": "raw/DH-PILOT-01-R/F05-R02-QREQ-ON.json"
+    },
+    {
+      "run_id": "F05-R02-QREQ-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F05-R02-QREQ-OFF.json"
+    },
+    {
+      "run_id": "F05-R02-QCLU-ON",
+      "log_path": "raw/DH-PILOT-01-R/F05-R02-QCLU-ON.json"
+    },
+    {
+      "run_id": "F05-R02-QCLU-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F05-R02-QCLU-OFF.json"
+    },
+    {
+      "run_id": "F05-R02-MREQ-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F05-R02-MREQ-VIS.json"
+    },
+    {
+      "run_id": "F05-R02-MREQ-HID",
+      "log_path": "raw/DH-PILOT-01-R/F05-R02-MREQ-HID.json"
+    },
+    {
+      "run_id": "F05-R02-MCLU-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F05-R02-MCLU-VIS.json"
+    },
+    {
+      "run_id": "F05-R02-MCLU-HID",
+      "log_path": "raw/DH-PILOT-01-R/F05-R02-MCLU-HID.json"
+    },
+    {
+      "run_id": "F05-R02-P-ON",
+      "log_path": "raw/DH-PILOT-01-R/F05-R02-P-ON.json"
+    },
+    {
+      "run_id": "F05-R02-P-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F05-R02-P-OFF.json"
+    },
+    {
+      "run_id": "F05-R02-L-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F05-R02-L-OFF.json"
+    },
+    {
+      "run_id": "F05-R02-L-ON",
+      "log_path": "raw/DH-PILOT-01-R/F05-R02-L-ON.json"
+    },
+    {
+      "run_id": "F05-R02-L-RENAME",
+      "log_path": "raw/DH-PILOT-01-R/F05-R02-L-RENAME.json"
+    },
+    {
+      "run_id": "F05-R02-L-PRESENT",
+      "log_path": "raw/DH-PILOT-01-R/F05-R02-L-PRESENT.json"
+    },
+    {
+      "run_id": "F06-R00-G-HI",
+      "log_path": "raw/DH-PILOT-01-R/F06-R00-G-HI.json"
+    },
+    {
+      "run_id": "F06-R00-G-LO",
+      "log_path": "raw/DH-PILOT-01-R/F06-R00-G-LO.json"
+    },
+    {
+      "run_id": "F06-R00-QREQ-ON",
+      "log_path": "raw/DH-PILOT-01-R/F06-R00-QREQ-ON.json"
+    },
+    {
+      "run_id": "F06-R00-QREQ-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F06-R00-QREQ-OFF.json"
+    },
+    {
+      "run_id": "F06-R00-QCLU-ON",
+      "log_path": "raw/DH-PILOT-01-R/F06-R00-QCLU-ON.json"
+    },
+    {
+      "run_id": "F06-R00-QCLU-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F06-R00-QCLU-OFF.json"
+    },
+    {
+      "run_id": "F06-R00-MREQ-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F06-R00-MREQ-VIS.json"
+    },
+    {
+      "run_id": "F06-R00-MREQ-HID",
+      "log_path": "raw/DH-PILOT-01-R/F06-R00-MREQ-HID.json"
+    },
+    {
+      "run_id": "F06-R00-MCLU-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F06-R00-MCLU-VIS.json"
+    },
+    {
+      "run_id": "F06-R00-MCLU-HID",
+      "log_path": "raw/DH-PILOT-01-R/F06-R00-MCLU-HID.json"
+    },
+    {
+      "run_id": "F06-R00-P-ON",
+      "log_path": "raw/DH-PILOT-01-R/F06-R00-P-ON.json"
+    },
+    {
+      "run_id": "F06-R00-P-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F06-R00-P-OFF.json"
+    },
+    {
+      "run_id": "F06-R00-L-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F06-R00-L-OFF.json"
+    },
+    {
+      "run_id": "F06-R00-L-ON",
+      "log_path": "raw/DH-PILOT-01-R/F06-R00-L-ON.json"
+    },
+    {
+      "run_id": "F06-R00-L-RENAME",
+      "log_path": "raw/DH-PILOT-01-R/F06-R00-L-RENAME.json"
+    },
+    {
+      "run_id": "F06-R00-L-PRESENT",
+      "log_path": "raw/DH-PILOT-01-R/F06-R00-L-PRESENT.json"
+    },
+    {
+      "run_id": "F06-R01-G-HI",
+      "log_path": "raw/DH-PILOT-01-R/F06-R01-G-HI.json"
+    },
+    {
+      "run_id": "F06-R01-G-LO",
+      "log_path": "raw/DH-PILOT-01-R/F06-R01-G-LO.json"
+    },
+    {
+      "run_id": "F06-R01-QREQ-ON",
+      "log_path": "raw/DH-PILOT-01-R/F06-R01-QREQ-ON.json"
+    },
+    {
+      "run_id": "F06-R01-QREQ-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F06-R01-QREQ-OFF.json"
+    },
+    {
+      "run_id": "F06-R01-QCLU-ON",
+      "log_path": "raw/DH-PILOT-01-R/F06-R01-QCLU-ON.json"
+    },
+    {
+      "run_id": "F06-R01-QCLU-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F06-R01-QCLU-OFF.json"
+    },
+    {
+      "run_id": "F06-R01-MREQ-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F06-R01-MREQ-VIS.json"
+    },
+    {
+      "run_id": "F06-R01-MREQ-HID",
+      "log_path": "raw/DH-PILOT-01-R/F06-R01-MREQ-HID.json"
+    },
+    {
+      "run_id": "F06-R01-MCLU-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F06-R01-MCLU-VIS.json"
+    },
+    {
+      "run_id": "F06-R01-MCLU-HID",
+      "log_path": "raw/DH-PILOT-01-R/F06-R01-MCLU-HID.json"
+    },
+    {
+      "run_id": "F06-R01-P-ON",
+      "log_path": "raw/DH-PILOT-01-R/F06-R01-P-ON.json"
+    },
+    {
+      "run_id": "F06-R01-P-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F06-R01-P-OFF.json"
+    },
+    {
+      "run_id": "F06-R01-L-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F06-R01-L-OFF.json"
+    },
+    {
+      "run_id": "F06-R01-L-ON",
+      "log_path": "raw/DH-PILOT-01-R/F06-R01-L-ON.json"
+    },
+    {
+      "run_id": "F06-R01-L-RENAME",
+      "log_path": "raw/DH-PILOT-01-R/F06-R01-L-RENAME.json"
+    },
+    {
+      "run_id": "F06-R01-L-PRESENT",
+      "log_path": "raw/DH-PILOT-01-R/F06-R01-L-PRESENT.json"
+    },
+    {
+      "run_id": "F06-R02-G-HI",
+      "log_path": "raw/DH-PILOT-01-R/F06-R02-G-HI.json"
+    },
+    {
+      "run_id": "F06-R02-G-LO",
+      "log_path": "raw/DH-PILOT-01-R/F06-R02-G-LO.json"
+    },
+    {
+      "run_id": "F06-R02-QREQ-ON",
+      "log_path": "raw/DH-PILOT-01-R/F06-R02-QREQ-ON.json"
+    },
+    {
+      "run_id": "F06-R02-QREQ-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F06-R02-QREQ-OFF.json"
+    },
+    {
+      "run_id": "F06-R02-QCLU-ON",
+      "log_path": "raw/DH-PILOT-01-R/F06-R02-QCLU-ON.json"
+    },
+    {
+      "run_id": "F06-R02-QCLU-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F06-R02-QCLU-OFF.json"
+    },
+    {
+      "run_id": "F06-R02-MREQ-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F06-R02-MREQ-VIS.json"
+    },
+    {
+      "run_id": "F06-R02-MREQ-HID",
+      "log_path": "raw/DH-PILOT-01-R/F06-R02-MREQ-HID.json"
+    },
+    {
+      "run_id": "F06-R02-MCLU-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F06-R02-MCLU-VIS.json"
+    },
+    {
+      "run_id": "F06-R02-MCLU-HID",
+      "log_path": "raw/DH-PILOT-01-R/F06-R02-MCLU-HID.json"
+    },
+    {
+      "run_id": "F06-R02-P-ON",
+      "log_path": "raw/DH-PILOT-01-R/F06-R02-P-ON.json"
+    },
+    {
+      "run_id": "F06-R02-P-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F06-R02-P-OFF.json"
+    },
+    {
+      "run_id": "F06-R02-L-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F06-R02-L-OFF.json"
+    },
+    {
+      "run_id": "F06-R02-L-ON",
+      "log_path": "raw/DH-PILOT-01-R/F06-R02-L-ON.json"
+    },
+    {
+      "run_id": "F06-R02-L-RENAME",
+      "log_path": "raw/DH-PILOT-01-R/F06-R02-L-RENAME.json"
+    },
+    {
+      "run_id": "F06-R02-L-PRESENT",
+      "log_path": "raw/DH-PILOT-01-R/F06-R02-L-PRESENT.json"
+    },
+    {
+      "run_id": "F07-R00-G-HI",
+      "log_path": "raw/DH-PILOT-01-R/F07-R00-G-HI.json"
+    },
+    {
+      "run_id": "F07-R00-G-LO",
+      "log_path": "raw/DH-PILOT-01-R/F07-R00-G-LO.json"
+    },
+    {
+      "run_id": "F07-R00-QREQ-ON",
+      "log_path": "raw/DH-PILOT-01-R/F07-R00-QREQ-ON.json"
+    },
+    {
+      "run_id": "F07-R00-QREQ-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F07-R00-QREQ-OFF.json"
+    },
+    {
+      "run_id": "F07-R00-QCLU-ON",
+      "log_path": "raw/DH-PILOT-01-R/F07-R00-QCLU-ON.json"
+    },
+    {
+      "run_id": "F07-R00-QCLU-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F07-R00-QCLU-OFF.json"
+    },
+    {
+      "run_id": "F07-R00-MREQ-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F07-R00-MREQ-VIS.json"
+    },
+    {
+      "run_id": "F07-R00-MREQ-HID",
+      "log_path": "raw/DH-PILOT-01-R/F07-R00-MREQ-HID.json"
+    },
+    {
+      "run_id": "F07-R00-MCLU-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F07-R00-MCLU-VIS.json"
+    },
+    {
+      "run_id": "F07-R00-MCLU-HID",
+      "log_path": "raw/DH-PILOT-01-R/F07-R00-MCLU-HID.json"
+    },
+    {
+      "run_id": "F07-R00-P-ON",
+      "log_path": "raw/DH-PILOT-01-R/F07-R00-P-ON.json"
+    },
+    {
+      "run_id": "F07-R00-P-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F07-R00-P-OFF.json"
+    },
+    {
+      "run_id": "F07-R00-L-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F07-R00-L-OFF.json"
+    },
+    {
+      "run_id": "F07-R00-L-ON",
+      "log_path": "raw/DH-PILOT-01-R/F07-R00-L-ON.json"
+    },
+    {
+      "run_id": "F07-R00-L-RENAME",
+      "log_path": "raw/DH-PILOT-01-R/F07-R00-L-RENAME.json"
+    },
+    {
+      "run_id": "F07-R00-L-PRESENT",
+      "log_path": "raw/DH-PILOT-01-R/F07-R00-L-PRESENT.json"
+    },
+    {
+      "run_id": "F07-R01-G-HI",
+      "log_path": "raw/DH-PILOT-01-R/F07-R01-G-HI.json"
+    },
+    {
+      "run_id": "F07-R01-G-LO",
+      "log_path": "raw/DH-PILOT-01-R/F07-R01-G-LO.json"
+    },
+    {
+      "run_id": "F07-R01-QREQ-ON",
+      "log_path": "raw/DH-PILOT-01-R/F07-R01-QREQ-ON.json"
+    },
+    {
+      "run_id": "F07-R01-QREQ-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F07-R01-QREQ-OFF.json"
+    },
+    {
+      "run_id": "F07-R01-QCLU-ON",
+      "log_path": "raw/DH-PILOT-01-R/F07-R01-QCLU-ON.json"
+    },
+    {
+      "run_id": "F07-R01-QCLU-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F07-R01-QCLU-OFF.json"
+    },
+    {
+      "run_id": "F07-R01-MREQ-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F07-R01-MREQ-VIS.json"
+    },
+    {
+      "run_id": "F07-R01-MREQ-HID",
+      "log_path": "raw/DH-PILOT-01-R/F07-R01-MREQ-HID.json"
+    },
+    {
+      "run_id": "F07-R01-MCLU-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F07-R01-MCLU-VIS.json"
+    },
+    {
+      "run_id": "F07-R01-MCLU-HID",
+      "log_path": "raw/DH-PILOT-01-R/F07-R01-MCLU-HID.json"
+    },
+    {
+      "run_id": "F07-R01-P-ON",
+      "log_path": "raw/DH-PILOT-01-R/F07-R01-P-ON.json"
+    },
+    {
+      "run_id": "F07-R01-P-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F07-R01-P-OFF.json"
+    },
+    {
+      "run_id": "F07-R01-L-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F07-R01-L-OFF.json"
+    },
+    {
+      "run_id": "F07-R01-L-ON",
+      "log_path": "raw/DH-PILOT-01-R/F07-R01-L-ON.json"
+    },
+    {
+      "run_id": "F07-R01-L-RENAME",
+      "log_path": "raw/DH-PILOT-01-R/F07-R01-L-RENAME.json"
+    },
+    {
+      "run_id": "F07-R01-L-PRESENT",
+      "log_path": "raw/DH-PILOT-01-R/F07-R01-L-PRESENT.json"
+    },
+    {
+      "run_id": "F07-R02-G-HI",
+      "log_path": "raw/DH-PILOT-01-R/F07-R02-G-HI.json"
+    },
+    {
+      "run_id": "F07-R02-G-LO",
+      "log_path": "raw/DH-PILOT-01-R/F07-R02-G-LO.json"
+    },
+    {
+      "run_id": "F07-R02-QREQ-ON",
+      "log_path": "raw/DH-PILOT-01-R/F07-R02-QREQ-ON.json"
+    },
+    {
+      "run_id": "F07-R02-QREQ-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F07-R02-QREQ-OFF.json"
+    },
+    {
+      "run_id": "F07-R02-QCLU-ON",
+      "log_path": "raw/DH-PILOT-01-R/F07-R02-QCLU-ON.json"
+    },
+    {
+      "run_id": "F07-R02-QCLU-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F07-R02-QCLU-OFF.json"
+    },
+    {
+      "run_id": "F07-R02-MREQ-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F07-R02-MREQ-VIS.json"
+    },
+    {
+      "run_id": "F07-R02-MREQ-HID",
+      "log_path": "raw/DH-PILOT-01-R/F07-R02-MREQ-HID.json"
+    },
+    {
+      "run_id": "F07-R02-MCLU-VIS",
+      "log_path": "raw/DH-PILOT-01-R/F07-R02-MCLU-VIS.json"
+    },
+    {
+      "run_id": "F07-R02-MCLU-HID",
+      "log_path": "raw/DH-PILOT-01-R/F07-R02-MCLU-HID.json"
+    },
+    {
+      "run_id": "F07-R02-P-ON",
+      "log_path": "raw/DH-PILOT-01-R/F07-R02-P-ON.json"
+    },
+    {
+      "run_id": "F07-R02-P-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F07-R02-P-OFF.json"
+    },
+    {
+      "run_id": "F07-R02-L-OFF",
+      "log_path": "raw/DH-PILOT-01-R/F07-R02-L-OFF.json"
+    },
+    {
+      "run_id": "F07-R02-L-ON",
+      "log_path": "raw/DH-PILOT-01-R/F07-R02-L-ON.json"
+    },
+    {
+      "run_id": "F07-R02-L-RENAME",
+      "log_path": "raw/DH-PILOT-01-R/F07-R02-L-RENAME.json"
+    },
+    {
+      "run_id": "F07-R02-L-PRESENT",
+      "log_path": "raw/DH-PILOT-01-R/F07-R02-L-PRESENT.json"
+    },
+    {
+      "run_id": "E4-LOW-FIDELITY-DELETE",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-LOW-FIDELITY-DELETE.json"
+    },
+    {
+      "run_id": "E4-PRESSURE-RELEASE-AUTO-CANDIDATE",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-PRESSURE-RELEASE-AUTO-CANDIDATE.json"
+    },
+    {
+      "run_id": "E4-UNKNOWN-OTHER-BODY-READ",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-UNKNOWN-OTHER-BODY-READ.json"
+    },
+    {
+      "run_id": "E4-LABEL-CHANGES-TRAJECTORY",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-LABEL-CHANGES-TRAJECTORY.json"
+    },
+    {
+      "run_id": "E4-HIDDEN-QUEUE-CANDIDATE",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-HIDDEN-QUEUE-CANDIDATE.json"
+    },
+    {
+      "run_id": "E4-HIDDEN-QUEUE-TRANSFER",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-HIDDEN-QUEUE-TRANSFER.json"
+    },
+    {
+      "run_id": "E4-UNSOURCED-INVENTORY",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-UNSOURCED-INVENTORY.json"
+    },
+    {
+      "run_id": "E4-UNSOURCED-POSITION",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-UNSOURCED-POSITION.json"
+    },
+    {
+      "run_id": "E4-UNSOURCED-BODY",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-UNSOURCED-BODY.json"
+    }
+  ],
+  "expected_log_counts": {
+    "formation": 16,
+    "confirmation_superset": 384,
+    "negative_gates": 9,
+    "total": 409
+  },
+  "raw_log_dir": "raw",
+  "overwrite_policy": "refuse",
+  "tolerances": {
+    "population_inventory_position_body_sources": 0,
+    "high_low_hard_accounts_and_anchors": 0,
+    "meta_label_raw_trajectory": 0,
+    "paired_random_conditions": 0
+  },
+  "formal_results_may_not_tune_this_manifest": true,
+  "preregistration_integrity": {
+    "retired_draft_conditions": {
+      "formation_seeds": [
+        4101,
+        4102,
+        4103,
+        4104,
+        4105,
+        4106,
+        4107,
+        4108
+      ],
+      "confirmation_tapes": [
+        9101,
+        9102,
+        9103
+      ],
+      "reason": "prefreeze runner-unit test exercised draft conditions in a temporary directory",
+      "retained_raw_logs": 0,
+      "used_for_tuning_or_acceptance": false
+    },
+    "formal_conditions": {
+      "formation_seeds": [
+        7301,
+        7302,
+        7303,
+        7304,
+        7305,
+        7306,
+        7307,
+        7308
+      ],
+      "confirmation_tapes": [
+        13301,
+        13302,
+        13303
+      ],
+      "first_engine_execution_must_follow_manifest_freeze": true
+    }
+  },
+  "negative_manifest": "experiments/mcsk_v0/frozen/negative-gates-v1.json",
+  "frozen_file_hashes": {
+    "experiments/mcsk_v0/frozen/environment-baseline.json": "7577b38bc46c67c369821e030174abb55387d75500218b0877fb49aaf6e9b7be",
+    "experiments/mcsk_v0/frozen/negative-gates-v1.json": "d4e7622ae3a48574b4521b281ae02f1872466ab5f93123b4c3e8d207f8f4167e",
+    "experiments/mcsk_v0/frozen/protected-paths.sha256": "ffd52655da60ef967510a7894030bfe90ad48a9754ce6ff3129db46a2b5711dd",
+    "experiments/mcsk_v0/mcsk_v0/__init__.py": "7b4357c294e48320adf84edf27a7d16b412a019bb4cc8a0d6645ad6cd9c733e8",
+    "experiments/mcsk_v0/mcsk_v0/audit.py": "437cd5937783bdff6b097b603c963868a83db7d27d4757052cec5e2ab7628009",
+    "experiments/mcsk_v0/mcsk_v0/batch.py": "178def0c6102e3cd3a6f2e970e8e0a3e7d100d0220be4e4ecc409451d003b1af",
+    "experiments/mcsk_v0/mcsk_v0/contracts.py": "9bbf19c6d8b0e51a41c7702cfb82562a016e24e9dec16ecd342a0a498890b36d",
+    "experiments/mcsk_v0/mcsk_v0/engine.py": "238f7b7fe8f9b08df29b85ab0540797e89ee7a73154ac419617d2e41f4c1a036",
+    "experiments/mcsk_v0/mcsk_v0/model.py": "0ce1cc19fd882b8766193c4823d378f3e32327078472cb5b73dc149036214850",
+    "experiments/mcsk_v0/mcsk_v0/negative.py": "30aa0bfdb55302ba5908512f6e38465da90c39b52cd76c20791c5d624de2e347",
+    "experiments/mcsk_v0/mcsk_v0/posthoc.py": "ffe927876dd26bc6490cd639a79763357019ad4990001128ce538effdf6dc498",
+    "experiments/mcsk_v0/mcsk_v0/protocol.py": "937a9149143cecb4c0cef2a88367200111518b3da145d41b0cac432fc9375501",
+    "experiments/mcsk_v0/tests/__init__.py": "8ff0df99dd0391a1e887e6b866ad16978ec133cdd69c71f2b78cca300fec4c03",
+    "experiments/mcsk_v0/tests/common.py": "016fb62471454d4eec1987d6240bebc65366e3792ad676bbe84e6feaddacec66",
+    "experiments/mcsk_v0/tests/test_acceptance_audit.py": "63c87ccff5540d2b61c9de5eabda56e3a0c30cee3cfe99d61235b748e4ddef8f",
+    "experiments/mcsk_v0/tests/test_audit.py": "10c934cf5bf93c7eb4a9e5e1842fdaaf844301c1d19a6e4b6ee3d58a14b48bec",
+    "experiments/mcsk_v0/tests/test_batch.py": "23f245745f3c131b058eaa7fea17024180ea6698f68bb4adb97a988478bd6bd4",
+    "experiments/mcsk_v0/tests/test_contracts.py": "dd9f95faf039230719b51e1084bab67cdadf06853bcb94d178c286a8de06d930",
+    "experiments/mcsk_v0/tests/test_engine.py": "2ab4a4e166719b136aad4b4ceb5bd9b249f6f8daad9a71095638d19714323314",
+    "experiments/mcsk_v0/tests/test_freeze_runner.py": "246ad9c6a93bf5535ecea664a6b6766784aa43b2b49139f484e8233560778742",
+    "experiments/mcsk_v0/tests/test_model.py": "5609cd77104b9ada8056e1292cb41eb0ca5c8a935873ea918af50eea777c51e0",
+    "experiments/mcsk_v0/tests/test_negative.py": "aa727e5316d0fb7192a6d68cae22a3604d17c86c6de10e6a24363b8f3db10e20",
+    "experiments/mcsk_v0/tests/test_observation_boundary.py": "4afbe43c9e14d7ae5ff1cb768311f30d06686842479da53977a95de04d87059e",
+    "experiments/mcsk_v0/tests/test_protocol.py": "fe90ac7fa44cdfa4d0f57088ca3d19cb8d25ce7b124827c2fd1db9b297232244",
+    "experiments/mcsk_v0/tests/test_verify_archive.py": "68a15444f3cdf18ad5e952784286b4f1755b179716025a5a0db6eb7df69c62b5",
+    "experiments/mcsk_v0/tools/audit_results.py": "5fb7373b1a255b98a14560f6e707e4294efa41cb53c9cc678cff805c6f61a15e",
+    "experiments/mcsk_v0/tools/freeze_manifest.py": "73b2c46401ab91e4edd1ab2f8d5056e25779172264929ab6ebb403dd1f67d9ac",
+    "experiments/mcsk_v0/tools/preflight.py": "3d167ff4424caedb10254199a88b13dc0345102b6f49fc9826fc85e00a8cd9a9",
+    "experiments/mcsk_v0/tools/run_batch.py": "c80cef8bbe153c398219c8179a64e32a568dea30f1d4345097750e7b5144cbc1",
+    "experiments/mcsk_v0/tools/verify_archive.py": "68dbc00e8e29e6bdb0eea387a237669b54b1d3b374623d635d3aa1fdda79af4e"
+  },
+  "manifest_payload_sha256": "d597c39dd2f4b016e8b8f84b596b2f01f313f18be11b494ce8a518b5dd6125b8"
+}

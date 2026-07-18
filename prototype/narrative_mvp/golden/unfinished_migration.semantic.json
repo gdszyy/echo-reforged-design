@@ -1,0 +1,146 @@
+{
+  "claims": [
+    {
+      "belief_ids": [],
+      "causal_link_ids": [],
+      "cause_fact_ids": [],
+      "claim_id": "claim:803c7d53e3f1bc92c9626320",
+      "effect_fact_ids": [],
+      "fact_ids": [
+        "fact:um.e01"
+      ],
+      "kind": "event_fact",
+      "modality": "canonical",
+      "relation": null
+    },
+    {
+      "belief_ids": [],
+      "causal_link_ids": [],
+      "cause_fact_ids": [],
+      "claim_id": "claim:85df7b405b8ff233de64eb5e",
+      "effect_fact_ids": [],
+      "fact_ids": [
+        "fact:um.e01"
+      ],
+      "kind": "record_gap",
+      "modality": "unknown",
+      "relation": null
+    }
+  ],
+  "event_log_hash": "9552e3c4641e97f62f06af03ea96e45013877b764920081851727e82ba2d4a89",
+  "fact_bindings": {
+    "departure": [
+      "fact:um.e01"
+    ]
+  },
+  "fact_graph": {
+    "audience_beliefs": [],
+    "causal_links": [],
+    "facts": [
+      {
+        "cycle": 1,
+        "event_id": "um.e01",
+        "fact_id": "fact:um.e01",
+        "modality": "canonical",
+        "predicate": "migration_started",
+        "tick": 90
+      }
+    ]
+  },
+  "fixture_id": "unfinished_migration",
+  "journal_hash_after": "9552e3c4641e97f62f06af03ea96e45013877b764920081851727e82ba2d4a89",
+  "media": "gossip",
+  "outcome": "unfinished_story",
+  "pattern_ref": {
+    "id": "unfinished_migration",
+    "pack_id": "echo_reforged.core",
+    "pack_version": "1.0.0",
+    "version": "1.0.0"
+  },
+  "proposal": {
+    "actor_ids": [
+      "actor.guide.sela",
+      "group.ash_caravan"
+    ],
+    "canonical": false,
+    "constraints": [
+      "future_only",
+      "event_journal_read_only",
+      "no_past_canonical_fact",
+      "no_actor_state_override"
+    ],
+    "not_before": {
+      "cycle": 2,
+      "tick": 0
+    },
+    "pattern_ref": {
+      "id": "unfinished_migration",
+      "version": "1.0.0"
+    },
+    "proposal_id": "proposal:56b633cfcbf308e7b495f2d3",
+    "proposal_type": "encounter",
+    "rejection_codes": [],
+    "requires_simulation_validation": true,
+    "source_fact_ids": [
+      "fact:um.e01"
+    ],
+    "status": "pending_simulation_validation",
+    "temporal_scope": "future_only"
+  },
+  "rejections": [],
+  "ruleset_hash": "6a7387c670479ccc40d468fb14f30eefd8dda40224992a3f55c6cb0a2df64906",
+  "search": {
+    "candidate_count": 1,
+    "node_budget": 64,
+    "nodes_expanded": 1,
+    "patterns_considered": [
+      {
+        "id": "self_trace_next_cycle",
+        "version": "1.0.0"
+      },
+      {
+        "id": "mining_tragedy",
+        "version": "1.0.0"
+      },
+      {
+        "id": "heroic_defense",
+        "version": "1.0.0"
+      },
+      {
+        "id": "unfinished_migration",
+        "version": "1.0.0"
+      }
+    ],
+    "terminated": true,
+    "termination": "complete",
+    "visited_nodes": 1
+  },
+  "seed_trace": {
+    "algorithm": "sha256-index-v1",
+    "decisions": [
+      {
+        "candidate_count": 3,
+        "digest_prefix": "17aa40ee1a02a6e6",
+        "label": "medium",
+        "selected_index": 1
+      },
+      {
+        "candidate_count": 1,
+        "digest_prefix": "66f47f07a5565a38",
+        "label": "template:gossip",
+        "selected_index": 0
+      },
+      {
+        "candidate_count": 3,
+        "digest_prefix": "682ee5d543e9d982",
+        "label": "wording:echo.gossip",
+        "selected_index": 1
+      }
+    ],
+    "seed": 3303
+  },
+  "template_ref": {
+    "id": "echo.gossip",
+    "version": "1.0.0"
+  }
+}

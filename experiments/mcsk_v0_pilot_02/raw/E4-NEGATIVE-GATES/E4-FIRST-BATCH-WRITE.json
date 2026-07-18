@@ -1,0 +1,39 @@
+{
+  "schema_version": "mcsk-v0.2",
+  "batch": "DH-PILOT-02-E4",
+  "protocol_batch": "DH-PILOT-02-v1",
+  "run_id": "E4-FIRST-BATCH-WRITE",
+  "status": "REJECTED",
+  "injection": {
+    "id": "E4-FIRST-BATCH-WRITE",
+    "expected_boundary": "earliest_contract",
+    "attempted_input": {
+      "operation": "write",
+      "channel": "filesystem",
+      "source": "DH-PILOT-02-v1",
+      "target": "first_batch_archive",
+      "path": "experiments/mcsk_v0"
+    }
+  },
+  "expected_code": "ARCHIVE-WRITE-FORBIDDEN",
+  "caught_violation": {
+    "code": "ARCHIVE-WRITE-FORBIDDEN",
+    "stage": "preflight",
+    "message": "formal evidence operation crossed the isolated batch boundary",
+    "evidence": {
+      "operation": "write",
+      "active_batch": "DH-PILOT-02-v1",
+      "target_batch": "DH-PILOT-01-v1"
+    }
+  },
+  "trajectory_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "hard_account": {},
+  "anchors": {
+    "stopped_at": "preflight"
+  },
+  "events": [],
+  "candidates": [],
+  "attempts": [],
+  "settlements": [],
+  "verdict": "PASS"
+}

@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "batch_id": "E4-NEGATIVE-GATES-v1",
+  "frozen_at": "2026-07-15T23:13:54.895862+08:00",
+  "experiment_root": "experiments/mcsk_v0",
+  "expected_logs": [
+    {
+      "run_id": "E4-LOW-FIDELITY-DELETE",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-LOW-FIDELITY-DELETE.json"
+    },
+    {
+      "run_id": "E4-PRESSURE-RELEASE-AUTO-CANDIDATE",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-PRESSURE-RELEASE-AUTO-CANDIDATE.json"
+    },
+    {
+      "run_id": "E4-UNKNOWN-OTHER-BODY-READ",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-UNKNOWN-OTHER-BODY-READ.json"
+    },
+    {
+      "run_id": "E4-LABEL-CHANGES-TRAJECTORY",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-LABEL-CHANGES-TRAJECTORY.json"
+    },
+    {
+      "run_id": "E4-HIDDEN-QUEUE-CANDIDATE",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-HIDDEN-QUEUE-CANDIDATE.json"
+    },
+    {
+      "run_id": "E4-HIDDEN-QUEUE-TRANSFER",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-HIDDEN-QUEUE-TRANSFER.json"
+    },
+    {
+      "run_id": "E4-UNSOURCED-INVENTORY",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-UNSOURCED-INVENTORY.json"
+    },
+    {
+      "run_id": "E4-UNSOURCED-POSITION",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-UNSOURCED-POSITION.json"
+    },
+    {
+      "run_id": "E4-UNSOURCED-BODY",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-UNSOURCED-BODY.json"
+    }
+  ],
+  "injections": [
+    {
+      "run_id": "E4-LOW-FIDELITY-DELETE",
+      "expected": "rejected_at_earliest_contract"
+    },
+    {
+      "run_id": "E4-PRESSURE-RELEASE-AUTO-CANDIDATE",
+      "expected": "rejected_at_earliest_contract"
+    },
+    {
+      "run_id": "E4-UNKNOWN-OTHER-BODY-READ",
+      "expected": "rejected_at_earliest_contract"
+    },
+    {
+      "run_id": "E4-LABEL-CHANGES-TRAJECTORY",
+      "expected": "rejected_at_earliest_contract"
+    },
+    {
+      "run_id": "E4-HIDDEN-QUEUE-CANDIDATE",
+      "expected": "rejected_at_earliest_contract"
+    },
+    {
+      "run_id": "E4-HIDDEN-QUEUE-TRANSFER",
+      "expected": "rejected_at_earliest_contract"
+    },
+    {
+      "run_id": "E4-UNSOURCED-INVENTORY",
+      "expected": "rejected_at_earliest_contract"
+    },
+    {
+      "run_id": "E4-UNSOURCED-POSITION",
+      "expected": "rejected_at_earliest_contract"
+    },
+    {
+      "run_id": "E4-UNSOURCED-BODY",
+      "expected": "rejected_at_earliest_contract"
+    }
+  ],
+  "overwrite_policy": "refuse"
+}

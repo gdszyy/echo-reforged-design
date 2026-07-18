@@ -1,0 +1,8 @@
+{
+  "schema_version": "mcsk-v0-dh-pilot-04-smoke-v1",
+  "batch_id": "SMOKE-PILOT-04-NONFORMAL-v1",
+  "slot_count": 3,
+  "tape_count": 2,
+  "purpose": "nonformal-fixture-only",
+  "formal_seed_or_condition_preview": false
+}

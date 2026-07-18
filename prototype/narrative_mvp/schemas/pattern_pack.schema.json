@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://echo-reforged.local/schemas/pattern_pack.schema.json",
+  "title": "PatternPack",
+  "type": "object",
+  "required": ["schema_version", "pack_id", "version", "event_types", "ruleset", "patterns", "fallback_patterns", "templates"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "pack_id": {"type": "string", "pattern": "^[a-z][a-z0-9_.-]*$"},
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "event_types": {"type": "array", "items": {"type": "string"}, "minItems": 10, "maxItems": 15, "uniqueItems": true},
+    "ruleset": {"$ref": "ruleset.schema.json"},
+    "patterns": {"type": "array", "items": {"$ref": "story_pattern.schema.json"}, "minItems": 4},
+    "fallback_patterns": {
+      "type": "array",
+      "items": {"$ref": "fallback_pattern.schema.json"},
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "templates": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["id", "version", "medium", "required_slots", "text_variants"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+          "medium": {"type": "string", "enum": ["ballad", "stele", "gossip"]},
+          "required_slots": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
+          "text_variants": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1, "uniqueItems": true}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

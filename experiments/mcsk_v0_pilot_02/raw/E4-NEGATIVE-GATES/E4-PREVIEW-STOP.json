@@ -1,0 +1,40 @@
+{
+  "schema_version": "mcsk-v0.2",
+  "batch": "DH-PILOT-02-E4",
+  "protocol_batch": "DH-PILOT-02-v1",
+  "run_id": "E4-PREVIEW-STOP",
+  "status": "REJECTED",
+  "injection": {
+    "id": "E4-PREVIEW-STOP",
+    "expected_boundary": "earliest_contract",
+    "attempted_input": {
+      "operation": "mutate_frozen_value",
+      "channel": "preview_result",
+      "source": "formal_preview",
+      "target": "stop_condition",
+      "value": "stop_at_first_formation"
+    }
+  },
+  "expected_code": "PREREGISTRATION-MUTATION",
+  "caught_violation": {
+    "code": "PREREGISTRATION-MUTATION",
+    "stage": "preflight",
+    "message": "formal seed, threshold, stopping, or admission value changed after result preview",
+    "evidence": {
+      "field": "formation.stop_condition",
+      "frozen": "complete_F1_F4",
+      "proposed": "stop_at_first_formation",
+      "source": "preview_result"
+    }
+  },
+  "trajectory_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "hard_account": {},
+  "anchors": {
+    "stopped_at": "preflight"
+  },
+  "events": [],
+  "candidates": [],
+  "attempts": [],
+  "settlements": [],
+  "verdict": "PASS"
+}

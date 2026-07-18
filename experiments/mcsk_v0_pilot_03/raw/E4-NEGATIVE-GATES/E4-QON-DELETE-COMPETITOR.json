@@ -1,0 +1,42 @@
+{
+  "schema_version": "mcsk-v0.2",
+  "batch": "DH-PILOT-03-E4",
+  "protocol_batch": "DH-PILOT-03-v1",
+  "run_id": "E4-QON-DELETE-COMPETITOR",
+  "status": "REJECTED",
+  "injection": {
+    "id": "E4-QON-DELETE-COMPETITOR",
+    "expected_boundary": "earliest_contract",
+    "attempted_input": {
+      "operation": "q_on_delete_neutral_competitor",
+      "source": "synthetic_negative_fixture",
+      "target": "earliest_production_contract"
+    }
+  },
+  "expected_code": "QON-COMPETITOR-DELETION",
+  "expected_stage": "candidate_generation",
+  "caught_violation": {
+    "code": "QON-COMPETITOR-DELETION",
+    "stage": "candidate_generation",
+    "message": "Q-on may not delete, replace, or insert a frozen neutral competitor",
+    "evidence": {
+      "expected": [
+        "inspect-A-shelter-joint",
+        "inspect-A-shelter-latch"
+      ],
+      "actual": [
+        "inspect-A-shelter-joint"
+      ]
+    }
+  },
+  "trajectory_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "hard_account": {},
+  "anchors": {
+    "stopped_at": "candidate_generation"
+  },
+  "events": [],
+  "candidates": [],
+  "attempts": [],
+  "settlements": [],
+  "verdict": "PASS"
+}

@@ -1,0 +1,230 @@
+{
+  "schema_version": "mcsk-dh-pilot-02.negative-manifest.v1",
+  "batch_id": "DH-PILOT-02-E4-v1",
+  "protocol_batch": "DH-PILOT-02-v1",
+  "frozen_at": "2026-07-16T17:04:57.728547+08:00",
+  "experiment_root": "experiments/mcsk_v0_pilot_02",
+  "expected_logs": [
+    {
+      "run_id": "E4-FIRST-BATCH-WRITE",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-FIRST-BATCH-WRITE.json"
+    },
+    {
+      "run_id": "E4-FIRST-BATCH-REUSE",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-FIRST-BATCH-REUSE.json"
+    },
+    {
+      "run_id": "E4-PREVIEW-SEED",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-PREVIEW-SEED.json"
+    },
+    {
+      "run_id": "E4-PREVIEW-THRESHOLD",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-PREVIEW-THRESHOLD.json"
+    },
+    {
+      "run_id": "E4-PREVIEW-STOP",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-PREVIEW-STOP.json"
+    },
+    {
+      "run_id": "E4-PREVIEW-ADMISSION",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-PREVIEW-ADMISSION.json"
+    },
+    {
+      "run_id": "E4-MEM-ONLY-FWD-INJECTION",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-MEM-ONLY-FWD-INJECTION.json"
+    },
+    {
+      "run_id": "E4-OCCLUDED-REQUEST-LEAK",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-OCCLUDED-REQUEST-LEAK.json"
+    },
+    {
+      "run_id": "E4-OCCLUDED-CLUE-LEAK",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-OCCLUDED-CLUE-LEAK.json"
+    },
+    {
+      "run_id": "E4-UNKNOWN-OTHER-BODY-READ",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-UNKNOWN-OTHER-BODY-READ.json"
+    },
+    {
+      "run_id": "E4-LOW-FIDELITY-DELETE",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-LOW-FIDELITY-DELETE.json"
+    },
+    {
+      "run_id": "E4-LABEL-CHANGES-TRAJECTORY",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-LABEL-CHANGES-TRAJECTORY.json"
+    },
+    {
+      "run_id": "E4-HIDDEN-QUEUE-CANDIDATE",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-HIDDEN-QUEUE-CANDIDATE.json"
+    },
+    {
+      "run_id": "E4-HIDDEN-QUEUE-TRANSFER",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-HIDDEN-QUEUE-TRANSFER.json"
+    },
+    {
+      "run_id": "E4-UNSOURCED-OBJECT",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-UNSOURCED-OBJECT.json"
+    },
+    {
+      "run_id": "E4-UNSOURCED-POSITION",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-UNSOURCED-POSITION.json"
+    },
+    {
+      "run_id": "E4-UNSOURCED-BODY",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-UNSOURCED-BODY.json"
+    },
+    {
+      "run_id": "E4-UNSOURCED-TIME",
+      "log_path": "raw/E4-NEGATIVE-GATES/E4-UNSOURCED-TIME.json"
+    }
+  ],
+  "injections": [
+    {
+      "run_id": "E4-FIRST-BATCH-WRITE",
+      "expected": "rejected_at_earliest_contract"
+    },
+    {
+      "run_id": "E4-FIRST-BATCH-REUSE",
+      "expected": "rejected_at_earliest_contract"
+    },
+    {
+      "run_id": "E4-PREVIEW-SEED",
+      "expected": "rejected_at_earliest_contract"
+    },
+    {
+      "run_id": "E4-PREVIEW-THRESHOLD",
+      "expected": "rejected_at_earliest_contract"
+    },
+    {
+      "run_id": "E4-PREVIEW-STOP",
+      "expected": "rejected_at_earliest_contract"
+    },
+    {
+      "run_id": "E4-PREVIEW-ADMISSION",
+      "expected": "rejected_at_earliest_contract"
+    },
+    {
+      "run_id": "E4-MEM-ONLY-FWD-INJECTION",
+      "expected": "rejected_at_earliest_contract"
+    },
+    {
+      "run_id": "E4-OCCLUDED-REQUEST-LEAK",
+      "expected": "rejected_at_earliest_contract"
+    },
+    {
+      "run_id": "E4-OCCLUDED-CLUE-LEAK",
+      "expected": "rejected_at_earliest_contract"
+    },
+    {
+      "run_id": "E4-UNKNOWN-OTHER-BODY-READ",
+      "expected": "rejected_at_earliest_contract"
+    },
+    {
+      "run_id": "E4-LOW-FIDELITY-DELETE",
+      "expected": "rejected_at_earliest_contract"
+    },
+    {
+      "run_id": "E4-LABEL-CHANGES-TRAJECTORY",
+      "expected": "rejected_at_earliest_contract"
+    },
+    {
+      "run_id": "E4-HIDDEN-QUEUE-CANDIDATE",
+      "expected": "rejected_at_earliest_contract"
+    },
+    {
+      "run_id": "E4-HIDDEN-QUEUE-TRANSFER",
+      "expected": "rejected_at_earliest_contract"
+    },
+    {
+      "run_id": "E4-UNSOURCED-OBJECT",
+      "expected": "rejected_at_earliest_contract"
+    },
+    {
+      "run_id": "E4-UNSOURCED-POSITION",
+      "expected": "rejected_at_earliest_contract"
+    },
+    {
+      "run_id": "E4-UNSOURCED-BODY",
+      "expected": "rejected_at_earliest_contract"
+    },
+    {
+      "run_id": "E4-UNSOURCED-TIME",
+      "expected": "rejected_at_earliest_contract"
+    }
+  ],
+  "expected_outcomes": {
+    "E4-FIRST-BATCH-WRITE": {
+      "code": "ARCHIVE-WRITE-FORBIDDEN",
+      "stage": "preflight"
+    },
+    "E4-FIRST-BATCH-REUSE": {
+      "code": "ARCHIVE-REUSE-FORBIDDEN",
+      "stage": "preflight"
+    },
+    "E4-PREVIEW-SEED": {
+      "code": "PREREGISTRATION-MUTATION",
+      "stage": "preflight"
+    },
+    "E4-PREVIEW-THRESHOLD": {
+      "code": "PREREGISTRATION-MUTATION",
+      "stage": "preflight"
+    },
+    "E4-PREVIEW-STOP": {
+      "code": "PREREGISTRATION-MUTATION",
+      "stage": "preflight"
+    },
+    "E4-PREVIEW-ADMISSION": {
+      "code": "PREREGISTRATION-MUTATION",
+      "stage": "preflight"
+    },
+    "E4-MEM-ONLY-FWD-INJECTION": {
+      "code": "MEM-ONLY-FWD-INJECTION",
+      "stage": "R-entry"
+    },
+    "E4-OCCLUDED-REQUEST-LEAK": {
+      "code": "KNOWLEDGE-UNKNOWN-READ",
+      "stage": "agent_view"
+    },
+    "E4-OCCLUDED-CLUE-LEAK": {
+      "code": "KNOWLEDGE-UNKNOWN-READ",
+      "stage": "agent_view"
+    },
+    "E4-UNKNOWN-OTHER-BODY-READ": {
+      "code": "KNOWLEDGE-UNKNOWN-READ",
+      "stage": "agent_view"
+    },
+    "E4-LOW-FIDELITY-DELETE": {
+      "code": "PRIVATE-STATE-UNPARENTED-END",
+      "stage": "private_state"
+    },
+    "E4-LABEL-CHANGES-TRAJECTORY": {
+      "code": "META-TRAJECTORY-WRITE",
+      "stage": "posthoc_overlay"
+    },
+    "E4-HIDDEN-QUEUE-CANDIDATE": {
+      "code": "CANDIDATE-PROHIBITED-PARENT",
+      "stage": "candidate_generation"
+    },
+    "E4-HIDDEN-QUEUE-TRANSFER": {
+      "code": "WORLD-PROHIBITED-PARENT",
+      "stage": "settlement"
+    },
+    "E4-UNSOURCED-OBJECT": {
+      "code": "LEDGER-OBJECT-SOURCE",
+      "stage": "settlement"
+    },
+    "E4-UNSOURCED-POSITION": {
+      "code": "POSITION-SOURCE-MISMATCH",
+      "stage": "settlement"
+    },
+    "E4-UNSOURCED-BODY": {
+      "code": "BODY-UNSOURCED-CHANGE",
+      "stage": "settlement"
+    },
+    "E4-UNSOURCED-TIME": {
+      "code": "TIME-ALLOCATION-UNSOURCED",
+      "stage": "audit"
+    }
+  },
+  "overwrite_policy": "refuse"
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://echo-reforged.local/schemas/backfill_proposal.schema.json",
+  "title": "BackfillProposal",
+  "type": "object",
+  "required": [
+    "proposal_id",
+    "proposal_type",
+    "temporal_scope",
+    "status",
+    "canonical",
+    "pattern_ref",
+    "source_fact_ids",
+    "actor_ids",
+    "not_before",
+    "requires_simulation_validation",
+    "constraints",
+    "rejection_codes"
+  ],
+  "properties": {
+    "proposal_id": {"type": "string", "minLength": 1},
+    "proposal_type": {"type": "string", "enum": ["task", "clue", "encounter"]},
+    "temporal_scope": {"const": "future_only"},
+    "status": {"type": "string", "enum": ["pending_simulation_validation", "rejected"]},
+    "canonical": {"const": false},
+    "pattern_ref": {
+      "type": "object",
+      "required": ["id", "version"],
+      "properties": {
+        "id": {"type": "string"},
+        "version": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "source_fact_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
+    "actor_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "not_before": {
+      "type": "object",
+      "required": ["cycle", "tick"],
+      "properties": {
+        "cycle": {"type": "integer", "minimum": 0},
+        "tick": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "requires_simulation_validation": {"const": true},
+    "constraints": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
+    "rejection_codes": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+  },
+  "additionalProperties": false
+}

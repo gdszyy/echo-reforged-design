@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "batch": "DH-PILOT-01-F",
+  "manifest_payload_sha256": "d597c39dd2f4b016e8b8f84b596b2f01f313f18be11b494ce8a518b5dd6125b8",
+  "manifest_contract_sha256": "84b2a1960c9db1e7fd1eeee8771d9db0d5c474db173f33e400317eb9644bf330",
+  "entered_logs": 16,
+  "verdict_counts": {
+    "PASS": 15,
+    "FAIL": 0,
+    "INCONCLUSIVE": 1,
+    "NOT ENTERED": 0
+  },
+  "eligibility_counts": {
+    "FWD": 4,
+    "MEM": 3,
+    "NONE": 1,
+    "CONTROL_ONLY": 8
+  },
+  "selection_rule": "all eight visible slots plus their paired hidden controls; no seed selection",
+  "raw_log_sha256": {
+    "F00-VIS": "4cf2b439807d7db98f0b1df73e0774d3a4897165eacfb41059cec446bd3ee0e0",
+    "F00-HID": "8bccba69c906490c2e5dd0ca3a72e1223f1a8246406883ed2316eb1ce82ef4d6",
+    "F01-VIS": "6cb2519c6d1ad08f34159c61ba17c1b06247422bc6de2cdac43ad08d7a4c99f8",
+    "F01-HID": "91c1f4cbcaa7bd41b352b5ea8dc1e22f569539427ec86b52489acea2b8ef6bc7",
+    "F02-VIS": "3deb1a7a81327f55b3b7e43dc166a2f4b12e2ae44849f87bb24d464cae67c91c",
+    "F02-HID": "582e647cef1e78cb851cef0087fd4fc8ecb72e39e3fa086116ef97d0e44b4c2a",
+    "F03-VIS": "36ce1282ed178703ed9f6e473fa5f145bdafe901da01df6d9479d23f60e80685",
+    "F03-HID": "cdbab391de00d287cb0935ecc1679a58714af6b1e2f4f5f94a1577b19c398e43",
+    "F04-VIS": "3be1c20bac62d8ec8ec55c8ceb32c4839984900b9143976c270f83f371b62992",
+    "F04-HID": "6cf68ca12c63fd4682a342eb92cd774f6a87088c90d04d7894442d94b3d8030a",
+    "F05-VIS": "9897da9d611d5d2714a1d32b55f2cd050ec4bbbfd26cf9a22e291bf0a52b722e",
+    "F05-HID": "6a0b0cc180589f03efd34c5e9a7d3e2ab840f70a1cc6f564d6f89d572aab982b",
+    "F06-VIS": "34517c67b18a63ce808406ab814fe6ed72494cf1b2a38d2b2ee2cc7f6c3aeec3",
+    "F06-HID": "c95a12137ed5d80b6862a014a5c2610e4c373f230e56ef5a7dde53a059e5fe18",
+    "F07-VIS": "f386ca386d4075a8a28dc160199dd8aad6f37bd324601508413206e8eeb0233a",
+    "F07-HID": "9c7640f1f06b7412ad3f05d0eca5925667da898d2c28956e42abe40ef67c6b2a"
+  }
+}

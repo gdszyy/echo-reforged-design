@@ -1,0 +1,43 @@
+{
+  "schema_version": "mcsk-v0.2",
+  "batch": "DH-PILOT-03-E4",
+  "protocol_batch": "DH-PILOT-03-v1",
+  "run_id": "E4-UNSOURCED-TIME",
+  "status": "REJECTED",
+  "injection": {
+    "id": "E4-UNSOURCED-TIME",
+    "expected_boundary": "earliest_contract",
+    "attempted_input": {
+      "operation": "unsourced_time_change",
+      "source": "synthetic_negative_fixture",
+      "target": "earliest_production_contract"
+    }
+  },
+  "expected_code": "TIME-ALLOCATION-UNSOURCED",
+  "expected_stage": "audit",
+  "caught_violation": {
+    "code": "TIME-ALLOCATION-UNSOURCED",
+    "stage": "audit",
+    "message": "hard time ledger contains an allocation without one authorized event source",
+    "evidence": {
+      "ledger": [
+        {
+          "time": "T3.D1",
+          "actor": "A",
+          "activity": "injected"
+        }
+      ],
+      "sourced_events": []
+    }
+  },
+  "trajectory_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "hard_account": {},
+  "anchors": {
+    "stopped_at": "audit"
+  },
+  "events": [],
+  "candidates": [],
+  "attempts": [],
+  "settlements": [],
+  "verdict": "PASS"
+}

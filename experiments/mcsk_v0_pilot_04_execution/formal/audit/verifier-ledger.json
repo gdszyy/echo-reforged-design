@@ -1,0 +1,14 @@
+{
+  "schema_version": "mcsk-v0-dh-pilot-04-verifier-ledger-v1",
+  "batch_id": "DH-PILOT-04-v1",
+  "command": "python -B experiments/mcsk_v0_pilot_04_execution/verifier.py experiments/mcsk_v0_pilot_04_execution/formal --require-pass",
+  "report_created_utc": "2026-07-17T14:50:05.8343761Z",
+  "report_written_utc": "2026-07-17T14:50:09.1600310Z",
+  "exit_code": 0,
+  "audit_verdict": "PASS",
+  "mechanism_verdict": "INCONCLUSIVE",
+  "read_only_existing_evidence": true,
+  "existing_evidence_mutation_count": 0,
+  "report_sha256": "f7e2df5c36704fac97c49a95ea3dc96ee1acac48926a2347999c308c5ce4e53a",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

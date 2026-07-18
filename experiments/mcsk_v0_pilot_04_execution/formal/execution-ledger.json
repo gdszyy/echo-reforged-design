@@ -1,0 +1,22 @@
+{
+  "artifact_sha256": {
+    "RUN-STARTED.json": "927316e31ee6f6c2e7f3ac2d547e8b3bbd44ceaf5bc2d69bc19753bc39f3ced6",
+    "environment.json": "4e5a64d30671004ca6609b7ab559e4c40fddd3bdbaff4e5f293a83116a0cb05e",
+    "formal_stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "formal_stdout.log": "e58e332706782e9d1bec6fe7837ce6073035fad6b34de3b9f0e26ad29927ad1b",
+    "manifest.json": "731021d4437013a154f58523e273ccd07e7359144c7b1cdcae6dbef332ca5f0c",
+    "raw/formation.jsonl": "e3cc02e1a278808b7d8bdfe5361bdb94f0ed266bf4f65e855ca110a3ffc9807d",
+    "raw/recall.jsonl": "2424cb4b1185b1171f3e7ef5752092df760605d7bda041464bbb1947c1b93d2e",
+    "results/runner-results.json": "e46e50d5428d654800c7e4328f7255e78efabe333c9d1f9fffa130cc1ad477a3"
+  },
+  "attempt_number": 1,
+  "batch_id": "DH-PILOT-04-v1",
+  "completed_utc": "2026-07-17T14:46:39.570894+00:00",
+  "elapsed_seconds": 2.2978068000011262,
+  "exit_code": 0,
+  "python_invocation_requirement": "python -B",
+  "rerun_permitted": false,
+  "schema_version": "mcsk-v0-dh-pilot-04-execution-ledger-v1",
+  "started_utc": "2026-07-17T14:46:37.272206+00:00",
+  "status": "RUN_COMPLETE"
+}

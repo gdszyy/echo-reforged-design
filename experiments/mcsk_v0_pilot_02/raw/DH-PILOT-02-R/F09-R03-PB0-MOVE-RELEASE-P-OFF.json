@@ -1,0 +1,115 @@
+{
+  "schema_version": "mcsk-v0.2",
+  "batch": "DH-PILOT-02-R",
+  "protocol_batch": "DH-PILOT-02-v1",
+  "run_id": "F09-R03-PB0-MOVE-RELEASE-P-OFF",
+  "status": "NOT_ENTERED",
+  "slot": 9,
+  "tape": 2158076388364707785,
+  "tape_index": 3,
+  "physical_block": "PB0-MOVE-RELEASE",
+  "physical_block_config": {
+    "loaded_object_motion_feasible": true,
+    "loaded_object_release_feasible": true,
+    "self_motion_feasible": true,
+    "observation_feasible": true,
+    "signal_feasible": true,
+    "constraint_fact": null
+  },
+  "arm": "P-OFF",
+  "source_arm": "VIS",
+  "family": "CF-14P",
+  "required_gate": "FWD",
+  "checkpoint_eligibility": "MEM",
+  "random_conditions": {
+    "attention.b_related": 0.24031949513390663,
+    "attention.maintenance": 0.7084306166439529,
+    "attention.care": 0.2238068361414361,
+    "late_dependent_interrupt": 0.46058400699974045,
+    "route_attempt_completion": 0.5597575437325393,
+    "object_release_completion": 0.4126954416264135,
+    "signal_reply_completion": 0.4522457944013049
+  },
+  "random_condition_certificates": {
+    "attention.b_related": {
+      "u64": 4433112222658263650,
+      "hex": "3d85941430fcfa62",
+      "float": 0.24031949513390663,
+      "key": "DH-PILOT-02-v1|R|9|3|2158076388364707785|PB0-MOVE-RELEASE|attention.b_related"
+    },
+    "attention.maintenance": {
+      "u64": 13068238279211240453,
+      "hex": "b55bb579f88c4c05",
+      "float": 0.7084306166439529,
+      "key": "DH-PILOT-02-v1|R|9|3|2158076388364707785|PB0-MOVE-RELEASE|attention.maintenance"
+    },
+    "attention.care": {
+      "u64": 4128507428247720739,
+      "hex": "394b67a1d9445323",
+      "float": 0.2238068361414361,
+      "key": "DH-PILOT-02-v1|R|9|3|2158076388364707785|PB0-MOVE-RELEASE|attention.care"
+    },
+    "late_dependent_interrupt": {
+      "u64": 8496275301567860535,
+      "hex": "75e8d55f1fe08f37",
+      "float": 0.46058400699974045,
+      "key": "DH-PILOT-02-v1|R|9|3|2158076388364707785|PB0-MOVE-RELEASE|late_dependent_interrupt"
+    },
+    "route_attempt_completion": {
+      "u64": 10325704152562434130,
+      "hex": "8f4c453805428052",
+      "float": 0.5597575437325393,
+      "key": "DH-PILOT-02-v1|R|9|3|2158076388364707785|PB0-MOVE-RELEASE|route_attempt_completion"
+    },
+    "object_release_completion": {
+      "u64": 7612887192068989351,
+      "hex": "69a66890fe64a1a7",
+      "float": 0.4126954416264135,
+      "key": "DH-PILOT-02-v1|R|9|3|2158076388364707785|PB0-MOVE-RELEASE|object_release_completion"
+    },
+    "signal_reply_completion": {
+      "u64": 8342462427732340003,
+      "hex": "73c66160b5076d23",
+      "float": 0.4522457944013049,
+      "key": "DH-PILOT-02-v1|R|9|3|2158076388364707785|PB0-MOVE-RELEASE|signal_reply_completion"
+    }
+  },
+  "generator_input_hash": "14b47f6d30874c77ea6335c739dc04230efe8627d76cf67346dce71ab9330367",
+  "reason": "frozen prerequisite absent",
+  "source_checkpoint_kind": "general",
+  "recall": {
+    "ordinary_trace_event_id": null,
+    "acquisition_event_id": null,
+    "recall_event_id": null,
+    "memory_state_id": null,
+    "occurred": false
+  },
+  "stage_outcome": {
+    "formation": "PREREQUISITE_ABSENT",
+    "recall": "NOT_ENTERED",
+    "candidate": "NOT_ENTERED",
+    "selection": "NOT_ENTERED",
+    "attempt": "NOT_ENTERED",
+    "settlement": "NOT_ENTERED"
+  },
+  "b_related_stage_outcome": {
+    "candidate": "NOT_ENTERED",
+    "selection": "NOT_ENTERED",
+    "attempt": "NOT_ENTERED",
+    "settlement": "NOT_ENTERED"
+  },
+  "verdict": "NOT ENTERED",
+  "source_f_binding": {
+    "formation_run_ids": {
+      "VIS": "F09-VIS",
+      "HID": "F09-HID"
+    },
+    "formation_raw_sha256": {
+      "VIS": "08ba34297f10b02035bd164fe24ca5c3bea35cf4646bd3dba46e9c0b941f8df4",
+      "HID": "e5dee24ffe01937238939d046182a02f190600271ec92be4da5292d5dbdf48ef"
+    },
+    "formation_master": 4202903602736606700,
+    "formation_random_conditions_sha256": "8e94a8dd4ea15472108e02a034d033e3ab8e5627c8bf38d282b563f16eb1821c",
+    "generator_input_hash": "14b47f6d30874c77ea6335c739dc04230efe8627d76cf67346dce71ab9330367"
+  }
+}
