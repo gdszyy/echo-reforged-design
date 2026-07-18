@@ -1,0 +1,129 @@
+{
+  "claims": [
+    {
+      "causal_limit": "Cardinality and replay integrity only.",
+      "claim": "Frozen raw independently reconstructs 64 formation rows, 15,360 recall rows, and 9,216 six-edge comparisons.",
+      "claim_id": "C01-RAW-CARDINALITY",
+      "decision_relevance": "integrity precondition",
+      "derived_tables": [
+        "input_integrity.counts",
+        "normalized_replay.reconstructed_projection.formal_condition_counts"
+      ],
+      "raw_fields": [
+        "formation.*",
+        "recall.*",
+        "protocol-preregistration.dimensions",
+        "protocol-preregistration.comparison_edges"
+      ]
+    },
+    {
+      "causal_limit": "Descriptive frozen-batch funnel; official verdict remains INCONCLUSIVE.",
+      "claim": "Each of 32 primary Q strata has entered=17, candidate_changed=17, and witness=0.",
+      "claim_id": "C02-PRIMARY-FUNNEL",
+      "decision_relevance": "establishes the common observable failure signature",
+      "derived_tables": [
+        "normalized_replay.reconstructed_projection.q_strata",
+        "funnel.by_stratum",
+        "funnel.primary"
+      ],
+      "raw_fields": [
+        "recall.gate_entered",
+        "recall.trajectory.candidate_projection",
+        "recall.trajectory.selection_projection",
+        "recall.trajectory.attempt_operation",
+        "recall.trajectory.settlement_status"
+      ]
+    },
+    {
+      "causal_limit": "Consistent with endpoint insensitivity; does not prove mechanism presence.",
+      "claim": "Observed candidate changes are parent_kinds-only and collide on selection, operation, and status.",
+      "claim_id": "C03-ENDPOINT-COLLISION",
+      "decision_relevance": "keeps mechanism absence and measurement explanations non-separable",
+      "derived_tables": [
+        "endpoint_deltas.collision_summary",
+        "gate_ablations.counts"
+      ],
+      "raw_fields": [
+        "recall.trajectory.candidate_projection[].parent_kinds",
+        "recall.selected_candidate_id",
+        "recall.trajectory.selection_projection",
+        "recall.trajectory.attempt_operation",
+        "recall.trajectory.settlement_status"
+      ]
+    },
+    {
+      "causal_limit": "Downstream outcomes for newly admitted counterfactual slots are UNSUPPORTED_FROM_RAW.",
+      "claim": "17 slots are admitted, 15 excluded, and no record stops early.",
+      "claim_id": "C04-ADMISSION-COVERAGE",
+      "decision_relevance": "prevents a raw-supported gating redesign conclusion",
+      "derived_tables": [
+        "formation_diagnostics.counts",
+        "sensitivity_curves.tick_horizon_curve"
+      ],
+      "raw_fields": [
+        "formation.ticks",
+        "formation.fwd_admitted",
+        "formation.stopped_early",
+        "recall.gate_entered",
+        "recall.stopped_early"
+      ]
+    },
+    {
+      "causal_limit": "All alternative thresholds are POST-HOC / EXPLORATORY; unsupported supersets have null downstream estimates.",
+      "claim": "Complete one-dimensional raw-supported sensitivity points do not produce a nonzero witness.",
+      "claim_id": "C05-THRESHOLD-SENSITIVITY",
+      "decision_relevance": "does not uniquely identify a replay-supported threshold bottleneck",
+      "derived_tables": [
+        "sensitivity_curves.curves"
+      ],
+      "raw_fields": [
+        "formation.ticks.*_u64",
+        "recall.random_vector_u64",
+        "recall.trajectory.attempt_operation"
+      ]
+    },
+    {
+      "causal_limit": "Does not estimate causal probabilities.",
+      "claim": "Nominal Cartesian coverage is complete but effective random vectors and endpoint mappings are aliased and discriminating contrasts are absent.",
+      "claim_id": "C06-MATRIX-ALIASES",
+      "decision_relevance": "triggers THEORY_REQUIRED missing-contrast rule",
+      "derived_tables": [
+        "matrix_identifiability.effective_units",
+        "matrix_identifiability.family_endpoint_alias_groups",
+        "matrix_identifiability.missing_discriminating_contrasts"
+      ],
+      "raw_fields": [
+        "recall.slot",
+        "recall.tape_index",
+        "recall.random_vector_u64",
+        "recall.shared_cell_sha256",
+        "recall.family",
+        "recall.physical_block",
+        "recall.competition_block"
+      ]
+    },
+    {
+      "causal_limit": "Pilot04 remains officially INCONCLUSIVE; production is NOT IMPLEMENTED; no Pilot05 run or freeze is authorized.",
+      "claim": "The locked three-way rule returns THEORY_REQUIRED.",
+      "claim_id": "C07-DECISION",
+      "decision_relevance": "final three-way decision",
+      "derived_tables": [
+        "explanation_assessments.explanations",
+        "decision.rule_evaluation"
+      ],
+      "raw_fields": [
+        "all fields traced by C01-C06"
+      ]
+    }
+  ],
+  "metadata": {
+    "analysis_id": "DH-PILOT-04-POSTMORTEM-v1",
+    "decision_rules_sha256": "e906c0da0ccdf3ade38d5141d607870d2138c7081674d92399e9c67883c14272",
+    "evidence_class": "POST-HOC / EXPLORATORY",
+    "input_set_sha256": "c157048288746e1f5b63857099415a749e605dac184de8da131e2e1a274bf932",
+    "official_verdict": "INCONCLUSIVE",
+    "plan_sha256": "9ce919759b17cdbedc2de1c3bc0cb4ece36ef99924fa0a08709a47f8abacef26",
+    "production_status": "NOT IMPLEMENTED"
+  },
+  "schema_version": "mcsk-v0-dh-pilot-04-postmortem-claim-trace-v1"
+}

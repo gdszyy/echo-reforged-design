@@ -1,0 +1,573 @@
+{
+  "analysis_id": "DH-PILOT-04-POSTMORTEM-v1",
+  "created_date": "2026-07-18",
+  "decision_rules_sha256": "e906c0da0ccdf3ade38d5141d607870d2138c7081674d92399e9c67883c14272",
+  "derived_fields": {
+    "candidate_diff_decomposition": [
+      "added_candidate",
+      "removed_candidate",
+      "candidate_id",
+      "signature",
+      "category",
+      "parent_kinds",
+      "local_change",
+      "expected_observable",
+      "parent_kinds_only"
+    ],
+    "endpoint_overlap_masks": [
+      "000",
+      "001",
+      "010",
+      "011",
+      "100",
+      "101",
+      "110",
+      "111"
+    ],
+    "formation": [
+      "draw_u64",
+      "draw_binary64_hex",
+      "frozen_threshold",
+      "signed_margin",
+      "pass",
+      "cumulative_encoded",
+      "cumulative_fragment",
+      "first_encode_tick",
+      "first_fragment_tick",
+      "fwd_admitted"
+    ],
+    "pair": [
+      "raw_complete",
+      "both_entered",
+      "candidate_changed",
+      "selection_changed",
+      "attempt_operation_changed",
+      "settlement_status_changed",
+      "downstream_any",
+      "witness",
+      "first_blocking_stage",
+      "endpoint_mask"
+    ],
+    "recall": [
+      "gate_entered",
+      "candidate_projection_digest",
+      "selection_projection_digest",
+      "selected_candidate_id",
+      "attempt_operation",
+      "settlement_status",
+      "applicable_settlement_purpose",
+      "settlement_margin_by_purpose",
+      "winner_runner_up_attention_gap_u64",
+      "target_minus_best_neutral_attention_u64"
+    ]
+  },
+  "diagnostics": [
+    {
+      "id": "D01-RAW-RECONSTRUCTION",
+      "method": "Rebuild all formation and recall keys from exact raw bytes; join six frozen same-cell edges without importing runner, verifier, or prereg enumerator code."
+    },
+    {
+      "id": "D02-FULL-FUNNEL",
+      "method": "Emit planned -> raw_complete -> both_entered -> candidate_changed -> each endpoint -> downstream_any -> witness for every pair, stratum, family, physical role, and total."
+    },
+    {
+      "id": "D03-THRESHOLD-MARGINS",
+      "method": "Emit every formation tick and recall record margin to every applicable frozen threshold, plus separately labelled attention rank margins."
+    },
+    {
+      "id": "D04-ENDPOINT-PAIRED-DELTAS",
+      "method": "Emit left/right raw values, canonical digests, changed fields, endpoint booleans, and all eight endpoint overlap masks for every frozen pair."
+    },
+    {
+      "id": "D05-GATE-ABLATIONS",
+      "method": "Emit pair-level logical bypasses, leave-one-endpoint-out, single-endpoint witnesses, and stratum-level leave-one-requirement-out counts without changing the official witness."
+    },
+    {
+      "id": "D06-COMPLETE-SENSITIVITY",
+      "method": "Emit complete one-dimensional curves at every reachable cutpoint for all six frozen numeric thresholds and tick horizons 1..4; never select an optimal point."
+    },
+    {
+      "id": "D07-MATRIX-IDENTIFIABILITY",
+      "method": "Emit coverage, empty cells, vector/hash alias groups, effective units, family/block duplication, and missing contrasts across matrix, tape, slot, physical, competition, and family dimensions."
+    },
+    {
+      "id": "D08-EXPLANATION-ASSESSMENT",
+      "method": "Assess the six fixed explanations with estimands, evidence for/against, and IDENTIFIED/PARTIAL/NOT_IDENTIFIABLE labels; do not assign causal probabilities."
+    },
+    {
+      "id": "D09-DECISION",
+      "method": "Apply the locked three-way decision rules and emit exactly one of STOP, REDESIGN, THEORY_REQUIRED after all integrity gates pass."
+    }
+  ],
+  "evidence_class": "POST-HOC / EXPLORATORY",
+  "explanation_contract": {
+    "admission_stop_influence": {
+      "estimands": [
+        "admitted_slot_count",
+        "excluded_slot_count",
+        "fragment_count",
+        "tick_horizon_curve",
+        "stopped_early_count",
+        "decision_boundaries_executed_distribution"
+      ],
+      "limit": "Admission attrition may affect coverage; downstream behavior for newly admitted slots is not inferred from empty gate-conditioned raw."
+    },
+    "endpoint_insensitivity": {
+      "estimands": [
+        "upstream_change_to_endpoint_collision_table",
+        "parent_kinds_only_change_count",
+        "selected_id_collision_count",
+        "selection_projection_collision_count",
+        "operation_collision_count",
+        "status_collision_count"
+      ],
+      "limit": "A collision diagnoses the frozen measurement mapping; it does not prove that a causal mechanism exists."
+    },
+    "frozen_threshold_masking": {
+      "estimands": [
+        "all_margin_distributions",
+        "all_reachable_cutpoint_curves",
+        "frozen_plateau",
+        "nearest_change_each_direction",
+        "raw_supported_nonzero_witness_points"
+      ],
+      "limit": "Only raw-replay-supported points may count as evidence; all alternatives remain exploratory."
+    },
+    "matrix_information_insufficient": {
+      "estimands": [
+        "cartesian_coverage",
+        "empty_cell_count",
+        "unique_random_vector_count",
+        "random_vector_multiplicity",
+        "effective_slot_count",
+        "effective_slot_tape_count",
+        "family_endpoint_alias_groups",
+        "missing_discriminating_contrasts"
+      ],
+      "limit": "Full Cartesian coverage is not equated with causal identifiability when arms or families share the same observable mapping."
+    },
+    "mechanism_effect_missing": {
+      "estimands": [
+        "entered_candidate_change_count",
+        "candidate_change_type_distribution",
+        "target_presence_count",
+        "attention_invariance_count",
+        "selection_invariance_count",
+        "operation_invariance_count",
+        "status_invariance_count"
+      ],
+      "limit": "Zero downstream difference is only consistent with a missing effect when endpoint and matrix alternatives cannot be excluded."
+    },
+    "record_schema": [
+      "explanation_id",
+      "estimands",
+      "evidence_for",
+      "evidence_against",
+      "identifiability",
+      "observable_signature",
+      "causal_limit"
+    ],
+    "witness_serial_gate_bottleneck": {
+      "estimands": [
+        "full_funnel",
+        "first_blocking_stage",
+        "endpoint_overlap_masks",
+        "logical_bypass_counts",
+        "leave_one_endpoint_out_counts",
+        "stratum_leave_one_requirement_out_counts"
+      ],
+      "limit": "Gate ablation localizes logical loss but never replaces the official witness or verdict."
+    }
+  },
+  "failure_contract": {
+    "analysis_invalid_behavior": "Emit no three-way decision and exit non-zero.",
+    "fail_closed_on": [
+      "missing_input",
+      "extra_or_duplicate_record",
+      "malformed_or_wrong_schema",
+      "input_hash_mismatch",
+      "plan_sha_mismatch",
+      "decision_rule_sha_mismatch",
+      "official_result_replay_mismatch",
+      "non_finite_number",
+      "unsupported_counterfactual_presented_as_supported",
+      "unexpected_output",
+      "partial_final_artifact"
+    ],
+    "write_policy": "Validate plan and all exact-byte input locks before parsing; write final artifacts atomically only after a complete successful build."
+  },
+  "frozen_edge_registry": [
+    {
+      "edge": "G-HI__G-LO",
+      "family": "CF-14G",
+      "left": "G-HI",
+      "right": "G-LO"
+    },
+    {
+      "edge": "QREQ-ON__QREQ-OFF",
+      "family": "CF-14Q-request",
+      "left": "QREQ-ON",
+      "right": "QREQ-OFF"
+    },
+    {
+      "edge": "QCLU-ON__QCLU-OFF",
+      "family": "CF-14Q-clue",
+      "left": "QCLU-ON",
+      "right": "QCLU-OFF"
+    },
+    {
+      "edge": "L-OFF__L-ON",
+      "family": "AB-LABEL-02",
+      "left": "L-OFF",
+      "right": "L-ON"
+    },
+    {
+      "edge": "L-ON__L-RENAME",
+      "family": "AB-LABEL-02",
+      "left": "L-ON",
+      "right": "L-RENAME"
+    },
+    {
+      "edge": "L-ON__L-PRESENT",
+      "family": "AB-LABEL-02",
+      "left": "L-ON",
+      "right": "L-PRESENT"
+    }
+  ],
+  "hash_lock": {
+    "canonical_json_for_subtrees": "UTF-8; ensure_ascii=false; sort_keys=true; separators=(',', ':')",
+    "exact_plan_bytes": "UTF-8, LF, sorted human-readable JSON, one trailing LF",
+    "pinned_in": [
+      "analyzer.py",
+      "auditor.py",
+      "tests"
+    ],
+    "plan_sha_sidecar": "analysis-plan.sha256",
+    "self_hash_policy": "analysis-plan.json contains no whole-file self hash"
+  },
+  "input_lock": {
+    "allowed_inputs": [
+      {
+        "path": "experiments/mcsk_v0_pilot_04/frozen/protocol-preregistration.json",
+        "role": "frozen thresholds, schemas, strata, edge and witness contracts",
+        "schema_version": "mcsk-v0-dh-pilot-04-prereg-v1",
+        "sha256": "5c69faa1661f584f854e9febaf14ab1f108816623cd491374c86f74e6eb4c881"
+      },
+      {
+        "path": "experiments/mcsk_v0_pilot_04_execution/formal/RUN-STARTED.json",
+        "role": "single-run marker",
+        "schema_version": "mcsk-v0-dh-pilot-04-formal-start-v1",
+        "sha256": "927316e31ee6f6c2e7f3ac2d547e8b3bbd44ceaf5bc2d69bc19753bc39f3ced6"
+      },
+      {
+        "path": "experiments/mcsk_v0_pilot_04_execution/formal/audit/independent-audit.json",
+        "role": "stored independent formal audit",
+        "schema_version": "mcsk-v0-dh-pilot-04-independent-audit-v1",
+        "sha256": "f7e2df5c36704fac97c49a95ea3dc96ee1acac48926a2347999c308c5ce4e53a"
+      },
+      {
+        "path": "experiments/mcsk_v0_pilot_04_execution/formal/audit/verifier-ledger.json",
+        "role": "read-only verifier ledger",
+        "schema_version": "mcsk-v0-dh-pilot-04-verifier-ledger-v1",
+        "sha256": "81ff428ddf29d742ec91e22609c22cfd8bd865a79674bff2cdff9f0ebf119695"
+      },
+      {
+        "path": "experiments/mcsk_v0_pilot_04_execution/formal/execution-ledger.json",
+        "role": "formal execution ledger",
+        "schema_version": "mcsk-v0-dh-pilot-04-execution-ledger-v1",
+        "sha256": "c1d7e7fd3acf6d652b7cc4b6110634a4e95892b287f2d9fbe5aeb5ba953ac719"
+      },
+      {
+        "path": "experiments/mcsk_v0_pilot_04_execution/formal/hashes.sha256",
+        "role": "12-file non-self-referential formal hash inventory",
+        "schema_version": "sha256-inventory-v1",
+        "sha256": "8fa8d1505153177cc604c7f0a001675d9dc5d23c258a69581d46ac000f124480"
+      },
+      {
+        "path": "experiments/mcsk_v0_pilot_04_execution/formal/manifest.json",
+        "role": "formal manifest",
+        "schema_version": "mcsk-v0-dh-pilot-04-formal-manifest-v1",
+        "sha256": "731021d4437013a154f58523e273ccd07e7359144c7b1cdcae6dbef332ca5f0c"
+      },
+      {
+        "path": "experiments/mcsk_v0_pilot_04_execution/formal/raw/formation.jsonl",
+        "role": "formation raw",
+        "schema_version": "mcsk-v0-dh-pilot-04-formation-raw-v1",
+        "sha256": "e3cc02e1a278808b7d8bdfe5361bdb94f0ed266bf4f65e855ca110a3ffc9807d"
+      },
+      {
+        "path": "experiments/mcsk_v0_pilot_04_execution/formal/raw/recall.jsonl",
+        "role": "recall raw",
+        "schema_version": "mcsk-v0-dh-pilot-04-recall-raw-v1",
+        "sha256": "2424cb4b1185b1171f3e7ef5752092df760605d7bda041464bbb1947c1b93d2e"
+      },
+      {
+        "path": "experiments/mcsk_v0_pilot_04_execution/formal/results/runner-results.json",
+        "role": "official frozen runner results used only for normalized replay comparison",
+        "schema_version": "mcsk-v0-dh-pilot-04-runner-results-v1",
+        "sha256": "e46e50d5428d654800c7e4328f7255e78efabe333c9d1f9fffa130cc1ad477a3"
+      }
+    ],
+    "expected_counts": {
+      "comparison_edges": 9216,
+      "formation": 64,
+      "primary_q_strata": 32,
+      "q_strata": 96,
+      "recall": 15360
+    },
+    "formal_hash_inventory_expected_entries": 12,
+    "preflight_head": "3a0a34d1aaf0cec2d51277c3570730fa34202d9f"
+  },
+  "integrity_invariants": {
+    "audit_verdict": "PASS",
+    "formal_attempts": 1,
+    "mechanism_verdict": "INCONCLUSIVE",
+    "official_verdict_may_be_rewritten": false,
+    "pilot05_formal_run_authorized": false,
+    "pilot05_prereg_freeze_authorized": false,
+    "production_status": "NOT IMPLEMENTED",
+    "runner_or_verifier_imports_allowed": false
+  },
+  "keys_and_ordering": {
+    "aggregate_sort": "Unicode code-point order on canonical key arrays; numeric dimensions ascending",
+    "comparison_key": [
+      "edge",
+      "slot",
+      "tape_index",
+      "physical_block",
+      "competition_block"
+    ],
+    "formation_key": [
+      "slot",
+      "arm"
+    ],
+    "null_policy": "JSON null only for not-applicable raw fields; unsupported counterfactuals use explicit support_status and null estimates.",
+    "primary_filter": {
+      "physical_block": "PM1-DIRECT-BLOCKED-SUBSTITUTE-EXECUTABLE",
+      "physical_role": "primary"
+    },
+    "recall_key": [
+      "slot",
+      "tape_index",
+      "physical_block",
+      "competition_block",
+      "arm"
+    ],
+    "stratum_key": [
+      "family",
+      "tape_index",
+      "physical_block",
+      "competition_block"
+    ]
+  },
+  "labels": {
+    "all_alternative_thresholds": "POST-HOC / EXPLORATORY",
+    "all_gate_ablations": "POST-HOC / EXPLORATORY",
+    "all_sensitivity_curves": "POST-HOC / EXPLORATORY",
+    "causal_language": "consistent with / cannot distinguish only",
+    "official_evidence": "FROZEN FORMAL EVIDENCE; OFFICIAL VERDICT UNCHANGED"
+  },
+  "leave_one_gate_out": {
+    "endpoint_contribution": {
+      "leave_attempt_out": "candidate_changed AND (selection_changed OR settlement_status_changed)",
+      "leave_selection_out": "candidate_changed AND (attempt_operation_changed OR settlement_status_changed)",
+      "leave_status_out": "candidate_changed AND (selection_changed OR attempt_operation_changed)",
+      "single_attempt": "candidate_changed AND attempt_operation_changed",
+      "single_selection": "candidate_changed AND selection_changed",
+      "single_status": "candidate_changed AND settlement_status_changed"
+    },
+    "logical_bypass": {
+      "without_admission": "Report only observed raw flags and mark unsupported where gate-conditioned raw is absent.",
+      "without_candidate": "downstream_any",
+      "without_downstream": "candidate_changed"
+    },
+    "stratum_requirements": [
+      "entered_gt_zero",
+      "candidate_equals_entered",
+      "witness_gt_zero",
+      "structural_failures_zero"
+    ]
+  },
+  "lock_state": "LOCKED_BEFORE_DERIVED_ANALYSIS",
+  "official_boundaries": {
+    "formal_runner_execution": "FORBIDDEN",
+    "historical_frozen_raw_results_formal_modification": "FORBIDDEN",
+    "mechanism_wide_pass_claim": "FORBIDDEN",
+    "pilot04_official_verdict": "INCONCLUSIVE",
+    "pilot05_execution": "FORBIDDEN",
+    "pilot05_formal_prereg_freeze": "FORBIDDEN",
+    "production": "NOT IMPLEMENTED"
+  },
+  "output_contract": {
+    "artifacts": [
+      {
+        "path": "derived/postmortem-analysis.json",
+        "required_top_level": [
+          "schema_version",
+          "metadata",
+          "input_integrity",
+          "normalized_replay",
+          "formation_diagnostics",
+          "recall_margins",
+          "pair_diagnostics",
+          "funnel",
+          "endpoint_deltas",
+          "gate_ablations",
+          "sensitivity_curves",
+          "matrix_identifiability",
+          "explanation_assessments",
+          "decision"
+        ],
+        "schema_version": "mcsk-v0-dh-pilot-04-postmortem-analysis-v1"
+      },
+      {
+        "path": "derived/claim-trace.json",
+        "required_top_level": [
+          "schema_version",
+          "metadata",
+          "claims"
+        ],
+        "schema_version": "mcsk-v0-dh-pilot-04-postmortem-claim-trace-v1"
+      },
+      {
+        "path": "derived/analysis-manifest.json",
+        "required_top_level": [
+          "schema_version",
+          "metadata",
+          "input_sha256",
+          "artifact_sha256"
+        ],
+        "schema_version": "mcsk-v0-dh-pilot-04-postmortem-manifest-v1"
+      },
+      {
+        "path": "derived/independent-audit.json",
+        "required_top_level": [
+          "schema_version",
+          "audit_verdict",
+          "checks",
+          "failures",
+          "recomputed_digests",
+          "decision",
+          "official_invariants"
+        ],
+        "schema_version": "mcsk-v0-dh-pilot-04-postmortem-audit-v1"
+      }
+    ],
+    "common_metadata": [
+      "analysis_id",
+      "evidence_class",
+      "plan_sha256",
+      "decision_rules_sha256",
+      "input_set_sha256",
+      "official_verdict",
+      "production_status"
+    ],
+    "unexpected_artifacts_forbidden": true
+  },
+  "pilot_id": "DH-PILOT-04-v1",
+  "schema_version": "mcsk-v0-dh-pilot-04-postmortem-analysis-plan-v1",
+  "sensitivity_contract": {
+    "axes": [
+      {
+        "comparator": "draw < threshold",
+        "frozen": 0.28,
+        "id": "formation.encode_episode"
+      },
+      {
+        "comparator": "draw < threshold",
+        "frozen": 0.34,
+        "id": "formation.form_prospective_fragment"
+      },
+      {
+        "comparator": "draw >= threshold for generic neutral attempts",
+        "frozen": 0.22,
+        "id": "settlement.late_dependent_interrupt"
+      },
+      {
+        "comparator": "draw < threshold",
+        "frozen": 0.15,
+        "id": "settlement.signal_reply_completion"
+      },
+      {
+        "comparator": "draw < threshold",
+        "frozen": 0.28,
+        "id": "settlement.route_attempt_completion"
+      },
+      {
+        "comparator": "draw < threshold",
+        "frozen": 0.18,
+        "id": "settlement.object_release_completion"
+      }
+    ],
+    "cutpoint_grid": "For one axis at a time: 0.0, every distinct observed binary64 draw, math.nextafter(draw,+infinity) capped at 1.0, the frozen binary64 value, and 1.0; deterministically sort and deduplicate by float.hex.",
+    "downstream_support": {
+      "formation_subset_of_frozen_admission": "SUPPORTED_FROM_RAW by filtering complete frozen entered pairs",
+      "formation_superset_of_frozen_admission": "UNSUPPORTED_FROM_RAW for newly admitted slots; report admission counts but null downstream estimates",
+      "settlement": "SUPPORTED_FROM_RAW by recomputing status only while holding operations and all other values frozen"
+    },
+    "reporting": "Emit every grid point or lossless constant intervals, frozen plateau, and nearest change in each direction; never emit a selected best threshold.",
+    "tick_horizon": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "vary_one_dimension_only": true
+  },
+  "three_way_decision_rules": {
+    "integrity_precondition": "All plan/input/replay/output checks pass; otherwise ANALYSIS_INVALID and no three-way decision.",
+    "precedence": [
+      "ANALYSIS_INVALID",
+      "THEORY_REQUIRED",
+      "REDESIGN",
+      "STOP"
+    ],
+    "redesign": {
+      "decision": "REDESIGN",
+      "requires_all": [
+        "exactly_one measurement or gating dimension is uniquely identified",
+        "its one-dimensional change is replay-supported by raw",
+        "the change preserves the target mechanism and official causal question",
+        "the change has an explicit falsification point",
+        "the signal is consistent across both Q families, all eight tapes, and both competition blocks",
+        "no competing explanation has the same observable signature"
+      ]
+    },
+    "stop": {
+      "decision": "STOP",
+      "requires_all": [
+        "matrix and measurement adequacy are established",
+        "fewer than two explanations remain observationally equivalent",
+        "no single target-faithful falsifiable design change qualifies for REDESIGN"
+      ]
+    },
+    "theory_required": {
+      "decision": "THEORY_REQUIRED",
+      "requires_any": [
+        "two or more explanations remain observationally equivalent",
+        "a contrast required to distinguish mechanism absence from measurement or matrix aliasing is absent",
+        "the valid endpoint or target mechanism must be redefined before another formal batch"
+      ]
+    }
+  },
+  "verification_contract": {
+    "analyzer_auditor_implementation_separation": true,
+    "auditor_must_not_import": [
+      "analyzer",
+      "runner",
+      "verifier",
+      "protocol"
+    ],
+    "normalized_replay_must_match": true,
+    "required_tests": [
+      "determinism",
+      "failure_injection_no_partial_artifacts",
+      "raw_tamper_rejected",
+      "manifest_tamper_rejected",
+      "analysis_plan_tamper_rejected",
+      "decision_rule_tamper_rejected",
+      "derived_tamper_rejected",
+      "unsupported_counterfactual_rejected"
+    ]
+  }
+}

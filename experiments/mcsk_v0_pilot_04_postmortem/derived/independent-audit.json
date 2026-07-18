@@ -1,0 +1,140 @@
+{
+  "audit_verdict": "PASS",
+  "checks": [
+    {
+      "id": "PLAN-SHA",
+      "status": "PASS"
+    },
+    {
+      "id": "DECISION-RULE-SHA",
+      "status": "PASS"
+    },
+    {
+      "count": 10,
+      "id": "LOCKED-INPUT-HASHES",
+      "status": "PASS"
+    },
+    {
+      "count": 12,
+      "id": "FORMAL-12-FILE-INVENTORY",
+      "status": "PASS"
+    },
+    {
+      "id": "FORMAL-AUDIT-LEDGER-INVARIANTS",
+      "status": "PASS"
+    },
+    {
+      "count": 64,
+      "id": "FORMATION-RAW-REPLAY",
+      "status": "PASS"
+    },
+    {
+      "count": 15360,
+      "id": "RECALL-RAW-REPLAY",
+      "status": "PASS"
+    },
+    {
+      "count": 9216,
+      "id": "PAIR-METRICS-REPLAY",
+      "status": "PASS"
+    },
+    {
+      "count": 96,
+      "id": "Q-STRATA-REPLAY",
+      "status": "PASS"
+    },
+    {
+      "candidate_changed_each": 17,
+      "entered_each": 17,
+      "id": "PRIMARY-32-SIGNATURE",
+      "status": "PASS",
+      "witness_each": 0
+    },
+    {
+      "id": "OFFICIAL-RESULTS-NORMALIZATION",
+      "status": "PASS"
+    },
+    {
+      "id": "FUNNEL-AND-GATE-ABLATIONS",
+      "status": "PASS"
+    },
+    {
+      "axis_count": 7,
+      "id": "COMPLETE-ONE-DIMENSIONAL-SENSITIVITY",
+      "status": "PASS"
+    },
+    {
+      "id": "MATRIX-IDENTIFIABILITY",
+      "status": "PASS"
+    },
+    {
+      "count": 6,
+      "id": "EXPLANATION-SIGNATURES",
+      "status": "PASS"
+    },
+    {
+      "id": "DERIVED-EXACT-BYTE-MANIFEST",
+      "status": "PASS"
+    },
+    {
+      "id": "DERIVED-CANONICAL-NORMALIZATION",
+      "status": "PASS"
+    },
+    {
+      "id": "UNSUPPORTED-COUNTERFACTUALS",
+      "status": "PASS"
+    },
+    {
+      "decision": "THEORY_REQUIRED",
+      "id": "THREE-WAY-DECISION",
+      "status": "PASS"
+    }
+  ],
+  "decision": {
+    "decision": "THEORY_REQUIRED",
+    "evidence_class": "POST-HOC / EXPLORATORY",
+    "official_verdict": "INCONCLUSIVE",
+    "pilot05_formal_run": "NOT AUTHORIZED",
+    "pilot05_prereg_freeze": "NOT AUTHORIZED",
+    "production_status": "NOT IMPLEMENTED",
+    "rule_precedence": "THEORY_REQUIRED before REDESIGN before STOP",
+    "triggered_rules": [
+      "two or more explanations remain observationally equivalent",
+      "a contrast required to distinguish mechanism absence from measurement or matrix aliasing is absent"
+    ]
+  },
+  "failures": [],
+  "official_invariants": {
+    "admitted_slot_count": 17,
+    "formal_runner_executed_by_auditor": false,
+    "official_verdict_unchanged": true,
+    "pilot04_official_verdict": "INCONCLUSIVE",
+    "pilot05_formal_run_authorized": false,
+    "pilot05_prereg_freeze_authorized": false,
+    "primary_strata_count": 32,
+    "production_status": "NOT IMPLEMENTED"
+  },
+  "recomputed_digests": {
+    "analysis_manifest_canonical_sha256": "b02a59bfb9f25a0ab48b790f0acf0ff92ecc3f7867595850e7f3aa4ed616f8d9",
+    "analysis_manifest_exact_bytes_sha256": "5f83adb7ecabe5067f0de1aeefa34a838e1c2183b8898762954a74650b0416ad",
+    "claim_trace_canonical_sha256": "9c326181a3e4a7f4c45da1d134ec3ede37d66f00c98eb9beed96c71cd628ee36",
+    "claim_trace_exact_bytes_sha256": "b541851262732842668324a62dbb7c7dc063be4f2b2b82541afd6da12acdb59f",
+    "decision_rules_sha256": "e906c0da0ccdf3ade38d5141d607870d2138c7081674d92399e9c67883c14272",
+    "explanation_assessments_sha256": "a34e5af37129ccd1a72eaaf4288e614bb17acf37c1e8feacc124c1d3cfa6e5dd",
+    "formal_inventory_canonical_sha256": "3766aab706b5b8d146fa0c3068711866ed7beae4c633fba4fbbee027f35e8ca0",
+    "formation_normalized_sha256": "eda99fa35bfdc5047bbfe2322180ea7a0e8b735fe31bd82a9fa0677bdf7285b0",
+    "funnel_sha256": "fd825acaf2a1cd60b03100fe6eccc4fec54786b96b09f1892bbb6d991ea08bff",
+    "gate_ablations_sha256": "4b4060770b80d3665a323abdc386cfc1813c5324c50a23cafe7ad89a45e0d4ea",
+    "input_set_sha256": "c157048288746e1f5b63857099415a749e605dac184de8da131e2e1a274bf932",
+    "matrix_identifiability_sha256": "9501a6efcda00dfa60c51056d8ef6b065717649254e604ff6c3c0266077efd5a",
+    "official_results_sha256": "cea03edb8082ddf9598fdd8c8dd9aadbb3c3992a5b83254c1a4474e7d6ba1978",
+    "pair_metrics_sha256": "496392884e7875d419c1d67b113335729228be92b5fc9839faa33a5c86a3240e",
+    "plan_sha256": "9ce919759b17cdbedc2de1c3bc0cb4ece36ef99924fa0a08709a47f8abacef26",
+    "postmortem_analysis_canonical_sha256": "53a6743f6caa12f210036077c23cb8d11c09953d58280509e68a61023c6bf08d",
+    "postmortem_analysis_exact_bytes_sha256": "f861b53313d72313a5e448abc839238ab13c6f4b18cf8907eaad29bd20d3d17c",
+    "q_strata_sha256": "47c769f15be82870464e2aa20918d6710b74814531a43a083f49cbe82174cd4a",
+    "recall_normalized_sha256": "0a5f76a95405c6391bf6aeea4cd3b4769fcc4a9b642409210385b282fddeb497",
+    "sensitivity_sha256": "1647be66b82ff59b7dc20ef8455fa2f1866bb8aff42768f8b59b10cb026906eb"
+  },
+  "schema_version": "mcsk-v0-dh-pilot-04-postmortem-audit-v1"
+}

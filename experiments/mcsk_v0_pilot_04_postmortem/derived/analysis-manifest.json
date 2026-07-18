@@ -1,0 +1,28 @@
+{
+  "artifact_sha256": {
+    "claim-trace.json": "b541851262732842668324a62dbb7c7dc063be4f2b2b82541afd6da12acdb59f",
+    "postmortem-analysis.json": "f861b53313d72313a5e448abc839238ab13c6f4b18cf8907eaad29bd20d3d17c"
+  },
+  "input_sha256": {
+    "experiments/mcsk_v0_pilot_04/frozen/protocol-preregistration.json": "5c69faa1661f584f854e9febaf14ab1f108816623cd491374c86f74e6eb4c881",
+    "experiments/mcsk_v0_pilot_04_execution/formal/RUN-STARTED.json": "927316e31ee6f6c2e7f3ac2d547e8b3bbd44ceaf5bc2d69bc19753bc39f3ced6",
+    "experiments/mcsk_v0_pilot_04_execution/formal/audit/independent-audit.json": "f7e2df5c36704fac97c49a95ea3dc96ee1acac48926a2347999c308c5ce4e53a",
+    "experiments/mcsk_v0_pilot_04_execution/formal/audit/verifier-ledger.json": "81ff428ddf29d742ec91e22609c22cfd8bd865a79674bff2cdff9f0ebf119695",
+    "experiments/mcsk_v0_pilot_04_execution/formal/execution-ledger.json": "c1d7e7fd3acf6d652b7cc4b6110634a4e95892b287f2d9fbe5aeb5ba953ac719",
+    "experiments/mcsk_v0_pilot_04_execution/formal/hashes.sha256": "8fa8d1505153177cc604c7f0a001675d9dc5d23c258a69581d46ac000f124480",
+    "experiments/mcsk_v0_pilot_04_execution/formal/manifest.json": "731021d4437013a154f58523e273ccd07e7359144c7b1cdcae6dbef332ca5f0c",
+    "experiments/mcsk_v0_pilot_04_execution/formal/raw/formation.jsonl": "e3cc02e1a278808b7d8bdfe5361bdb94f0ed266bf4f65e855ca110a3ffc9807d",
+    "experiments/mcsk_v0_pilot_04_execution/formal/raw/recall.jsonl": "2424cb4b1185b1171f3e7ef5752092df760605d7bda041464bbb1947c1b93d2e",
+    "experiments/mcsk_v0_pilot_04_execution/formal/results/runner-results.json": "e46e50d5428d654800c7e4328f7255e78efabe333c9d1f9fffa130cc1ad477a3"
+  },
+  "metadata": {
+    "analysis_id": "DH-PILOT-04-POSTMORTEM-v1",
+    "decision_rules_sha256": "e906c0da0ccdf3ade38d5141d607870d2138c7081674d92399e9c67883c14272",
+    "evidence_class": "POST-HOC / EXPLORATORY",
+    "input_set_sha256": "c157048288746e1f5b63857099415a749e605dac184de8da131e2e1a274bf932",
+    "official_verdict": "INCONCLUSIVE",
+    "plan_sha256": "9ce919759b17cdbedc2de1c3bc0cb4ece36ef99924fa0a08709a47f8abacef26",
+    "production_status": "NOT IMPLEMENTED"
+  },
+  "schema_version": "mcsk-v0-dh-pilot-04-postmortem-manifest-v1"
+}
