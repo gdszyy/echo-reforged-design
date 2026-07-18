@@ -1,8 +1,8 @@
 # Echo Reforged - 游戏设计文档
 
-> **项目状态**: 设计阶段；DH-PILOT-04 正式证据已发布至远程执行分支，Draft PR #1 待审
+> **项目状态**: 设计阶段；DH-PILOT-04 正式证据已通过 PR #1 合并至 `main`
 > **目标引擎**: Godot 4.x
-> **当前焦点**: Draft PR #1 审阅与合并决策；机制结论 INCONCLUSIVE，生产实现未开始
+> **当前焦点**: DH-PILOT-04 归档闭环；机制结论 INCONCLUSIVE，生产实现未开始
 > **最后更新**: 2026-07-18
 
 ## MCSK V0 运行状态
@@ -12,10 +12,10 @@
 | [DH-PILOT-01](docs/theory/mcsk/runs/v0-dh-pilot-01.md) | archive verifier **PASS** | **INCONCLUSIVE** | 当前可复算的内部归档实验 |
 | [DH-PILOT-02](docs/theory/mcsk/runs/v0-dh-pilot-02.md) | archive **PASS** | **INCONCLUSIVE** | 当前可复算的内部归档实验 |
 | [DH-PILOT-03](docs/theory/mcsk/runs/v0-dh-pilot-03.md) | archive **PASS** | **INCONCLUSIVE** | 当前可复算的内部归档实验；限制归因不回写旧批 |
-| [DH-PILOT-04](docs/theory/mcsk/runs/v0-dh-pilot-04.md) | **RUN COMPLETE**；archive/audit **PASS** | **INCONCLUSIVE** | prereg/runner 与结果证据已发布至远程分支；Draft PR [#1](https://github.com/gdszyy/echo-reforged-design/pull/1) 待审；非 independently time-anchored |
+| [DH-PILOT-04](docs/theory/mcsk/runs/v0-dh-pilot-04.md) | **RUN COMPLETE**；archive/audit **PASS** | **INCONCLUSIVE** | prereg/runner 与结果证据已通过 [PR #1](https://github.com/gdszyy/echo-reforged-design/pull/1) 以 merge commit 合并至 `main`；非 independently time-anchored |
 | production | **NOT IMPLEMENTED** | 不适用 | 隔离实验与纸面契约不等于生产系统 |
 
-[MCSK V0 证据基线审计](docs/theory/mcsk/runs/v0-evidence-baseline-audit.md)绑定 Git 归档提交 `72f5ab870a68f63c7cecd394b0c1442485ebac25`。Pilot01–03 的归档字节和机制 INCONCLUSIVE 结论保持不变。Pilot04 prereg A 为 `47fbfae07035a96c5dffc7d29df265c3c853da17`，attestation B 为 `cf27dd94dc950e1b33fb6a0e767c80a42ad21214`，runner freeze C 为 `ebf879060c64f818479229668a85c120c911e0ce`，正式 evidence commit 为 `75fba310d2103f99e9050b899e4f195f41263e5f`。Owner 已依次授权提交、push 与建立 Draft PR；远程分支 `codex/dh-pilot-04-formal-run` 和 [PR #1](https://github.com/gdszyy/echo-reforged-design/pull/1) 已建立。正式结果只支持本批机制 INCONCLUSIVE，不支持 MCSK/V0 整体通过；没有 tag、release 或独立时间锚。
+[MCSK V0 证据基线审计](docs/theory/mcsk/runs/v0-evidence-baseline-audit.md)绑定 Git 归档提交 `72f5ab870a68f63c7cecd394b0c1442485ebac25`。Pilot01–03 的归档字节和机制 INCONCLUSIVE 结论保持不变。Pilot04 prereg A 为 `47fbfae07035a96c5dffc7d29df265c3c853da17`，attestation B 为 `cf27dd94dc950e1b33fb6a0e767c80a42ad21214`，runner freeze C 为 `ebf879060c64f818479229668a85c120c911e0ce`，正式 evidence commit 为 `75fba310d2103f99e9050b899e4f195f41263e5f`。完整证据链已通过 [PR #1](https://github.com/gdszyy/echo-reforged-design/pull/1) 以 merge commit `d9ca1b9c4494094cea8b7b77cca26ab1c9c65566` 合并至 `main`。正式结果只支持本批机制 INCONCLUSIVE，不支持 MCSK/V0 整体通过；没有 tag、release 或独立时间锚。
 
 ## 项目简介
 

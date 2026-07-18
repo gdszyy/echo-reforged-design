@@ -6,7 +6,7 @@
 >
 > 版本与纸面证据包：v0.9.6 / `MCSK-ORC-2026-07-15-r7`（v0.9.2/r3、v0.9.3/r4 为历史证据；v0.9.4/r5 为未冻结指纹的失败审计草案；v0.9.5/r6 为有冻结指纹、后由 `AUD-FIDELITY-01` 取代的历史工作基线）
 >
-> 当前边界：理论、纸面状态推演、内部归档实验、反事实与文档治理；Pilot04 正式批已完成且 archive/audit PASS，但机制 INCONCLUSIVE；生产代码未实现，远程 Draft PR #1 待审
+> 当前边界：理论、纸面状态推演、内部归档实验、反事实与文档治理；Pilot04 正式批已完成且 archive/audit PASS，但机制 INCONCLUSIVE；完整证据链已合并至 `main`，生产代码未实现
 
 ## 运行状态账
 
@@ -15,10 +15,10 @@
 | [DH-PILOT-01](./runs/v0-dh-pilot-01.md) | archive verifier **PASS** | **INCONCLUSIVE** | 当前可复算的内部归档实验 |
 | [DH-PILOT-02](./runs/v0-dh-pilot-02.md) | archive **PASS** | **INCONCLUSIVE** | 当前可复算的内部归档实验 |
 | [DH-PILOT-03](./runs/v0-dh-pilot-03.md) | archive **PASS** | **INCONCLUSIVE** | 当前可复算的内部归档实验；`LOADED_OBJECT_PHYSICAL_INFEASIBILITY` 只适用于第三批新增四格组 |
-| [DH-PILOT-04](./runs/v0-dh-pilot-04.md) | **RUN COMPLETE**；archive/audit **PASS** | **INCONCLUSIVE** | prereg A、runner C 与结果证据已发布至远程分支；Draft PR [#1](https://github.com/gdszyy/echo-reforged-design/pull/1) 待审；非 independently time-anchored |
+| [DH-PILOT-04](./runs/v0-dh-pilot-04.md) | **RUN COMPLETE**；archive/audit **PASS** | **INCONCLUSIVE** | prereg A、runner C 与结果证据已通过 [PR #1](https://github.com/gdszyy/echo-reforged-design/pull/1) 以 merge commit 合并至 `main`；非 independently time-anchored |
 | production | **NOT IMPLEMENTED** | 不适用 | 当前实验工具和纸面契约不是生产系统 |
 
-[V0 证据基线审计](./runs/v0-evidence-baseline-audit.md)绑定 Git 归档提交 `72f5ab870a68f63c7cecd394b0c1442485ebac25`。Pilot01–03 的字节闭包和 canonical verifier 当前可复算，机制结论仍均为 INCONCLUSIVE；没有发现独立时间锚。Pilot04 已在单独 Goal 授权下完成一次正式批：prereg A `47fbfae07035a96c5dffc7d29df265c3c853da17`、attestation B `cf27dd94dc950e1b33fb6a0e767c80a42ad21214`、runner C `ebf879060c64f818479229668a85c120c911e0ce`、evidence commit `75fba310d2103f99e9050b899e4f195f41263e5f`，archive/audit PASS，机制 INCONCLUSIVE。Owner 已授权提交、push 与建立 Draft PR；远程分支 `codex/dh-pilot-04-formal-run` 及 [PR #1](https://github.com/gdszyy/echo-reforged-design/pull/1) 已建立。当前状态为 **DRAFT PR REVIEW PENDING**；不得称 independently time-anchored、production-ready 或 MCSK/V0 机制整体通过。
+[V0 证据基线审计](./runs/v0-evidence-baseline-audit.md)绑定 Git 归档提交 `72f5ab870a68f63c7cecd394b0c1442485ebac25`。Pilot01–03 的字节闭包和 canonical verifier 当前可复算，机制结论仍均为 INCONCLUSIVE；没有发现独立时间锚。Pilot04 已在单独 Goal 授权下完成一次正式批：prereg A `47fbfae07035a96c5dffc7d29df265c3c853da17`、attestation B `cf27dd94dc950e1b33fb6a0e767c80a42ad21214`、runner C `ebf879060c64f818479229668a85c120c911e0ce`、evidence commit `75fba310d2103f99e9050b899e4f195f41263e5f`，archive/audit PASS，机制 INCONCLUSIVE。完整六提交证据链已通过 [PR #1](https://github.com/gdszyy/echo-reforged-design/pull/1) 以 merge commit `d9ca1b9c4494094cea8b7b77cca26ab1c9c65566` 合并至 `main`。当前状态为 **MERGED TO MAIN / RUN COMPLETE**；不得称 independently time-anchored、production-ready 或 MCSK/V0 机制整体通过。
 
 ## 1. 本目录的用途
 

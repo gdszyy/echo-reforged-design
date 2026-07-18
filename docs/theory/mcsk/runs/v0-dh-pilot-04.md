@@ -1,12 +1,12 @@
 # MCSK V0：DH-PILOT-04 正式运行与独立审计报告
 
 > 批次：`DH-PILOT-04-v1`
-> 当前状态：**DRAFT PR REVIEW PENDING**
+> 当前状态：**MERGED TO MAIN / RUN COMPLETE**
 > 运行状态：**RUN COMPLETE**；正式 batch 恰好 1 次
 > archive/audit：**PASS**
 > mechanism verdict：**INCONCLUSIVE**
 > production：**NOT IMPLEMENTED**
-> 证据状态：evidence commit 已发布至远程分支并进入 Draft PR #1；非 independently time-anchored
+> 证据状态：完整证据链已通过 PR #1 以 merge commit 合并至 `main`；非 independently time-anchored
 
 ## 1. 结论
 
@@ -24,8 +24,10 @@
 | runner freeze C | `ebf879060c64f818479229668a85c120c911e0ce` | 10 文件隔离 runner/verifier surface |
 | C tree | `fddce4081e1490e51e0dfe7262187fbd410e55ad` | 正式 manifest 绑定的 runner tree |
 | formal evidence | `75fba310d2103f99e9050b899e4f195f41263e5f` | 一次正式 batch 的 raw/results/manifest/log/environment/hash 与独立审计 |
+| publication status | `3ec9b089d3d225bc84d70b867a43ce7b1a7969a0` | 记录远程分支与 Draft PR 状态，不修改实验证据 |
+| main merge | `d9ca1b9c4494094cea8b7b77cca26ab1c9c65566` | PR #1 merge commit；保留完整六提交祖先链 |
 
-A、B、C 与 formal evidence commit 均已由远程分支 `codex/dh-pilot-04-formal-run` 引用，并进入 [Draft PR #1](https://github.com/gdszyy/echo-reforged-design/pull/1)。远程分支可变，不等于独立时间锚；未 tag、未 release。
+A、B、C、formal evidence 与 publication status commit 均已通过 [PR #1](https://github.com/gdszyy/echo-reforged-design/pull/1) 进入 `main`。合并使用 merge commit，未 squash/rebase；未 tag、未 release，也没有独立时间锚。
 
 runner C 自检前曾拒绝两个无效本地候选：`c82bf34313482865afd10af7481f6be7efcfb716` 暴露 binary Git blob 被错误 strip，`698a002b01c9088e54a3d5e8b94240dda6bd2c86` 暴露 decision-gate 字段路径假设。两次均发生在 `formal/` 与 `RUN-STARTED.json` 创建之前；按最早失效契约修复、全门复跑并 amend 后，最终 C preflight 才 PASS。未处理由 amend 产生的 dangling objects。
 
@@ -160,7 +162,7 @@ python -B experiments/mcsk_v0_pilot_04_execution/verifier.py experiments/mcsk_v0
 | `git diff --check` | 0 | PASS |
 | postflight | 0 | C 后 runner/冻结输入/历史漂移 0；formal marker 1；新增副产物 0 |
 
-Owner 已在后续消息依次明确“提交”“push”“回写并建 Draft PR”。本报告、两个状态入口与 `formal/` 完整证据已进入 formal evidence commit，随后发布至远程分支并建立 Draft PR #1。
+Owner 已在后续消息依次明确“提交”“push”“回写并建 Draft PR”，并授权后续此类已验收 Git 流程自主闭环至 `main`。本报告、两个状态入口与 `formal/` 完整证据已进入 formal evidence commit，经 PR #1 以 merge commit 合并至 `main`。
 
 ## 10. 五层验收
 
@@ -170,7 +172,7 @@ Owner 已在后续消息依次明确“提交”“push”“回写并建 Draft 
 | L2 | isolated runner/verifier freeze C | PASS | 仅 Pilot04；不接 production |
 | L3 | one-and-only formal batch | PASS | 15,424 conditions；无重跑/删样/早停 |
 | L4 | raw→results 独立复算 | PASS | archive/audit PASS；mechanism INCONCLUSIVE |
-| L5 | 历史、生产与发布边界 | PASS | Pilot01–03/K0–K5 漂移 0；production NOT IMPLEMENTED；不外推；仅远程分支与 Draft PR，未 tag/release |
+| L5 | 历史、生产与发布边界 | PASS | Pilot01–03/K0–K5 漂移 0；production NOT IMPLEMENTED；不外推；PR #1 已合并至 `main`，未 tag/release |
 
 ## 11. 本地 evidence commit 文件表
 
@@ -187,12 +189,19 @@ Owner 已在后续消息依次明确“提交”“push”“回写并建 Draft 
 
 合计 17 个文件：3 modified、14 new；`formal/` 共 13 文件、47,931,164 bytes。`.gitattributes` 仅保证这些正式证据的 Git blob 保留原始字节，并使 `git diff --check` 正确识别 CRLF；不修改任何正式证据内容。每个正式证据文件的逐项大小与 SHA 以 `hashes.sha256` 和本报告第 8 节为准。
 
-## 12. Owner 决策与远程发布记录
+## 12. Owner 决策与 `main` 发布记录
 
 Owner 决策链已经闭合：
 
 1. “提交”：授权 formal evidence commit `75fba310d2103f99e9050b899e4f195f41263e5f`；
 2. “push”：授权发布远程分支 `codex/dh-pilot-04-formal-run`；
 3. “回写并建 Draft PR”：授权本状态回写与 [Draft PR #1](https://github.com/gdszyy/echo-reforged-design/pull/1)。
+4. 后续指示授权已验收、边界明确的 Git 流程自主 push/merge 至 `main`，仅在重大风险时再请求决策。
 
-当前状态为 **DRAFT PR REVIEW PENDING**。PR 相对 `main` 包含完整 5-commit evidence chain；其中 evidence baseline commit 带入此前尚未进入 `main` 的 Pilot01–03 归档，因此差异体量较大，但 merge-base 为 `main` 当前 HEAD。合并必须使用 merge commit，禁止 squash/rebase，以保留 manifest/audit 绑定的 A/B/C 完整 SHA 与祖先关系。未授权 tag 或 release。
+PR #1 相对原 `main` 包含完整六提交 evidence chain；其中 evidence baseline commit 带入此前尚未进入 `main` 的 Pilot01–03 归档。PR 已使用 merge commit `d9ca1b9c4494094cea8b7b77cca26ab1c9c65566` 合并，A/B/C 完整 SHA 与祖先关系均保留。当前状态为 **MERGED TO MAIN / RUN COMPLETE**；未授权 tag 或 release。
+
+### 12.1 Windows checkout 字节物化闭环
+
+PR 合并后的首次全新 `main` checkout 暴露了一个仓库物化契约缺口：系统级 `core.autocrlf=true` 把 Pilot04 prereg 与 runner surface 的 LF Git blob 转为 CRLF 工作树字节，导致独立 verifier 正确拒绝 18 个路径哈希，并额外报告 decision-gate 绑定失败。此时 raw→results 重放、正式 batch 次数、witness、阈值和机制 verdict 均未漂移。
+
+闭环修复只在 `.gitattributes` 为 `experiments/mcsk_v0_pilot_04/**` 与 `experiments/mcsk_v0_pilot_04_execution/**` 增加 `-text`，随后从既有 index blob 重新物化工作树。没有修改 prereg、runner、verifier、阈值或任何 formal 证据；C tree、正式证据 SHA 与历史归档保持不变，也没有执行第二次 formal batch。修复后独立 verifier 恢复为 archive/audit PASS、29 checks、0 failures，机制 verdict 仍为 INCONCLUSIVE。

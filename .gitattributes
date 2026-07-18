@@ -17,6 +17,8 @@ prototype/narrative_mvp/** -text
 experiments/mcsk_v0/** -text
 experiments/mcsk_v0_pilot_02/** -text
 experiments/mcsk_v0_pilot_03/** -text
+experiments/mcsk_v0_pilot_04/** -text
+experiments/mcsk_v0_pilot_04_execution/** -text
 experiments/mcsk_v0_pilot_04_execution/formal/** -text whitespace=cr-at-eol
 experiments/mcsk_v0/frozen/dh-pilot-01-v1.json whitespace=cr-at-eol
 experiments/mcsk_v0/frozen/negative-gates-v1.json whitespace=cr-at-eol
