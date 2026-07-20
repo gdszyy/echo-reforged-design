@@ -1,0 +1,331 @@
+{
+  "schema_version": "mcsk-v0-pilot-05-readiness-definition-plan-v1",
+  "plan_id": "MCSK-PILOT05-READINESS-DEFINITION-v1",
+  "created_on": "2026-07-19",
+  "evidence_class": "THEORY_MEASUREMENT_READINESS_ONLY",
+  "purpose": "Fix the questions, candidate semantics, evidence rules, alternative-explanation contrasts, readiness algorithm, and output schema before inspecting Pilot04 field consumers for a Pilot05-readiness conclusion.",
+  "non_goals": [
+    "design Pilot05",
+    "create or freeze a Pilot05 preregistration",
+    "create a Pilot05 runner, seed, tape, matrix, threshold, endpoint, witness, raw, results, or formal directory",
+    "execute a Pilot04 or Pilot05 formal runner",
+    "change Pilot04 official INCONCLUSIVE",
+    "claim production implementation"
+  ],
+  "immutability": {
+    "lock": "exact_bytes_sha256_sidecar",
+    "sidecar": "experiments/mcsk_v0_pilot_05_readiness/definition-plan.sha256",
+    "rule": "After the sidecar is created, this file is an immutable analysis input. A result-dependent edit invalidates the readiness package instead of creating a revised conclusion.",
+    "revision_rule": "A necessary theory-definition correction requires a new plan version and preservation of this version; it cannot be silently amended."
+  },
+  "read_only_boundaries": {
+    "protected_scopes": [
+      "Pilot01-Pilot04 frozen/raw/results/formal evidence",
+      "Pilot01-Pilot04 runner and verifier implementations",
+      "Pilot01-Pilot04 thresholds, endpoints, witnesses, and historical reports",
+      "MCSK K0-K5"
+    ],
+    "allowed_new_outputs": [
+      "experiments/mcsk_v0_pilot_05_readiness/measurement-contract.json",
+      "experiments/mcsk_v0_pilot_05_readiness/validator.py",
+      "experiments/mcsk_v0_pilot_05_readiness/tests",
+      "docs/theory/mcsk/runs/v0-dh-pilot-05-readiness.md",
+      "necessary README status links"
+    ],
+    "k0_k5_rule": "Any discovered K0-K5 gap is reported only as a proposed patch with impact; it is not applied."
+  },
+  "claim_separation": {
+    "Q": {
+      "claim": "At the first decision boundary after an actually received current request or visible clue, that trace participates in forming at least one concrete candidate, compared with a matched trace-hidden arm.",
+      "fixed_conditions": [
+        "T0 source history and retained private state",
+        "current physical situation and B's true condition",
+        "paths, abilities, resources, time, alternatives, and non-Q signals",
+        "candidate-generation rules, thresholds, and paired random conditions"
+      ],
+      "intervention": "current request trace or current visible-clue trace arrives versus a matched trace-hidden arm, one trace family per contrast",
+      "first_comparison_stage": "first post-arrival candidate-formation boundary",
+      "minimum_observable_effect": "A delta in a concrete candidate's selection-relevant semantic or operational projection that is generated through the request/clue consumer path. A lineage annotation alone is insufficient.",
+      "does_not_claim": [
+        "T0 source memory contributed",
+        "a retained private prospective state contributed",
+        "the candidate was selected, attempted, settled, helpful, grateful, moral, or socially interpreted"
+      ]
+    },
+    "M": {
+      "claim": "With the same current request or visible clue fixed as arrived, T0 source identity/history additionally affects formation or retention of a source-linked private state and then a concrete candidate or behavior.",
+      "fixed_conditions": [
+        "the same Q trace is actually received in both arms",
+        "the same T0 physical transfer and bodily result",
+        "T1-T3 physical facts, paths, abilities, resources, time, alternatives, and non-M signals",
+        "candidate-generation rules, thresholds, and paired random conditions"
+      ],
+      "intervention": "T0 source identity visible versus equal-cost masking that hides only source identity",
+      "first_comparison_stage": "first source-state formation difference, then the first Q-on candidate or behavior that consumes that difference",
+      "minimum_observable_effect": "Both a source-state manipulation check and a downstream delta in concrete candidate semantics, selection, attempted operation, or settlement behavior under fixed Q. The downstream delta must trace to a consumer of the altered source-linked state.",
+      "does_not_claim": [
+        "current Q has no effect",
+        "an unconsumed memory record is behaviorally causal",
+        "a later outcome is gratitude, repayment, obligation, or morality"
+      ]
+    },
+    "P": {
+      "claim": "With no current request, visible need clue, or third-party report in either arm, an independently formed and interval-retained private prospective state produces a proactive concrete candidate.",
+      "fixed_conditions": [
+        "no current request, visible need clue, or third-party report",
+        "the same ordinary resources, available time, open path, body, alternatives, and non-P facts",
+        "the same retained non-prospective memories and ordinary forgetting/revision parents",
+        "candidate-generation rules, thresholds, and paired random conditions"
+      ],
+      "intervention": "a specifically identified, independently formed, interval-retained prospective state is callable versus a diagnostic causal ablation of only that state",
+      "first_comparison_stage": "first no-request candidate-formation boundary",
+      "minimum_observable_effect": "A delta in a concrete proactive search, inquiry, observation, preparation, carrying, signaling, or approach candidate whose generator consumes the retained state. Later selection or action is not required for this candidate-generation claim.",
+      "does_not_claim": [
+        "knowledge of B's unobserved current need",
+        "guaranteed selection, attempt, settlement, help, gratitude, repayment, obligation, or morality",
+        "a hidden social action, score, task, debt, or repayment queue"
+      ]
+    }
+  },
+  "candidate_definition": {
+    "causal_candidate": "A bounded, concrete proposal for signal/body/object/path/time operations produced by the ordinary target-blind candidate generator at a named decision boundary and available to the selector or later attempt mapping.",
+    "minimum_semantic_projection": [
+      "signature",
+      "primitives or operation-intent mapping",
+      "local_change",
+      "expected_observable"
+    ],
+    "optional_supporting_fields": [
+      "candidate_id when identity is stable and behaviorally meaningful",
+      "category when a downstream consumer reads it",
+      "attention input or score when a downstream selector reads it"
+    ],
+    "lineage_fields": [
+      "parent_kinds",
+      "parent identifiers",
+      "source labels"
+    ],
+    "lineage_rule": "A lineage field is evidence of mechanism contribution only if code inspection proves that a named downstream candidate-construction or selection/attempt/settlement consumer reads it and the controlled intervention changes the consumer's concrete output. Otherwise it is diagnostic-only provenance or audit metadata.",
+    "identity_rule": "A candidate-id-only delta is not a semantic or behavioral delta unless the id is consumed and maps to a different concrete operation intent.",
+    "set_rule": "A candidate-set delta is legal evidence only when the changed member differs in the minimum semantic projection or another proven consumer-active field; metadata-only set inequality is a prohibited proxy."
+  },
+  "endpoint_admissibility": {
+    "required_properties": [
+      "observed in raw data at a predeclared decision stage",
+      "computed from fields with an unbroken raw-field to code-consumer to endpoint chain",
+      "sensitive to a concrete state or operation difference rather than audit naming alone",
+      "temporally downstream of the intervention and upstream of post-hoc social interpretation",
+      "paired under the claim's fixed conditions and unique intervention",
+      "not selected because it produced a favorable observed result",
+      "assigned either CURRENT_READINESS_EVIDENCE or FUTURE_DESIGN_CANDIDATE, never both"
+    ],
+    "stage_order": [
+      "received_trace_or_private_state_manipulation_check",
+      "candidate_semantic_projection",
+      "selection_semantic_projection",
+      "attempt_operation",
+      "settlement_status_or_concrete_settlement_fact"
+    ],
+    "claim_specific_earliest_legal_stage": {
+      "Q": "candidate_semantic_projection",
+      "M": "source-state manipulation check plus candidate_semantic_projection or a later consumer-active behavior endpoint",
+      "P": "candidate_semantic_projection"
+    },
+    "future_endpoint_rule": "An endpoint not present and consumer-traceable in current Pilot04 raw/schema may be recorded only as FUTURE_DESIGN_CANDIDATE and cannot repair or reinterpret Pilot04 evidence.",
+    "invalid_endpoint_rule": "A derived correlation, lineage-only delta, outcome label, or post-hoc threshold point without gate-conditioned raw is not a legal endpoint."
+  },
+  "prohibited_proxies": [
+    "parent_kinds or other candidate lineage changing without a proven downstream consumer",
+    "candidate_id changing while concrete signature, primitives, local change, expected observable, selection, operation, and settlement remain equivalent",
+    "Q-lineage-selected",
+    "candidate_changed when the changed projection is metadata-only",
+    "attention rank or draw without a consumer-active semantic or operation delta",
+    "admission count, formed-fragment count, or retained-memory presence alone",
+    "same-pair witness reconstructed by dropping a frozen conjunct",
+    "post-hoc threshold, tick-horizon, leave-one-gate-out, or best cutpoint result",
+    "final resource, success, help, gratitude, repayment, debt, obligation, morality, story, or social-recognition label",
+    "repeated strata that reuse the same admitted slots or random vector treated as independent replications",
+    "unsupported estimates for unadmitted slots lacking gate-conditioned downstream raw"
+  ],
+  "falsifiers": {
+    "common_preconditions": [
+      "the unique intervention and all fixed-condition checks pass",
+      "the target input/state manipulation check passes",
+      "the endpoint has a proven consumer chain and an independent sensitivity control",
+      "both arms are admitted through the relevant boundary or missingness is otherwise directly observed",
+      "threshold/admission masking and random-vector aliasing are ruled out by their required contrasts",
+      "all planned units are reported without endpoint, seed, threshold, or result selection"
+    ],
+    "Q": "Under the common preconditions, actual arrival versus matched hiding of the request/clue yields no delta at the first consumer-active candidate-semantic endpoint across the predeclared support, so Q is falsified within that support.",
+    "M": "Under the common preconditions, T0 source visibility changes the source-linked state as required, but with Q fixed arrived it yields no delta at any predeclared consumer-active candidate or behavior endpoint across the predeclared support, so M is falsified within that support.",
+    "P": "Under the common preconditions, the independently formed and retained prospective state is callable in one arm and selectively absent in the diagnostic arm, but no proactive consumer-active candidate delta appears at the first no-request boundary across the predeclared support, so P is falsified within that support.",
+    "inconclusive_rule": "If any common precondition is unproved, a zero effect is INCONCLUSIVE rather than a falsifier."
+  },
+  "alternative_explanation_contrasts": {
+    "mechanism_effect_absent": {
+      "minimum_contrast": "A valid claim-specific intervention with a passed manipulation check, a proven downstream consumer, and an independently sensitivity-qualified endpoint, compared at the first legal stage.",
+      "distinguishes_from": [
+        "endpoint_insensitive",
+        "threshold_or_admission_masking",
+        "matrix_random_vector_aliasing"
+      ]
+    },
+    "endpoint_insensitive": {
+      "minimum_contrast": "A non-target positive-control perturbation at the same consumer input that is known to change concrete candidate/operation semantics, plus the target contrast evaluated through that endpoint; failure of the endpoint to register the positive control marks it insensitive.",
+      "distinguishes_from": [
+        "mechanism_effect_absent",
+        "witness_serial_gate_zeroing"
+      ]
+    },
+    "witness_serial_gate_zeroing": {
+      "minimum_contrast": "Stage-wise reporting of the first legal endpoint and each later endpoint on the same pairs, alongside but not replacing any conjunctive witness. The scientific claim is evaluated at its claim-specific earliest legal stage.",
+      "distinguishes_from": [
+        "endpoint_insensitive",
+        "mechanism_effect_absent"
+      ]
+    },
+    "threshold_or_admission_masking": {
+      "minimum_contrast": "Directly observed, gate-conditioned downstream records on both sides of a predeclared admission/threshold boundary or a separately qualified sensitivity batch; unsupported extrapolation from newly admitted units is forbidden.",
+      "distinguishes_from": [
+        "mechanism_effect_absent",
+        "endpoint_insensitive"
+      ]
+    },
+    "matrix_random_vector_aliasing": {
+      "minimum_contrast": "Experimental units with independently keyed random vectors for the claim-defining contrast and the relevant family/block, or a predeclared paired structure whose effective unit and dependence are explicitly modeled; nominal rows that reuse one vector cannot supply this contrast.",
+      "distinguishes_from": [
+        "mechanism_effect_absent",
+        "endpoint_insensitive",
+        "threshold_or_admission_masking"
+      ]
+    }
+  },
+  "required_trace_schema": {
+    "per_claim_fields": [
+      "claim_id",
+      "claim_text",
+      "source_paragraphs",
+      "intervention",
+      "fixed_conditions",
+      "raw_fields",
+      "raw_field_semantics",
+      "writers",
+      "consumers",
+      "candidate_construction",
+      "selection_mapping",
+      "attempt_mapping",
+      "settlement_mapping",
+      "current_endpoints",
+      "minimum_observable_effect",
+      "legal_endpoints",
+      "prohibited_proxies",
+      "falsifier",
+      "causal_limit",
+      "evidence_status"
+    ],
+    "consumer_reference_format": "repository-relative path plus function or symbol and stable text anchor; line numbers may be included as convenience but are not the sole locator",
+    "missing_link_rule": "Any missing raw-field, writer, consumer, or stage link is explicit and prevents a causal claim from using that path."
+  },
+  "readiness_algorithm": {
+    "allowed_conclusions": [
+      "READY_FOR_PILOT05_DESIGN",
+      "OWNER_THEORY_DECISION_REQUIRED",
+      "NO_VALID_MEASUREMENT"
+    ],
+    "preconditions": [
+      "definition plan exact-byte SHA passes",
+      "required sources and protected evidence hashes pass",
+      "all Q, M, and P source and consumer traces are present",
+      "parent_kinds is classified from actual consumers",
+      "all five alternative-explanation contrasts are assessed",
+      "Pilot04 official INCONCLUSIVE and production NOT IMPLEMENTED remain unchanged"
+    ],
+    "target_definition": "A target is one of Q, M, or P as separately defined above. Combining them into one target is forbidden because each uses a different intervention and proves a different causal statement.",
+    "target_authority_rule": "A target is uniquely selected only by an authoritative existing theory decision or an explicit Owner decision. Measurement convenience, Pilot04 availability, or a favorable observed effect cannot select it.",
+    "decision_order": [
+      {
+        "when": "two or more of Q, M, and P remain active theory-supported targets and no authoritative source uniquely selects one",
+        "conclusion": "OWNER_THEORY_DECISION_REQUIRED"
+      },
+      {
+        "when": "exactly one target is authoritative but current raw/schema and actual consumers contain no endpoint satisfying endpoint_admissibility for that target",
+        "conclusion": "NO_VALID_MEASUREMENT"
+      },
+      {
+        "when": "exactly one target, one earliest valid endpoint, one consumer-linked modifiable design dimension, and one explicit falsifier are uniquely fixed, with all alternative explanations assigned required contrasts",
+        "conclusion": "READY_FOR_PILOT05_DESIGN"
+      }
+    ],
+    "residual_fail_closed_rule": "If choices still prove different causal claims, return OWNER_THEORY_DECISION_REQUIRED. If the target is unique but no endpoint can be validated and prioritized by the fixed earliest-stage rule, return NO_VALID_MEASUREMENT. Never manufacture READY by deleting a target, endpoint, explanation, or contrast.",
+    "exactly_one_rule": "The contract and report must contain exactly one allowed conclusion and no competing readiness label.",
+    "ready_authorization": "READY_FOR_PILOT05_DESIGN authorizes only drafting an unfrozen proposal in a later goal. It does not authorize preregistration freeze, a formal run, production work, tags, or releases."
+  },
+  "owner_decision_schema": {
+    "required_when": "readiness conclusion is OWNER_THEORY_DECISION_REQUIRED",
+    "option_count": {
+      "minimum": 2,
+      "maximum": 3
+    },
+    "mutual_exclusivity": "Each option selects exactly one of Q, M, or P as the next scientific target; no bundled option is allowed.",
+    "required_fields": [
+      "option_id",
+      "selected_target",
+      "would_prove",
+      "would_not_prove_or_abandons",
+      "evidence_support",
+      "recommendation_status"
+    ],
+    "recommendation_rule": "Exactly one option may be evidence-supported as recommended, but it remains an Owner choice and cannot be written back as the selected scientific target."
+  },
+  "measurement_contract_output_schema": {
+    "required_top_level_fields": [
+      "schema_version",
+      "contract_id",
+      "definition_plan_binding",
+      "evidence_boundaries",
+      "source_registry",
+      "field_semantics",
+      "claim_contracts",
+      "alternative_explanation_assessments",
+      "readiness_evaluation",
+      "authorization_boundary",
+      "proposed_theory_patches"
+    ],
+    "required_claim_ids": [
+      "Q",
+      "M",
+      "P"
+    ],
+    "endpoint_evidence_status_enum": [
+      "CURRENT_READINESS_EVIDENCE",
+      "FUTURE_DESIGN_CANDIDATE",
+      "PROHIBITED_PROXY",
+      "UNMEASURABLE_IN_CURRENT_DATA"
+    ],
+    "field_semantics_enum": [
+      "CAUSAL_STATE_CONSUMED",
+      "CANDIDATE_SOURCE_RECORD",
+      "DIAGNOSTIC_ONLY_AUDIT_METADATA",
+      "UNKNOWN_FAIL_CLOSED"
+    ],
+    "conclusion_enum": [
+      "READY_FOR_PILOT05_DESIGN",
+      "OWNER_THEORY_DECISION_REQUIRED",
+      "NO_VALID_MEASUREMENT"
+    ]
+  },
+  "validator_independence": {
+    "rule": "The validator must not import a readiness calculator or copy a stored final boolean. It independently recomputes the plan hash, source hashes/anchors, protected paths, consumer assertions, target count, endpoint legality, readiness rule, exact single conclusion, and authorization boundary from contract primitives.",
+    "required_fail_closed_mutations": [
+      "definition-plan bytes or stored plan SHA change",
+      "decision-rule or source mapping change",
+      "required Q/M/P claim removed or merged",
+      "parent_kinds consumer assertion contradicts source inspection",
+      "prohibited proxy promoted to a legal endpoint",
+      "FUTURE_DESIGN_CANDIDATE promoted to Pilot04 evidence",
+      "competing target or alternative explanation deleted",
+      "readiness conclusion or authorization broadened",
+      "protected Pilot01-Pilot04, K0-K5, runner, verifier, or formal path changed"
+    ]
+  }
+}

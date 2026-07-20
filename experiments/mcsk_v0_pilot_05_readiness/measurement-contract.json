@@ -1,0 +1,756 @@
+{
+  "schema_version": "mcsk-v0-pilot-05-readiness-measurement-contract-v1",
+  "contract_id": "MCSK-PILOT05-READINESS-MEASUREMENT-v1",
+  "created_on": "2026-07-19",
+  "definition_plan_binding": {
+    "path": "experiments/mcsk_v0_pilot_05_readiness/definition-plan.json",
+    "sidecar": "experiments/mcsk_v0_pilot_05_readiness/definition-plan.sha256",
+    "exact_bytes_sha256": "c5b5a5540fd9cf6385c1bd68eb5f463d2ebf42ce0a349bd13608fb6894f908e3",
+    "readiness_algorithm_canonical_sha256": "aa81131dc0e138ef32db00117ebd4bdf835b590c130ab60a4420222b4554d624"
+  },
+  "integrity": {
+    "source_registry_canonical_sha256": "0a6770c2a4676ff19e899176cd0cd986c2483f9677efbcc7056c761a71f82d69",
+    "field_semantics_canonical_sha256": "ec691724a1275788ae888c778fdea491d884049ff5bff98b04e148baac198054",
+    "claim_contracts_canonical_sha256": "41c03dc0f1c30be3f34d8fd4506f51b1527ad6519d96d9968114d20065ea3403",
+    "alternative_explanations_canonical_sha256": "c25230bae20d2fe2e0ac6dad846607484ff8da8800d61a9ec28d36d8fa38b055",
+    "readiness_evaluation_canonical_sha256": "ebfddc480e21daab575ceb12e464e9e1a89b67ee1719f440990a948b54ad1064",
+    "owner_options_canonical_sha256": "b52865bd7296bb65a4959204fe4555b9215b0e8e9e6331e0a3a7f97de35da4bf"
+  },
+  "evidence_boundaries": {
+    "evidence_class": "THEORY_MEASUREMENT_READINESS_ONLY",
+    "pilot04_official_mechanism_verdict": "INCONCLUSIVE",
+    "pilot04_official_verdict_changed": false,
+    "pilot04_postmortem_evidence_class": "POST-HOC / EXPLORATORY",
+    "pilot04_postmortem_decision": "THEORY_REQUIRED",
+    "pilot05_proposal_created": false,
+    "pilot05_preregistration_created": false,
+    "pilot05_preregistration_freeze_authorized": false,
+    "pilot05_formal_run_authorized": false,
+    "pilot05_formal_runner_executed": false,
+    "production_status": "NOT IMPLEMENTED",
+    "new_endpoint_policy": "Every endpoint not already present and consumer-traceable in current Pilot04 raw/schema is FUTURE_DESIGN_CANDIDATE only and is not Pilot04 evidence."
+  },
+  "source_registry": [
+    {
+      "id": "THEORY-MCSK",
+      "path": "docs/theory/minimum-complete-society-kernel.md",
+      "sha256": "1fffdffd59978a4062fe697a30d4cacf635f3f6fa457c4cf962f48744b4ff3b4",
+      "role": "current MCSK theory baseline",
+      "anchors": [
+        "未外显但已经形成的私人来源记忆、优先事项或未尝试意图只属于该主体",
+        "有限记忆完整性与因果性",
+        "延迟行动双机会判定"
+      ]
+    },
+    {
+      "id": "THEORY-K1",
+      "path": "docs/theory/mcsk/k1-causal-kernel.md",
+      "sha256": "e8ec6d5c1974f233661069028e5a4aaa0c9e1a970c16615ba271f87a5d877659",
+      "role": "candidate, memory, action, and fidelity responsibilities",
+      "anchors": [
+        "### 2.2 目标盲的候选操作生成与选择",
+        "私人因果状态不是外部社会对象",
+        "### 2.4 记忆形成、调用、衰退与误解",
+        "### 6.2 实际尝试",
+        "### 6.3 结算与结果"
+      ]
+    },
+    {
+      "id": "THEORY-K3",
+      "path": "docs/theory/mcsk/k3-mining-town-slice.md",
+      "sha256": "9d5e3abb2df2e07fc722a835458f3b33e146b75913ab5811b623fa4ec0a6500d",
+      "role": "CF-14 Q/M/P fixture definitions",
+      "anchors": [
+        "#### 5.4.1 CF-14 单变量匹配族",
+        "`CF-14Q` 请求/线索到达",
+        "`CF-14M` 来源记忆贡献",
+        "`CF-14P` 无请求主动发起",
+        "CF-14Q 与 CF-14P 是两种不同机会窗口"
+      ]
+    },
+    {
+      "id": "THEORY-K4",
+      "path": "docs/theory/mcsk/k4-verification-counterfactuals.md",
+      "sha256": "c121056ad791a8aa1ae34d4ba8aa9ae7952edaee2efbf41a6c723c000fa05d02",
+      "role": "matching contrasts, acceptance rules, and falsification boundaries",
+      "anchors": [
+        "### 9.6.2 匹配反事实、消融与注入执行口径",
+        "`CF-14` 先分证明阶段、再分单变量边",
+        "独立子批次中，B 的同一具体请求痕迹",
+        "响应路径要分别证明两个贡献",
+        "两臂均无 B 当前需要线索",
+        "无任何下游差异却伪报该记忆已被实际用作父因"
+      ]
+    },
+    {
+      "id": "P04-PREREG-REPORT",
+      "path": "docs/theory/mcsk/runs/v0-dh-pilot-04-prereg.md",
+      "sha256": "a04334d50a8ce612aecb40fb95f1476fbcfab0bf03d3c3e6b8227e0a88ff0f3d",
+      "role": "Pilot04 Section 7 endpoint and witness contract",
+      "anchors": [
+        "## 7. 冻结 endpoint 与 same-pair witness",
+        "`candidate_set_changed` 比较候选的",
+        "Q-lineage selected 只用于候选竞争诊断"
+      ]
+    },
+    {
+      "id": "P04-FORMAL-REPORT",
+      "path": "docs/theory/mcsk/runs/v0-dh-pilot-04.md",
+      "sha256": "6c7925ca3e6ffbfa8355819d21fc83c99dc86715c39415847693a665eff1c6ed",
+      "role": "official Pilot04 outcome and raw chain",
+      "anchors": [
+        "mechanism verdict：**INCONCLUSIVE**",
+        "两个主 Q family 的 32 个 primary strata",
+        "Q-request 与 Q-clue 各有 544 个"
+      ]
+    },
+    {
+      "id": "P04-POSTMORTEM-REPORT",
+      "path": "docs/theory/mcsk/runs/v0-dh-pilot-04-postmortem.md",
+      "sha256": "6c708501de26c5f3a17af81a391573a02947ffb64686c9e4663e5785862a4f11",
+      "role": "exploratory collision and missing-contrast diagnosis",
+      "anchors": [
+        "已进入的 17 个 pair 全部只改变 candidate 的 `parent_kinds`",
+        "当前批次缺少四类必要区分对照",
+        "最终决策为 **THEORY_REQUIRED**"
+      ]
+    },
+    {
+      "id": "P04-FROZEN-PREREG",
+      "path": "experiments/mcsk_v0_pilot_04/frozen/protocol-preregistration.json",
+      "sha256": "5c69faa1661f584f854e9febaf14ab1f108816623cd491374c86f74e6eb4c881",
+      "role": "frozen arms, fields, endpoints, and witness machine contract",
+      "anchors": [
+        "\"CF-14Q-request\"",
+        "\"CF-14Q-clue\"",
+        "\"q_lineage_selected\"",
+        "\"diagnostic_only\": true",
+        "\"lineage_only_difference_is_false\": true"
+      ]
+    },
+    {
+      "id": "P04-RUNNER",
+      "path": "experiments/mcsk_v0_pilot_04_execution/runner.py",
+      "sha256": "4250a017d9d1a89ca87284989ed9ccf8032fa2d03e43a27d7de76c0eaed0ef28",
+      "role": "actual candidate to settlement consumer chain",
+      "anchors": [
+        "def _q_parent(",
+        "def generate_candidates(",
+        "def _candidate_projection(",
+        "def _selection_projection(",
+        "def _settlement(",
+        "def simulate_recall(",
+        "def compare_pair("
+      ]
+    },
+    {
+      "id": "P04-VERIFIER",
+      "path": "experiments/mcsk_v0_pilot_04_execution/verifier.py",
+      "sha256": "f2987ddeb83d63265b593a7def520daa0560831d61a682cfede8f593810c0dbc",
+      "role": "independent historical replay implementation",
+      "anchors": [
+        "def audit_q_parent(",
+        "def audit_candidates(",
+        "def audit_selection_projection(",
+        "def audit_settlement(",
+        "def audit_pair("
+      ]
+    },
+    {
+      "id": "P04-FORMATION-RAW",
+      "path": "experiments/mcsk_v0_pilot_04_execution/formal/raw/formation.jsonl",
+      "sha256": "e3cc02e1a278808b7d8bdfe5361bdb94f0ed266bf4f65e855ca110a3ffc9807d",
+      "role": "64 formation records",
+      "anchors": []
+    },
+    {
+      "id": "P04-RECALL-RAW",
+      "path": "experiments/mcsk_v0_pilot_04_execution/formal/raw/recall.jsonl",
+      "sha256": "2424cb4b1185b1171f3e7ef5752092df760605d7bda041464bbb1947c1b93d2e",
+      "role": "15360 recall records",
+      "anchors": []
+    },
+    {
+      "id": "P04-RUNNER-RESULTS",
+      "path": "experiments/mcsk_v0_pilot_04_execution/formal/results/runner-results.json",
+      "sha256": "e46e50d5428d654800c7e4328f7255e78efabe333c9d1f9fffa130cc1ad477a3",
+      "role": "official normalized results",
+      "anchors": [
+        "\"mechanism_verdict\": \"INCONCLUSIVE\""
+      ]
+    },
+    {
+      "id": "P04-FORMAL-AUDIT",
+      "path": "experiments/mcsk_v0_pilot_04_execution/formal/audit/independent-audit.json",
+      "sha256": "f7e2df5c36704fac97c49a95ea3dc96ee1acac48926a2347999c308c5ce4e53a",
+      "role": "official independent archive audit",
+      "anchors": [
+        "\"audit_verdict\": \"PASS\"",
+        "\"normalized_runner_results_match\": true"
+      ]
+    },
+    {
+      "id": "P04-POSTMORTEM-PLAN",
+      "path": "experiments/mcsk_v0_pilot_04_postmortem/analysis-plan.json",
+      "sha256": "9ce919759b17cdbedc2de1c3bc0cb4ece36ef99924fa0a08709a47f8abacef26",
+      "role": "locked exploratory analysis and old three-way decision rules",
+      "anchors": [
+        "\"parent_kinds_only\"",
+        "\"matrix_information_insufficient\"",
+        "\"THEORY_REQUIRED\""
+      ]
+    },
+    {
+      "id": "P04-POSTMORTEM-TRACE",
+      "path": "experiments/mcsk_v0_pilot_04_postmortem/derived/claim-trace.json",
+      "sha256": "b541851262732842668324a62dbb7c7dc063be4f2b2b82541afd6da12acdb59f",
+      "role": "historical claim to raw mapping",
+      "anchors": [
+        "parent_kinds-only",
+        "THEORY_REQUIRED"
+      ]
+    },
+    {
+      "id": "P04-POSTMORTEM-ANALYSIS",
+      "path": "experiments/mcsk_v0_pilot_04_postmortem/derived/postmortem-analysis.json",
+      "sha256": "f861b53313d72313a5e448abc839238ab13c6f4b18cf8907eaad29bd20d3d17c",
+      "role": "historical full exploratory derived evidence",
+      "anchors": []
+    },
+    {
+      "id": "P04-POSTMORTEM-AUDIT",
+      "path": "experiments/mcsk_v0_pilot_04_postmortem/derived/independent-audit.json",
+      "sha256": "e5b9d3047a2713ecdd4a3e236303ba7977f2159377be527ceb8988fc1de90319",
+      "role": "independent postmortem audit",
+      "anchors": [
+        "\"audit_verdict\": \"PASS\"",
+        "\"decision\": \"THEORY_REQUIRED\""
+      ]
+    }
+  ],
+  "field_semantics": {
+    "parent_kinds": {
+      "raw_paths": [
+        "recall.candidates[].parent_kinds",
+        "recall.trajectory.candidate_projection[].parent_kinds"
+      ],
+      "writer": "experiments/mcsk_v0_pilot_04_execution/runner.py::_candidate; request/clue lineage appended by generate_candidates via _q_parent",
+      "stored_role": "CANDIDATE_SOURCE_RECORD",
+      "behavioral_classification": "DIAGNOSTIC_ONLY_AUDIT_METADATA",
+      "audit_consumers": [
+        "runner.py::_candidate_projection -> compare_pair.candidate_set_changed",
+        "runner.py::simulate_recall -> q_lineage_selected",
+        "verifier.py::audit_candidate_projection/audit_pair",
+        "postmortem analyzer/auditor parent_kinds_only diagnostics"
+      ],
+      "behavior_consumers": [],
+      "selection_consumed": false,
+      "attempt_consumed": false,
+      "settlement_consumed": false,
+      "conclusion": "It records why an already-present candidate is attributed to a source. In Pilot04 it is not a selector, attempt, or settlement input and cannot prove a behavioral mechanism."
+    },
+    "q_lineage_selected": {
+      "raw_path": "recall.q_lineage_selected",
+      "writer": "runner.py::simulate_recall after selection",
+      "classification": "DIAGNOSTIC_ONLY_AUDIT_METADATA",
+      "behavior_consumers": [],
+      "contract_rule": "diagnostic_only=true and may_not_create_witness=true"
+    },
+    "prospective_fragments": {
+      "raw_path": "formation.prospective_fragments[]",
+      "writer": "runner.py::simulate_formation",
+      "classification": "CAUSAL_STATE_CONSUMED",
+      "consumer": "runner.py::execute_design reduces VIS records to fwd_admitted; the fragment contents and source_identity are not read by candidate generation",
+      "causal_limit": "The presence gates FWD entry. It is a manipulation/admission state, not evidence that T0 memory was consumed by a Q-on or no-request candidate."
+    },
+    "fwd_admitted": {
+      "raw_path": "formation.fwd_admitted",
+      "writer": "runner.py::simulate_formation",
+      "classification": "CAUSAL_STATE_CONSUMED",
+      "consumer": "runner.py::execute_design -> simulate_recall.gate_entered and trajectory.private_semantics.prospective_fragment_available",
+      "causal_limit": "It changes observation availability/admission, not candidate semantics once entered. HID is not propagated as a paired downstream M arm."
+    },
+    "private_semantics_prospective_fragment_available": {
+      "raw_path": "recall.trajectory.private_semantics.prospective_fragment_available",
+      "writer": "runner.py::simulate_recall",
+      "classification": "DIAGNOSTIC_ONLY_AUDIT_METADATA",
+      "behavior_consumers": [],
+      "causal_limit": "Recorded in trajectory and G equality checks, but generate_candidates, selection, attempt, and settlement do not read it."
+    },
+    "candidate_signature": {
+      "raw_paths": [
+        "recall.candidates[].signature",
+        "recall.trajectory.candidate_projection[].signature"
+      ],
+      "classification": "CAUSAL_STATE_CONSUMED",
+      "consumer": "runner.py::simulate_recall selector lexical tie-break and attempt operation mapping",
+      "causal_limit": "A signature delta can be a concrete candidate/behavior delta; Pilot04 Q ON/OFF signatures are identical."
+    },
+    "attention_u64": {
+      "raw_path": "recall.candidates[].attention_u64",
+      "classification": "CAUSAL_STATE_CONSUMED",
+      "consumer": "runner.py::simulate_recall selection key",
+      "causal_limit": "The paired vector is identical across Q arms; attention does not consume parent_kinds."
+    },
+    "selection_projection": {
+      "raw_path": "recall.trajectory.selection_projection",
+      "classification": "CAUSAL_STATE_CONSUMED",
+      "consumer": "runner.py::simulate_recall writes signature/primitives/expected_observable after selection; compare_pair tests equality",
+      "causal_limit": "Legitimate selection-semantic endpoint; parent_kinds is excluded and Pilot04 Q pairs show zero delta."
+    },
+    "attempt_operation": {
+      "raw_path": "recall.trajectory.attempt_operation",
+      "classification": "CAUSAL_STATE_CONSUMED",
+      "consumer": "runner.py::simulate_recall maps selected.signature to operation; _settlement reads operation",
+      "causal_limit": "Legitimate behavior endpoint; Pilot04 Q pairs show zero delta."
+    },
+    "settlement_status": {
+      "raw_path": "recall.trajectory.settlement_status",
+      "classification": "CAUSAL_STATE_CONSUMED",
+      "consumer": "runner.py::_settlement reads operation, shared random vector, and frozen thresholds",
+      "causal_limit": "Legitimate downstream status endpoint but not necessary for candidate-formation-only Q/P; Pilot04 Q pairs show zero delta."
+    }
+  },
+  "claim_contracts": {
+    "Q": {
+      "claim_id": "Q",
+      "claim_text": "Current request or visible-clue arrival participates in concrete candidate formation.",
+      "source_paragraphs": [
+        {
+          "source_id": "THEORY-K3",
+          "section": "5.4.1 CF-14 single-variable matched family",
+          "anchor": "`CF-14Q` 请求/线索到达"
+        },
+        {
+          "source_id": "THEORY-K4",
+          "section": "9.6.2 matching counterfactual execution",
+          "anchor": "独立子批次中，B 的同一具体请求痕迹"
+        }
+      ],
+      "intervention": "QREQ-ON versus QREQ-OFF or QCLU-ON versus QCLU-OFF, one family at a time",
+      "fixed_conditions": [
+        "same admitted VIS formation checkpoint",
+        "same slot, tape, physical block, competition block, ordinary affordance, alternatives, random vector, and thresholds",
+        "same private-state availability"
+      ],
+      "raw_fields": [
+        "recall.arm",
+        "recall.intervention.A_acquires_current_request_trace",
+        "recall.intervention.A_acquires_current_visible_difficulty_trace",
+        "recall.candidates[]",
+        "recall.trajectory.candidate_projection",
+        "recall.trajectory.selection_projection",
+        "recall.trajectory.attempt_operation",
+        "recall.trajectory.settlement_status"
+      ],
+      "raw_field_semantics": "The declarative intervention and arm identify Q arrival. The implemented arm consumer appends only a parent_kinds lineage string to an otherwise identical target candidate.",
+      "writers": [
+        "frozen protocol r_arm_specs",
+        "runner.py::simulate_recall",
+        "runner.py::_q_parent",
+        "runner.py::generate_candidates"
+      ],
+      "consumers": [
+        "runner.py::_q_parent consumes arm and returns a lineage string",
+        "runner.py::_candidate_projection exposes parent_kinds to candidate_set_changed",
+        "runner.py::simulate_recall selector consumes attention_u64 and signature, not parent_kinds",
+        "runner.py::_settlement consumes operation and random vector, not parent_kinds"
+      ],
+      "candidate_construction": "Q ON and OFF both construct the same target candidate id, signature, category, primitive/local_change, and expected_observable. ON appends current-request-trace or current-visible-difficulty-trace to parent_kinds.",
+      "selection_mapping": "min(candidates, key=(attention_u64, signature)); parent_kinds is not read",
+      "attempt_mapping": "selected.signature becomes attempt_operation",
+      "settlement_mapping": "attempt_operation plus shared random vector and frozen threshold becomes settlement_status",
+      "current_endpoints": [
+        {
+          "id": "Q-CANDIDATE-SEMANTIC-DELTA",
+          "stage": "candidate_semantic_projection",
+          "fields": [
+            "candidate_id with semantic check",
+            "signature",
+            "category only if consumer-active",
+            "local_change/primitives",
+            "expected_observable"
+          ],
+          "evidence_status": "CURRENT_READINESS_EVIDENCE",
+          "observed_pilot04": "zero semantic delta; the official broader candidate_set_changed is parent_kinds-only"
+        },
+        {
+          "id": "Q-SELECTION-SEMANTIC-DELTA",
+          "stage": "selection_semantic_projection",
+          "fields": [
+            "signature",
+            "primitives",
+            "expected_observable"
+          ],
+          "evidence_status": "CURRENT_READINESS_EVIDENCE",
+          "observed_pilot04": "zero"
+        },
+        {
+          "id": "Q-ATTEMPT-OPERATION-DELTA",
+          "stage": "attempt_operation",
+          "fields": [
+            "attempt_operation"
+          ],
+          "evidence_status": "CURRENT_READINESS_EVIDENCE",
+          "observed_pilot04": "zero"
+        },
+        {
+          "id": "Q-SETTLEMENT-DELTA",
+          "stage": "settlement_status",
+          "fields": [
+            "settlement_status"
+          ],
+          "evidence_status": "CURRENT_READINESS_EVIDENCE",
+          "observed_pilot04": "zero; secondary for Q"
+        },
+        {
+          "id": "P04-CANDIDATE-SET-CHANGED-PARENT-ONLY",
+          "stage": "candidate_source_record",
+          "fields": [
+            "parent_kinds"
+          ],
+          "evidence_status": "PROHIBITED_PROXY",
+          "observed_pilot04": "1088 of 1088 candidate-changed edges are parent_kinds-only"
+        }
+      ],
+      "minimum_observable_effect": "A request/clue-consumer-linked delta in a concrete candidate's selection-relevant semantic or operational projection at the first post-arrival boundary.",
+      "legal_endpoints": [
+        "Q-CANDIDATE-SEMANTIC-DELTA",
+        "Q-SELECTION-SEMANTIC-DELTA",
+        "Q-ATTEMPT-OPERATION-DELTA",
+        "Q-SETTLEMENT-DELTA"
+      ],
+      "prohibited_proxies": [
+        "parent_kinds-only candidate_set_changed",
+        "q_lineage_selected",
+        "request/clue intervention flag alone",
+        "admission or prospective-fragment presence",
+        "final help/social label"
+      ],
+      "falsifier": "Only after Q arrival is verified, the endpoint registers an independent positive-control semantic perturbation, both arms have supported raw, and threshold/matrix alternatives are ruled out: zero first candidate-semantic delta across predeclared support falsifies Q within that support.",
+      "causal_limit": "Pilot04 shows a lineage annotation collision, not concrete candidate formation or behavior. Endpoint sensitivity and matrix independence are not established, so the observed zero cannot falsify Q.",
+      "evidence_status": "INCONCLUSIVE_CURRENT_DATA"
+    },
+    "M": {
+      "claim_id": "M",
+      "claim_text": "With Q fixed arrived, T0 source memory additionally affects a concrete candidate or behavior.",
+      "source_paragraphs": [
+        {
+          "source_id": "THEORY-K3",
+          "section": "5.4.1 CF-14M",
+          "anchor": "`CF-14M` 来源记忆贡献"
+        },
+        {
+          "source_id": "THEORY-K4",
+          "section": "9.6.2",
+          "anchor": "响应路径要分别证明两个贡献"
+        }
+      ],
+      "intervention": "T0 source identity visible versus equal-cost source-identity masking, followed by the same Q trace arrived in both arms",
+      "fixed_conditions": [
+        "same T0 transfer and bodily result",
+        "same Q-on trace in both arms",
+        "same T1-T3 facts, alternatives, candidate rules, thresholds, and paired random conditions"
+      ],
+      "raw_fields": [
+        "formation.arm",
+        "formation.prospective_fragments[].source_identity",
+        "formation.fwd_admitted",
+        "recall.trajectory.private_semantics.prospective_fragment_available",
+        "recall candidate/selection/attempt/settlement fields"
+      ],
+      "raw_field_semantics": "Formation VIS/HID can describe source visibility and fragment presence, but execute_design propagates only VIS admission to recall. There is no paired Q-on downstream arm keyed by VIS versus HID source history.",
+      "writers": [
+        "runner.py::simulate_formation",
+        "runner.py::execute_design",
+        "runner.py::simulate_recall"
+      ],
+      "consumers": [
+        "execute_design consumes VIS fwd_admitted as admission",
+        "simulate_recall records prospective_fragment_available",
+        "no candidate/selection/attempt/settlement consumer reads source_identity or private_semantics"
+      ],
+      "candidate_construction": "No M arm exists. The candidate generator receives only entered, physical block, competition block, and arm; it never receives T0 source identity or private-state contents.",
+      "selection_mapping": "No fixed-Q source-history comparison reaches selection",
+      "attempt_mapping": "No fixed-Q source-history comparison reaches attempt",
+      "settlement_mapping": "No fixed-Q source-history comparison reaches settlement",
+      "current_endpoints": [
+        {
+          "id": "M-SOURCE-STATE-MANIPULATION-CHECK",
+          "stage": "source_state_formation",
+          "fields": [
+            "prospective_fragments[].source_identity",
+            "fwd_admitted"
+          ],
+          "evidence_status": "CURRENT_READINESS_EVIDENCE",
+          "observed_pilot04": "available only as formation/admission evidence; not a causal endpoint for M"
+        },
+        {
+          "id": "M-FIXED-Q-CONSUMER-DELTA",
+          "stage": "candidate_or_later_behavior",
+          "fields": [
+            "candidate semantic projection",
+            "selection projection",
+            "attempt operation",
+            "settlement behavior"
+          ],
+          "evidence_status": "UNMEASURABLE_IN_CURRENT_DATA",
+          "observed_pilot04": "no CF-14M arm or fixed-Q source-history join"
+        },
+        {
+          "id": "M-FIXED-Q-CONSUMER-DELTA-FUTURE",
+          "stage": "candidate_or_later_behavior",
+          "fields": [
+            "consumer-active private state",
+            "candidate semantic projection or later behavior"
+          ],
+          "evidence_status": "FUTURE_DESIGN_CANDIDATE",
+          "observed_pilot04": "not Pilot04 evidence"
+        }
+      ],
+      "minimum_observable_effect": "A passed source-state manipulation check plus a concrete candidate/selection/attempt/settlement delta under the same arrived Q, traced to a consumer of the altered T0-linked state.",
+      "legal_endpoints": [
+        "M-FIXED-Q-CONSUMER-DELTA-FUTURE"
+      ],
+      "prohibited_proxies": [
+        "source_identity field alone",
+        "prospective fragment or admission alone",
+        "G-HI/G-LO equality",
+        "private_semantics presence",
+        "Q effect or later social outcome"
+      ],
+      "falsifier": "Only after the source-state check passes and a sensitivity-qualified consumer-active endpoint is observed under fixed Q: zero downstream delta across predeclared support falsifies M within that support.",
+      "causal_limit": "Pilot04 has formation and Q contrasts but never crosses them as the required adjacent M then fixed-Q edges. M is not identifiable from current raw.",
+      "evidence_status": "UNMEASURABLE_IN_CURRENT_DATA"
+    },
+    "P": {
+      "claim_id": "P",
+      "claim_text": "With no request or need clue, an independently formed and retained private prospective state produces a proactive concrete candidate.",
+      "source_paragraphs": [
+        {
+          "source_id": "THEORY-K3",
+          "section": "5.4.1 CF-14P",
+          "anchor": "`CF-14P` 无请求主动发起"
+        },
+        {
+          "source_id": "THEORY-K4",
+          "section": "9.6.2",
+          "anchor": "两臂均无 B 当前需要线索"
+        }
+      ],
+      "intervention": "A specifically identified naturally formed and retained prospective state callable versus diagnostic ablation, with no Q or current need clue in either arm",
+      "fixed_conditions": [
+        "same ordinary resources, time, open path, body, alternatives, and non-P facts",
+        "same non-prospective memories and ordinary forgetting/revision parents",
+        "no request, visible need clue, or third-party report"
+      ],
+      "raw_fields": [
+        "formation.prospective_fragments",
+        "formation.fwd_admitted",
+        "recall.trajectory.private_semantics.prospective_fragment_available",
+        "recall candidates/selection/attempt/settlement"
+      ],
+      "raw_field_semantics": "Pilot04 records a prospective-fragment availability boolean but has no P-on/P-ablation arm and no marker separating self-initiated scheduling from an ordinary pre-scheduled recall boundary.",
+      "writers": [
+        "runner.py::simulate_formation",
+        "runner.py::simulate_recall"
+      ],
+      "consumers": [
+        "no candidate/selection/attempt/settlement consumer reads the fragment or private_semantics",
+        "Q-OFF still executes an externally scheduled recall boundary and generates the same ordinary candidate surface"
+      ],
+      "candidate_construction": "No P arm exists. MEM arms enter regardless of fragment availability; Q-OFF is a Q comparison arm, not a proactive-state intervention.",
+      "selection_mapping": "No private-state callable/ablation comparison reaches selection",
+      "attempt_mapping": "No private-state callable/ablation comparison reaches attempt",
+      "settlement_mapping": "No private-state callable/ablation comparison reaches settlement",
+      "current_endpoints": [
+        {
+          "id": "P-PRIVATE-STATE-PRESENCE",
+          "stage": "private_state_record",
+          "fields": [
+            "prospective_fragments",
+            "private_semantics.prospective_fragment_available"
+          ],
+          "evidence_status": "PROHIBITED_PROXY",
+          "observed_pilot04": "presence only; no consumer or proactive contrast"
+        },
+        {
+          "id": "P-NO-REQUEST-PROACTIVE-CANDIDATE",
+          "stage": "candidate_semantic_projection",
+          "fields": [
+            "proactive candidate signature/primitives/local_change/expected_observable",
+            "self-initiation boundary marker"
+          ],
+          "evidence_status": "UNMEASURABLE_IN_CURRENT_DATA",
+          "observed_pilot04": "no P arm and no self-initiation marker"
+        },
+        {
+          "id": "P-NO-REQUEST-PROACTIVE-CANDIDATE-FUTURE",
+          "stage": "candidate_semantic_projection",
+          "fields": [
+            "consumer-active retained state",
+            "proactive candidate semantic projection",
+            "no-request and initiation provenance checks"
+          ],
+          "evidence_status": "FUTURE_DESIGN_CANDIDATE",
+          "observed_pilot04": "not Pilot04 evidence"
+        }
+      ],
+      "minimum_observable_effect": "At the first no-request boundary, a concrete search/inquiry/observation/preparation/carrying/signaling/approach candidate appears only through a consumer of the retained private state.",
+      "legal_endpoints": [
+        "P-NO-REQUEST-PROACTIVE-CANDIDATE-FUTURE"
+      ],
+      "prohibited_proxies": [
+        "private-state presence",
+        "FWD admission",
+        "Q-OFF candidate presence",
+        "ordinary candidate generation at a scheduled recall boundary",
+        "later movement/help/social label"
+      ],
+      "falsifier": "Only after natural state formation/retention, selective diagnostic ablation, no-Q and self-initiation checks, and endpoint sensitivity pass: zero proactive candidate delta across predeclared support falsifies P within that support.",
+      "causal_limit": "Pilot04 cannot distinguish proactive generation from ordinary candidate generation in a scheduled Q-OFF recall. P is not identifiable from current raw.",
+      "evidence_status": "UNMEASURABLE_IN_CURRENT_DATA"
+    }
+  },
+  "alternative_explanation_assessments": {
+    "mechanism_effect_absent": {
+      "pilot04_status": "NOT_IDENTIFIABLE",
+      "evidence": "1088 parent_kinds-only candidate differences collide with zero selection, attempt, and status differences.",
+      "missing_minimum_contrast": "a passed target manipulation plus a consumer-active, independently sensitivity-qualified endpoint",
+      "causal_limit": "The same zero signature is predicted by endpoint insensitivity and matrix aliasing."
+    },
+    "endpoint_insensitive": {
+      "pilot04_status": "PARTIAL",
+      "evidence": "parent_kinds has no selection/attempt/settlement consumer; endpoint mask is 000 for every changed pair.",
+      "missing_minimum_contrast": "a positive-control perturbation at the same consumer input that must change concrete candidate/operation semantics",
+      "causal_limit": "The collision diagnoses a mapping gap but does not prove the target mechanism exists."
+    },
+    "witness_serial_gate_zeroing": {
+      "pilot04_status": "LOGICALLY_LOCALIZED_NOT_CAUSALLY_RESOLVED",
+      "evidence": "Dropping downstream_any leaves 1088 candidate changes; every individual downstream endpoint remains zero.",
+      "missing_minimum_contrast": "stage-wise claim-specific endpoint evaluation alongside the conjunctive witness, with at least one independently valid endpoint",
+      "causal_limit": "Ablation localizes the first blocking gate and cannot replace the official witness or establish a mechanism."
+    },
+    "threshold_or_admission_masking": {
+      "pilot04_status": "PARTIAL",
+      "evidence": "17 of 32 VIS slots are admitted; all raw-supported sensitivity points have zero witness; newly admitted slots lack downstream raw.",
+      "missing_minimum_contrast": "gate-conditioned downstream records on both sides of a predeclared threshold/admission boundary",
+      "causal_limit": "Admission affects coverage but cannot explain the collision in already-entered pairs."
+    },
+    "matrix_random_vector_aliasing": {
+      "pilot04_status": "INFORMATION_GAP_IDENTIFIED",
+      "evidence": "256 slot-by-tape vectors are each reused across 60 physical/competition/family/arm rows; request and clue share the same observable mapping.",
+      "missing_minimum_contrast": "independently keyed effective random units for the claim contrast/family/block or an explicitly modeled paired dependence structure",
+      "causal_limit": "Nominal Cartesian completeness does not identify mechanism versus measurement."
+    }
+  },
+  "readiness_evaluation": {
+    "active_theory_supported_targets": [
+      "Q",
+      "M",
+      "P"
+    ],
+    "active_target_count": 3,
+    "authoritative_unique_target": null,
+    "target_selection_source": null,
+    "target_ambiguity_changes_scientific_scope": true,
+    "why_targets_are_not_interchangeable": {
+      "Q": "proves only contribution of current request/visible evidence to candidate formation",
+      "M": "proves incremental T0 source-memory contribution with Q held arrived",
+      "P": "proves no-request proactive candidate generation from retained private state"
+    },
+    "current_measurement_summary": {
+      "Q": "Concrete candidate/selection/attempt/status raw fields exist, but observed Q variation is lineage-only and endpoint sensitivity is unqualified.",
+      "M": "Formation fields exist, but no fixed-Q T0-source contrast reaches a consumer-active endpoint.",
+      "P": "Private-state presence exists, but no no-request callable/ablation contrast or self-initiation endpoint exists."
+    },
+    "ready_tuple": {
+      "unique_target": false,
+      "one_valid_endpoint_for_selected_target": false,
+      "one_consumer_linked_modifiable_dimension": false,
+      "explicit_falsifier_for_selected_target": false
+    },
+    "decision_rule_trigger": "two or more Q/M/P targets remain theory-supported and no authoritative source uniquely selects one",
+    "conclusion": "OWNER_THEORY_DECISION_REQUIRED"
+  },
+  "owner_decision_options": [
+    {
+      "option_id": "OWNER-OPTION-Q",
+      "selected_target": "Q",
+      "would_prove": "Whether an actually received current request or visible clue changes a concrete candidate at the first post-arrival boundary.",
+      "would_not_prove_or_abandons": "Does not attribute the response to T0 source memory and does not test no-request proactive generation; request and visible-clue subcontrasts still require separate reporting.",
+      "evidence_support": "Closest to Pilot04's existing Q arms and raw candidate/behavior fields, but Pilot04's observed change is only diagnostic lineage.",
+      "recommendation_status": "NOT_RECOMMENDED"
+    },
+    {
+      "option_id": "OWNER-OPTION-M",
+      "selected_target": "M",
+      "would_prove": "Whether T0 source memory adds candidate or behavior influence beyond the same currently arrived Q trace.",
+      "would_not_prove_or_abandons": "Does not prove no-request proactive generation and does not make Q-only responsiveness the scientific target.",
+      "evidence_support": "Most directly targets the delayed-action mechanism and separates ordinary current-cue response from retained source-memory influence, the central contrast Pilot04 never supplied.",
+      "recommendation_status": "RECOMMENDED"
+    },
+    {
+      "option_id": "OWNER-OPTION-P",
+      "selected_target": "P",
+      "would_prove": "Whether a naturally formed and retained private state produces a proactive concrete candidate without any current request or need clue.",
+      "would_not_prove_or_abandons": "Does not test Q-conditioned response or fixed-Q incremental T0 memory influence.",
+      "evidence_support": "Tests the strongest autonomy claim, but current Pilot04 schema lacks both a P contrast and a self-initiation endpoint.",
+      "recommendation_status": "NOT_RECOMMENDED"
+    }
+  ],
+  "authorization_boundary": {
+    "current_next_step": "Owner selects exactly one scientific target or explicitly authorizes a theory revision; no Pilot05 design work is authorized by this package.",
+    "if_owner_selects_target": "A later goal may reassess whether one endpoint, one modifiable design dimension, and one falsifier can be uniquely fixed before drafting any unfrozen proposal.",
+    "ready_would_authorize_only": "drafting an unfrozen Pilot05 proposal in a later goal",
+    "never_authorized_here": [
+      "Pilot05 proposal creation",
+      "Pilot05 preregistration or freeze",
+      "Pilot05 runner, seed, tape, matrix, threshold, witness, raw, results, or formal artifacts",
+      "Pilot04 or Pilot05 formal execution",
+      "production implementation",
+      "tag or release"
+    ]
+  },
+  "proposed_theory_patches": [
+    {
+      "id": "PROPOSED-K0-K5-TARGET-SELECTION",
+      "target_files": [
+        "docs/theory/mcsk/k0-owner-decisions-evidence.md",
+        "docs/theory/mcsk/k5-owner-review-audit.md"
+      ],
+      "status": "PROPOSED_ONLY_NOT_APPLIED",
+      "proposal": "After an explicit Owner decision, record exactly one of Q, M, or P as the next scientific target and state the two claims not authorized by that choice.",
+      "impact": "Closes the current target ambiguity without retroactively changing Pilot04 or silently narrowing MCSK's broader dual-path theory."
+    },
+    {
+      "id": "PROPOSED-K3-K4-Q-SUBCONTRAST",
+      "target_files": [
+        "docs/theory/mcsk/k3-mining-town-slice.md",
+        "docs/theory/mcsk/k4-verification-counterfactuals.md"
+      ],
+      "status": "PROPOSED_ONLY_NOT_APPLIED",
+      "proposal": "Clarify that Q-request and Q-visible-clue are separately reported subcontrasts and define whether both are required for a selected Q target.",
+      "impact": "Prevents one Q family from being generalized to all current evidence while preserving the existing one-variable rule."
+    },
+    {
+      "id": "PROPOSED-K3-K4-P-ENDPOINT",
+      "target_files": [
+        "docs/theory/mcsk/k3-mining-town-slice.md",
+        "docs/theory/mcsk/k4-verification-counterfactuals.md"
+      ],
+      "status": "PROPOSED_ONLY_NOT_APPLIED",
+      "proposal": "Resolve whether P is established by a consumer-active proactive candidate alone or additionally requires selection/attempt; K3 currently names the first candidate while K4 also says to begin an ordinary operation.",
+      "impact": "Changes what counts as P success and therefore requires explicit theory governance before any design."
+    },
+    {
+      "id": "PROPOSED-K4-CONDITIONAL-FALSIFIERS",
+      "target_files": [
+        "docs/theory/mcsk/k4-verification-counterfactuals.md"
+      ],
+      "status": "PROPOSED_ONLY_NOT_APPLIED",
+      "proposal": "For Q, M, and P, define when successful manipulation, endpoint sensitivity, supported admission, and matrix independence convert a zero effect from INCONCLUSIVE to a scoped falsifier.",
+      "impact": "Makes negative results scientifically decisive only after measurement alternatives are ruled out; does not lower existing gates."
+    }
+  ]
+}

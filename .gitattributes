@@ -21,6 +21,7 @@ experiments/mcsk_v0_pilot_04/** -text
 experiments/mcsk_v0_pilot_04_execution/** -text
 experiments/mcsk_v0_pilot_04_execution/formal/** -text whitespace=cr-at-eol
 experiments/mcsk_v0_pilot_04_postmortem/** -text
+experiments/mcsk_v0_pilot_05_readiness/** -text
 experiments/mcsk_v0/frozen/dh-pilot-01-v1.json whitespace=cr-at-eol
 experiments/mcsk_v0/frozen/negative-gates-v1.json whitespace=cr-at-eol
 experiments/mcsk_v0/results/E0-preflight.json whitespace=cr-at-eol
