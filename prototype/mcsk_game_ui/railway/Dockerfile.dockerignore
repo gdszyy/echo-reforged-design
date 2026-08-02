@@ -1,7 +1,11 @@
 .git
 .cursor
 docs
-experiments
+experiments/**
+!experiments/mcsk_v0_pilot_05_readiness/
+!experiments/mcsk_v0_pilot_05_readiness/m_runtime_design/
+!experiments/mcsk_v0_pilot_05_readiness/m_runtime_design/reference_runtime.py
+!experiments/mcsk_v0_pilot_05_readiness/m_runtime_design/consumer-policy.json
 scripts
 tmp
 **/__pycache__
@@ -14,4 +18,3 @@ prototype/mcsk_game_ui/archive
 prototype/mcsk_game_ui/work_items
 prototype/mcsk_game_ui/fixed_scene_v1/browser_receipts
 prototype/mcsk_game_ui/fixed_scene_v1/tests
-
