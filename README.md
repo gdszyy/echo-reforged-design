@@ -1,9 +1,9 @@
 # Echo Reforged - 游戏设计文档
 
-> **项目状态**: 设计阶段；DH-PILOT-05 理论—测量预定义就绪审查已闭环，等待 Owner 选择科学目标
+> **项目状态**: 设计阶段；Owner 已选择 M 为 DH-PILOT-05 唯一主目标，M 测量架构与 scoped conditional falsifier 治理均已资格化
 > **目标引擎**: Godot 4.x
-> **当前焦点**: DH-PILOT-04 官方结论保持 INCONCLUSIVE；readiness 唯一结论为 OWNER_THEORY_DECISION_REQUIRED，未授权 Pilot05 proposal、freeze 或正式运行
-> **最后更新**: 2026-07-20
+> **当前焦点**: M 已完成可执行 reference system design；场景节点、World Step、移动进度、`mcsk-game-read-v1` 与独立固定场景 UI 已在 Python 参考实现完成 R4 验收。生产 Godot 接入未实现，当前无 Pilot05 M empirical verdict
+> **最后更新**: 2026-08-02
 
 ## MCSK V0 运行状态
 
@@ -14,10 +14,32 @@
 | [DH-PILOT-03](docs/theory/mcsk/runs/v0-dh-pilot-03.md) | archive **PASS** | **INCONCLUSIVE** | 当前可复算的内部归档实验；限制归因不回写旧批 |
 | [DH-PILOT-04](docs/theory/mcsk/runs/v0-dh-pilot-04.md) | **RUN COMPLETE**；archive/audit **PASS** | **INCONCLUSIVE** | prereg/runner 与结果证据已通过 [PR #1](https://github.com/gdszyy/echo-reforged-design/pull/1) 以 merge commit 合并至 `main`；非 independently time-anchored |
 | [DH-PILOT-04 POSTMORTEM](docs/theory/mcsk/runs/v0-dh-pilot-04-postmortem.md) | analyzer/auditor **PASS**；**POST-HOC / EXPLORATORY** | **THEORY_REQUIRED**（不回写正式 verdict） | Pilot05 正式运行与 prereg freeze **NO-GO**；未产出 Pilot05 proposal |
-| [DH-PILOT-05 READINESS](docs/theory/mcsk/runs/v0-dh-pilot-05-readiness.md) | definition/contract/independent validator **PASS** | **OWNER_THEORY_DECISION_REQUIRED** | Q/M/P 目标未获权威唯一选择；仅完成测量预定义，未创建或授权 Pilot05 proposal、freeze、formal run |
+| [DH-PILOT-05 READINESS](docs/theory/mcsk/runs/v0-dh-pilot-05-readiness.md) | definition/contract/independent validator **PASS** | **OWNER_THEORY_DECISION_REQUIRED**（历史阶段） | 当时 Q/M/P 尚未唯一选择；后续已选择 M，但未创建 Pilot05 proposal、freeze、formal run |
+| [DH-PILOT-05 M TARGET](docs/theory/mcsk/runs/v0-dh-pilot-05-m-target.md) | Owner decision / M-specific independent validator **PASS** | **NO_VALID_MEASUREMENT** | M 为唯一主目标，Q/P 延后；qualified architecture + executable reference 已完成，但尚无 production endpoint 或 empirical run |
+| [DH-PILOT-05 M ARCHITECTURE + K4 OVERLAY](docs/theory/mcsk/runs/v0-dh-pilot-05-m-target.md#11-k4m-条件证伪增补已授权并生效) | architecture 31/31、independent 86/86、tests 26/26；overlay validator 117/117、tests 35/35 **PASS** | **K4_M_SCOPED_CONDITIONAL_FALSIFIER_EFFECTIVE** | 仅未来 Pilot05 M、仅已资格化 endpoint；当前无 empirical verdict，未授权 proposal/prereg/formal |
+| [M RUNTIME SYSTEM DESIGN](experiments/mcsk_v0_pilot_05_readiness/m_runtime_design/README.md) | reference replay **PASS**；tests 67/67；independent validator 160/160 **PASS** | **REFERENCE SYSTEM DESIGN COMPLETE** | 三账本绑定重放后，actor-private source memory 可增加 pre-selection 普通候选；selector/私有 trace 分离；Godot production **NOT IMPLEMENTED** |
 | production | **NOT IMPLEMENTED** | 不适用 | 隔离实验与纸面契约不等于生产系统 |
 
 [MCSK V0 证据基线审计](docs/theory/mcsk/runs/v0-evidence-baseline-audit.md)绑定 Git 归档提交 `72f5ab870a68f63c7cecd394b0c1442485ebac25`。Pilot01–03 的归档字节和机制 INCONCLUSIVE 结论保持不变。Pilot04 prereg A 为 `47fbfae07035a96c5dffc7d29df265c3c853da17`，attestation B 为 `cf27dd94dc950e1b33fb6a0e767c80a42ad21214`，runner freeze C 为 `ebf879060c64f818479229668a85c120c911e0ce`，正式 evidence commit 为 `75fba310d2103f99e9050b899e4f195f41263e5f`。完整证据链已通过 [PR #1](https://github.com/gdszyy/echo-reforged-design/pull/1) 以 merge commit `d9ca1b9c4494094cea8b7b77cca26ab1c9c65566` 合并至 `main`。正式结果只支持本批机制 INCONCLUSIVE，不支持 MCSK/V0 整体通过；没有 tag、release 或独立时间锚。
+
+## 社会模拟器场景化规则与项目边界
+
+- [场景节点、世界步与移动进度规范](docs/systems/scene-node-world-step-movement.md)已经沉淀离散场景、相邻移动、全体世界步、慢速进度、沟通/物品交互打断及 UI 投影边界；R1～R4 已在 Python 参考实现验收，Godot production 仍为 `NOT IMPLEMENTED`。
+- [World Step 与移动进度内核实施方案](docs/systems/world-step-movement-kernel-implementation-plan.md)采用显式 opt-in 双路径迁移；config-v1/v2 继续 byte-exact，config-v3 的 World Step、移动状态机与 `mcsk-game-read-v1` 已完成。
+- [MCSK 核心模拟器](prototype/mcsk_ecosystem/README.md)只负责世界状态、决策、结算、事件、API 与实验，不再保存游戏化页面源码。
+- [MCSK Game UI](prototype/mcsk_game_ui/README.md)是独立表现层项目；历史社会观察器保持冻结，当前 [fixed_scene_v1](prototype/mcsk_game_ui/fixed_scene_v1/README.md) 只读连接 Python 验收 fixture，不是 Godot production。
+
+## Codex 交付驱动迭代规范
+
+Owner 评审的是最终交付，不审批 Codex 的内部治理步骤、证据口径或可逆技术选型。Codex 默认自行完成问题拆解、方案选择、实现、验证和收口，并把关键决策节点写入项目记录。
+
+1. 过程决策必须记录“问题、选择、理由、影响、可逆性、验证证据”，但不把这些记录改写成 Owner 微授权题；
+2. 每轮直接推进到可评审、可实施、可验收的交付物，再由 Owner 根据成品复盘方向与质量；
+3. 复盘结论进入下一轮规则、设计或实现，形成“交付 → 复盘 → 修订 → 再交付”的迭代闭环；
+4. 只有缺失信息会实质改变产品方向，或涉及不可逆外部发布、真实费用、凭证、安全/法律风险时，才中断交付请求 Owner 输入；
+5. 最终交付必须同时给出系统意义、产物入口、验证结果、已知限制和下一轮可选方向，不用过程术语代替产品/工程结论。
+
+本规范的机器记录见 [collaboration-norm.json](experiments/mcsk_v0_pilot_05_readiness/collaboration-norm.json)。
 
 ## 项目简介
 
@@ -63,7 +85,8 @@ docs/
 │   ├── build-system.md     # 复合 Build 系统设计
 │   ├── technique-system.md # 功法系统设计
 │   ├── mechanism_atom_engine.md # 机制原子组合框架
-│   └── world-combat-integration.md # 世界与战斗系统整合
+│   ├── world-combat-integration.md # 世界与战斗系统整合
+│   └── scene-node-world-step-movement.md # 离散场景、世界步与移动进度规范
 │
 ├── narrative/              # 叙事与进度
 │   ├── progression.md      # 叙事与传承系统
@@ -95,6 +118,7 @@ docs/
 - **[combat.md](docs/systems/combat.md)**: 了解"装填-发射"战斗循环、敌人设计、失败条件等战斗框架。
 - **[combat-philosophy.md](docs/systems/combat-philosophy.md)**: 了解"波粒二象性"战斗哲学，以及从"炼金"到"修仙"的战斗模式演变。
 - **[build-system.md](docs/systems/build-system.md)**: 了解钉盘、子弹编程、符文填字谜三大子系统及其联动。
+- **[scene-node-world-step-movement.md](docs/systems/scene-node-world-step-movement.md)**: 了解社会模拟器的离散场景、路线节点、世界步、移动进度、交互打断与当前实现差距。
 
 ### 叙事与进度
 

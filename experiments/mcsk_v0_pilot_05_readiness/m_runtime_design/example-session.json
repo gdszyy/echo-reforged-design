@@ -1,0 +1,95 @@
+{
+  "schema_version": "echo-reforged-m-reference-session-v1",
+  "scenario_id": "water-container-source-memory-current-request",
+  "variants": {
+    "identified_source": {
+      "perceived_source_event": {
+        "perception_id": "perception:A:T0:identified-B",
+        "observer_actor_id": "A",
+        "observed_event_id": "T0-WATER-MOVE-01",
+        "observed_event_type": "loaded_object_relocated",
+        "operation_domain": "loaded_object_relocation",
+        "source_identity_visible": true,
+        "perceived_source_actor_id": "B",
+        "perceived_tick": 1,
+        "observable_result": "water-container-entered-A-reach"
+      },
+      "priority_u64": 6
+    },
+    "identity_unknown": {
+      "perceived_source_event": {
+        "perception_id": "perception:A:T0:identity-unknown",
+        "observer_actor_id": "A",
+        "observed_event_id": "T0-WATER-MOVE-01",
+        "observed_event_type": "loaded_object_relocated",
+        "operation_domain": "loaded_object_relocation",
+        "source_identity_visible": false,
+        "perceived_source_actor_id": null,
+        "perceived_tick": 1,
+        "observable_result": "water-container-entered-A-reach"
+      },
+      "priority_u64": 6
+    }
+  },
+  "confirmation": {
+    "base_candidates": [
+      {
+        "signature": "inspect-current-request",
+        "primitives": [
+          "inspect_signal"
+        ],
+        "operation_intent": "inspect-current-request",
+        "local_change": "inspect_signal",
+        "expected_observable": "current-request-inspected",
+        "target_actor_id": "B"
+      }
+    ],
+    "decision_context": {
+      "decision_id": "decision:A:T3:first-q-on",
+      "actor_id": "A",
+      "tick": 4,
+      "allowed_source_event_ids": [
+        "T0-WATER-MOVE-01"
+      ],
+      "activation_threshold_u64": 5,
+      "ordinary_affordances": [
+        {
+          "affordance_id": "ordinary-loaded-object-preparation",
+          "operation_domain": "loaded_object_relocation",
+          "signature": "prepare-loaded-object-for-current-q-actor",
+          "primitives": [
+            "prepare_loaded_object"
+          ],
+          "operation_intent": "prepare-object-for-current-q-actor",
+          "local_change": "prepare_loaded_object",
+          "expected_observable": "loaded-object-prepared-for-current-q-actor"
+        }
+      ]
+    },
+    "current_q_trace": {
+      "trace_id": "Q-REQ-B-01",
+      "kind": "current_request",
+      "actor_id": "B",
+      "recipient_actor_id": "A",
+      "decision_id": "decision:A:T3:first-q-on",
+      "boundary_sequence_u64": 1,
+      "inbox_revision_u64": 1,
+      "arrived": true,
+      "operation_domain": "loaded_object_relocation",
+      "tick": 3,
+      "semantic_payload_sha256": "7832f9d1c5935f2b887e5672f17726885520a1176981e954518c48054917d18e"
+    }
+  },
+  "expected": {
+    "identified_source_signatures": [
+      "inspect-current-request",
+      "prepare-loaded-object-for-current-q-actor"
+    ],
+    "identity_unknown_signatures": [
+      "inspect-current-request"
+    ],
+    "candidate_semantic_delta": true,
+    "selection_status": "NOT_STARTED_OUTSIDE_REFERENCE_BOUNDARY",
+    "world_mutation_status": "NOT_STARTED_OUTSIDE_REFERENCE_BOUNDARY"
+  }
+}

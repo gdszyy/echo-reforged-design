@@ -1,0 +1,45 @@
+{
+  "schema_version": "mcsk-v0-pilot-05-k4-m-owner-authorization-v1",
+  "authorization_id": "MCSK-PILOT05-K4-M-CF-AUTH-2026-07-20",
+  "recorded_on": "2026-07-20",
+  "authority": {
+    "kind": "EXPLICIT_OWNER_AUTHORIZATION",
+    "source": "current Codex thread",
+    "utterance": "授权",
+    "decision_presented": "Authorize a strict scoped conditional falsifier for the selected M target: only when source-state manipulation, fixed-Q equality, a named consumer trace, independent endpoint sensitivity, supported admission and threshold handling, random-dependence handling, and all complete predeclared units pass may an all-zero M endpoint matrix be classified M_FALSIFIED_WITHIN_SUPPORT; any unproved prerequisite remains INCONCLUSIVE.",
+    "normalized_decision": "Authorize an authoritative M-only Pilot05 conditional-falsifier amendment while preserving the r7 and Pilot04 evidence identities."
+  },
+  "binding_context": {
+    "selected_primary_target": "M",
+    "target_owner_decision_path": "experiments/mcsk_v0_pilot_05_readiness/owner-decision.json",
+    "target_owner_decision_sha256": "1d7f8db5004b5bfd67285080ea1f35b6d017cec7d98ec1502ef9139785cab0c9",
+    "qualified_architecture_assessment_path": "experiments/mcsk_v0_pilot_05_readiness/m_architecture/architecture-assessment.json",
+    "qualified_architecture_assessment_sha256": "2971c2c7fa29a31f228c38cfde833089ca3dea34888e67cd1c34e7b139ae254f",
+    "base_k4_path": "docs/theory/mcsk/k4-verification-counterfactuals.md",
+    "base_k4_sha256": "c121056ad791a8aa1ae34d4ba8aa9ae7952edaee2efbf41a6c723c000fa05d02"
+  },
+  "authorization": {
+    "now_authorized": [
+      "Create and activate a scoped K4 governance overlay for the selected M target in future Pilot05 evidence.",
+      "Define a deterministic four-outcome classifier and independently validate that overlay.",
+      "Index the effective overlay without changing the frozen r7 K0-K5 or Pilot04 evidence bytes."
+    ],
+    "not_authorized": [
+      "Change the Q or P truth status or their r7 zero-effect rules.",
+      "Reclassify Pilot04, its postmortem, or the synthetic M architecture fixture.",
+      "Create or authorize a Pilot05 proposal, preregistration, freeze, runner, seed, tape, matrix, threshold, witness, formal, raw, or results artifact.",
+      "Execute Pilot04 or Pilot05 formal work.",
+      "Implement production behavior.",
+      "Create a tag or release."
+    ]
+  },
+  "invariants": {
+    "pilot04_official_verdict": "INCONCLUSIVE",
+    "pilot04_official_verdict_changed": false,
+    "r7_fingerprint_bytes_changed": false,
+    "q_or_p_rule_changed": false,
+    "empirical_m_result_created": false,
+    "pilot05_proposal_authorized": false,
+    "production_status": "NOT IMPLEMENTED"
+  }
+}

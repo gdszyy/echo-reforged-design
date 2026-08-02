@@ -1,0 +1,80 @@
+{
+  "schema_version": "echo-reforged-m-runtime-design-assessment-v1",
+  "assessment_id": "M-RUNTIME-DESIGN-ASSESSMENT-2026-07-20",
+  "recorded_on": "2026-07-20",
+  "conclusion": "REFERENCE_SYSTEM_DESIGN_COMPLETE_PRODUCTION_NOT_IMPLEMENTED",
+  "acceptance_status": "PASS",
+  "system_meaning": "An actor-private memory of an earlier perceived source may add an ordinary candidate when that same source actor's current Q arrives; it does not select, execute, settle, or imply a social meaning.",
+  "delivery_status": {
+    "human_system_design": "COMPLETE",
+    "machine_system_contract": "COMPLETE",
+    "minimal_consumer_policy": "COMPLETE",
+    "reference_model": "IMPLEMENTED",
+    "two_phase_example": "PASS",
+    "contract_and_adversarial_tests": "PASS_67_OF_67",
+    "function_index": "SYNCHRONIZED_3_LARGE_FILES",
+    "independent_validation": "PASS_160_OF_160",
+    "historical_regression": "PASS",
+    "production_godot_integration": "NOT_IMPLEMENTED",
+    "empirical_m_verdict": "NOT_AVAILABLE"
+  },
+  "verification_evidence": [
+    {
+      "check": "consumer policy validation",
+      "result": "PASS",
+      "command": "python -B experiments/mcsk_v0_pilot_05_readiness/m_runtime_design/reference_runtime.py --validate-policy"
+    },
+    {
+      "check": "identified-source versus identity-unknown two-phase reference replay",
+      "result": "PASS_8_OF_8",
+      "command": "python -B experiments/mcsk_v0_pilot_05_readiness/m_runtime_design/example_replay.py --require-pass"
+    },
+    {
+      "check": "reference contract, lifecycle, ledger lineage, Q binding, behavior, determinism, authority, and validator adversarial tests",
+      "result": "PASS_67_OF_67",
+      "command": "python -B -m unittest discover -s experiments/mcsk_v0_pilot_05_readiness/m_runtime_design/tests -p test_*.py -v"
+    },
+    {
+      "check": "independent structural, AST, hash-lock, protected-baseline, and index validation",
+      "result": "PASS_160_OF_160",
+      "command": "python -B experiments/mcsk_v0_pilot_05_readiness/m_runtime_design/independent_validator.py --repo-root . --require-pass"
+    },
+    {
+      "check": "existing M architecture, K4 overlay, M target, readiness, Pilot04 postmortem, and Markdown-link regressions",
+      "result": "PASS",
+      "command": "see final REQ verification ledger"
+    }
+  ],
+  "artifact_entrypoints": [
+    "experiments/mcsk_v0_pilot_05_readiness/m_runtime_design/README.md",
+    "experiments/mcsk_v0_pilot_05_readiness/m_runtime_design/system-contract.json",
+    "experiments/mcsk_v0_pilot_05_readiness/m_runtime_design/consumer-policy.json",
+    "experiments/mcsk_v0_pilot_05_readiness/m_runtime_design/reference_runtime.py",
+    "experiments/mcsk_v0_pilot_05_readiness/m_runtime_design/example-session.json",
+    "experiments/mcsk_v0_pilot_05_readiness/m_runtime_design/example_replay.py",
+    "experiments/mcsk_v0_pilot_05_readiness/m_runtime_design/tests/test_reference_runtime.py",
+    "experiments/mcsk_v0_pilot_05_readiness/m_runtime_design/tests/test_independent_validator.py",
+    "experiments/mcsk_v0_pilot_05_readiness/m_runtime_design/independent_validator.py"
+  ],
+  "known_limits": [
+    "The repository has no production Godot actor-decision runtime to integrate.",
+    "The reference verifies internal consistency of supplied actor-scoped ledgers but cannot prove they are the store's complete atomic prefix; production must bind store revision/head commitment to the decision transaction.",
+    "The reference verifies MemoryCauseRecord commitments and allowed cause labels but cannot prove an upstream producer did not misclassify LOD/story/outcome as an allowed label; production needs a typed EventJournal mapper as the sole producer plus classification audit.",
+    "The reference validates Q recipient/decision/first-boundary/inbox fields but cannot enforce exactly-once consumption across independent calls; production needs an atomic actor-scoped inbox reservation/consume transaction.",
+    "SelectorInput and PrivateTraceSidecar are separated in the reference value; production type routing and telemetry privacy gates remain unimplemented.",
+    "The ordinary priority policy that produces priority_u64 is specified as a required port but not implemented.",
+    "EligibleSourceEventQuery and a world-backed OperationRegistry/AffordanceProvider are not implemented.",
+    "Actor-private persistence, ledger-head integrity, schema migration, concurrent snapshotting, LOD equivalence, and real-density profiling remain production work.",
+    "The generic NPC selector, attempt, and settlement interfaces are not present in this repository.",
+    "This reference demonstration is not an empirical M batch and creates no empirical M verdict."
+  ],
+  "next_iteration_options": [
+    "Implement the actor-private three-ledger store, atomic snapshot head, typed perception adapter, and typed ordinary-cause classifier in the future Godot runtime.",
+    "Implement the actor-scoped current-Q inbox with atomic first-boundary reservation and exactly-once consumption.",
+    "Implement and version the ordinary memory-priority and eligible-source-event policies.",
+    "Build the world-backed affordance provider from the operation/mechanism-atom registry.",
+    "Add Python-to-Godot contract conformance, selector/sidecar routing privacy tests, save migration, concurrency, LOD equivalence, and load tests.",
+    "After production ports exist, run the already-scoped offline evidence workflow without adding social-label shortcuts."
+  ],
+  "evidence_boundary": "REFERENCE_SYSTEM_DESIGN_AND_EXECUTABLE_CONTRACT_ONLY_NOT_PRODUCTION_AND_NOT_EMPIRICAL_M_EVIDENCE"
+}

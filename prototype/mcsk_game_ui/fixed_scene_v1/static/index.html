@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="MCSK 确定性固定场景只读观察界面，仅播放已结算的游戏投影。"
+    >
+    <meta name="color-scheme" content="dark">
+    <title>MCSK 固定场景 · 只读回放</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131a2a'/%3E%3Cpath d='M8 22V10h4l4 5 4-5h4v12h-4v-6l-4 5-4-5v6z' fill='%237ce2b8'/%3E%3C/svg%3E"
+    >
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#game-app">跳到场景</a>
+    <header class="site-header">
+      <div>
+        <p class="eyebrow">MCSK · mcsk-game-read-v1</p>
+        <h1>固定场景只读回放</h1>
+      </div>
+      <p class="truth-boundary">
+        页面只呈现模拟器已结算事实。镜头、场景切换、暂停、速度和动画均不是世界状态。
+      </p>
+    </header>
+
+    <main id="game-app" data-game-root aria-busy="true">
+      <section class="loading-card" aria-live="polite">
+        <h2>正在读取权威快照</h2>
+        <p>随后将按 sequence 分页播放已结算事件。</p>
+      </section>
+    </main>
+
+    <noscript>
+      <p class="noscript-message">此只读回放界面需要 JavaScript 才能加载 snapshot 与 events。</p>
+    </noscript>
+  </body>
+</html>

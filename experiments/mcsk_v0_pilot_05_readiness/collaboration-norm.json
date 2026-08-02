@@ -1,0 +1,49 @@
+{
+  "schema_version": "echo-reforged-codex-delivery-iteration-norm-v1",
+  "norm_id": "DELIVERABLE-FIRST-ITERATION-2026-07-20",
+  "effective_on": "2026-07-20",
+  "scope": "PROJECT_WIDE_CODEX_COLLABORATION",
+  "authority": {
+    "kind": "EXPLICIT_OWNER_OPERATING_NORM",
+    "source": "current Codex thread",
+    "utterance": "你这些我看不明白的‘授权’没有意义，如果不能直接转化为具体的系统设计意义，你不用找我授权，自己记录好这些决策节点，给我最终的交付；根据交付我们再来复盘；以这个迭代逻辑作为规范"
+  },
+  "operating_model": "DELIVERABLE_FIRST_ITERATION",
+  "rules": [
+    "Do not ask the Owner to approve internal governance, evidence wording, or reversible technical choices.",
+    "Record consequential decision nodes with the problem, chosen option, rationale, impact, reversibility, and verification evidence.",
+    "Proceed through design, implementation, verification, index synchronization, and cleanup to a reviewable final deliverable.",
+    "Use the delivered artifact rather than process terminology as the basis of Owner review.",
+    "Feed retrospective findings into the next delivery loop."
+  ],
+  "interrupt_only_when": [
+    "Missing information would materially change product direction or the promised outcome.",
+    "The next action creates an irreversible external publication or message.",
+    "The next action incurs real cost, requires credentials, or creates material security, legal, privacy, or safety exposure."
+  ],
+  "decision_node_fields": [
+    "decision_id",
+    "problem",
+    "choice",
+    "rationale",
+    "system_impact",
+    "reversibility",
+    "verification_evidence",
+    "recorded_on"
+  ],
+  "final_delivery_fields": [
+    "system_meaning",
+    "artifact_entrypoints",
+    "implementation_and_acceptance_status",
+    "verification_evidence",
+    "known_limits",
+    "next_iteration_options"
+  ],
+  "iteration_loop": [
+    "DELIVER",
+    "OWNER_REVIEW",
+    "RETROSPECT",
+    "REVISE",
+    "DELIVER_AGAIN"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": "mcsk-final-ui-validation-v1",
+  "producer": {
+    "kind": "independent-browser-driver",
+    "name": "Codex In-app Browser",
+    "version": "26.707.61608"
+  },
+  "page_url": "http://127.0.0.1:31990/",
+  "canonical_results_index_sha256": "660c47817c14ed1e86851c5b4189d65fccaea8d4d9f23f54548c5657d201a087",
+  "observations": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "time_slice_submission": {
+        "mode": "point",
+        "tick": 27,
+        "rendered_as_of_tick": 27,
+        "rendered_action_count": 19,
+        "rendered_drilldown_event_count": 75
+      },
+      "comparison_submission": {
+        "left_tick": 20,
+        "right_tick": 27,
+        "rendered_result": "different",
+        "rendered_as_of_tick_delta": 7,
+        "left_evidence_event_count": 76,
+        "right_evidence_event_count": 114,
+        "left_projection_hash": "30d3d585c1554ba6cb30711a43c174e9b6bb4d0ca7ab32776be30cf0d5b069e3",
+        "right_projection_hash": "31ba0d55a477fc94d1d855523392eb383bdb63ba19afd6950bec7a49c9d72e04"
+      },
+      "layout": {
+        "inner_width": 1280,
+        "inner_height": 800,
+        "document_client_width": 1265,
+        "document_scroll_width": 1265,
+        "document_horizontal_overflow": false
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "time_slice_submission": {
+        "mode": "point",
+        "tick": 26,
+        "rendered_as_of_tick": 26,
+        "rendered_action_count": 18,
+        "rendered_drilldown_event_count": 68
+      },
+      "comparison_submission": {
+        "left_tick": 21,
+        "right_tick": 28,
+        "rendered_result": "different",
+        "rendered_as_of_tick_delta": 7,
+        "left_evidence_event_count": 85,
+        "right_evidence_event_count": 114,
+        "left_projection_hash": "0366a706c1dcf6ff96284f4a0ccc3b1ccc307acda99c2d5a1934ff79e8855c50",
+        "right_projection_hash": "ab89b36bcbf1f47b7bd8b0308ba038ab4c7cbc44d172786fe18a16ead6c74a2d"
+      },
+      "layout": {
+        "inner_width": 390,
+        "inner_height": 844,
+        "document_client_width": 375,
+        "document_scroll_width": 375,
+        "document_horizontal_overflow": false,
+        "comparison_form_reflow": "stacked"
+      }
+    }
+  ],
+  "page_console_error_count": 0,
+  "prior_person_and_evidence_receipt": {
+    "artifact_hash": "a1f01e4b4de445639a4111d838b1df2e38217912e87fd58298cb9f89ac4ad005",
+    "desktop_receipt_hash": "0aedf15a0b6d69fdf965ca5d1337cdc4823b98a96e727ed62309a7fa5eda8fc1",
+    "mobile_receipt_hash": "25fc6bd61cfc5faa085aeb0ecb966fb1354e5e98eaf95c39976dd84e8cad3d58"
+  },
+  "scope": "non-canonical browser observation outside browser_receipts code-hash inputs; does not affect experiment verdicts or archived result hashes"
+}

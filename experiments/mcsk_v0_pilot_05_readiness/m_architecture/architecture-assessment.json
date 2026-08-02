@@ -1,0 +1,113 @@
+{
+  "schema_version": "mcsk-v0-pilot-05-m-architecture-assessment-v1",
+  "assessment_id": "MCSK-PILOT05-M-ARCH-ASSESS-v1",
+  "assessed_on": "2026-07-20",
+  "evidence_class": "SYNTHETIC_INTERFACE_QUALIFICATION_ONLY_NOT_EMPIRICAL_M_EVIDENCE",
+  "bindings": {
+    "architecture_spec_sha256": "e63bcfa7b6b748d8fc9c7d01d05ae6d3faf2d990344e1d6de9468c46bc572208",
+    "architecture_source_sha256": "f658daf1837f4cac1c86a9f35022d8eb3abfade0216b9c91b0c1694eb2f908c9",
+    "owner_target_decision_sha256": "1d7f8db5004b5bfd67285080ea1f35b6d017cec7d98ec1502ef9139785cab0c9",
+    "prior_m_assessment_sha256": "a0994f011fb624cd2267d8bb02c27c50ba22aab6f11fabff867996a41c1906f8",
+    "definition_plan_sha256": "c5b5a5540fd9cf6385c1bd68eb5f463d2ebf42ce0a349bd13608fb6894f908e3",
+    "measurement_contract_sha256": "254e20cb6d00adb654119d28a830d7702f4ab0ab3550d3724501ba906f8c809a"
+  },
+  "qualification": {
+    "verdict": "PASS",
+    "checks_passed": 31,
+    "checks_total": 31,
+    "architecture_conclusion": "M_MEASUREMENT_ARCHITECTURE_QUALIFIED",
+    "target_interface": {
+      "pair_id": "CF-14M-FIXED-Q-CONSUMER",
+      "current_q_trace_sha256": "54ee5153a5ef5193d3ee56cbc911cfee157e42c4bc7f9a81006211bcb7be3c6f",
+      "decision_context_sha256": "5fb48e15fd20f3734a6e8ed5a33273f30aa27282a1d56003ce88cb7c836c518d",
+      "fixed_q_equal": true,
+      "fixed_nonprivate_equal": true,
+      "source_state_mediator_diff_derived": true,
+      "visible_state_inspected_by_consumer": true,
+      "masked_independent_source_contamination": false,
+      "visible_candidate_semantic_projection_sha256": "96c866fcda3b29536803673cdf6a7d80deb0d4d58ffb289b36fd36fcc40e1f84",
+      "masked_candidate_semantic_projection_sha256": "96c866fcda3b29536803673cdf6a7d80deb0d4d58ffb289b36fd36fcc40e1f84",
+      "candidate_semantic_delta": false,
+      "outcome_class": "MEASURED_ZERO_SYNTHETIC_NOT_M_EVIDENCE",
+      "architecture_pass_depends_on_target_delta": false
+    },
+    "independent_sensitivity": {
+      "pair_id": "SENSITIVITY-C-BRACKET",
+      "current_q_trace_sha256": "920a13d0126b525fa9ad0e944c16a23ab9132c1969c9afd551ace85da8001cff",
+      "decision_context_sha256": "6409a367245ea2371102c40b49335af9cf562a130da4c78d916d522854cb6946",
+      "high_projection_sha256": "946142a17776c7ced3592ea42c2e24719e5d528a35ea647d6e58beb33c2f5c7f",
+      "low_projection_sha256": "c859b62b11713680db52372e81a3ec7384e057b5f7dc59fe8341f1aaccea8d67",
+      "brackets_predeclared_threshold": true,
+      "candidate_semantic_delta": true,
+      "m_target_reused_as_positive_control": false,
+      "empirical_m_evidence": false
+    },
+    "specificity_negative": {
+      "pair_id": "SPECIFICITY-X-IRRELEVANT",
+      "source_actor_matches_q": false,
+      "candidate_semantic_delta": false
+    },
+    "metadata_invariance": {
+      "pair_id": "METADATA-ID-PERMUTATION",
+      "only_state_id_changes": true,
+      "candidate_semantic_projection_sha256": "946142a17776c7ced3592ea42c2e24719e5d528a35ea647d6e58beb33c2f5c7f",
+      "candidate_semantic_delta": false
+    }
+  },
+  "consumer_chain": {
+    "consumer_id": "join_source_memory_with_fixed_q",
+    "function_reads_arm_or_visibility": false,
+    "private_state_contains_future_candidate_template": false,
+    "reads_source_event_id": true,
+    "reads_source_actor_id": true,
+    "reads_priority_u64": true,
+    "reads_exact_current_q": true,
+    "reads_common_ordinary_affordance": true,
+    "endpoint": "M-FIXED-Q-CONSUMER-ACTIVE-CANDIDATE-SEMANTIC-DELTA",
+    "endpoint_stage": "FIRST_Q_ON_CANDIDATE_BOUNDARY_PRE_RANDOM_PRE_SELECTION",
+    "endpoint_fields": [
+      "signature",
+      "primitives",
+      "operation_intent",
+      "local_change",
+      "expected_observable",
+      "target_actor_id"
+    ],
+    "attention_or_lineage_only_proxy": false
+  },
+  "readiness_tuple": {
+    "authoritative_unique_target": true,
+    "one_valid_architecture_endpoint": true,
+    "one_consumer_linked_modifiable_dimension": true,
+    "independent_endpoint_sensitivity_control": true,
+    "explicit_conditional_falsifier_defined": true,
+    "conditional_falsifier_authoritative_in_current_k4": false,
+    "selection_attempt_settlement_random_architecture_qualified": false,
+    "predeclared_statistical_support_available": false
+  },
+  "governance_audit": {
+    "current_k4_zero_rule": "INCONCLUSIVE",
+    "blocking_item": "PROPOSED-K4-CONDITIONAL-FALSIFIERS",
+    "blocking_item_status": "PROPOSED_ONLY_NOT_APPLIED",
+    "why_it_blocks": "The architecture can measure a target zero and independently show endpoint sensitivity, but current K4 does not authorize converting that zero into M_FALSIFIED_WITHIN_SUPPORT.",
+    "required_owner_decision": "Authorize or reject applying the scoped K4 conditional-falsifier rule before drafting a Pilot05 proposal with a decisive zero outcome.",
+    "r7_files_changed": false
+  },
+  "decision": {
+    "architecture_conclusion": "M_MEASUREMENT_ARCHITECTURE_QUALIFIED",
+    "current_overall_conclusion": "OWNER_THEORY_GOVERNANCE_DECISION_REQUIRED",
+    "pilot05_proposal_authorized": false,
+    "pilot05_proposal_created": false,
+    "pilot05_preregistration_authorized": false,
+    "pilot05_formal_execution_authorized": false,
+    "production_implementation_authorized": false
+  },
+  "invariants": {
+    "pilot04_official_verdict": "INCONCLUSIVE",
+    "pilot04_official_verdict_changed": false,
+    "production_status": "NOT IMPLEMENTED",
+    "formal_execution": false,
+    "empirical_m_claim": false,
+    "r7_theory_fingerprint_changed": false
+  }
+}

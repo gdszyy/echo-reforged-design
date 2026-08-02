@@ -1,0 +1,55 @@
+{
+  "schema_version": "mcsk-v0-pilot-05-owner-target-decision-v1",
+  "decision_id": "MCSK-PILOT05-TARGET-M-2026-07-20",
+  "recorded_on": "2026-07-20",
+  "authority": {
+    "kind": "EXPLICIT_OWNER_DECISION",
+    "source": "current Codex thread",
+    "utterance": "那就M",
+    "normalized_decision": "Select M as the only Pilot05 primary scientific target."
+  },
+  "prior_readiness_binding": {
+    "commit": "436c26aadc01d76dae0ea7d25252a3208d9bcb0a",
+    "definition_plan_path": "experiments/mcsk_v0_pilot_05_readiness/definition-plan.json",
+    "definition_plan_sha256": "c5b5a5540fd9cf6385c1bd68eb5f463d2ebf42ce0a349bd13608fb6894f908e3",
+    "measurement_contract_path": "experiments/mcsk_v0_pilot_05_readiness/measurement-contract.json",
+    "measurement_contract_sha256": "254e20cb6d00adb654119d28a830d7702f4ab0ab3550d3724501ba906f8c809a",
+    "readiness_report_path": "docs/theory/mcsk/runs/v0-dh-pilot-05-readiness.md",
+    "readiness_report_sha256": "c71139366b878a79e9b783b99bcf8685051c4df83ee9c6dae94949ef81b89d90"
+  },
+  "selection": {
+    "authoritative_unique_target": "M",
+    "claim": "With the same current Q trace fixed as arrived, a T0 source memory additionally changes a concrete candidate or later behavior through an actual consumer of that retained private state.",
+    "deferred_not_rejected": [
+      {
+        "target": "Q",
+        "boundary": "Current request or visible-clue contribution is not the Pilot05 primary mechanism claim."
+      },
+      {
+        "target": "P",
+        "boundary": "No-request proactive generation is not the Pilot05 primary mechanism claim."
+      }
+    ]
+  },
+  "authorization": {
+    "now_authorized": [
+      "M-specific readiness reassessment against the already locked decision algorithm"
+    ],
+    "conditional_only": "An explicitly UNFROZEN Pilot05 proposal may be drafted only if the reassessment independently proves one valid current endpoint, one consumer-linked modifiable dimension, and one explicit operational falsifier.",
+    "not_authorized": [
+      "Pilot05 proposal before the M-specific readiness gate passes",
+      "Pilot05 preregistration or freeze",
+      "Pilot05 runner, seed, tape, matrix, threshold, witness, formal, raw, or results artifacts",
+      "Pilot04 or Pilot05 formal execution",
+      "production implementation",
+      "tag or release"
+    ]
+  },
+  "invariants": {
+    "pilot04_official_verdict": "INCONCLUSIVE",
+    "pilot04_official_verdict_changed": false,
+    "production_status": "NOT IMPLEMENTED",
+    "changes_r7_theory_fingerprint": false,
+    "changes_q_or_p_truth_status": false
+  }
+}

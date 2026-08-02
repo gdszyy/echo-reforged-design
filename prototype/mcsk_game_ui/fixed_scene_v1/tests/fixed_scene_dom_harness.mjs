@@ -1,0 +1,983 @@
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+require("../static/app.js");
+
+const UI = globalThis.MCSKFixedScene;
+assert.ok(UI, "app.js must expose the testable MCSKFixedScene boundary");
+
+function clone(value) {
+  return JSON.parse(JSON.stringify(value));
+}
+
+function scene(
+  sceneId,
+  displayName,
+  sceneType,
+  exits,
+  occupantActorIds,
+  objectIds,
+) {
+  return {
+    scene_id: sceneId,
+    display_name: displayName,
+    scene_type: sceneType,
+    parent_scene_id: null,
+    exits: exits.map(([toSceneId]) => ({
+      exit_id: `${sceneId}->${toSceneId}`,
+      to_scene_id: toSceneId,
+      exit_kind: "movement",
+      required_work_u64: 100,
+      portal_object_id: null,
+    })),
+    occupant_actor_ids: [...occupantActorIds],
+    object_ids: [...objectIds],
+  };
+}
+
+function actor(actorId, displayName) {
+  return {
+    actor_id: actorId,
+    display_name: displayName,
+    alive: true,
+    stage: "adult",
+    body: {
+      stress: 1,
+      carry_capacity_u64: 4,
+    },
+    current_scene_id: "A",
+    current_action: null,
+    pending_move: null,
+  };
+}
+
+function currentAction(operation, status, reason, worldStep, eventId, targetActorId = null) {
+  return {
+    operation,
+    status,
+    reason,
+    world_step: worldStep,
+    event_id: eventId,
+    target_actor_id: targetActorId,
+  };
+}
+
+function handoffToken() {
+  return {
+    object_id: "object:handoff-token",
+    display_name: "交接信物",
+    object_kind: "handoff-token",
+    current_scene_id: "R1",
+    holder_actor_id: null,
+    custodian_actor_id: null,
+    container_object_id: null,
+    open: null,
+    locked: null,
+  };
+}
+
+function expression({
+  expressionId,
+  eventId,
+  worldStep,
+  sceneId,
+  senderActorId,
+  recipientActorId,
+  speechAct,
+  displayText,
+  physicalForm,
+  emoji,
+  emotionHint,
+}) {
+  return {
+    expression_id: expressionId,
+    event_id: eventId,
+    world_step: worldStep,
+    current_scene_id: sceneId,
+    sender_actor_id: senderActorId,
+    recipient_actor_id: recipientActorId,
+    speech_act: speechAct,
+    display_text: displayText,
+    physical_form: physicalForm,
+    emoji,
+    emotion_hint: emotionHint,
+    expires_world_step: worldStep + 8,
+  };
+}
+
+function snapshotFixture() {
+  return {
+    schema_version: "mcsk-game-read-v1",
+    projection_version: "mcsk-game-projection-v1",
+    run_id: "r4-acceptance-seed-20260730",
+    as_of_world_step: 0,
+    head_sequence: 5,
+    head_event_id: "evt:initial-state",
+    state_hash: "a".repeat(64),
+    selected_scene_id: "A",
+    scenes: [
+      scene("A", "村口", "persistent", [["R1", "前往林间小路"]], ["p000", "p001"], []),
+      scene(
+        "R1",
+        "林间小路",
+        "route",
+        [
+          ["A", "返回村口"],
+          ["B", "前往石屋"],
+        ],
+        [],
+        ["object:handoff-token"],
+      ),
+      scene("B", "石屋", "persistent", [["R1", "返回林间小路"]], [], []),
+    ],
+    actors: [actor("p000", "阿澄"), actor("p001", "阿岚")],
+    objects: [handoffToken()],
+    public_expressions: [],
+  };
+}
+
+function eventEnvelope({
+  eventId,
+  sequence,
+  worldStep,
+  kind,
+  actorId,
+  sceneId,
+  reason,
+  changes,
+  actorRecord,
+  sceneRecord,
+  parentEventIds = [],
+}) {
+  return {
+    event_id: eventId,
+    sequence,
+    world_step: worldStep,
+    phase: "fact",
+    kind,
+    actor_id: actorId,
+    scene_id: sceneId,
+    scope: "world",
+    parent_event_ids: [...parentEventIds],
+    actor: actorId === null ? null : clone(actorRecord),
+    scene: sceneId === null ? null : clone(sceneRecord),
+    payload: {
+      reason,
+      parent_events: parentEventIds.map((parentEventId) => ({
+        event_id: parentEventId,
+        relationship: "public_parent",
+      })),
+      hidden_parent_count: 0,
+      changes: changes.map((change) => clone(change)),
+    },
+  };
+}
+
+function change(entityType, entityId, before, after) {
+  return {
+    entity_type: entityType,
+    entity_id: entityId,
+    before: before === null ? null : clone(before),
+    after: after === null ? null : clone(after),
+  };
+}
+
+function lifecycleEvents() {
+  const snapshot = snapshotFixture();
+  const scenes = Object.fromEntries(snapshot.scenes.map((item) => [item.scene_id, clone(item)]));
+  const actors = Object.fromEntries(snapshot.actors.map((item) => [item.actor_id, clone(item)]));
+  const objects = Object.fromEntries(snapshot.objects.map((item) => [item.object_id, clone(item)]));
+  const events = [];
+
+  const beforeProgress = clone(actors.p000);
+  actors.p000.current_action = currentAction(
+    "move",
+    "progressed",
+    "slow_move",
+    1,
+    "evt:move-progressed",
+  );
+  actors.p000.pending_move = {
+    edge_id: "edge:A:R1",
+    from_scene_id: "A",
+    to_scene_id: "R1",
+    progress_work_u64: 50,
+    required_work_u64: 100,
+    started_at_world_step: 1,
+    last_progress_world_step: 1,
+  };
+  events.push(
+    eventEnvelope({
+      eventId: "evt:move-progressed",
+      sequence: 9,
+      worldStep: 1,
+      kind: "move_progressed",
+      actorId: "p000",
+      sceneId: "A",
+      reason: "慢速居民在当前相邻边投入 50 工作量。",
+      changes: [change("actor", "p000", beforeProgress, actors.p000)],
+      actorRecord: actors.p000,
+      sceneRecord: scenes.A,
+      parentEventIds: ["evt:initial-state"],
+    }),
+  );
+
+  const beforePause = clone(actors.p000);
+  actors.p000.current_action = currentAction(
+    "speak",
+    "completed",
+    "dialogue_pause",
+    2,
+    "evt:move-paused",
+    "p001",
+  );
+  const pauseExpression = expression({
+    expressionId: "expression:pause-question",
+    eventId: "evt:move-paused",
+    worldStep: 2,
+    sceneId: "A",
+    senderActorId: "p001",
+    recipientActorId: "p000",
+    speechAct: "question",
+    displayText: "要不要在路口确认一下交接方式？",
+    physicalForm: "spoken-question",
+    emoji: "💬",
+    emotionHint: "认真询问",
+  });
+  events.push(
+    eventEnvelope({
+      eventId: "evt:move-paused",
+      sequence: 13,
+      worldStep: 2,
+      kind: "move_paused",
+      actorId: "p000",
+      sceneId: "A",
+      reason: "完整对话占用主要行动，移动进度原样保留。",
+      changes: [
+        change("actor", "p000", beforePause, actors.p000),
+        change("public_expression", pauseExpression.expression_id, null, pauseExpression),
+      ],
+      actorRecord: actors.p000,
+      sceneRecord: scenes.A,
+      parentEventIds: ["evt:move-progressed"],
+    }),
+  );
+
+  const beforeArrival = clone(actors.p000);
+  const beforeSceneA = clone(scenes.A);
+  const beforeSceneR1 = clone(scenes.R1);
+  actors.p000.current_scene_id = "R1";
+  actors.p000.current_action = currentAction(
+    "move",
+    "completed",
+    "edge_work_completed",
+    3,
+    "evt:arrive-r1",
+  );
+  actors.p000.pending_move = null;
+  scenes.A.occupant_actor_ids = ["p001"];
+  scenes.R1.occupant_actor_ids = ["p000"];
+  events.push(
+    eventEnvelope({
+      eventId: "evt:arrive-r1",
+      sequence: 21,
+      worldStep: 3,
+      kind: "actor_moved",
+      actorId: "p000",
+      sceneId: "R1",
+      reason: "累计工作量达到 100，居民原子进入相邻场景 R1。",
+      changes: [
+        change("actor", "p000", beforeArrival, actors.p000),
+        change("scene", "A", beforeSceneA, scenes.A),
+        change("scene", "R1", beforeSceneR1, scenes.R1),
+      ],
+      actorRecord: actors.p000,
+      sceneRecord: scenes.R1,
+      parentEventIds: ["evt:move-paused"],
+    }),
+  );
+
+  const beforePublicExpression = clone(actors.p000);
+  actors.p000.current_action = currentAction(
+    "emit_signal",
+    "completed",
+    "public_expression",
+    4,
+    "evt:public-expression",
+  );
+  const publicExpression = expression({
+    expressionId: "expression:r1-public",
+    eventId: "evt:public-expression",
+    worldStep: 4,
+    sceneId: "R1",
+    senderActorId: "p000",
+    recipientActorId: null,
+    speechAct: "inform",
+    displayText: "我已到达林间小路，准备拿取交接信物。",
+    physicalForm: "spoken-reply",
+    emoji: "📣",
+    emotionHint: "公开告知",
+  });
+  events.push(
+    eventEnvelope({
+      eventId: "evt:public-expression",
+      sequence: 24,
+      worldStep: 4,
+      kind: "expression_emitted",
+      actorId: "p000",
+      sceneId: "R1",
+      reason: "居民发布了一条场景公开表达。",
+      changes: [
+        change("actor", "p000", beforePublicExpression, actors.p000),
+        change("public_expression", publicExpression.expression_id, null, publicExpression),
+      ],
+      actorRecord: actors.p000,
+      sceneRecord: scenes.R1,
+      parentEventIds: ["evt:arrive-r1"],
+    }),
+  );
+
+  const beforePickupActor = clone(actors.p000);
+  const beforePickupObject = clone(objects["object:handoff-token"]);
+  actors.p000.current_action = currentAction(
+    "pick_up_object",
+    "completed",
+    "reachable_and_capacity_available",
+    5,
+    "evt:object-picked-up",
+  );
+  objects["object:handoff-token"].holder_actor_id = "p000";
+  objects["object:handoff-token"].custodian_actor_id = "p000";
+  events.push(
+    eventEnvelope({
+      eventId: "evt:object-picked-up",
+      sequence: 31,
+      worldStep: 5,
+      kind: "object_picked_up",
+      actorId: "p000",
+      sceneId: "R1",
+      reason: "可达性和携带容量校验通过，物品真实转移。",
+      changes: [
+        change("actor", "p000", beforePickupActor, actors.p000),
+        change(
+          "object",
+          "object:handoff-token",
+          beforePickupObject,
+          objects["object:handoff-token"],
+        ),
+      ],
+      actorRecord: actors.p000,
+      sceneRecord: scenes.R1,
+      parentEventIds: ["evt:public-expression"],
+    }),
+  );
+
+  const beforeFinalActor = clone(actors.p000);
+  const beforeFinalObject = clone(objects["object:handoff-token"]);
+  const beforeFinalR1 = clone(scenes.R1);
+  const beforeFinalB = clone(scenes.B);
+  actors.p000.current_scene_id = "B";
+  actors.p000.current_action = currentAction(
+    "move",
+    "completed",
+    "adjacent_arrival",
+    6,
+    "evt:arrive-b",
+  );
+  objects["object:handoff-token"].current_scene_id = "B";
+  scenes.R1.occupant_actor_ids = [];
+  scenes.R1.object_ids = [];
+  scenes.B.occupant_actor_ids = ["p000"];
+  scenes.B.object_ids = ["object:handoff-token"];
+  events.push(
+    eventEnvelope({
+      eventId: "evt:arrive-b",
+      sequence: 40,
+      worldStep: 6,
+      kind: "actor_moved",
+      actorId: "p000",
+      sceneId: "B",
+      reason: "居民与随身物依次从 R1 进入相邻场景 B。",
+      changes: [
+        change("actor", "p000", beforeFinalActor, actors.p000),
+        change(
+          "object",
+          "object:handoff-token",
+          beforeFinalObject,
+          objects["object:handoff-token"],
+        ),
+        change("scene", "R1", beforeFinalR1, scenes.R1),
+        change("scene", "B", beforeFinalB, scenes.B),
+      ],
+      actorRecord: actors.p000,
+      sceneRecord: scenes.B,
+      parentEventIds: ["evt:object-picked-up"],
+    }),
+  );
+
+  return events;
+}
+
+const FINAL_HEAD_SEQUENCE = 40;
+const FINAL_HEAD_STEP = 6;
+const FINAL_HEAD_HASH = "f".repeat(64);
+
+function page(afterSequence, events, hasMore, rawNextSequence = null) {
+  return {
+    schema_version: "mcsk-game-read-v1",
+    projection_version: "mcsk-game-projection-v1",
+    run_id: "r4-acceptance-seed-20260730",
+    after_sequence: afterSequence,
+    next_sequence:
+      rawNextSequence ??
+      (events.length === 0 ? afterSequence : events[events.length - 1].sequence),
+    head_sequence: FINAL_HEAD_SEQUENCE,
+    head_world_step: FINAL_HEAD_STEP,
+    head_state_hash: FINAL_HEAD_HASH,
+    has_more: hasMore,
+    events: clone(events),
+  };
+}
+
+function replayWithPageSize(pageSize, options = {}) {
+  const events = lifecycleEvents();
+  let state = UI.createClientState(snapshotFixture(), {
+    pageLimit: pageSize,
+    rate: options.rate ?? 1,
+    playing: options.playing ?? true,
+  });
+  for (let index = 0; index < events.length; index += pageSize) {
+    const chunk = events.slice(index, index + pageSize);
+    const hasMore = index + pageSize < events.length;
+    state = UI.applyEventsPage(
+      state,
+      page(state.transport.cursorSequence, chunk, hasMore),
+    );
+  }
+  return state;
+}
+
+function expectContractCode(callback, code) {
+  assert.throws(callback, (error) => {
+    assert.equal(error.name, "ProjectionContractError");
+    assert.equal(error.code, code);
+    return true;
+  });
+}
+
+function lifecycleDomScenario() {
+  const events = lifecycleEvents();
+  let state = UI.createClientState(snapshotFixture(), { pageLimit: 1 });
+
+  state = UI.applyEventsPage(state, page(state.transport.cursorSequence, [events[0]], true));
+  let markup = UI.renderMarkup(state);
+  assert.match(markup, /50 \/ 100/);
+  assert.equal(state.authoritative.actors.byId.p000.current_scene_id, "A");
+
+  state = UI.applyEventsPage(state, page(state.transport.cursorSequence, [events[1]], true));
+  markup = UI.renderMarkup(state);
+  assert.match(markup, /完整对话占用主要行动/);
+  assert.match(markup, /要不要在路口确认一下交接方式/);
+  assert.match(markup, /50 \/ 100/);
+  assert.equal(state.authoritative.actors.byId.p000.current_scene_id, "A");
+  assert.equal(state.authoritative.actors.byId.p000.pending_move.progress_work_u64, 50);
+
+  state = UI.applyEventsPage(state, page(state.transport.cursorSequence, [events[2]], true));
+  assert.equal(state.authoritative.actors.byId.p000.current_scene_id, "R1");
+  assert.equal(state.authoritative.actors.byId.p000.pending_move, null);
+  state = UI.withSelectedScene(state, "R1");
+  markup = UI.renderMarkup(state);
+  assert.match(markup, /阿澄/);
+  assert.match(markup, /无进行中的移动/);
+
+  state = UI.applyEventsPage(state, page(state.transport.cursorSequence, [events[3]], true));
+  markup = UI.renderMarkup(state);
+  assert.match(markup, /我已到达林间小路/);
+  assert.match(markup, /📣/u);
+  assert.match(markup, /服务端情绪提示：公开告知/);
+
+  state = UI.applyEventsPage(state, page(state.transport.cursorSequence, [events[4]], true));
+  markup = UI.renderMarkup(state);
+  assert.equal(
+    state.authoritative.objects.byId["object:handoff-token"].holder_actor_id,
+    "p000",
+  );
+  assert.match(markup, /持有者：阿澄 \(p000\)/);
+  assert.match(markup, /可达性和携带容量校验通过/);
+
+  state = UI.applyEventsPage(state, page(state.transport.cursorSequence, [events[5]], false));
+  assert.equal(state.authoritative.actors.byId.p000.current_scene_id, "B");
+  assert.equal(
+    state.authoritative.objects.byId["object:handoff-token"].current_scene_id,
+    "B",
+  );
+  state = UI.withSelectedScene(state, "B");
+  markup = UI.renderMarkup(state);
+  assert.match(markup, /石屋/);
+  assert.match(markup, /交接信物/);
+  assert.match(markup, /sequence 40/);
+
+  const arrivals = state.authoritative.appliedEvents
+    .filter((event) => event.kind === "actor_moved")
+    .map((event) => event.scene_id);
+  assert.deepEqual(arrivals, ["R1", "B"], "arrival playback must visit R1 before B");
+  return 18;
+}
+
+function paginationScenario() {
+  const one = replayWithPageSize(1);
+  const two = replayWithPageSize(2);
+  const all = replayWithPageSize(20);
+  assert.equal(UI.authoritativeFingerprint(one), UI.authoritativeFingerprint(two));
+  assert.equal(UI.authoritativeFingerprint(one), UI.authoritativeFingerprint(all));
+  assert.equal(one.transport.cursorSequence, FINAL_HEAD_SEQUENCE);
+  assert.equal(two.transport.seenEventIds.length, lifecycleEvents().length);
+
+  const firstEvent = lifecycleEvents()[0];
+  const hiddenTrailing = UI.applyEventsPage(
+    UI.createClientState(snapshotFixture(), { pageLimit: 1 }),
+    page(5, [firstEvent], true, 12),
+  );
+  assert.equal(hiddenTrailing.transport.cursorSequence, 12);
+  assert.equal(hiddenTrailing.authoritative.appliedSequence, firstEvent.sequence);
+  return 6;
+}
+
+function presentationReplayScenario() {
+  const slow = replayWithPageSize(2, { rate: 0.5 });
+  const fast = replayWithPageSize(3, { rate: 4 });
+  assert.equal(UI.authoritativeFingerprint(slow), UI.authoritativeFingerprint(fast));
+
+  const before = UI.authoritativeFingerprint(slow);
+  let presentationOnly = UI.withSelectedScene(slow, "A");
+  presentationOnly = UI.withPlaying(presentationOnly, false);
+  presentationOnly = UI.withRate(presentationOnly, 2);
+  presentationOnly = UI.withCamera(presentationOnly, "detail");
+  assert.equal(UI.authoritativeFingerprint(presentationOnly), before);
+
+  const replayed = replayWithPageSize(1, { rate: 1 });
+  assert.equal(UI.authoritativeFingerprint(replayed), before);
+  return 3;
+}
+
+function negativePageScenario() {
+  const events = lifecycleEvents();
+  const base = UI.createClientState(snapshotFixture(), { pageLimit: 2 });
+  let checks = 0;
+
+  const duplicate = page(base.transport.cursorSequence, events.slice(0, 2), true);
+  duplicate.events[1].event_id = duplicate.events[0].event_id;
+  expectContractCode(() => UI.applyEventsPage(base, duplicate), "duplicate_event");
+  checks += 1;
+
+  const outOfOrder = page(
+    base.transport.cursorSequence,
+    [events[1], events[0]],
+    true,
+    events[1].sequence,
+  );
+  expectContractCode(() => UI.applyEventsPage(base, outOfOrder), "out_of_order_sequence");
+  checks += 1;
+
+  const unknownVersion = page(base.transport.cursorSequence, [events[0]], true);
+  unknownVersion.projection_version = "mcsk-game-projection-v999";
+  expectContractCode(
+    () => UI.applyEventsPage(base, unknownVersion),
+    "unknown_projection_version",
+  );
+  checks += 1;
+
+  const unknownEntity = page(base.transport.cursorSequence, [events[0]], true);
+  unknownEntity.events[0].payload.changes[0].entity_type = "private_memory";
+  expectContractCode(() => UI.applyEventsPage(base, unknownEntity), "unknown_entity_type");
+  checks += 1;
+
+  const emptyWithMore = page(base.transport.cursorSequence, [], true);
+  expectContractCode(
+    () => UI.applyEventsPage(base, emptyWithMore),
+    "empty_page_with_more",
+  );
+  checks += 1;
+
+  const beforeMismatch = page(base.transport.cursorSequence, [events[0]], true);
+  beforeMismatch.events[0].payload.changes[0].before.display_name = "错误居民";
+  const beforeFailedPage = UI.authoritativeFingerprint(base);
+  expectContractCode(() => UI.applyEventsPage(base, beforeMismatch), "before_mismatch");
+  assert.equal(
+    UI.authoritativeFingerprint(base),
+    beforeFailedPage,
+    "failed page validation must not partially mutate the verified projection",
+  );
+  checks += 1;
+
+  const cursorMismatch = page(base.transport.cursorSequence + 1, [events[0]], true);
+  expectContractCode(() => UI.applyEventsPage(base, cursorMismatch), "cursor_mismatch");
+  checks += 1;
+
+  const invalidNext = page(
+    base.transport.cursorSequence,
+    [],
+    false,
+    base.transport.cursorSequence - 1,
+  );
+  expectContractCode(() => UI.applyEventsPage(base, invalidNext), "invalid_next_sequence");
+  checks += 1;
+
+  const visibleBeyondCursor = page(
+    base.transport.cursorSequence,
+    [events[0]],
+    true,
+    events[0].sequence - 1,
+  );
+  expectContractCode(
+    () => UI.applyEventsPage(base, visibleBeyondCursor),
+    "event_beyond_cursor",
+  );
+  checks += 1;
+
+  const runMismatch = page(base.transport.cursorSequence, [events[0]], true);
+  runMismatch.run_id = "another-run";
+  expectContractCode(() => UI.applyEventsPage(base, runMismatch), "run_mismatch");
+  checks += 1;
+
+  const hiddenParentCount = page(base.transport.cursorSequence, [events[0]], true);
+  hiddenParentCount.events[0].payload.hidden_parent_count = -1;
+  expectContractCode(() => UI.applyEventsPage(base, hiddenParentCount), "invalid_integer");
+  checks += 1;
+
+  const emptyCaughtUp = page(
+    base.transport.cursorSequence,
+    [],
+    false,
+    FINAL_HEAD_SEQUENCE,
+  );
+  const caughtUp = UI.applyEventsPage(base, emptyCaughtUp);
+  assert.equal(caughtUp.transport.cursorSequence, FINAL_HEAD_SEQUENCE);
+  assert.equal(caughtUp.transport.status, "caught_up");
+  checks += 1;
+  return checks;
+}
+
+function apiAndAccessibilityScenario() {
+  assert.equal(UI.snapshotRequestUrl(), "/api/game/snapshot?step=0");
+  assert.equal(
+    UI.eventsRequestUrl(13, 3),
+    "/api/game/events?after_sequence=13&limit=3",
+  );
+  const state = UI.applyEventsPage(
+    UI.createClientState(snapshotFixture(), { pageLimit: 1 }),
+    page(5, [lifecycleEvents()[0]], true),
+  );
+  const markup = UI.renderMarkup(state);
+  assert.match(markup, /role="tablist"/);
+  assert.match(markup, /role="status"/);
+  assert.match(markup, /aria-live="polite"/);
+  assert.match(markup, /<progress/);
+  assert.match(markup, /data-action="toggle-play"/);
+  assert.match(markup, /data-action="replay"/);
+  assert.match(markup, /客户端不重算、覆盖或冒充核心 state hash/);
+
+  const systemEvent = {
+    event_id: "evt:system-clock",
+    sequence: 6,
+    world_step: 1,
+    phase: "time",
+    kind: "time_advanced",
+    actor_id: "system:clock",
+    scene_id: null,
+    scope: "world",
+    parent_event_ids: ["evt:initial-state"],
+    actor: null,
+    scene: null,
+    payload: {
+      reason: null,
+      parent_events: [
+        { event_id: "evt:initial-state", relationship: "public_parent" },
+      ],
+      hidden_parent_count: 0,
+      changes: [],
+    },
+  };
+  const systemState = UI.applyEventsPage(
+    UI.createClientState(snapshotFixture(), { pageLimit: 1 }),
+    page(5, [systemEvent], true),
+  );
+  assert.match(UI.renderMarkup(systemState), /未提供公开原因/);
+  assert.equal(systemState.transport.cursorSequence, 6);
+  return 10;
+}
+
+function exitContractScenario() {
+  const snapshot = snapshotFixture();
+  const portalObject = {
+    object_id: "object:portal-a-room",
+    display_name: "侧室门",
+    object_kind: "portal",
+    current_scene_id: "A",
+    holder_actor_id: null,
+    custodian_actor_id: null,
+    container_object_id: null,
+    open: true,
+    locked: false,
+  };
+  snapshot.objects.push(portalObject);
+  snapshot.scenes[0].object_ids.push(portalObject.object_id);
+  snapshot.scenes[0].exits.push({
+    exit_id: "A->A-room",
+    to_scene_id: "A-room",
+    exit_kind: "portal",
+    required_work_u64: 0,
+    portal_object_id: portalObject.object_id,
+  });
+  snapshot.scenes.push({
+    scene_id: "A-room",
+    display_name: "村口侧室",
+    scene_type: "persistent",
+    parent_scene_id: "A",
+    exits: [
+      {
+        exit_id: "A-room->A",
+        to_scene_id: "A",
+        exit_kind: "portal",
+        required_work_u64: 0,
+        portal_object_id: portalObject.object_id,
+      },
+    ],
+    occupant_actor_ids: [],
+    object_ids: [],
+  });
+  const valid = UI.createClientState(snapshot);
+  assert.equal(valid.authoritative.scenes.byId["A-room"].parent_scene_id, "A");
+
+  const invalid = clone(snapshot);
+  invalid.scenes[0].exits.at(-1).required_work_u64 = 1;
+  expectContractCode(() => UI.createClientState(invalid), "invalid_exit_portal");
+  return 2;
+}
+
+async function controllerApiScenario() {
+  class FakeRoot {
+    constructor() {
+      this.innerHTML = "";
+      this.attributes = {};
+      this.listeners = {};
+      this.ownerDocument = { activeElement: null };
+    }
+
+    addEventListener(name, callback) {
+      this.listeners[name] = callback;
+    }
+
+    setAttribute(name, value) {
+      this.attributes[name] = value;
+    }
+
+    querySelectorAll() {
+      return [];
+    }
+  }
+
+  const calls = [];
+  const timerCallbacks = new Map();
+  let timerId = 0;
+  const timerApi = {
+    setTimeout(callback, milliseconds) {
+      timerId += 1;
+      timerCallbacks.set(timerId, { callback, milliseconds });
+      return timerId;
+    },
+    clearTimeout(id) {
+      timerCallbacks.delete(id);
+    },
+  };
+  const fetchImpl = async (url, options) => {
+    calls.push({ url, options: clone(options) });
+    const payload =
+      url === "/api/game/snapshot?step=0"
+        ? snapshotFixture()
+        : page(5, lifecycleEvents(), false);
+    return {
+      ok: true,
+      status: 200,
+      async json() {
+        return clone(payload);
+      },
+    };
+  };
+  const root = new FakeRoot();
+  const controller = UI.createBrowserController({
+    rootElement: root,
+    fetchImpl,
+    timerApi,
+    eventDelayMs: 0,
+    pollIntervalMs: 50_000,
+    locationLike: { hash: "#scene=R1" },
+    historyLike: { replaceState() {} },
+    matchMediaImpl: () => ({ matches: false }),
+  });
+
+  await controller.boot();
+  let state = controller.getState();
+  assert.equal(state.authoritative.appliedSequence, FINAL_HEAD_SEQUENCE);
+  assert.equal(state.presentation.selectedSceneId, "R1");
+  assert.deepEqual(
+    calls.map((call) => call.url),
+    [
+      "/api/game/snapshot?step=0",
+      "/api/game/events?after_sequence=5&limit=3",
+    ],
+  );
+  calls.forEach((call) => {
+    assert.equal(call.options.method, "GET");
+    assert.deepEqual(call.options.headers, { Accept: "application/json" });
+  });
+  assert.match(root.innerHTML, /sequence 40/);
+
+  await controller.replay();
+  state = controller.getState();
+  assert.equal(state.authoritative.appliedSequence, FINAL_HEAD_SEQUENCE);
+  assert.deepEqual(
+    calls.map((call) => call.url),
+    [
+      "/api/game/snapshot?step=0",
+      "/api/game/events?after_sequence=5&limit=3",
+      "/api/game/snapshot?step=0",
+      "/api/game/events?after_sequence=5&limit=3",
+    ],
+  );
+  assert.equal(
+    calls.some((call) => /\/api\/(control|people|world|timeline)/.test(call.url)),
+    false,
+  );
+  controller.stop();
+  return 8;
+}
+
+async function controllerPauseResumeScenario() {
+  class FakeRoot {
+    constructor() {
+      this.innerHTML = "";
+      this.attributes = {};
+      this.listeners = {};
+      this.ownerDocument = { activeElement: null };
+    }
+
+    addEventListener(name, callback) {
+      this.listeners[name] = callback;
+    }
+
+    setAttribute(name, value) {
+      this.attributes[name] = value;
+    }
+
+    querySelectorAll() {
+      return [];
+    }
+  }
+
+  const calls = [];
+  const timerCallbacks = new Map();
+  let timerId = 0;
+  const timerApi = {
+    setTimeout(callback, milliseconds) {
+      timerId += 1;
+      timerCallbacks.set(timerId, { callback, milliseconds });
+      return timerId;
+    },
+    clearTimeout(id) {
+      timerCallbacks.delete(id);
+    },
+  };
+  const fetchImpl = async (url, options) => {
+    calls.push({ url, options: clone(options) });
+    const payload =
+      url === "/api/game/snapshot?step=0"
+        ? snapshotFixture()
+        : page(5, lifecycleEvents(), false);
+    return {
+      ok: true,
+      status: 200,
+      async json() {
+        return clone(payload);
+      },
+    };
+  };
+  const root = new FakeRoot();
+  const controller = UI.createBrowserController({
+    rootElement: root,
+    fetchImpl,
+    timerApi,
+    eventDelayMs: 10,
+    pollIntervalMs: 50_000,
+    locationLike: { hash: "" },
+    historyLike: { replaceState() {} },
+    matchMediaImpl: () => ({ matches: false }),
+  });
+
+  function clickAction(action) {
+    const target = {
+      closest() {
+        return target;
+      },
+      getAttribute(name) {
+        return name === "data-action" ? action : null;
+      },
+    };
+    root.listeners.click({ target });
+  }
+
+  async function flushMicrotasks() {
+    for (let index = 0; index < 12; index += 1) {
+      await Promise.resolve();
+    }
+  }
+
+  const bootPromise = controller.boot();
+  await flushMicrotasks();
+  assert.equal(calls.length, 2, "snapshot and one event page must be in flight");
+  assert.equal(controller.getState().transport.status, "playing");
+
+  clickAction("toggle-play");
+  assert.equal(controller.getState().presentation.playing, false);
+  clickAction("toggle-play");
+  assert.equal(controller.getState().presentation.playing, true);
+  await flushMicrotasks();
+  assert.equal(
+    calls.length,
+    2,
+    "resuming a page already being played must not fetch the same cursor twice",
+  );
+
+  while (controller.getState().authoritative.appliedSequence < FINAL_HEAD_SEQUENCE) {
+    const playbackTimer = [...timerCallbacks.entries()].find(
+      ([, timer]) => timer.milliseconds < 50_000,
+    );
+    assert.ok(playbackTimer, "playback must retain one finite frame timer");
+    timerCallbacks.delete(playbackTimer[0]);
+    playbackTimer[1].callback();
+    await flushMicrotasks();
+  }
+  await bootPromise;
+  assert.equal(calls.length, 2);
+  assert.equal(controller.getState().transport.status, "caught_up");
+  controller.stop();
+  return 6;
+}
+
+const summary = {
+  schema_version: "mcsk-fixed-scene-dom-harness-v1",
+  lifecycle_assertions: lifecycleDomScenario(),
+  pagination_assertions: paginationScenario(),
+  presentation_replay_assertions: presentationReplayScenario(),
+  negative_page_assertions: negativePageScenario(),
+  api_accessibility_assertions: apiAndAccessibilityScenario(),
+  exit_contract_assertions: exitContractScenario(),
+  controller_api_assertions: await controllerApiScenario(),
+  controller_pause_resume_assertions: await controllerPauseResumeScenario(),
+};
+summary.total_assertion_groups = Object.values(summary)
+  .filter((value) => Number.isInteger(value))
+  .reduce((sum, value) => sum + value, 0);
+
+process.stdout.write(`${JSON.stringify(summary)}\n`);

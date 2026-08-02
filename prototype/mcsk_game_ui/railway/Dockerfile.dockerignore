@@ -1,0 +1,17 @@
+.git
+.cursor
+docs
+experiments
+scripts
+tmp
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+prototype/mcsk_ecosystem/results
+prototype/mcsk_ecosystem/tests
+prototype/mcsk_ecosystem/work_items
+prototype/mcsk_game_ui/archive
+prototype/mcsk_game_ui/work_items
+prototype/mcsk_game_ui/fixed_scene_v1/browser_receipts
+prototype/mcsk_game_ui/fixed_scene_v1/tests
+

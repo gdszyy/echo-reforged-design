@@ -1,0 +1,69 @@
+{
+  "schema_version": "mcsk-v0-pilot-05-k4-m-amendment-assessment-v1",
+  "assessment_id": "MCSK-PILOT05-K4-M-CF-ASSESS-2026-07-20",
+  "assessed_on": "2026-07-20",
+  "bindings": {
+    "theory_amendment_path": "experiments/mcsk_v0_pilot_05_readiness/m_architecture/k4_amendment/k4-m-scoped-conditional-falsifier-amendment.md",
+    "theory_amendment_sha256": "8c1c4424f328611ea1635645cf9130943e11612c44ba235fdc53aba5e2084ad8",
+    "owner_authorization_path": "experiments/mcsk_v0_pilot_05_readiness/m_architecture/k4_amendment/owner-authorization.json",
+    "owner_authorization_sha256": "0839fca6557ea6457b4d367d668bd6e96a904b695bf84410d3c234abe1fdbfd1",
+    "rule_path": "experiments/mcsk_v0_pilot_05_readiness/m_architecture/k4_amendment/m-scoped-falsifier-rule.json",
+    "rule_sha256": "38773e17d4149fc5c76dbf246a7f98ea933d82daf7a57f5ccb7c6373237804e6",
+    "classifier_path": "experiments/mcsk_v0_pilot_05_readiness/m_architecture/k4_amendment/classifier.py",
+    "classifier_sha256": "57bdab0dc75fc8db76b5069f45ef6ab031217f57f4815a33436c082690f76450",
+    "base_k4_sha256": "c121056ad791a8aa1ae34d4ba8aa9ae7952edaee2efbf41a6c723c000fa05d02",
+    "architecture_assessment_sha256": "2971c2c7fa29a31f228c38cfde833089ca3dea34888e67cd1c34e7b139ae254f"
+  },
+  "activation": {
+    "amendment_id": "K4-M-SCOPED-CONDITIONAL-FALSIFIER-2026-07-20-A1",
+    "status": "EFFECTIVE_OWNER_AUTHORIZED_SCOPED_OVERLAY",
+    "activation_conclusion": "K4_M_SCOPED_CONDITIONAL_FALSIFIER_EFFECTIVE",
+    "base_r7_rewritten": false,
+    "full_r8_baseline_created": false,
+    "q_rule_changed": false,
+    "p_rule_changed": false
+  },
+  "rule_audit": {
+    "four_outcomes_defined": true,
+    "all_zero_requires_all_gates_pass": true,
+    "unproved_prerequisite_outcome": "INCONCLUSIVE",
+    "explicit_integrity_breach_outcome": "INVALID",
+    "any_qualified_delta_outcome": "M_NOT_FALSIFIED_WITHIN_SUPPORT",
+    "all_qualified_zero_outcome": "M_FALSIFIED_WITHIN_SUPPORT",
+    "authorized_endpoint_id": "M-FIXED-Q-CONSUMER-ACTIVE-CANDIDATE-SEMANTIC-DELTA",
+    "authorized_endpoint_stage": "FIRST_Q_ON_CANDIDATE_BOUNDARY_PRE_RANDOM_PRE_SELECTION",
+    "delta_derived_from_projection_hashes": true,
+    "caller_supplied_delta_allowed": false,
+    "later_endpoint_requires_separate_qualification": true,
+    "synthetic_fixture_eligible": false,
+    "global_m_claim_allowed": false,
+    "social_meaning_claim_allowed": false
+  },
+  "current_state": {
+    "technical_architecture": "M_MEASUREMENT_ARCHITECTURE_QUALIFIED",
+    "governance_rule": "K4_M_SCOPED_CONDITIONAL_FALSIFIER_EFFECTIVE",
+    "current_empirical_m_verdict": "NOT_AVAILABLE_NO_PILOT05_BATCH",
+    "current_overall_conclusion": "READY_FOR_SEPARATE_PILOT05_PROPOSAL_DECISION",
+    "pilot05_proposal_authorized": false,
+    "pilot05_proposal_created": false,
+    "pilot05_preregistration_authorized": false,
+    "pilot05_formal_execution_authorized": false,
+    "production_implementation_authorized": false
+  },
+  "historical_evidence": {
+    "measurement_contract_patch_status_remains_historical": "PROPOSED_ONLY_NOT_APPLIED",
+    "effective_rule_source": "OWNER_AUTHORIZED_SCOPED_OVERLAY",
+    "pilot04_official_verdict": "INCONCLUSIVE",
+    "pilot04_official_verdict_changed": false,
+    "r7_fingerprint_changed": false,
+    "architecture_v1_assessment_changed": false
+  },
+  "claim_boundaries": {
+    "no_current_m_falsification_claim": true,
+    "no_current_m_support_claim": true,
+    "no_q_or_p_claim": true,
+    "no_mcsk_global_claim": true,
+    "no_social_outcome_claim": true,
+    "no_formal_execution": true
+  }
+}

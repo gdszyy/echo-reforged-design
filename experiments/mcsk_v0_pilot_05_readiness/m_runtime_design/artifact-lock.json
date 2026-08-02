@@ -1,0 +1,76 @@
+{
+  "schema_version": "echo-reforged-m-runtime-artifact-lock-v1",
+  "lock_id": "M-RUNTIME-DESIGN-LOCK-2026-08-02-R4-ENTRY-SYNC",
+  "generated_on": "2026-08-02",
+  "hash_algorithm": "sha256",
+  "entries": [
+    {
+      "path": "README.md",
+      "sha256": "e37ad8c9c18f1886c2fe987e2c2c8c1dfc97d2e319513fc7cf09fc1536b9f42f"
+    },
+    {
+      "path": "experiments/mcsk_v0_pilot_05_readiness/.cursor/rules/auto_index/INDEX.md",
+      "sha256": "4dfe51b13601506eb7ae128e66bd14743114e0e78252091165a48246831b3422"
+    },
+    {
+      "path": "experiments/mcsk_v0_pilot_05_readiness/.cursor/rules/auto_index/_meta.json",
+      "sha256": "5f6541f81f4f3f3e8b34b757446a18950f3ae60e80871c206a8dbcf91798eb7e"
+    },
+    {
+      "path": "experiments/mcsk_v0_pilot_05_readiness/.cursor/rules/auto_index/m_runtime_design_independent_validator_py_index.md",
+      "sha256": "043e41065cb2a00b2232fff749265a46cdb7c355c66447b5763ec3ab1e2a105c"
+    },
+    {
+      "path": "experiments/mcsk_v0_pilot_05_readiness/.cursor/rules/auto_index/m_runtime_design_reference_runtime_py_index.md",
+      "sha256": "23dbe38bf1a5199565d8216c6b7168309c2ffc58960defbab77ebc1c2e6ecca6"
+    },
+    {
+      "path": "experiments/mcsk_v0_pilot_05_readiness/.cursor/rules/auto_index/m_runtime_design_tests_test_reference_runtime_py_index.md",
+      "sha256": "132331bdbb98680facc252d1a86081efb6169814f6235c797c5d2d07f52f46d7"
+    },
+    {
+      "path": "experiments/mcsk_v0_pilot_05_readiness/collaboration-norm.json",
+      "sha256": "04862219f5bbab4eb0871e6da654ef06f901ad2dffb40faa2aca03323eb70163"
+    },
+    {
+      "path": "experiments/mcsk_v0_pilot_05_readiness/m_runtime_design/README.md",
+      "sha256": "02bc1038b813025b51acf582d2af2c329d8f4b7cd2c904b3ff7476a0ec74f9c9"
+    },
+    {
+      "path": "experiments/mcsk_v0_pilot_05_readiness/m_runtime_design/consumer-policy.json",
+      "sha256": "056c92abc61c794011db8e4ace7c9c1f40622464ddee3d3838df190e54af26c4"
+    },
+    {
+      "path": "experiments/mcsk_v0_pilot_05_readiness/m_runtime_design/design-assessment.json",
+      "sha256": "ba6007a44bc87269d1ef590077b5f3a854b286c8b11ceb1cb602533ad639e7d2"
+    },
+    {
+      "path": "experiments/mcsk_v0_pilot_05_readiness/m_runtime_design/example-session.json",
+      "sha256": "2c441061ef1970384409efe154c93100f2ae1eac1dd1280f86627e715def462d"
+    },
+    {
+      "path": "experiments/mcsk_v0_pilot_05_readiness/m_runtime_design/example_replay.py",
+      "sha256": "8bc0000e79fccb60e7c693c69b0703fa6b808784a9db0ece5fcb9e4db236f2f2"
+    },
+    {
+      "path": "experiments/mcsk_v0_pilot_05_readiness/m_runtime_design/independent_validator.py",
+      "sha256": "6e833bdaac0c1496e8e0a03676e5b74a8314d5bcffce7d4df6d7bb8f65663588"
+    },
+    {
+      "path": "experiments/mcsk_v0_pilot_05_readiness/m_runtime_design/reference_runtime.py",
+      "sha256": "a991b18dd8b3a7f2a90943ef162d99a49f3cd4f9e28e92e3a5ceb2d10a66adae"
+    },
+    {
+      "path": "experiments/mcsk_v0_pilot_05_readiness/m_runtime_design/system-contract.json",
+      "sha256": "6d1bba06428165ea8aaa22734eb402ec20d64f4997d7a752cc392937e9cd7e50"
+    },
+    {
+      "path": "experiments/mcsk_v0_pilot_05_readiness/m_runtime_design/tests/test_independent_validator.py",
+      "sha256": "296d0d36e201315e4daae250c29ae5221d11a6355c8e00fd55143cae5573485d"
+    },
+    {
+      "path": "experiments/mcsk_v0_pilot_05_readiness/m_runtime_design/tests/test_reference_runtime.py",
+      "sha256": "2c25074367bb1210bedd212b6adf6d20497c12c4baa30b8727270ef63407950c"
+    }
+  ]
+}

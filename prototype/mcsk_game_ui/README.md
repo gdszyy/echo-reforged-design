@@ -1,0 +1,62 @@
+# MCSK Game UI
+
+这是社会模拟器的独立游戏表现层项目。它与 `prototype/mcsk_ecosystem/` 核心模拟器分开维护：
+
+- 核心项目负责世界状态、角色决策、事件、结算、只读查询和控制 API；
+- 本项目负责场景画面、人物表现、对话与操作界面、观察工具以及 UI 验收材料；
+- UI 动画、镜头和临时显示状态不得反向成为模拟器真值；
+- 跨项目集成必须通过明确 API、事件或启动参数，不得把页面源码重新放回核心包。
+
+## 项目结构
+
+```text
+prototype/mcsk_game_ui/
+├─ README.md
+├─ fixed_scene_v1/        # 当前 mcsk-game-read-v1 验收 UI
+│  ├─ browser_receipts/   # R4 桌面/移动真实浏览器收据
+│  ├─ static/
+│  └─ tests/
+├─ archive/
+│  └─ observer_v1/       # 迁移自核心项目的现有社会观察器归档
+└─ work_items/
+   ├─ active/            # 正在推进的需求卡
+   └─ archive/           # 已收口需求卡
+```
+
+`observer_v1` 是冻结的研究/证据观察器，不是固定场景游戏界面的设计承诺，也不会被改写成新游戏壳。`fixed_scene_v1` 是独立活动应用：只消费 `mcsk-game-read-v1`，不复用 archive 页面，不调用旧 observer 或控制 API。
+
+## 当前集成方式
+
+历史观察器仍可由核心 HTTP 服务同源托管：
+
+```text
+python -B prototype/mcsk_ecosystem/run.py serve --host 127.0.0.1 --port 8000 --factory mcsk_ecosystem.service:create_civilization_demo_service --static-dir prototype/mcsk_game_ui/archive/observer_v1/static
+```
+
+当前固定场景验收 UI 使用专用 config-v3 fixture factory：
+
+```text
+python -B prototype/mcsk_ecosystem/run.py serve --host 127.0.0.1 --port 8000 --factory mcsk_ecosystem.service:create_game_acceptance_service --static-dir prototype/mcsk_game_ui/fixed_scene_v1/static
+```
+
+页面以 `GET /api/game/snapshot?step=0` 初始化，再按 raw journal cursor 轮询
+`GET /api/game/events`；镜头、tab、动画、暂停和速度只属于表现层。核心 reducer/journal
+仍是人物位置、物品关系、表达与时间的唯一真值。浏览器验收及边界见
+[fixed_scene_v1 README](fixed_scene_v1/README.md) 与
+[R4 receipt](fixed_scene_v1/browser_receipts/R4.json)。
+
+这两个页面都由同源静态适配器托管，因此未引入双端口、CORS 或 CSP 例外。当前连接只证明
+Python 参考实现的固定切片；Godot production、部署反向代理和正式游戏 shell 仍未实现。
+
+## 验证
+
+```text
+node --check prototype/mcsk_game_ui/fixed_scene_v1/static/app.js
+python -B -m unittest discover -s prototype/mcsk_game_ui/fixed_scene_v1/tests -p "test_*.py" -v
+python -B prototype/mcsk_ecosystem/run.py verify quick
+```
+
+## 规则入口
+
+- [场景节点、世界步与移动进度规范](../../docs/systems/scene-node-world-step-movement.md)
+- [核心模拟器说明](../mcsk_ecosystem/README.md)

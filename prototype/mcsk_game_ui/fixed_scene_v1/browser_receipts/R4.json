@@ -1,0 +1,84 @@
+{
+  "schema_version": "mcsk-fixed-scene-browser-receipt-v1",
+  "request_id": "REQ-20260729-world-step-movement-kernel",
+  "recorded_at": "2026-08-02T20:57:40.5522028+08:00",
+  "producer": {
+    "kind": "independent-browser-control",
+    "browser": "Chrome",
+    "surface": "Codex browser plugin"
+  },
+  "page": {
+    "url": "http://127.0.0.1:8765/",
+    "service_factory": "mcsk_ecosystem.service:create_game_acceptance_service",
+    "static_directory": "prototype/mcsk_game_ui/fixed_scene_v1/static"
+  },
+  "authoritative_anchor": {
+    "run_id": "mcsk-r4-acceptance-v1",
+    "snapshot_world_step": 0,
+    "snapshot_head_sequence": 5,
+    "snapshot_state_hash": "2d241edd5278ae2e86714b0efdfe36317c73debf773a2c05fa527f05728d3cfa",
+    "final_world_step": 7,
+    "final_head_sequence": 156,
+    "final_state_hash": "5d362084febf0ec1b0315748a8e7b272dd5d8b6497b44bb08acf1fdc20046734",
+    "journal_digest": "6b3e4af3e4c4b808199f65c27bb712565b5007a5dd3b950fd88ea8a9d7d6ab06",
+    "config_hash": "63cf3dfd8b12974f84052609e6ed35045697d14727464a74f68356cadab8c109",
+    "intent_script_hash": "d42553f989b52297e3a072a8f20e87ba8e126d5836061eec4d928430fe6194be"
+  },
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1280,
+      "height": 800,
+      "assertions": {
+        "initial_scene": "A",
+        "pause_observed_at_sequence": 6,
+        "pause_button_changed_to_resume": true,
+        "resume_reached_final_head": true,
+        "playback_rate": 4,
+        "destination_scene_contains_actor_p000": true,
+        "route_scene_contains_actor_p001": true,
+        "route_scene_contains_transferred_object": true,
+        "route_scene_contains_offer_expression": true,
+        "horizontal_overflow": false,
+        "console_warnings": 0,
+        "console_errors": 0
+      }
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "document_client_width": 371,
+      "document_scroll_width": 371,
+      "assertions": {
+        "three_scene_tabs_rendered": true,
+        "all_control_bounds_within_viewport": true,
+        "all_scene_tab_bounds_within_viewport": true,
+        "playback_rate": 4,
+        "final_move_event_rendered": true,
+        "route_scene_contains_transferred_object": true,
+        "route_scene_contains_offer_expression": true,
+        "state_hash_non_inference_notice_rendered": true,
+        "horizontal_overflow": false,
+        "console_warnings": 0,
+        "console_errors": 0
+      }
+    }
+  ],
+  "verified_presentation_controls": [
+    "pause",
+    "resume",
+    "replay_from_step_zero_snapshot",
+    "playback_rate_4x",
+    "scene_tab_origin",
+    "scene_tab_route_midpoint",
+    "scene_tab_destination",
+    "movement_exit_rendering"
+  ],
+  "truth_boundary": {
+    "client_mutation_endpoints_called": false,
+    "client_state_hash_recomputed": false,
+    "ui_is_godot_production": false,
+    "handoff_semantics": "targeted offer expression followed by an independently reachable and capacity-checked pickup; not bilateral give/accept, ownership, permission, or atomic trade"
+  }
+}

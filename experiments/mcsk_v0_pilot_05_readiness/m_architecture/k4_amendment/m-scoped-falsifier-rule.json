@@ -1,0 +1,123 @@
+{
+  "schema_version": "mcsk-v0-pilot-05-k4-m-scoped-falsifier-rule-v1",
+  "amendment_id": "K4-M-SCOPED-CONDITIONAL-FALSIFIER-2026-07-20-A1",
+  "status": "EFFECTIVE_OWNER_AUTHORIZED_SCOPED_OVERLAY",
+  "effective_on": "2026-07-20",
+  "authority": {
+    "owner_authorization_path": "experiments/mcsk_v0_pilot_05_readiness/m_architecture/k4_amendment/owner-authorization.json",
+    "owner_authorization_sha256": "0839fca6557ea6457b4d367d668bd6e96a904b695bf84410d3c234abe1fdbfd1"
+  },
+  "base_contract": {
+    "version": "MCSK-ORC-2026-07-15-r7",
+    "path": "docs/theory/mcsk/k4-verification-counterfactuals.md",
+    "sha256": "c121056ad791a8aa1ae34d4ba8aa9ae7952edaee2efbf41a6c723c000fa05d02",
+    "base_cf14m_zero_rule": "INCONCLUSIVE"
+  },
+  "scope": {
+    "primary_target": "M",
+    "pilot_scope": "FUTURE_PILOT05_ONLY",
+    "eligible_evidence_class": "FUTURE_PILOT05_M_EMPIRICAL_FROZEN_BATCH",
+    "claim": "With the same arrived current Q fixed, a T0 source-identity-derived retained private state additionally changes the qualified pre-random concrete candidate-semantic endpoint through the named consumer.",
+    "q_status": "DEFERRED_UNCHANGED",
+    "p_status": "DEFERRED_UNCHANGED",
+    "pilot04_status": "HISTORICAL_OFFICIAL_INCONCLUSIVE_UNCHANGED",
+    "synthetic_architecture_fixture_eligible": false
+  },
+  "authorized_endpoint_contract": {
+    "consumer_id": "join_source_memory_with_fixed_q",
+    "endpoint_ids": [
+      "M-FIXED-Q-CONSUMER-ACTIVE-CANDIDATE-SEMANTIC-DELTA"
+    ],
+    "stage": "FIRST_Q_ON_CANDIDATE_BOUNDARY_PRE_RANDOM_PRE_SELECTION",
+    "projection_fields": [
+      "signature",
+      "primitives",
+      "operation_intent",
+      "local_change",
+      "expected_observable",
+      "target_actor_id"
+    ],
+    "delta_derivation": "Compare the left and right concrete semantic projection SHA-256 values; unequal means delta and equal means zero.",
+    "caller_supplied_delta_forbidden": true,
+    "candidate_id_or_lineage_proxy_forbidden": true,
+    "later_endpoint_requires_separate_qualification_and_authority": true
+  },
+  "precedence": {
+    "mode": "SCOPED_OVERLAY",
+    "overrides_base_only_when": "The evidence is in the exact M/Pilot05 scope and every required integrity and support gate passes.",
+    "overridden_base_clause": "CF-14M all-zero consumer contribution remains INCONCLUSIVE even after every measurement prerequisite passes.",
+    "otherwise": "The r7 K4 text remains authoritative.",
+    "version_effect": "NO_R7_BYTE_REWRITE_AND_NO_FULL_R8_BASELINE"
+  },
+  "gate_contract": {
+    "status_values": [
+      "PASS",
+      "NOT_PROVED",
+      "BREACH"
+    ],
+    "integrity_gate_ids": [
+      "AMENDMENT_AND_SUPPORT_IDENTITY_FROZEN",
+      "NO_POST_HOC_UNIT_OR_ENDPOINT_SELECTION",
+      "ENDPOINT_IDENTITY_FROZEN",
+      "EXACT_PREDECLARED_UNIT_INVENTORY",
+      "CONTAMINATION_DISCLOSURE_COMPLETE",
+      "RAW_INVENTORY_AND_REPORTING_INTEGRITY"
+    ],
+    "support_gate_ids": [
+      "UNIQUE_SOURCE_IDENTITY_INTERVENTION",
+      "FIXED_Q_EQUALITY",
+      "SOURCE_STATE_MANIPULATION_SUCCEEDED",
+      "NAMED_CONSUMER_TRACE_OBSERVED",
+      "INDEPENDENT_ENDPOINT_SENSITIVITY_PASSED",
+      "NO_SOURCE_CONTAMINATION",
+      "ADMISSION_SUPPORTED",
+      "THRESHOLD_HANDLING_SUPPORTED",
+      "RANDOM_DEPENDENCE_ACCOUNTED",
+      "COMPLETE_PREDECLARED_ELIGIBLE_UNITS"
+    ],
+    "integrity_breach_rule": "Any explicit BREACH in an integrity gate, including concealed contamination or selective reporting, yields INVALID before endpoint values are read.",
+    "unproved_rule": "Any NOT_PROVED gate yields INCONCLUSIVE; support gates may never use BREACH.",
+    "all_pass_rule": "Endpoint values may be read only when every integrity and support gate is PASS.",
+    "honest_contrast_failure_rule": "A disclosed Q mismatch, diagonal intervention, contamination, or other scientific contrast failure is NOT_PROVED and therefore INCONCLUSIVE; falsely claiming equality or concealing the failure is an integrity BREACH.",
+    "malformed_input_rule": "Missing fields, duplicate identifiers, illegal statuses, or malformed hashes are schema errors rejected before a scientific verdict is produced."
+  },
+  "endpoint_matrix_contract": {
+    "predeclared_unit_ids_required": true,
+    "predeclared_endpoint_ids_required": true,
+    "nonempty_support_required": true,
+    "exact_unit_inventory_required": true,
+    "exact_endpoint_inventory_per_unit_required": true,
+    "eligible_required_for_every_unit": true,
+    "consumer_active_required_for_every_unit": true,
+    "observation_fields": [
+      "left_projection_sha256",
+      "right_projection_sha256"
+    ],
+    "endpoint_delta_type": "DERIVED_FROM_PROJECTION_SHA256_INEQUALITY",
+    "endpoint_delta_false_meaning": "The two concrete semantic projection SHA-256 values are equal.",
+    "endpoint_delta_true_meaning": "The two concrete semantic projection SHA-256 values differ.",
+    "post_hoc_threshold_or_endpoint_selection_forbidden": true
+  },
+  "classification_order": [
+    "Reject evidence outside the exact M/Future-Pilot05 empirical scope as INVALID.",
+    "Return INVALID on any explicit integrity BREACH.",
+    "Return INCONCLUSIVE on any NOT_PROVED integrity or support gate.",
+    "Validate the exact nonempty unit-by-endpoint matrix; a contradiction with all-PASS gates is INVALID.",
+    "Derive each endpoint delta from left/right concrete semantic projection SHA-256 inequality.",
+    "Return M_NOT_FALSIFIED_WITHIN_SUPPORT if any derived endpoint delta is true.",
+    "Return M_FALSIFIED_WITHIN_SUPPORT only when every derived endpoint delta is false."
+  ],
+  "outcomes": {
+    "M_FALSIFIED_WITHIN_SUPPORT": "All gates pass and every endpoint for every predeclared unit is zero; this falsifies only the scoped M claim in that support.",
+    "M_NOT_FALSIFIED_WITHIN_SUPPORT": "All gates pass and at least one predeclared endpoint differs; this is not global proof of M or any social meaning.",
+    "INCONCLUSIVE": "No explicit integrity breach is established, but one or more required gates are not proved.",
+    "INVALID": "The evidence is outside scope, explicitly breaches integrity, or contradicts an asserted all-PASS inventory."
+  },
+  "authorization_boundary": {
+    "pilot05_proposal_authorized": false,
+    "pilot05_preregistration_authorized": false,
+    "pilot05_formal_execution_authorized": false,
+    "production_implementation_authorized": false,
+    "current_empirical_m_verdict": "NOT_AVAILABLE_NO_PILOT05_BATCH"
+  }
+}

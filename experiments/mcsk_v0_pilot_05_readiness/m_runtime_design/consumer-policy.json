@@ -1,0 +1,25 @@
+{
+  "schema_version": "echo-reforged-m-consumer-policy-v1",
+  "policy_id": "M-SOURCE-MEMORY-CANDIDATE-POLICY-v1",
+  "consumer_id": "join_source_memory_with_fixed_q",
+  "state_kind": "source_memory_priority",
+  "endpoint_stage": "FIRST_Q_ON_CANDIDATE_BOUNDARY_PRE_RANDOM_PRE_SELECTION",
+  "candidate_semantic_fields": [
+    "signature",
+    "primitives",
+    "operation_intent",
+    "local_change",
+    "expected_observable",
+    "target_actor_id"
+  ],
+  "limits": {
+    "max_memory_events": 1024,
+    "max_allowed_source_event_ids": 1024,
+    "max_retained_private_states": 256,
+    "max_ordinary_affordances": 128,
+    "max_base_candidates": 256,
+    "max_candidate_projection": 512,
+    "max_primitives_per_candidate": 16,
+    "max_string_characters": 1024
+  }
+}

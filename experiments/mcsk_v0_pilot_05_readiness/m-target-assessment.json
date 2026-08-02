@@ -1,0 +1,160 @@
+{
+  "schema_version": "mcsk-v0-pilot-05-m-target-assessment-v1",
+  "assessment_id": "MCSK-PILOT05-M-TARGET-READINESS-v1",
+  "assessed_on": "2026-07-20",
+  "evidence_class": "M_TARGET_MEASUREMENT_READINESS_ONLY",
+  "bindings": {
+    "definition_plan_sha256": "c5b5a5540fd9cf6385c1bd68eb5f463d2ebf42ce0a349bd13608fb6894f908e3",
+    "measurement_contract_sha256": "254e20cb6d00adb654119d28a830d7702f4ab0ab3550d3724501ba906f8c809a",
+    "owner_decision_sha256": "1d7f8db5004b5bfd67285080ea1f35b6d017cec7d98ec1502ef9139785cab0c9",
+    "pilot04_prereg_sha256": "5c69faa1661f584f854e9febaf14ab1f108816623cd491374c86f74e6eb4c881",
+    "pilot04_runner_sha256": "4250a017d9d1a89ca87284989ed9ccf8032fa2d03e43a27d7de76c0eaed0ef28",
+    "pilot04_formation_raw_sha256": "e3cc02e1a278808b7d8bdfe5361bdb94f0ed266bf4f65e855ca110a3ffc9807d",
+    "pilot04_recall_raw_sha256": "2424cb4b1185b1171f3e7ef5752092df760605d7bda041464bbb1947c1b93d2e"
+  },
+  "target_authority": {
+    "selected_target": "M",
+    "authoritative": true,
+    "selection_source": "owner-decision.json",
+    "q_deferred": true,
+    "p_deferred": true,
+    "target_uniqueness_gate": "PASS"
+  },
+  "m_claim": {
+    "claim": "With the same current Q trace fixed as arrived, T0 source memory additionally changes a concrete candidate or later behavior through an actual consumer of the altered retained private state.",
+    "intervention": "T0 source identity visible versus equal-cost source-identity masking, followed by the same Q trace arrived in both arms.",
+    "minimum_effect": "A passed source-state manipulation check plus a concrete candidate-semantic or later behavior delta under fixed Q, with an unbroken trace to a consumer of the altered T0-linked state.",
+    "earliest_theory_stage": "source-state manipulation check plus candidate_semantic_projection",
+    "prohibited_shortcuts": [
+      "source_identity field alone",
+      "prospective fragment or fwd_admitted alone",
+      "private_semantics.prospective_fragment_available alone",
+      "G-HI/G-LO equality",
+      "Q lineage, Q effect, or a later social outcome"
+    ]
+  },
+  "current_consumer_trace": {
+    "formation": {
+      "writer": "runner.py::simulate_formation",
+      "available_fields": [
+        "formation.arm",
+        "formation.prospective_fragments[].source_identity",
+        "formation.fwd_admitted"
+      ],
+      "causal_limit": "These fields can establish formation or admission state only. They do not establish a fixed-Q downstream memory contribution."
+    },
+    "handoff": {
+      "consumer": "runner.py::execute_design",
+      "actual_read": "VIS fwd_admitted boolean only",
+      "discarded_before_recall": [
+        "prospective_fragments[].source_identity",
+        "prospective fragment contents",
+        "HID source-history arm"
+      ],
+      "causal_limit": "No paired T0 source-history value is handed to the recall candidate generator."
+    },
+    "recall_private_record": {
+      "writer": "runner.py::simulate_recall",
+      "field": "trajectory.private_semantics.prospective_fragment_available",
+      "behavior_consumers": [],
+      "classification": "DIAGNOSTIC_ONLY_AUDIT_METADATA"
+    },
+    "candidate": {
+      "function": "runner.py::generate_candidates",
+      "actual_inputs": [
+        "design",
+        "physical block",
+        "competition block",
+        "arm",
+        "entered"
+      ],
+      "t0_source_memory_input": null,
+      "private_state_input": null,
+      "m_arm_present": false,
+      "fixed_q_source_history_join_present": false
+    },
+    "selection": {
+      "mapping": "min(candidates, key=(attention_u64, signature))",
+      "t0_source_memory_read": false
+    },
+    "attempt": {
+      "mapping": "selected.signature becomes attempt_operation",
+      "t0_source_memory_read": false
+    },
+    "settlement": {
+      "mapping": "operation plus shared random vector and frozen threshold becomes settlement_status",
+      "t0_source_memory_read": false
+    }
+  },
+  "current_endpoint_audit": [
+    {
+      "endpoint_id": "M-SOURCE-STATE-MANIPULATION-CHECK",
+      "current_status": "PREREQUISITE_ONLY",
+      "consumer_chain_complete": false,
+      "legal_for_m_effect": false,
+      "reason": "Formation/source presence alone is a prohibited proxy and never reaches candidate or behavior."
+    },
+    {
+      "endpoint_id": "M-FIXED-Q-CONSUMER-DELTA",
+      "current_status": "UNMEASURABLE_IN_CURRENT_DATA",
+      "consumer_chain_complete": false,
+      "legal_for_m_effect": false,
+      "reason": "Pilot04 has no CF-14M arm, no fixed-Q source-history join, and no downstream consumer of the altered memory state."
+    },
+    {
+      "endpoint_id": "M-FIXED-Q-CONSUMER-DELTA-FUTURE",
+      "current_status": "FUTURE_DESIGN_CANDIDATE",
+      "consumer_chain_complete": false,
+      "legal_for_m_effect": false,
+      "reason": "The endpoint is not present and consumer-traceable in current Pilot04 raw/schema, so it cannot satisfy the current readiness gate."
+    }
+  ],
+  "operational_falsifier_audit": {
+    "theory_conditional_falsifier_defined": true,
+    "target_manipulation_currently_joined_to_fixed_q": false,
+    "consumer_active_endpoint_present": false,
+    "independent_endpoint_sensitivity_control_present": false,
+    "threshold_and_admission_masking_ruled_out_for_m": false,
+    "matrix_aliasing_ruled_out_for_m": false,
+    "operational_falsifier_currently_available": false,
+    "causal_limit": "The theory describes when zero would falsify M, but the current data cannot meet those preconditions; current zero or absence remains non-falsifying."
+  },
+  "alternative_explanation_gates": {
+    "mechanism_effect_absent": "UNRESOLVED_NO_VALID_M_ENDPOINT",
+    "endpoint_insensitive": "UNRESOLVED_NO_CONSUMER_INPUT_OR_POSITIVE_CONTROL",
+    "witness_serial_gate_zeroing": "UNRESOLVED_NO_VALID_FIRST_M_ENDPOINT",
+    "threshold_or_admission_masking": "UNRESOLVED_NO_GATE_CONDITIONED_M_DOWNSTREAM_ROWS",
+    "matrix_random_vector_aliasing": "UNRESOLVED_NO_M_CONTRAST_OR_INDEPENDENT_M_UNITS"
+  },
+  "ready_tuple": {
+    "authoritative_unique_target": true,
+    "one_valid_current_endpoint": false,
+    "one_consumer_linked_modifiable_dimension": false,
+    "one_explicit_operational_falsifier": false,
+    "all_alternative_explanations_have_executable_contrasts": false
+  },
+  "decision": {
+    "rule": "The target is authoritative, but current raw/schema and actual consumers contain no endpoint satisfying the locked endpoint-admissibility contract for M.",
+    "conclusion": "NO_VALID_MEASUREMENT",
+    "proposal_authorized": false,
+    "proposal_created": false
+  },
+  "next_boundary": {
+    "required_before_reassessment": "A separately authorized measurement-architecture task must define and implement a consumer-active T0-linked private-state input, a fixed-Q M contrast, an earliest concrete endpoint, and its independent sensitivity control without using Pilot04 as evidence.",
+    "not_authorized_here": [
+      "Pilot05 proposal",
+      "Pilot05 preregistration or freeze",
+      "Pilot05 runner, seed, tape, matrix, threshold, witness, formal, raw, or results artifacts",
+      "Pilot04 or Pilot05 formal execution",
+      "production implementation",
+      "tag or release"
+    ]
+  },
+  "invariants": {
+    "pilot04_official_verdict": "INCONCLUSIVE",
+    "pilot04_official_verdict_changed": false,
+    "production_status": "NOT IMPLEMENTED",
+    "formal_runner_executed": false,
+    "r7_theory_fingerprint_changed": false
+  }
+}

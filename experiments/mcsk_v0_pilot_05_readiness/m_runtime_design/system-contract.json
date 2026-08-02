@@ -1,0 +1,654 @@
+{
+  "schema_version": "echo-reforged-m-runtime-system-contract-v1",
+  "design_id": "M-RUNTIME-DESIGN-2026-07-20",
+  "recorded_on": "2026-07-20",
+  "status": {
+    "system_design": "COMPLETE",
+    "reference_model": "IMPLEMENTED",
+    "production_integration": "NOT_IMPLEMENTED",
+    "empirical_m_verdict": "NOT_AVAILABLE",
+    "historical_pilot04_verdict": "INCONCLUSIVE"
+  },
+  "system_meaning": {
+    "one_sentence": "An NPC's private memory of who caused an earlier perceived event may add an ordinary action candidate when that same actor's current request or clue arrives.",
+    "player_visible_meaning": "Characters can appear to remember who did what because their later option set can differ, while every option still competes in the ordinary selector and may fail during attempt or settlement.",
+    "not_claimed": [
+      "gratitude",
+      "favor",
+      "repayment",
+      "debt",
+      "obligation",
+      "morality",
+      "relationship score",
+      "guaranteed help",
+      "guaranteed action success"
+    ]
+  },
+  "example": {
+    "t0": "B moves a loaded water container into A's reach; A perceives the event and attributes its source to B.",
+    "memory": "A receives one actor-private source-memory formation event and the reducer derives a retained, callable state.",
+    "t3": "A current relocation request from B arrives while an ordinary loaded-object affordance exists.",
+    "candidate_effect": "The consumer may add prepare-loaded-object-for-current-q-actor to A's pre-selection candidate projection.",
+    "counterfactual": "If A did not perceive B's identity, no source-linked state forms and no M candidate is added under the same current request and physical context.",
+    "downstream_boundary": "The reference stops before selection, attempt, settlement, or world mutation; the extra candidate does not guarantee behavior."
+  },
+  "qualified_binding": {
+    "consumer_id": "join_source_memory_with_fixed_q",
+    "endpoint_id": "M-FIXED-Q-CONSUMER-ACTIVE-CANDIDATE-SEMANTIC-DELTA",
+    "endpoint_stage": "FIRST_Q_ON_CANDIDATE_BOUNDARY_PRE_RANDOM_PRE_SELECTION",
+    "candidate_semantic_fields": [
+      "signature",
+      "primitives",
+      "operation_intent",
+      "local_change",
+      "expected_observable",
+      "target_actor_id"
+    ],
+    "runtime_improvements_over_synthetic_qualification": [
+      "The consumer receives a minimal frozen policy instead of the experiment specification and fixtures.",
+      "formed-before-Q is derived from formation and Q timestamps instead of trusting a caller boolean.",
+      "source identity enters through a perception-safe observation without hidden world truth.",
+      "memory formation and updates are commitment-bound to supplied actor-scoped perception and ordinary-cause ledgers before reduction.",
+      "the current Q is bound to its recipient actor, decision ID, first boundary sequence, and inbox revision.",
+      "the selector receives only six-field candidate semantics while private provenance is physically separated into a sidecar.",
+      "reference resource limits are exact versioned constants and cannot be expanded by a caller.",
+      "candidate and trace order are canonicalized and semantic duplicates are removed."
+    ]
+  },
+  "components": [
+    {
+      "component_id": "ObservationAttributionPort",
+      "responsibility": "Expose only the event and source identity that the deciding actor actually perceived and attributed.",
+      "input": "world perception output",
+      "output": "PerceivedSourceEvent",
+      "must_not": [
+        "read hidden world source identity on behalf of the actor",
+        "silently correct a mistaken actor attribution"
+      ]
+    },
+    {
+      "component_id": "MemoryLifecycleService",
+      "responsibility": "Create append-only source-memory formation and update events whose cause commitment binds to an actor-scoped evidence record.",
+      "input": "PerceivedSourceEvent or an ordinary memory-changing event",
+      "output": "SourceMemoryEvent",
+      "must_not": [
+        "store a future candidate template",
+        "use LOD changes, story needs, experiment variants, or later outcomes as memory-change causes"
+      ]
+    },
+    {
+      "component_id": "ActorPrivateCausalStateStore",
+      "responsibility": "Persist actor-scoped perception, ordinary-cause, and memory-event ledgers and provide one complete atomic prefix with a store revision/head commitment.",
+      "input": "PerceivedSourceEvent, MemoryCauseRecord, or SourceMemoryEvent",
+      "output": "atomic actor-scoped ledger bundle plus store revision and head commitment",
+      "must_not": [
+        "serve one actor's private state to another actor's decision",
+        "expose private provenance as public world truth",
+        "return a caller-selected incomplete subset while claiming a complete snapshot"
+      ]
+    },
+    {
+      "component_id": "SourceMemoryReducer",
+      "responsibility": "Deterministically derive SourceMemoryState only after every formation/update cause is commitment-bound to the supplied actor-scoped ledgers and no record is from a future tick.",
+      "input": "SourceMemoryEvent[], PerceivedSourceEvent[], MemoryCauseRecord[], owner actor, and as-of tick",
+      "output": "SourceMemoryState list",
+      "must_not": [
+        "restore a forgotten state in place",
+        "accept updates without a formation event or ordinary parent cause",
+        "accept a memory event whose owner, tick, derived identity, or cause commitment does not match its ledger"
+      ]
+    },
+    {
+      "component_id": "ActorCurrentQInbox",
+      "responsibility": "Atomically reserve the recipient actor's first unconsumed qualified-Q delivery for one decision and commit its one-time consumption.",
+      "input": "actor-scoped arrived Q deliveries and decision boundary",
+      "output": "CurrentQTrace bound to recipient_actor_id, decision_id, boundary_sequence_u64, and inbox_revision_u64",
+      "must_not": [
+        "replay one delivery into another actor or decision",
+        "treat the Q source actor as hidden authoritative world identity",
+        "allow two decisions to consume the same reservation"
+      ]
+    },
+    {
+      "component_id": "DecisionSnapshotBuilder",
+      "responsibility": "Freeze one actor/decision-bound Q reservation, context, affordances, base candidates, and complete actor-private ledger prefix before replay and contribution.",
+      "input": "decision ports and atomic actor-scoped snapshots at one decision boundary",
+      "output": "DecisionEnvelope containing selector-only semantics and a private trace sidecar",
+      "must_not": [
+        "allow a post-result input rewrite",
+        "mix snapshots from different actors or decision ticks"
+      ]
+    },
+    {
+      "component_id": "SourceMemoryQJoinConsumer",
+      "responsibility": "Purely join eligible private source memories, an arrived current Q, and ordinary affordances to contribute ordinary candidates.",
+      "input": "internally reduced SourceMemoryState list, DecisionContext, actor/decision-bound CurrentQTrace, and ConsumerPolicy",
+      "output": "candidate contributions and private audit traces",
+      "must_not": [
+        "read experiment variant, identity mask, hidden truth, result, or social labels",
+        "select, attempt, settle, mutate the world, or write storage",
+        "serve as the production integration entry with caller-constructed SourceMemoryState values"
+      ]
+    },
+    {
+      "component_id": "CandidateSetBuilder",
+      "responsibility": "Merge base and contributed candidates by canonical six-field semantic hash.",
+      "input": "base candidates and M contributions",
+      "output": "pre-selection candidate semantic projection",
+      "must_not": [
+        "use state ID or repeated provenance as candidate weight",
+        "copy private provenance into candidate semantics"
+      ]
+    },
+    {
+      "component_id": "GenericSelectorAttemptSettlement",
+      "responsibility": "Use the game's ordinary selection, action attempt, and physical settlement pipeline.",
+      "input": "candidate projection",
+      "output": "ordinary selected/attempted/settled events",
+      "must_not": [
+        "branch on M provenance",
+        "guarantee selection or success for an M-contributed candidate"
+      ]
+    },
+    {
+      "component_id": "PrivateDecisionTraceSink",
+      "responsibility": "Retain the physically separate PrivateTraceSidecar outside selector and player-facing payloads.",
+      "input": "DecisionEnvelope.private_trace_sidecar only",
+      "output": "private replay/debug record",
+      "must_not": [
+        "publish private state to the player or another actor",
+        "feed audit metadata back into runtime semantics"
+      ]
+    },
+    {
+      "component_id": "OfflineMEvaluationHarness",
+      "responsibility": "Compare fixed-input outputs and apply the scoped K4 evidence classifier outside gameplay.",
+      "input": "separately produced immutable snapshots",
+      "output": "offline evidence assessment",
+      "must_not": [
+        "enter the actor decision call",
+        "turn an evidence verdict into a gameplay switch"
+      ]
+    }
+  ],
+  "runtime_call_order": [
+    "World settlement emits an actor-observable event.",
+    "ObservationAttributionPort produces a perception-safe view.",
+    "MemoryLifecycleService appends a cause-committed formation or ordinary update event.",
+    "A current Q arrives; ActorCurrentQInbox atomically reserves its first unconsumed boundary for one recipient and decision.",
+    "ActorPrivateCausalStateStore returns one complete atomic actor-scoped ledger prefix with revision/head commitment.",
+    "DecisionSnapshotBuilder freezes the Q reservation, context, base candidates, affordances, and ledger prefix.",
+    "SourceMemoryReducer verifies the supplied ledger bindings and derives current private states.",
+    "The ordinary decision system produces base candidates and affordances.",
+    "SourceMemoryQJoinConsumer evaluates each private state and contributes candidates.",
+    "CandidateSetBuilder canonicalizes and deduplicates the six-field projection.",
+    "Only SelectorInput enters the generic selector; PrivateTraceSidecar goes to the private trace sink.",
+    "GenericSelectorAttemptSettlement runs outside the M reference boundary.",
+    "The inbox commits one-time Q consumption in the production transaction, then world settlement may emit new actor-visible events."
+  ],
+  "consumer_predicates": [
+    "state.owner_actor_id equals decision_context.actor_id",
+    "current_q_trace.recipient_actor_id equals decision_context.actor_id",
+    "current_q_trace.decision_id equals decision_context.decision_id",
+    "current_q_trace.boundary_sequence_u64 equals 1",
+    "state.formed_tick is less than current_q_trace.tick",
+    "state.retained is true",
+    "state.callable is true",
+    "state.source_event_id is in decision_context.allowed_source_event_ids",
+    "state.source_actor_id equals current_q_trace.actor_id",
+    "state.priority_u64 is at or above decision_context.activation_threshold_u64",
+    "affordance.operation_domain equals current_q_trace.operation_domain"
+  ],
+  "data_contracts": {
+    "PerceivedSourceEvent": {
+      "exact_fields": [
+        "perception_id",
+        "observer_actor_id",
+        "observed_event_id",
+        "observed_event_type",
+        "operation_domain",
+        "source_identity_visible",
+        "perceived_source_actor_id",
+        "perceived_tick",
+        "observable_result"
+      ],
+      "identity_rule": "perceived_source_actor_id is required when source_identity_visible is true and must be null otherwise"
+    },
+    "SourceMemoryEvent": {
+      "exact_fields": [
+        "memory_event_id",
+        "event_kind",
+        "state_id",
+        "owner_actor_id",
+        "tick",
+        "cause_event_id",
+        "cause_kind",
+        "cause_commitment_sha256",
+        "payload"
+      ],
+      "event_kinds": [
+        "SOURCE_MEMORY_FORMED",
+        "RETENTION_CHANGED",
+        "CALLABILITY_CHANGED",
+        "PRIORITY_CHANGED"
+      ],
+      "allowed_cause_kinds": [
+        "PERCEPTION",
+        "ELAPSED_TIME",
+        "NON_USE",
+        "INTERFERENCE",
+        "NEW_EVIDENCE",
+        "BODY_STATE_CHANGE",
+        "ACTOR_REVISION"
+      ],
+      "binding_rule": "A formation commitment must equal the exact actor-owned PerceivedSourceEvent; an update commitment must equal the exact actor-owned MemoryCauseRecord."
+    },
+    "MemoryCauseRecord": {
+      "exact_fields": [
+        "cause_event_id",
+        "cause_kind",
+        "actor_id",
+        "tick",
+        "semantic_payload_sha256"
+      ],
+      "rule": "Only an allowed ordinary non-PERCEPTION cause owned by the memory actor can support a lifecycle update."
+    },
+    "SourceMemoryState": {
+      "exact_fields": [
+        "state_id",
+        "kind",
+        "owner_actor_id",
+        "source_event_id",
+        "source_actor_id",
+        "formed_tick",
+        "last_updated_tick",
+        "retained",
+        "callable",
+        "priority_u64",
+        "revision",
+        "last_cause_event_id",
+        "last_cause_kind"
+      ],
+      "forbidden_fields": [
+        "candidate_template",
+        "future_response",
+        "gratitude",
+        "favor",
+        "repayment",
+        "debt",
+        "obligation",
+        "morality",
+        "social_label"
+      ]
+    },
+    "DecisionContext": {
+      "exact_fields": [
+        "decision_id",
+        "actor_id",
+        "tick",
+        "allowed_source_event_ids",
+        "activation_threshold_u64",
+        "ordinary_affordances"
+      ]
+    },
+    "CurrentQTrace": {
+      "exact_fields": [
+        "trace_id",
+        "kind",
+        "actor_id",
+        "recipient_actor_id",
+        "decision_id",
+        "boundary_sequence_u64",
+        "inbox_revision_u64",
+        "arrived",
+        "operation_domain",
+        "tick",
+        "semantic_payload_sha256"
+      ],
+      "allowed_kinds": [
+        "current_request",
+        "current_visible_clue"
+      ],
+      "target_rule": "Every emitted target_actor_id is copied from CurrentQTrace.actor_id.",
+      "source_identity_rule": "actor_id is the Q source as perceived or attributed by the recipient actor; it is not hidden authoritative world identity.",
+      "recipient_rule": "recipient_actor_id and decision_id must equal the DecisionContext actor and decision; boundary_sequence_u64 must be 1 and inbox_revision_u64 must be positive.",
+      "fixed_q_rule": "Pairwise audit compares the canonical digest of every CurrentQTrace field, including recipient/decision binding and the semantic payload digest.",
+      "exactly_once_rule": "The reference validates a supplied first-boundary binding but cannot prove cross-call uniqueness; production ActorCurrentQInbox must atomically reserve and consume the delivery."
+    },
+    "OrdinaryAffordance": {
+      "exact_fields": [
+        "affordance_id",
+        "operation_domain",
+        "signature",
+        "primitives",
+        "operation_intent",
+        "local_change",
+        "expected_observable"
+      ]
+    },
+    "CandidateSemanticProjection": {
+      "exact_fields": [
+        "signature",
+        "primitives",
+        "operation_intent",
+        "local_change",
+        "expected_observable",
+        "target_actor_id"
+      ],
+      "provenance_rule": "state IDs, source event IDs, memory revision, affordance ID, and current-Q trace ID remain in the private sidecar and never enter candidate semantics"
+    },
+    "DecisionEnvelope": {
+      "exact_fields": [
+        "schema_version",
+        "selector_input",
+        "private_trace_sidecar"
+      ],
+      "privacy_rule": "The generic selector receives selector_input only; private_trace_sidecar is routed to the actor-private trace sink."
+    },
+    "SelectorInput": {
+      "exact_fields": [
+        "schema_version",
+        "decision_id",
+        "actor_id",
+        "stage",
+        "candidate_semantic_projection",
+        "candidate_semantic_projection_sha256"
+      ],
+      "authority_rule": "This is the only M reference payload allowed to enter the generic selector and contains no private provenance."
+    },
+    "PrivateTraceSidecar": {
+      "exact_fields": [
+        "schema_version",
+        "decision_id",
+        "actor_id",
+        "stage",
+        "current_q_trace_sha256",
+        "decision_context_sha256",
+        "base_candidate_semantic_projection_sha256",
+        "candidate_semantic_projection_sha256",
+        "memory_provenance_status",
+        "memory_provenance_sha256",
+        "consumer_status",
+        "consumer_traces",
+        "input_sha256_before",
+        "input_sha256_after",
+        "randomness_used",
+        "selection_performed",
+        "world_mutation_performed",
+        "selection_status",
+        "world_mutation_status"
+      ],
+      "canonicalization_rule": "allowed source-event IDs, ordinary affordances, base candidate semantics, and final candidate semantics are hashed in canonical order",
+      "memory_provenance_rule": "SUPPLIED_LEDGER_REPLAY_VERIFIED means the supplied ledgers were internally consistent and replayed; it does not prove the caller supplied the store's complete atomic prefix. QUALIFIED_STATE_ONLY_REFERENCE_INTERNAL is never a production integration status.",
+      "privacy_rule": "consumer_traces is an internal replay/debug sidecar and must not enter selector, player-facing, or other-actor payloads",
+      "authority_rule": "randomness_used, selection_performed, and world_mutation_performed are false at this endpoint"
+    }
+  },
+  "memory_lifecycle": {
+    "states": [
+      "ABSENT",
+      "RETAINED_CALLABLE",
+      "RETAINED_NOT_CALLABLE",
+      "FORGOTTEN"
+    ],
+    "transitions": [
+      "ABSENT -> RETAINED_CALLABLE by SOURCE_MEMORY_FORMED with PERCEPTION cause",
+      "RETAINED_CALLABLE <-> RETAINED_NOT_CALLABLE by CALLABILITY_CHANGED with an ordinary non-perception cause",
+      "RETAINED_CALLABLE -> FORGOTTEN by RETENTION_CHANGED(false) with an ordinary non-perception cause",
+      "RETAINED_NOT_CALLABLE -> FORGOTTEN by RETENTION_CHANGED(false) with an ordinary non-perception cause"
+    ],
+    "terminal_rule": "FORGOTTEN cannot be restored in place; later evidence must form a new state.",
+    "lod_rule": "LOD promotion or demotion may change representation detail but is not a legal memory-change cause and must preserve next-boundary behavior."
+  },
+  "failure_semantics": [
+    {
+      "condition": "no current Q or arrived is false",
+      "behavior": "return base candidates unchanged with NO_ARRIVED_CURRENT_Q"
+    },
+    {
+      "condition": "unknown source identity at perception",
+      "behavior": "do not form a source-linked memory event"
+    },
+    {
+      "condition": "state is ineligible or no affordance domain matches",
+      "behavior": "emit no candidate; retain private audit predicates"
+    },
+    {
+      "condition": "duplicate candidate semantics from multiple memories",
+      "behavior": "keep one semantic candidate and retain all private provenance traces"
+    },
+    {
+      "condition": "missing/extra fields, duplicate IDs, invalid integer, illegal transition, or disallowed cause",
+      "behavior": "fail closed with RuntimeContractError and emit no partial contribution"
+    },
+    {
+      "condition": "a memory cause is missing from its actor-scoped ledger, its commitment differs, its owner differs, or any ledger record is from a future tick",
+      "behavior": "reject the entire supplied memory snapshot before contribution"
+    },
+    {
+      "condition": "current Q kind is not current_request/current_visible_clue, recipient/decision binding differs, boundary_sequence_u64 is not 1, or inbox revision is invalid",
+      "behavior": "reject the decision envelope before contribution"
+    },
+    {
+      "condition": "caller uses the qualified-state-only internal helper",
+      "behavior": "mark memory provenance QUALIFIED_STATE_ONLY_REFERENCE_INTERNAL; this output is not a production integration artifact"
+    },
+    {
+      "condition": "M contributor is unavailable in a production decision",
+      "behavior": "the ordinary base-candidate chain may continue, but the decision is marked M_CONTRIBUTOR_UNAVAILABLE and cannot count as valid M evidence"
+    }
+  ],
+  "privacy_and_observability": {
+    "private": [
+      "SourceMemoryEvent",
+      "MemoryCauseRecord",
+      "SourceMemoryState",
+      "CurrentQTrace delivery binding",
+      "consumer predicates",
+      "state-to-candidate provenance",
+      "offline comparison metadata"
+    ],
+    "player_visible": [
+      "ordinary perceived signals",
+      "ordinary selected action attempts",
+      "ordinary settled world effects"
+    ],
+    "rule": "A player-facing statement that an NPC remembers something must itself be produced through an ordinary signal/action path; a debug trace is never sufficient."
+  },
+  "integration_ports": [
+    {
+      "port": "observe(actor_id, world_event_id) -> PerceivedSourceEvent | null",
+      "owner": "world perception system"
+    },
+    {
+      "port": "append_perception(actor_id, PerceivedSourceEvent) -> store_revision/head_commitment",
+      "owner": "actor-private causal state store"
+    },
+    {
+      "port": "append_memory_cause(actor_id, MemoryCauseRecord) -> store_revision/head_commitment",
+      "owner": "actor-private causal state store"
+    },
+    {
+      "port": "append_memory_event(actor_id, SourceMemoryEvent) -> store_revision/head_commitment",
+      "owner": "actor-private state store"
+    },
+    {
+      "port": "read_atomic_memory_bundle(actor_id, decision_tick) -> complete immutable PerceivedSourceEvent[] + MemoryCauseRecord[] + SourceMemoryEvent[] + store_revision + head_commitment",
+      "owner": "actor-private state store"
+    },
+    {
+      "port": "reserve_first_q(actor_id, decision_id, decision_tick) -> CurrentQTrace | null",
+      "owner": "actor-scoped current-Q inbox"
+    },
+    {
+      "port": "query_affordances(actor_id, operation_domain, decision_tick) -> OrdinaryAffordance[]",
+      "owner": "world/ability affordance service"
+    },
+    {
+      "port": "assemble_decision_envelope(base candidates, DecisionContext, CurrentQTrace, atomic memory bundle, ConsumerPolicy) -> SelectorInput + PrivateTraceSidecar",
+      "owner": "decision snapshot builder + M source-memory contributor"
+    },
+    {
+      "port": "commit_q_consumption(trace_id, decision_id, inbox_revision_u64) -> committed revision",
+      "owner": "actor-scoped current-Q inbox"
+    },
+    {
+      "port": "select_attempt_settle(SelectorInput) -> ordinary world events",
+      "owner": "generic decision/action pipeline"
+    }
+  ],
+  "godot_mapping": [
+    {
+      "reference_component": "ObservationAttributionPort",
+      "production_shape": "typed signal adapter from the world perception subsystem"
+    },
+    {
+      "reference_component": "ActorPrivateCausalStateStore + SourceMemoryReducer",
+      "production_shape": "NPC-owned service/resource with three actor-scoped append-only ledgers, complete atomic prefix, revision/head commitment, and explicit save migration"
+    },
+    {
+      "reference_component": "ActorCurrentQInbox",
+      "production_shape": "actor-scoped inbox transaction that reserves and consumes one first-boundary Q delivery exactly once"
+    },
+    {
+      "reference_component": "DecisionSnapshotBuilder + SourceMemoryQJoinConsumer + CandidateSetBuilder",
+      "production_shape": "ledger-bound decision-engine contributor invoked before the generic selector; selector and trace channels use distinct typed records"
+    },
+    {
+      "reference_component": "PrivateDecisionTraceSink",
+      "production_shape": "debug/replay channel excluded from player state and release telemetry unless explicitly privacy-reviewed"
+    }
+  ],
+  "performance_model": {
+    "consumer_complexity": "O(number_of_private_states * number_of_ordinary_affordances) with hard reference limits",
+    "reference_limits_authority": "consumer-policy.json",
+    "overflow_behavior": "fail closed rather than truncate silently",
+    "string_and_source_event_rule": "allowed source-event IDs and every input string have frozen finite limits in consumer-policy.json",
+    "production_note": "Profile with real NPC density before changing limits; a limit change is a versioned policy change."
+  },
+  "integration_boundaries": {
+    "narrative_mvp": "NO_RUNTIME_DEPENDENCY; the read-only story engine may later consume already-settled world events only.",
+    "pilot04": "READ_ONLY_HISTORICAL_EVIDENCE; no files or official conclusion are changed.",
+    "r7_k0_to_k5": "READ_ONLY_THEORY_BASELINE; no frozen fingerprints are changed.",
+    "k4_classifier": "OFFLINE_ACCEPTANCE_ONLY; it is never imported by the gameplay reference runtime.",
+    "production": "A mapping is specified, but there is no existing Godot decision-engine implementation in this repository to modify.",
+    "reference_ledger_limit": "The reference proves internal consistency of the supplied ledger bundle, not that it is the store's complete atomic prefix; production must bind store_revision/head_commitment to the decision transaction.",
+    "reference_cause_classification_limit": "The reference verifies a MemoryCauseRecord commitment and rejects explicitly forbidden kinds, but cannot prove an upstream producer did not misclassify LOD/story/outcome as an allowed kind; production requires a typed EventJournal mapper as the only cause-record producer plus classification audit.",
+    "reference_q_limit": "The reference validates recipient, decision, first-boundary sequence, and inbox revision fields but cannot prevent replay across independent calls; production must reserve and consume the Q atomically.",
+    "reference_privacy_limit": "The reference returns separate SelectorInput and PrivateTraceSidecar values; production type routing and telemetry policy must prevent sidecar publication."
+  },
+  "acceptance_criteria": [
+    "A source-visible perception can form a source-linked state; an identity-masked perception cannot.",
+    "Every formation/update event is bound by hash to a matching actor-scoped perception or ordinary-cause ledger record before state reduction.",
+    "The ledger-bound reference entry accepts raw ledgers and never accepts caller-constructed SourceMemoryState values.",
+    "Current Q is bound to the recipient actor, decision ID, first boundary sequence, and positive inbox revision; its source actor remains perception-relative rather than hidden truth.",
+    "Only current_request and current_visible_clue are accepted Q kinds; experiment, result, social-label, and arbitrary event kinds fail closed.",
+    "With fixed current Q and physical context, a qualifying state can add a concrete six-field candidate before selection.",
+    "No current Q, wrong source actor, low priority, forgotten/non-callable state, disallowed source event, or domain mismatch adds no candidate.",
+    "Changing state ID or input order does not change candidate semantic projection.",
+    "Multiple provenance paths to the same candidate are semantically deduplicated without losing private traces.",
+    "The consumer API contains no experiment variant, identity-mask, hidden-truth, result, or social-label input.",
+    "The consumer does not select, attempt, settle, mutate world state, write storage, use global randomness, read a clock, or access a network.",
+    "Every lifecycle update has an allowed ordinary parent cause; LOD/story/outcome-driven forgetting is rejected.",
+    "Malformed JSON, field drift, illegal transitions, duplicate IDs, and limit overflow fail closed.",
+    "Reference outputs and canonical hashes are deterministic and input records remain unchanged.",
+    "SelectorInput contains candidate semantics only; all state/Q provenance remains in a separately typed PrivateTraceSidecar.",
+    "Reference limits exactly match the frozen policy and caller-expanded limits are rejected.",
+    "Allowed source-event ID count and every string length are bounded; overflow fails closed.",
+    "No M runtime file imports or writes prototype/narrative_mvp.",
+    "Historical validators and frozen fingerprints continue to pass unchanged.",
+    "Documentation clearly distinguishes reference design complete from production not implemented."
+  ],
+  "decision_nodes": [
+    {
+      "decision_id": "MRT-01",
+      "problem": "The repository has no production world-agent decision engine, while the existing M code is a synthetic qualification harness.",
+      "choice": "Create an isolated standard-library runtime reference slice and an explicit Godot integration mapping.",
+      "rationale": "This yields executable contracts without pretending a production integration exists.",
+      "system_impact": "New m_runtime_design package; no narrative or historical runner coupling.",
+      "reversibility": "HIGH",
+      "verification_evidence": "package dependency audit and production-status checks"
+    },
+    {
+      "decision_id": "MRT-02",
+      "problem": "A memory mechanism could be mistaken for a gratitude or forced-help system.",
+      "choice": "Fix the effect boundary at ordinary candidate contribution before selection.",
+      "rationale": "A remembered source changes what may be considered, not what must happen.",
+      "system_impact": "Selector, attempt, settlement, and world mutation remain generic downstream responsibilities.",
+      "reversibility": "MEDIUM",
+      "verification_evidence": "snapshot selection/world mutation status and AST call-boundary audit"
+    },
+    {
+      "decision_id": "MRT-03",
+      "problem": "Passing authoritative world identity into memory formation would leak hidden truth.",
+      "choice": "Accept only a perception-safe source attribution owned by the observing actor.",
+      "rationale": "The actor may know, not know, or misattribute a source without omniscient correction.",
+      "system_impact": "Masked perceptions carry null source actor and cannot form source-linked M state.",
+      "reversibility": "MEDIUM",
+      "verification_evidence": "visible/masked and exact-field tests"
+    },
+    {
+      "decision_id": "MRT-04",
+      "problem": "Caller booleans and in-place state edits cannot prove memory lifecycle order or cause.",
+      "choice": "Derive state from append-only events only after binding every event to a supplied actor-scoped perception/ordinary-cause ledger commitment; derive formed-before-Q from timestamps.",
+      "rationale": "Lifecycle provenance becomes replayable, hand-forged formation/update events fail closed, and illegal silent forgetting is rejectable.",
+      "system_impact": "Ledger-bound reference entry, three evidence lists, cause commitments, reducer, terminal forgotten state, future-tick rejection, and strict update ordering.",
+      "reversibility": "MEDIUM",
+      "verification_evidence": "reducer replay, illegal-transition, missing-cause, and timestamp tests"
+    },
+    {
+      "decision_id": "MRT-05",
+      "problem": "Passing the entire experiment specification to the runtime consumer exposes variant metadata and mutable test configuration.",
+      "choice": "Pass a minimal frozen ConsumerPolicy only.",
+      "rationale": "The runtime input surface contains only semantic fields, stage, state kind, and resource limits.",
+      "system_impact": "consumer-policy.json is versioned and independently locked.",
+      "reversibility": "HIGH",
+      "verification_evidence": "consumer signature and policy exact-field audit"
+    },
+    {
+      "decision_id": "MRT-06",
+      "problem": "Repeated memories, metadata, or a shared return object could increase candidate weight, change output order, or leak actor-private traces to the selector.",
+      "choice": "Physically separate SelectorInput from PrivateTraceSidecar, copy semantic lists, and deduplicate/sort by canonical six-field hash.",
+      "rationale": "Only concrete candidate meaning reaches the generic selector and output mutation cannot alias inputs.",
+      "system_impact": "state IDs and trace order cannot change candidate projection; selector has no path to consumer traces.",
+      "reversibility": "HIGH",
+      "verification_evidence": "metadata permutation, duplicate provenance, and order invariance tests"
+    },
+    {
+      "decision_id": "MRT-07",
+      "problem": "Evidence governance could leak into gameplay as a behavior flag.",
+      "choice": "Keep the K4 classifier in the offline evaluation layer only.",
+      "rationale": "Scientific assessment and actor behavior have different authority boundaries.",
+      "system_impact": "reference_runtime.py has no dependency on the K4 overlay.",
+      "reversibility": "HIGH",
+      "verification_evidence": "dependency and AST audit"
+    },
+    {
+      "decision_id": "MRT-08",
+      "problem": "Owner review was being blocked by internal micro-authorization language.",
+      "choice": "Use deliverable-first iteration: record decisions internally, deliver a concrete artifact, then retrospect with the Owner.",
+      "rationale": "Owner decisions should be grounded in product/system outcomes.",
+      "system_impact": "collaboration-norm.json and REQ lifecycle become the operating record.",
+      "reversibility": "HIGH",
+      "verification_evidence": "repository norm and archived request record"
+    },
+    {
+      "decision_id": "MRT-09",
+      "problem": "A public composition API that accepts SourceMemoryState values lets a caller bypass the memory cause ledgers.",
+      "choice": "Make assemble_decision_envelope the ledger-bound reference entry and demote direct state composition to an underscore-prefixed qualified-state test helper with an explicit non-production provenance status.",
+      "rationale": "The production mapping must replay the causal inputs instead of trusting a hand-built derived state.",
+      "system_impact": "Integration input changes from SourceMemoryState[] to raw actor-scoped ledger snapshots; sidecar reports the provenance assurance level.",
+      "reversibility": "MEDIUM",
+      "verification_evidence": "entry signature, forged-event rejection, provenance-status, and end-to-end replay tests"
+    },
+    {
+      "decision_id": "MRT-10",
+      "problem": "An arrived Q trace without recipient/decision binding can be replayed into another actor or later decision while claiming the first-Q endpoint.",
+      "choice": "Freeze kind to current_request/current_visible_clue, bind CurrentQTrace to recipient_actor_id, decision_id, boundary_sequence_u64=1, and a positive inbox revision; require an atomic reserve/consume inbox transaction in production.",
+      "rationale": "The pure reference can reject cross-actor/cross-decision inputs while the production inbox owns exactly-once behavior across calls.",
+      "system_impact": "CurrentQTrace schema and allowed-kind vocabulary are frozen, and the Godot integration gains ActorCurrentQInbox reservation/commit ports.",
+      "reversibility": "MEDIUM",
+      "verification_evidence": "recipient, decision replay, boundary sequence, inbox revision, and documented production-gap tests"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "indexed": [
+    {
+      "file": "m_runtime_design\\independent_validator.py",
+      "lines": 739,
+      "funcs": 18,
+      "sections": 0,
+      "mega_funcs": 1,
+      "index_path": ".cursor\\rules\\auto_index\\m_runtime_design_independent_validator_py_index.md"
+    },
+    {
+      "file": "m_runtime_design\\reference_runtime.py",
+      "lines": 946,
+      "funcs": 32,
+      "sections": 0,
+      "mega_funcs": 0,
+      "index_path": ".cursor\\rules\\auto_index\\m_runtime_design_reference_runtime_py_index.md"
+    },
+    {
+      "file": "m_runtime_design\\tests\\test_reference_runtime.py",
+      "lines": 837,
+      "funcs": 67,
+      "sections": 0,
+      "mega_funcs": 0,
+      "index_path": ".cursor\\rules\\auto_index\\m_runtime_design_tests_test_reference_runtime_py_index.md"
+    }
+  ],
+  "skipped": [
+    {
+      "file": "m_runtime_design\\example_replay.py",
+      "lines": 184,
+      "funcs": 6,
+      "reason": "未达阈值 (行数=184<500, 函数数=6<20)"
+    },
+    {
+      "file": "m_runtime_design\\tests\\test_independent_validator.py",
+      "lines": 184,
+      "funcs": 15,
+      "reason": "未达阈值 (行数=184<500, 函数数=15<20)"
+    }
+  ],
+  "warnings": []
+}

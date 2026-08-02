@@ -1,0 +1,89 @@
+{
+  "schema_version": "mcsk-e15-browser-observations-v1",
+  "producer": {
+    "kind": "independent-browser-driver",
+    "name": "Codex In-app Browser",
+    "version": "26.707.61608"
+  },
+  "page_url": "http://127.0.0.1:31990/",
+  "views": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 800,
+        "device_scale_factor": 1.0000000149011612
+      },
+      "visible_sentences": [
+        {
+          "claim_id": "claim:bde57a2cbb69adcc3d635285",
+          "text": "第 27 时刻，居民 08实际作出了“在门槛前敲响警示铃”这一物理信号，用途记录为实践表达，接收目标是现场未指定接收者，并携带 0 个可见痕迹标记。此句只确认公开表达发生，不把它扩展为群体共识。"
+        }
+      ],
+      "visible_evidence_buttons": [
+        {
+          "claim_id": "claim:bde57a2cbb69adcc3d635285",
+          "label": "查看依据 1；查看依据 2；查看依据 3",
+          "evidence_event_ids": [
+            "e000000257:62c5aed853f912e3",
+            "e000000258:4e0dc71e0259c00b",
+            "e000000259:20fef16374e19561"
+          ]
+        }
+      ],
+      "evidence_drilldowns": [
+        {
+          "claim_id": "claim:bde57a2cbb69adcc3d635285",
+          "clicked_evidence_event_ids": [
+            "e000000257:62c5aed853f912e3",
+            "e000000258:4e0dc71e0259c00b",
+            "e000000259:20fef16374e19561"
+          ],
+          "visible_evidence_event_ids": [
+            "e000000257:62c5aed853f912e3",
+            "e000000258:4e0dc71e0259c00b",
+            "e000000259:20fef16374e19561"
+          ]
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "device_scale_factor": 1.0000000149011612
+      },
+      "visible_sentences": [
+        {
+          "claim_id": "claim:bde57a2cbb69adcc3d635285",
+          "text": "第 27 时刻，居民 08实际作出了“在门槛前敲响警示铃”这一物理信号，用途记录为实践表达，接收目标是现场未指定接收者，并携带 0 个可见痕迹标记。此句只确认公开表达发生，不把它扩展为群体共识。"
+        }
+      ],
+      "visible_evidence_buttons": [
+        {
+          "claim_id": "claim:bde57a2cbb69adcc3d635285",
+          "label": "查看依据 1；查看依据 2；查看依据 3",
+          "evidence_event_ids": [
+            "e000000257:62c5aed853f912e3",
+            "e000000258:4e0dc71e0259c00b",
+            "e000000259:20fef16374e19561"
+          ]
+        }
+      ],
+      "evidence_drilldowns": [
+        {
+          "claim_id": "claim:bde57a2cbb69adcc3d635285",
+          "clicked_evidence_event_ids": [
+            "e000000257:62c5aed853f912e3",
+            "e000000258:4e0dc71e0259c00b",
+            "e000000259:20fef16374e19561"
+          ],
+          "visible_evidence_event_ids": [
+            "e000000257:62c5aed853f912e3",
+            "e000000258:4e0dc71e0259c00b",
+            "e000000259:20fef16374e19561"
+          ]
+        }
+      ]
+    }
+  ]
+}

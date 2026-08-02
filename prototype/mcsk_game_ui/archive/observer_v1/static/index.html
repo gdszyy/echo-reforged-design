@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="用故事、人物经历和可追溯证据观察一个持续运行的文本社会。">
+  <title>MCSK 社会生态观察</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="brand-block">
+      <p class="eyebrow">MCSK 社会生态观察</p>
+      <h1>这个世界，正在发生什么？</h1>
+      <p class="lede">先读世界故事和人物经历；想核实时，再展开它们背后的事件与因果证据。</p>
+    </div>
+    <div class="header-status" aria-live="polite">
+      <p id="connection-status" class="status-chip" data-state="loading">
+        <span aria-hidden="true">●</span> 正在连接本地世界
+      </p>
+      <p class="clock-readout">现在看到：<strong id="current-tick">最新时刻</strong></p>
+    </div>
+  </header>
+
+  <aside class="perspective-note" aria-label="当前阅读视角">
+    <span class="perspective-icon" aria-hidden="true">◎</span>
+    <div>
+      <strong>你现在站在全局视角</strong>
+      <p>这里能看到世界中已经发生的事实，包括人物当时未必知道的事情。进入人物经历后，只会显示那个人实际知道的内容。</p>
+    </div>
+  </aside>
+
+  <nav class="section-nav" aria-label="页面内容">
+    <a href="#world">世界概况</a>
+    <a href="#civilization">物、空间与惯行</a>
+    <a href="#people">人物经历</a>
+    <a href="#tools">研究与审计</a>
+  </nav>
+
+  <main id="main-content" tabindex="-1">
+    <section id="world" class="content-section world-section" aria-labelledby="world-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">全局视角 · 已发生的事实</p>
+          <h2 id="world-title">世界概况</h2>
+        </div>
+        <button id="refresh-button" class="button button--quiet" type="button">重新读取</button>
+      </div>
+
+      <div class="world-intro" aria-live="polite">
+        <p class="world-intro__label">一句话看世界</p>
+        <p id="world-lead" class="world-lead">正在整理这个世界当前的样子……</p>
+      </div>
+
+      <div id="world-summary" class="metric-grid" aria-live="polite" aria-busy="true"></div>
+
+      <div class="world-reading-grid">
+        <article class="story-panel" aria-labelledby="world-story-title">
+          <div class="panel-heading">
+            <div>
+              <p class="section-label">从事件中写出的故事</p>
+              <h3 id="world-story-title">到现在为止，发生了这些事</h3>
+            </div>
+            <span class="evidence-note">每句话都能查看依据</span>
+          </div>
+          <ol id="world-story" class="story-list" aria-live="polite"></ol>
+        </article>
+
+        <aside id="world-context" class="world-context" aria-live="polite" aria-label="世界构成与变化">
+          <p class="loading-state">正在整理居民分布与世界变化……</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="civilization" class="content-section civilization-section" aria-labelledby="civilization-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">全局审计 · 物理事实与个人版本分开</p>
+          <h2 id="civilization-title">物、私人空间与实际互动</h2>
+        </div>
+        <p class="view-chip view-chip--audit">只读识别不参与行动</p>
+      </div>
+
+      <div class="civilization-contract" role="note">
+        <strong>持有和保管不等于合法所有。</strong>
+        <span>这里分别展示物体在哪里、谁实际携带或保管、门锁与身体阻拦，以及每个人各自留下的主张和实践记忆。</span>
+      </div>
+
+      <div id="civilization-status" class="civilization-status" aria-live="polite">
+        正在读取物与空间的实际状态……
+      </div>
+      <div class="civilization-layout">
+        <section class="civilization-panel" aria-labelledby="physical-objects-title">
+          <h3 id="physical-objects-title">物体与容器现在在哪里</h3>
+          <div id="civilization-objects" class="fact-card-list" aria-live="polite" aria-busy="true"></div>
+        </section>
+        <section class="civilization-panel" aria-labelledby="private-spaces-title">
+          <h3 id="private-spaces-title">住处与空间的物理状态</h3>
+          <div id="civilization-spaces" class="fact-card-list" aria-live="polite" aria-busy="true"></div>
+        </section>
+      </div>
+      <div class="civilization-layout civilization-layout--secondary">
+        <section class="civilization-panel" aria-labelledby="public-responses-title">
+          <h3 id="public-responses-title">世界账本记录的实际信号</h3>
+          <div id="civilization-expressions" class="fact-card-list" aria-live="polite"></div>
+        </section>
+        <section class="civilization-panel" aria-labelledby="recognized-patterns-title">
+          <h3 id="recognized-patterns-title">从事件链只读识别的模式</h3>
+          <p class="panel-caveat">识别结果不会授予权限，也不会进入人物选择器。</p>
+          <div id="civilization-patterns" class="fact-card-list" aria-live="polite"></div>
+        </section>
+      </div>
+      <div class="civilization-layout civilization-layout--secondary">
+        <section class="civilization-panel" aria-labelledby="carrying-title">
+          <h3 id="carrying-title">随身总负载与身体容量</h3>
+          <p class="panel-caveat">总负载由统一物体层结算；界面不会把缺失容量补成零。</p>
+          <div id="civilization-carrying" class="fact-card-list" aria-live="polite"></div>
+        </section>
+        <section class="civilization-panel" aria-labelledby="experiment-reports-title">
+          <h3 id="experiment-reports-title">E10–E15 实验报告</h3>
+          <p class="panel-caveat">只展示服务实际提供的报告结论与逐句证据；不会从当前演示状态推断 PASS。</p>
+          <div id="civilization-experiments" class="fact-card-list" aria-live="polite"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="time-controller" aria-labelledby="playback-title">
+      <div class="time-heading">
+        <p class="section-label">世界时间</p>
+        <h2 id="playback-title">运行世界或回看过去</h2>
+        <p>每个“时刻”都是一次可重复、可回放的统一时间步。</p>
+      </div>
+      <div class="transport" role="group" aria-label="世界运行控制">
+        <button id="play-button" class="button button--primary" type="button" aria-pressed="false">开始运行</button>
+        <button id="step-button" class="button" type="button">向前一步</button>
+        <label class="compact-field" for="speed-select">
+          <span>运行速度</span>
+          <select id="speed-select">
+            <option value="1">每秒 1 步</option>
+            <option value="2">每秒 2 步</option>
+            <option value="5">每秒 5 步</option>
+            <option value="10">每秒 10 步</option>
+          </select>
+        </label>
+        <p class="run-warning">“开始运行”和“向前一步”会让世界产生新的事件记录。</p>
+      </div>
+      <div class="scrubber">
+        <label for="tick-scrubber">回看已经发生过的时刻</label>
+        <div class="scrubber-row">
+          <span class="scrubber-start">开始</span>
+          <input id="tick-scrubber" type="range" min="0" max="100" value="0" step="1">
+          <output id="scrubber-output" for="tick-scrubber">第 0 时刻</output>
+          <button id="latest-button" class="button button--quiet" type="button">回到现在</button>
+        </div>
+        <p class="field-help">拖动只会重建过去的画面，不会改变世界。</p>
+      </div>
+    </section>
+
+    <section id="people" class="content-section people-section" aria-labelledby="people-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">人物视角 · 只包含本人可知信息</p>
+          <h2 id="people-title">跟随一个人，看他经历了什么</h2>
+        </div>
+        <p id="selected-person-label" class="view-chip view-chip--subject">尚未选择人物</p>
+      </div>
+
+      <div class="subject-explainer" role="note">
+        <strong>这里不会偷看世界真相。</strong>
+        <span>一个人物的故事只来自他的亲身参与、实际观察、解释、信念和私人记忆。</span>
+      </div>
+
+      <div class="people-layout">
+        <div class="people-picker">
+          <label class="search-field" for="person-filter">
+            <span>选择人物</span>
+            <input id="person-filter" type="search" placeholder="按姓名、地点或状态筛选" autocomplete="off">
+          </label>
+          <div id="people-list" class="people-list" role="list" aria-live="polite"></div>
+        </div>
+
+        <article class="person-panel" aria-labelledby="person-story-title">
+          <div id="person-profile" class="person-profile">
+            <p>从左侧选择一位人物，查看只属于他的经历。</p>
+          </div>
+          <h3 id="person-story-title">一个人的生活记录</h3>
+          <ol id="person-story" class="story-list story-list--person"></ol>
+          <section class="private-versions" aria-labelledby="private-versions-title">
+            <h3 id="private-versions-title">这个人自己的主张、预期与实践记忆</h3>
+            <p>只显示本人保存的版本；不会补入别人未被他观察到的私人记录。</p>
+            <div id="person-civilization" class="private-version-list" aria-live="polite"></div>
+          </section>
+        </article>
+      </div>
+    </section>
+
+    <section id="tools" class="tools-section" aria-labelledby="tools-title">
+      <details id="research-suite" class="research-suite">
+        <summary>
+          <span>
+            <span class="section-label">按需展开</span>
+            <strong id="tools-title">研究与审计工具</strong>
+          </span>
+          <span class="summary-hint">事件时间轴、时间切片、运行对比</span>
+        </summary>
+
+        <div class="research-intro">
+          <p>下面保留完整研究能力。它们适合核对某个时间范围、复算统计或比较不同运行，不影响上面的世界故事。</p>
+        </div>
+
+        <section id="timeline" class="research-panel" aria-labelledby="timeline-title">
+          <div class="section-heading section-heading--compact">
+            <div>
+              <p class="section-label">逐条查看发生记录</p>
+              <h3 id="timeline-title">事件时间轴</h3>
+            </div>
+            <form id="timeline-form" class="inline-form">
+              <label for="timeline-from">开始时刻</label>
+              <input id="timeline-from" name="from" type="number" min="0" step="1" value="0" required>
+              <label for="timeline-to">结束时刻</label>
+              <input id="timeline-to" name="to" type="number" min="0" step="1" value="25" required>
+              <button class="button" type="submit">读取这段时间</button>
+            </form>
+          </div>
+          <div id="timeline-events" class="timeline-list" aria-live="polite"></div>
+        </section>
+
+        <section id="slice" class="research-panel" aria-labelledby="slice-title">
+          <div class="section-heading section-heading--compact">
+            <div>
+              <p class="section-label">从事件重新计算</p>
+              <h3 id="slice-title">观察一个时刻或一段时间</h3>
+            </div>
+            <p class="view-chip view-chip--audit">全局事实</p>
+          </div>
+          <form id="slice-form" class="slice-form">
+            <fieldset>
+              <legend>观察范围</legend>
+              <label><input type="radio" name="slice-mode" value="point" checked> 一个时刻</label>
+              <label><input type="radio" name="slice-mode" value="window"> 一段时间</label>
+            </fieldset>
+            <label for="slice-tick">观察第几个时刻
+              <input id="slice-tick" type="number" min="0" step="1" value="0">
+            </label>
+            <label for="slice-from">从第几个时刻开始
+              <input id="slice-from" type="number" min="0" step="1" value="0" disabled>
+            </label>
+            <label for="slice-to">到第几个时刻结束
+              <input id="slice-to" type="number" min="0" step="1" value="25" disabled>
+            </label>
+            <button class="button" type="submit">重新计算</button>
+          </form>
+          <div id="slice-output" class="inspection-output" aria-live="polite"></div>
+        </section>
+
+        <section id="compare" class="research-panel" aria-labelledby="compare-title">
+          <div class="section-heading section-heading--compact">
+            <div>
+              <p class="section-label">并排核对差异</p>
+              <h3 id="compare-title">比较两次运行或两个时刻</h3>
+            </div>
+          </div>
+          <form id="compare-form" class="compare-form">
+            <fieldset>
+              <legend>左侧</legend>
+              <label for="left-run">实验或运行编号 <span>留空表示当前运行</span><input id="left-run" name="left_run" autocomplete="off"></label>
+              <label for="left-seed">随机种子 <span>可留空</span><input id="left-seed" name="left_seed" type="number" min="0" step="1"></label>
+              <label for="left-tick">观察时刻<input id="left-tick" name="left_tick" type="number" min="0" step="1" value="0"></label>
+            </fieldset>
+            <fieldset>
+              <legend>右侧</legend>
+              <label for="right-run">实验或运行编号 <span>留空表示当前运行</span><input id="right-run" name="right_run" autocomplete="off"></label>
+              <label for="right-seed">随机种子 <span>可留空</span><input id="right-seed" name="right_seed" type="number" min="0" step="1"></label>
+              <label for="right-tick">观察时刻<input id="right-tick" name="right_tick" type="number" min="0" step="1" value="0"></label>
+            </fieldset>
+            <button class="button button--primary" type="submit">开始比较</button>
+          </form>
+          <div id="compare-output" class="comparison-grid" aria-live="polite"></div>
+        </section>
+      </details>
+    </section>
+  </main>
+
+  <dialog id="evidence-dialog" class="evidence-dialog" aria-labelledby="evidence-title">
+    <div class="dialog-heading">
+      <div>
+        <p class="section-label">从结论回到原始记录</p>
+        <h2 id="evidence-title">这句话依据什么？</h2>
+      </div>
+      <button id="close-dialog" class="button button--quiet" type="button">关闭</button>
+    </div>
+
+    <div id="evidence-view-label" class="perspective-note perspective-note--compact"></div>
+    <div id="evidence-summary" class="evidence-summary" aria-live="polite"></div>
+
+    <details class="viewer-settings">
+      <summary>切换查看视角</summary>
+      <form id="evidence-view-form" class="view-form">
+        <label for="viewer-mode">查看范围
+          <select id="viewer-mode">
+            <option value="audit">全局事实（审计）</option>
+            <option value="subject">人物实际所知</option>
+          </select>
+        </label>
+        <label for="viewer-subject">人物编号
+          <input id="viewer-subject" autocomplete="off" disabled>
+        </label>
+        <button class="button" type="submit">按这个视角读取</button>
+      </form>
+    </details>
+
+    <details class="raw-records">
+      <summary>查看完整技术记录</summary>
+      <p>这里保留事件字段、原始载荷、哈希和因果边，供复核与程序审计。</p>
+      <div id="evidence-output" class="inspection-output" aria-live="polite"></div>
+    </details>
+  </dialog>
+
+  <div id="notification" class="notification" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <footer>
+    <p>故事和统计只读取已经发生的事件；它们不能反过来改变世界。</p>
+    <p class="footer-technical">本地运行 · 确定性时间 · 可回放事件账本 · 主体信息隔离</p>
+  </footer>
+</body>
+</html>

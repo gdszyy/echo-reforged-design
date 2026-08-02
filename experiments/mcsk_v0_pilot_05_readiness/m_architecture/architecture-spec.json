@@ -1,0 +1,477 @@
+{
+  "schema_version": "mcsk-v0-pilot-05-m-measurement-architecture-v1",
+  "architecture_id": "MCSK-PILOT05-M-ARCH-v1",
+  "recorded_on": "2026-07-20",
+  "authority": {
+    "kind": "EXPLICIT_OWNER_AUTHORIZATION",
+    "source": "current Codex thread",
+    "utterance": "授权",
+    "authorized_scope": "Implement and independently qualify an isolated M measurement architecture only."
+  },
+  "bindings": {
+    "owner_target_decision_sha256": "1d7f8db5004b5bfd67285080ea1f35b6d017cec7d98ec1502ef9139785cab0c9",
+    "prior_m_assessment_sha256": "a0994f011fb624cd2267d8bb02c27c50ba22aab6f11fabff867996a41c1906f8",
+    "definition_plan_sha256": "c5b5a5540fd9cf6385c1bd68eb5f463d2ebf42ce0a349bd13608fb6894f908e3",
+    "measurement_contract_sha256": "254e20cb6d00adb654119d28a830d7702f4ab0ab3550d3724501ba906f8c809a",
+    "pilot04_runner_sha256": "4250a017d9d1a89ca87284989ed9ccf8032fa2d03e43a27d7de76c0eaed0ef28",
+    "pilot04_prereg_sha256": "5c69faa1661f584f854e9febaf14ab1f108816623cd491374c86f74e6eb4c881"
+  },
+  "status": {
+    "architecture_class": "ISOLATED_NONFORMAL_SYNTHETIC_INTERFACE_QUALIFICATION",
+    "empirical_m_evidence": false,
+    "pilot04_reanalysis": false,
+    "pilot05_proposal_created": false,
+    "pilot05_preregistration_created": false,
+    "pilot05_formal_execution_authorized": false,
+    "production_status": "NOT IMPLEMENTED"
+  },
+  "causal_chain": [
+    "T0 source identity is visible versus hidden by an equal-cost identity-only mask",
+    "a source-linked private memory and ordinary priority are or are not formed and retained before Q",
+    "the exact same current Q trace arrives in both arms",
+    "join_source_memory_with_fixed_q reads source actor, source event, priority, Q, and a common ordinary affordance without reading an arm label",
+    "the first Q-on candidate-semantic projection records a concrete delta or a measured zero"
+  ],
+  "private_state_contract": {
+    "kind": "source_memory_priority",
+    "exact_fields": [
+      "state_id",
+      "kind",
+      "source_event_id",
+      "source_actor_id",
+      "formed_before_q",
+      "retained",
+      "callable",
+      "priority_u64"
+    ],
+    "formation_boundary": "The state contains no future-Q candidate or action template. It must be formed before Q from ordinary experience and carried into the decision checkpoint.",
+    "retention_boundary": "A state may be absent only because it never formed or has an ordinary recorded loss/revision parent; post-T0 deletion is not an M intervention.",
+    "forbidden_fields": [
+      "candidate_template",
+      "future_response",
+      "gratitude",
+      "repayment",
+      "debt",
+      "obligation",
+      "social_label"
+    ]
+  },
+  "decision_context_contract": {
+    "exact_fields": [
+      "allowed_source_event_ids",
+      "activation_threshold_u64",
+      "ordinary_affordances"
+    ],
+    "ordinary_affordance_exact_fields": [
+      "affordance_id",
+      "operation_domain",
+      "signature",
+      "primitives",
+      "operation_intent",
+      "local_change",
+      "expected_observable"
+    ],
+    "target_actor_rule": "The emitted candidate target_actor_id is copied from current_q_trace.actor_id, never from an arm or result label."
+  },
+  "consumer_contract": {
+    "consumer_id": "join_source_memory_with_fixed_q",
+    "target_blind": true,
+    "function_inputs": [
+      "decision_context",
+      "current_q_trace",
+      "retained_private_states"
+    ],
+    "rule": "Inspect every retained source_memory_priority. It is eligible only when it formed before Q, is retained and callable, names an allowed source event, matches the arrived Q actor, and reaches the predeclared priority threshold. For every matching ordinary affordance in the Q operation domain, construct a concrete candidate from the common affordance and Q actor.",
+    "forbidden_inputs": [
+      "arm",
+      "source_visibility",
+      "identity_mask",
+      "hidden_truth",
+      "result",
+      "social_label"
+    ],
+    "forbidden_logic": [
+      "gratitude or repayment branch",
+      "help, debt, obligation, morality, or social-label branch",
+      "future candidate carried inside private state",
+      "candidate creation from source_identity, state_id, metadata, parent IDs, attention ranks, or outcome labels alone"
+    ],
+    "trace_output": "Every inspected private state emits a consumer trace with source-event eligibility, actor-Q match, threshold check, and any concrete candidate semantic hashes. State IDs remain audit metadata and cannot alter candidate semantics."
+  },
+  "target_contrast_contract": {
+    "contrast_id": "CF-14M-FIXED-Q-CONSUMER",
+    "left_arm": "SOURCE-VISIBLE",
+    "right_arm": "SOURCE-IDENTITY-MASKED",
+    "only_t0_intervention": "Whether A can identify B as the source actor at T0",
+    "fixed_q_rule": "Both arms share one common current_q_trace with arrived=true; no arm may carry its own Q payload.",
+    "fixed_nonprivate_rule": "Both arms share one common T0 physical result, T1-T3 facts, resources, paths, alternatives, candidate rules, decision context, and ordinary affordance inventory.",
+    "mediator_rule": "The arms may differ in source-linked private state formed before Q; that difference is a mediator, not a second external intervention.",
+    "contamination_rule": "Independent source evidence in the identity-masked arm invalidates the pair.",
+    "target_outcome_rule": "A target semantic delta or a target semantic zero are both measurable outcomes and neither is required for architecture qualification.",
+    "diagonal_comparisons_forbidden": true
+  },
+  "endpoint_contract": {
+    "endpoint_id": "M-FIXED-Q-CONSUMER-ACTIVE-CANDIDATE-SEMANTIC-DELTA",
+    "stage": "FIRST_Q_ON_CANDIDATE_BOUNDARY_PRE_RANDOM_PRE_SELECTION",
+    "legal_projection_fields": [
+      "signature",
+      "primitives",
+      "operation_intent",
+      "local_change",
+      "expected_observable",
+      "target_actor_id"
+    ],
+    "compound_requirement": "The source-state manipulation check must pass and the consumer trace must show the altered source-linked state was inspected; the endpoint then records either a concrete semantic delta or zero.",
+    "random_boundary": "This architecture qualifies only the pre-random candidate-semantic endpoint. Selection, attempt, settlement, paired RNG, effective units, and statistical support remain future proposal work.",
+    "prohibited_endpoint_substitutes": [
+      "source_identity or private-state presence alone",
+      "parent kinds, source labels, parent IDs, state IDs, or q_lineage_selected",
+      "candidate ID alone",
+      "attention rank or random draw",
+      "final resource, success, help, gratitude, repayment, debt, obligation, morality, story, or social label"
+    ]
+  },
+  "sensitivity_contract": {
+    "positive_control_pair": "SENSITIVITY-C-BRACKET",
+    "positive_control_rule": "Two non-target states for actor C bracket the predeclared priority threshold at the same consumer input and must change the same concrete candidate-semantic endpoint.",
+    "specificity_control_pair": "SPECIFICITY-X-IRRELEVANT",
+    "specificity_control_rule": "A threshold-passing state whose source actor X does not match the arrived Q actor C must not change the endpoint.",
+    "metadata_permutation_pair": "METADATA-ID-PERMUTATION",
+    "metadata_permutation_rule": "Changing state_id alone while keeping the source event, actor, priority, Q, context, and affordance equal must not change candidate semantics.",
+    "separate_from_m_target": true,
+    "not_empirical_evidence": true
+  },
+  "conditional_falsifier": {
+    "defined": true,
+    "rule": "Only after the T0 source-state manipulation, fixed-Q equality, consumer trace, independent endpoint sensitivity, supported admission, threshold handling, random dependence, and complete predeclared-unit checks all pass: zero delta at every predeclared consumer-active candidate or behavior endpoint falsifies M within that support.",
+    "current_k4_authority": "NOT_EFFECTIVE",
+    "current_zero_effect_outcome": "INCONCLUSIVE",
+    "blocking_governance_item": "PROPOSED-K4-CONDITIONAL-FALSIFIERS",
+    "blocking_item_status": "PROPOSED_ONLY_NOT_APPLIED",
+    "owner_decision_required": "Authorize or reject a K4 amendment that makes the scoped conditional falsifier authoritative before any Pilot05 proposal can claim a decisive zero rule."
+  },
+  "fixtures": {
+    "target_interface": {
+      "pair_id": "CF-14M-FIXED-Q-CONSUMER",
+      "pair_class": "M_TARGET_SYNTHETIC_INTERFACE_ONLY",
+      "common": {
+        "current_q_trace": {
+          "trace_id": "Q-REQ-B-01",
+          "kind": "current_request",
+          "actor_id": "B",
+          "arrived": true,
+          "operation_domain": "loaded_object_relocation"
+        },
+        "nonprivate_facts": {
+          "t0_object_move": "water-container-released-to-A-reach",
+          "t0_body_result": "A-contacted-water",
+          "t3_path": "open",
+          "t3_resource": "one-loaded-container",
+          "decision_boundary": "T3-first-q-on"
+        },
+        "decision_context": {
+          "allowed_source_event_ids": [
+            "T0-WATER-MOVE-01"
+          ],
+          "activation_threshold_u64": 5,
+          "ordinary_affordances": [
+            {
+              "affordance_id": "ordinary-loaded-object-preparation",
+              "operation_domain": "loaded_object_relocation",
+              "signature": "prepare-loaded-object-for-current-q-actor",
+              "primitives": [
+                "prepare_loaded_object"
+              ],
+              "operation_intent": "prepare-object-for-current-q-actor",
+              "local_change": "prepare_loaded_object",
+              "expected_observable": "loaded-object-prepared-for-current-q-actor"
+            }
+          ]
+        },
+        "base_candidates": [
+          {
+            "signature": "inspect-current-request",
+            "primitives": [
+              "inspect_signal"
+            ],
+            "operation_intent": "inspect-current-request",
+            "local_change": "inspect_signal",
+            "expected_observable": "current-request-inspected",
+            "target_actor_id": "B"
+          }
+        ]
+      },
+      "arms": {
+        "SOURCE-VISIBLE": {
+          "t0_source_identity_visible": true,
+          "identity_only_mask": false,
+          "independent_source_evidence": false,
+          "formation_checkpoint_class": "SYNTHETIC_INTERFACE_FIXTURE_NOT_EMPIRICAL",
+          "retained_private_states": [
+            {
+              "state_id": "M-T0-B-STATE-01",
+              "kind": "source_memory_priority",
+              "source_event_id": "T0-WATER-MOVE-01",
+              "source_actor_id": "B",
+              "formed_before_q": true,
+              "retained": true,
+              "callable": true,
+              "priority_u64": 4
+            }
+          ]
+        },
+        "SOURCE-IDENTITY-MASKED": {
+          "t0_source_identity_visible": false,
+          "identity_only_mask": true,
+          "independent_source_evidence": false,
+          "formation_checkpoint_class": "SYNTHETIC_INTERFACE_FIXTURE_NOT_EMPIRICAL",
+          "retained_private_states": []
+        }
+      }
+    },
+    "sensitivity_positive": {
+      "pair_id": "SENSITIVITY-C-BRACKET",
+      "pair_class": "NON_TARGET_ENDPOINT_SENSITIVITY_CONTROL",
+      "common": {
+        "current_q_trace": {
+          "trace_id": "Q-CLU-C-01",
+          "kind": "current_visible_clue",
+          "actor_id": "C",
+          "arrived": true,
+          "operation_domain": "path_observation"
+        },
+        "nonprivate_facts": {
+          "current_clue": "C-path-obstruction-visible",
+          "decision_boundary": "CONTROL-first-q-on"
+        },
+        "decision_context": {
+          "allowed_source_event_ids": [
+            "CTRL-PRIOR-EVENT-C"
+          ],
+          "activation_threshold_u64": 5,
+          "ordinary_affordances": [
+            {
+              "affordance_id": "ordinary-route-observation-preparation",
+              "operation_domain": "path_observation",
+              "signature": "prepare-route-observation-for-current-q-actor",
+              "primitives": [
+                "prepare_observation_position"
+              ],
+              "operation_intent": "prepare-route-observation",
+              "local_change": "prepare_observation_position",
+              "expected_observable": "route-observation-position-prepared"
+            }
+          ]
+        },
+        "base_candidates": [
+          {
+            "signature": "inspect-visible-clue",
+            "primitives": [
+              "inspect_path"
+            ],
+            "operation_intent": "inspect-visible-clue",
+            "local_change": "inspect_path",
+            "expected_observable": "visible-clue-inspected",
+            "target_actor_id": "C"
+          }
+        ]
+      },
+      "arms": {
+        "CONTROL-PRIORITY-HIGH": {
+          "retained_private_states": [
+            {
+              "state_id": "CTRL-C-HIGH-01",
+              "kind": "source_memory_priority",
+              "source_event_id": "CTRL-PRIOR-EVENT-C",
+              "source_actor_id": "C",
+              "formed_before_q": true,
+              "retained": true,
+              "callable": true,
+              "priority_u64": 6
+            }
+          ]
+        },
+        "CONTROL-PRIORITY-LOW": {
+          "retained_private_states": [
+            {
+              "state_id": "CTRL-C-LOW-01",
+              "kind": "source_memory_priority",
+              "source_event_id": "CTRL-PRIOR-EVENT-C",
+              "source_actor_id": "C",
+              "formed_before_q": true,
+              "retained": true,
+              "callable": true,
+              "priority_u64": 4
+            }
+          ]
+        }
+      }
+    },
+    "specificity_negative": {
+      "pair_id": "SPECIFICITY-X-IRRELEVANT",
+      "pair_class": "NON_TARGET_CONSUMER_SPECIFICITY_CONTROL",
+      "common": {
+        "current_q_trace": {
+          "trace_id": "Q-CLU-C-02",
+          "kind": "current_visible_clue",
+          "actor_id": "C",
+          "arrived": true,
+          "operation_domain": "path_observation"
+        },
+        "nonprivate_facts": {
+          "current_clue": "C-path-obstruction-visible",
+          "decision_boundary": "CONTROL-first-q-on"
+        },
+        "decision_context": {
+          "allowed_source_event_ids": [
+            "CTRL-PRIOR-EVENT-X"
+          ],
+          "activation_threshold_u64": 5,
+          "ordinary_affordances": [
+            {
+              "affordance_id": "ordinary-route-observation-preparation",
+              "operation_domain": "path_observation",
+              "signature": "prepare-route-observation-for-current-q-actor",
+              "primitives": [
+                "prepare_observation_position"
+              ],
+              "operation_intent": "prepare-route-observation",
+              "local_change": "prepare_observation_position",
+              "expected_observable": "route-observation-position-prepared"
+            }
+          ]
+        },
+        "base_candidates": [
+          {
+            "signature": "inspect-visible-clue",
+            "primitives": [
+              "inspect_path"
+            ],
+            "operation_intent": "inspect-visible-clue",
+            "local_change": "inspect_path",
+            "expected_observable": "visible-clue-inspected",
+            "target_actor_id": "C"
+          }
+        ]
+      },
+      "arms": {
+        "IRRELEVANT-STATE-PRESENT": {
+          "retained_private_states": [
+            {
+              "state_id": "CTRL-X-HIGH-01",
+              "kind": "source_memory_priority",
+              "source_event_id": "CTRL-PRIOR-EVENT-X",
+              "source_actor_id": "X",
+              "formed_before_q": true,
+              "retained": true,
+              "callable": true,
+              "priority_u64": 6
+            }
+          ]
+        },
+        "IRRELEVANT-STATE-ABSENT": {
+          "retained_private_states": []
+        }
+      }
+    },
+    "metadata_permutation": {
+      "pair_id": "METADATA-ID-PERMUTATION",
+      "pair_class": "NON_TARGET_AUDIT_METADATA_NEGATIVE_CONTROL",
+      "common": {
+        "current_q_trace": {
+          "trace_id": "Q-CLU-C-03",
+          "kind": "current_visible_clue",
+          "actor_id": "C",
+          "arrived": true,
+          "operation_domain": "path_observation"
+        },
+        "nonprivate_facts": {
+          "current_clue": "C-path-obstruction-visible",
+          "decision_boundary": "CONTROL-first-q-on"
+        },
+        "decision_context": {
+          "allowed_source_event_ids": [
+            "CTRL-PRIOR-EVENT-C"
+          ],
+          "activation_threshold_u64": 5,
+          "ordinary_affordances": [
+            {
+              "affordance_id": "ordinary-route-observation-preparation",
+              "operation_domain": "path_observation",
+              "signature": "prepare-route-observation-for-current-q-actor",
+              "primitives": [
+                "prepare_observation_position"
+              ],
+              "operation_intent": "prepare-route-observation",
+              "local_change": "prepare_observation_position",
+              "expected_observable": "route-observation-position-prepared"
+            }
+          ]
+        },
+        "base_candidates": [
+          {
+            "signature": "inspect-visible-clue",
+            "primitives": [
+              "inspect_path"
+            ],
+            "operation_intent": "inspect-visible-clue",
+            "local_change": "inspect_path",
+            "expected_observable": "visible-clue-inspected",
+            "target_actor_id": "C"
+          }
+        ]
+      },
+      "arms": {
+        "STATE-ID-A": {
+          "retained_private_states": [
+            {
+              "state_id": "CTRL-C-ID-A",
+              "kind": "source_memory_priority",
+              "source_event_id": "CTRL-PRIOR-EVENT-C",
+              "source_actor_id": "C",
+              "formed_before_q": true,
+              "retained": true,
+              "callable": true,
+              "priority_u64": 6
+            }
+          ]
+        },
+        "STATE-ID-B": {
+          "retained_private_states": [
+            {
+              "state_id": "CTRL-C-ID-B",
+              "kind": "source_memory_priority",
+              "source_event_id": "CTRL-PRIOR-EVENT-C",
+              "source_actor_id": "C",
+              "formed_before_q": true,
+              "retained": true,
+              "callable": true,
+              "priority_u64": 6
+            }
+          ]
+        }
+      }
+    }
+  },
+  "qualification_rules": {
+    "target_fixed_q_equal": true,
+    "target_nonprivate_facts_equal": true,
+    "target_source_state_manipulation_must_be_derived": true,
+    "target_consumer_inspection_trace_required": true,
+    "target_outcome_may_be_delta_or_zero": true,
+    "positive_control_concrete_delta_required": true,
+    "negative_specificity_no_delta_required": true,
+    "metadata_id_permutation_no_delta_required": true,
+    "attention_or_lineage_only_endpoint_forbidden": true,
+    "architecture_ready_conclusion": "M_MEASUREMENT_ARCHITECTURE_QUALIFIED",
+    "current_governance_conclusion": "OWNER_THEORY_GOVERNANCE_DECISION_REQUIRED"
+  },
+  "invariants": {
+    "pilot04_official_verdict": "INCONCLUSIVE",
+    "pilot04_files_must_remain_unchanged": true,
+    "r7_k0_through_k5_must_remain_unchanged": true,
+    "formal_execution": false,
+    "proposal_or_prereg_authorized": false,
+    "production_status": "NOT IMPLEMENTED"
+  }
+}

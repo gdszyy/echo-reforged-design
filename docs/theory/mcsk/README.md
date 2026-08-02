@@ -6,7 +6,7 @@
 >
 > 版本与纸面证据包：v0.9.6 / `MCSK-ORC-2026-07-15-r7`（v0.9.2/r3、v0.9.3/r4 为历史证据；v0.9.4/r5 为未冻结指纹的失败审计草案；v0.9.5/r6 为有冻结指纹、后由 `AUD-FIDELITY-01` 取代的历史工作基线）
 >
-> 当前边界：理论、纸面状态推演、内部归档实验、反事实与文档治理；Pilot04 正式批 archive/audit PASS、机制 INCONCLUSIVE；Pilot05 readiness 结论为 OWNER_THEORY_DECISION_REQUIRED，未授权 proposal、freeze 或正式运行，生产代码未实现
+> 当前边界：理论、纸面状态推演、内部归档实验、反事实与文档治理；Pilot04 正式批 archive/audit PASS、机制 INCONCLUSIVE；M 技术架构与 K4 scoped overlay 已资格化，M runtime reference system design 已完成并通过 67 项测试与 160 项独立校验；当前无 Pilot05 M empirical verdict，Godot production 未实现
 
 ## 运行状态账
 
@@ -17,7 +17,10 @@
 | [DH-PILOT-03](./runs/v0-dh-pilot-03.md) | archive **PASS** | **INCONCLUSIVE** | 当前可复算的内部归档实验；`LOADED_OBJECT_PHYSICAL_INFEASIBILITY` 只适用于第三批新增四格组 |
 | [DH-PILOT-04](./runs/v0-dh-pilot-04.md) | **RUN COMPLETE**；archive/audit **PASS** | **INCONCLUSIVE** | prereg A、runner C 与结果证据已通过 [PR #1](https://github.com/gdszyy/echo-reforged-design/pull/1) 以 merge commit 合并至 `main`；非 independently time-anchored |
 | [DH-PILOT-04 POSTMORTEM](./runs/v0-dh-pilot-04-postmortem.md) | analyzer/auditor **PASS**；**POST-HOC / EXPLORATORY** | **THEORY_REQUIRED**（不回写正式 verdict） | Pilot05 正式运行与 prereg freeze **NO-GO**；未产出 Pilot05 proposal |
-| [DH-PILOT-05 READINESS](./runs/v0-dh-pilot-05-readiness.md) | definition/contract/independent validator **PASS** | **OWNER_THEORY_DECISION_REQUIRED** | Q/M/P 未获权威唯一选择；只完成测量预定义，未创建或授权 Pilot05 proposal、freeze、formal run |
+| [DH-PILOT-05 READINESS](./runs/v0-dh-pilot-05-readiness.md) | definition/contract/independent validator **PASS** | **OWNER_THEORY_DECISION_REQUIRED**（历史阶段） | 当时 Q/M/P 尚未唯一选择；后续已选择 M，但未创建 Pilot05 proposal、freeze、formal run |
+| [DH-PILOT-05 M TARGET](./runs/v0-dh-pilot-05-m-target.md) | Owner decision / M-specific independent validator **PASS** | **NO_VALID_MEASUREMENT** | M 为唯一主目标，Q/P 延后；qualified architecture + executable reference 已完成，但尚无 production endpoint 或 empirical run |
+| [DH-PILOT-05 M ARCHITECTURE + K4 OVERLAY](./runs/v0-dh-pilot-05-m-target.md#11-k4m-条件证伪增补已授权并生效) | architecture 31/31、independent 86/86、tests 26/26；overlay validator 117/117、tests 35/35 **PASS** | **K4_M_SCOPED_CONDITIONAL_FALSIFIER_EFFECTIVE** | [M-only 增补](../../../experiments/mcsk_v0_pilot_05_readiness/m_architecture/k4_amendment/k4-m-scoped-conditional-falsifier-amendment.md) 已生效；当前无 empirical verdict，未授权 proposal/prereg/formal |
+| [M RUNTIME SYSTEM DESIGN](../../../experiments/mcsk_v0_pilot_05_readiness/m_runtime_design/README.md) | reference replay **PASS**；tests 67/67；independent validator 160/160 **PASS** | **REFERENCE SYSTEM DESIGN COMPLETE** | 私人来源记忆从感知/原因/记忆三账本绑定重放后只增加普通候选；选择/执行/结算保持通用；production **NOT IMPLEMENTED** |
 | production | **NOT IMPLEMENTED** | 不适用 | 当前实验工具和纸面契约不是生产系统 |
 
 [V0 证据基线审计](./runs/v0-evidence-baseline-audit.md)绑定 Git 归档提交 `72f5ab870a68f63c7cecd394b0c1442485ebac25`。Pilot01–03 的字节闭包和 canonical verifier 当前可复算，机制结论仍均为 INCONCLUSIVE；没有发现独立时间锚。Pilot04 已在单独 Goal 授权下完成一次正式批：prereg A `47fbfae07035a96c5dffc7d29df265c3c853da17`、attestation B `cf27dd94dc950e1b33fb6a0e767c80a42ad21214`、runner C `ebf879060c64f818479229668a85c120c911e0ce`、evidence commit `75fba310d2103f99e9050b899e4f195f41263e5f`，archive/audit PASS，机制 INCONCLUSIVE。完整六提交证据链已通过 [PR #1](https://github.com/gdszyy/echo-reforged-design/pull/1) 以 merge commit `d9ca1b9c4494094cea8b7b77cca26ab1c9c65566` 合并至 `main`。当前状态为 **MERGED TO MAIN / RUN COMPLETE**；不得称 independently time-anchored、production-ready 或 MCSK/V0 机制整体通过。

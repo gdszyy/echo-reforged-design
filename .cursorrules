@@ -1,0 +1,5 @@
+Read `AGENTS.md` first.
+
+Then read `.cursor/rules/global.md` and `.cursor/rules/index_governance.md`.
+Use `.cursor/rules/process_insights/index.md` for cross-module or historically fragile flows.
+Do not treat archive/reference files as current unless a current index promotes them.
