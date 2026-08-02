@@ -4,6 +4,14 @@
 `create_game_acceptance_service` 打包为 Railway Web service。它不修改模拟器、事件账本、
 R4 read contract 或 UI 权威边界，也不把 Python reference 晋级为 Godot production。
 
+## 当前发布
+
+- 公网地址：<https://echo-reforged-design-production.up.railway.app/>
+- Railway project：`agile-balance`（`de28faec-a2ea-4012-8302-7a1a5dba8db0`）
+- Railway service：`echo-reforged-design`（`d09b189c-5d85-4f4c-bd86-2641ec483a99`）
+- 成功 deployment：`7bcf536e-c3bd-4de0-bd67-3414e5d8d670`
+- 来源：公开 GitHub 仓库 `gdszyy/echo-reforged-design` 的 `main`
+
 ## Railway 设置
 
 从仓库根目录构建，并在 Railway service settings 中配置：
@@ -12,10 +20,11 @@ R4 read contract 或 UI 权威边界，也不把 Python reference 晋级为 Godo
 - Dockerfile path：`prototype/mcsk_game_ui/railway/Dockerfile`
 - Healthcheck path：`/`
 - Start command：留空，使用 Dockerfile `CMD`
-- Public domain：部署健康后再生成
+- Public target port：`8080`（Railway 当前向容器注入的 `PORT`）
 
-容器只复制 Python 核心 package、`run.py` 与 fixed-scene 静态文件。它以非 root UID
-`65534` 运行，监听 `0.0.0.0:${PORT}`，没有第三方 Python 依赖。
+容器只复制 Python 核心 package、`run.py`、fixed-scene 静态文件，以及核心适配器启动所需的
+M reference runtime 与 consumer policy。它以非 root UID `65534` 运行，监听
+`0.0.0.0:${PORT}`，没有第三方 Python 依赖。
 
 ## 公网边界
 
@@ -33,4 +42,3 @@ python -B prototype/mcsk_ecosystem/run.py serve --host 127.0.0.1 --port 8766 --f
 
 验收至少覆盖 `/`、`/api/game/snapshot?step=0`、events 分页、只读 control 拒绝、页面完整
 播放与 console/响应式检查。
-

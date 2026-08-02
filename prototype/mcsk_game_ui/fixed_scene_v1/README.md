@@ -82,3 +82,8 @@ fail-closed，当前共 65 组断言。
 acceptance fixture 与本页面，使用 Railway 注入的 `PORT`，并保持 `allow_advance=False`。
 公网部署仍是 Python reference 展示，不是 Godot production，也不提供应用层身份认证或
 多租户安全边界。
+
+当前只读公网演示：<https://echo-reforged-design-production.up.railway.app/>。2026-08-03
+公网验收从 step 0 播放到 `sequence 156 / World Step 7`，run 为
+`mcsk-r4-acceptance-v1`，console error 为 0；完整发布记录见
+[REQ-20260803-github-railway-publish](../work_items/archive/REQ-20260803-github-railway-publish.md)。
