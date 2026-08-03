@@ -23,7 +23,7 @@ prototype/mcsk_game_ui/
    └─ archive/           # 已收口需求卡
 ```
 
-`observer_v1` 是冻结的研究/证据观察器，不是固定场景游戏界面的设计承诺，也不会被改写成新游戏壳。`fixed_scene_v1` 是独立活动应用：只消费 `mcsk-game-read-v1`，不复用 archive 页面，不调用旧 observer 或控制 API。
+`observer_v1` 是冻结的研究/证据观察器，不是固定场景游戏界面的设计承诺，也不会被改写成新游戏壳。`fixed_scene_v1` 是独立活动应用：它用抽象 2D 世界舞台同时呈现地点、道路、人物、物件、公开表达和人类可读旁白，只消费 `mcsk-game-read-v1`，不复用 archive 页面，不调用旧 observer 或控制 API。原始事件与 hash 默认隐藏在开发者视图。
 
 ## 当前集成方式
 

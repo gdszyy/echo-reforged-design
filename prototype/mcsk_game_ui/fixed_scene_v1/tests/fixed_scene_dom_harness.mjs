@@ -677,6 +677,13 @@ function apiAndAccessibilityScenario() {
   assert.match(markup, /data-action="toggle-play"/);
   assert.match(markup, /data-action="replay"/);
   assert.match(markup, /客户端不重算、覆盖或冒充核心 state hash/);
+  assert.match(markup, /class="world-stage"/);
+  assert.match(markup, /class="story-deck"/);
+  assert.match(markup, /<details class="developer-view">/);
+  assert.equal((markup.match(/class="place-node/g) ?? []).length, 3);
+  assert.match(markup, /阿澄踏上道路，旅程仍在继续/);
+  assert.match(markup, /data-actor-id="p000"/);
+  assert.match(markup, /data-object-id="object:handoff-token"/);
 
   const systemEvent = {
     event_id: "evt:system-clock",
@@ -705,7 +712,7 @@ function apiAndAccessibilityScenario() {
   );
   assert.match(UI.renderMarkup(systemState), /未提供公开原因/);
   assert.equal(systemState.transport.cursorSequence, 6);
-  return 10;
+  return 17;
 }
 
 function exitContractScenario() {

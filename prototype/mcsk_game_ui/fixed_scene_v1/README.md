@@ -1,7 +1,9 @@
 # MCSK Fixed Scene V1
 
-`fixed_scene_v1` 是 `mcsk-game-read-v1` 的独立、只读固定场景界面。它使用 vanilla
-HTML/CSS/JavaScript，不依赖构建链，也不复用或修改 `archive/observer_v1`。
+`fixed_scene_v1` 是 `mcsk-game-read-v1` 的独立、只读小世界剧场。玩家首屏以三个地点、
+道路、人物、携带物、公开表达和故事旁白理解已发生的世界变化；原始场景卡、事件与 hash
+默认收进折叠的开发者视图。它使用 vanilla HTML/CSS/JavaScript，不依赖构建链，也不
+复用或修改 `archive/observer_v1`。
 
 ## 证据边界
 
@@ -10,6 +12,14 @@ HTML/CSS/JavaScript，不依赖构建链，也不复用或修改 `archive/observ
 - 场景切换、URL hash、播放暂停、播放速度、镜头和动画都只是本地表现状态。
 - 页面不调用 `/api/control`、旧 observer API 或逐事件详情接口。
 - 这是 Python 参考模拟器的验收 UI，不是 Godot production。
+
+## 玩家视图与开发者视图
+
+- 玩家视图同时摆放 Origin、Route midpoint 与 Destination，不再要求先理解 tab 或事件表；
+- 人物只出现在投影声明的 `current_scene_id`，携带物只跟随服务端 holder/location；
+- 移动条、气泡、故事句、镜头和底部时间轴均是表现层，不参与结算；
+- 故事句只改写当前公开 event kind、actor、scene、expression 和 reason，不补写私有动机；
+- 手机断点使用纵向地图与固定底部播放卡，开发者视图仍默认关闭。
 
 ## 文件
 
@@ -66,9 +76,10 @@ node --check prototype/mcsk_game_ui/fixed_scene_v1/static/app.js
 python -B -m unittest discover -s prototype/mcsk_game_ui/fixed_scene_v1/tests -p "test_*.py" -v
 ```
 
-DOM harness 使用测试专用的冻结 contract payload，覆盖慢速移动、对话暂停、逐节点到达、
+DOM harness 使用测试专用的冻结 contract payload，覆盖三地点世界舞台、故事卡、默认折叠
+开发者视图、慢速移动、对话暂停、逐节点到达、
 公开表达、物品拾取、分页等价、重播/速度等价、暂停后继续的单播放链与负向
-fail-closed，当前共 65 组断言。
+fail-closed，当前共 72 组断言。
 
 2026-08-02 已用真实 `create_game_acceptance_service` 执行浏览器 smoke：桌面
 `1280×800` 与移动 `390×844` 均从 step 0 播放到 sequence 156 / World Step 7；暂停、

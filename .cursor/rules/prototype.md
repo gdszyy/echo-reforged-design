@@ -18,6 +18,7 @@ Status: `GOVERNANCE_STANDARD / CURRENT`
 - Core: `prototype/mcsk_ecosystem/README.md`
 - Game UI: `prototype/mcsk_game_ui/README.md`
 - Current fixed-scene UI: `prototype/mcsk_game_ui/fixed_scene_v1/README.md`
+- Active visual game-stage request: `prototype/mcsk_game_ui/work_items/active/REQ-20260803-visual-game-stage.md`
 - Archived GitHub/Railway publication record: `prototype/mcsk_game_ui/work_items/archive/REQ-20260803-github-railway-publish.md`
 - Archived implementation record: `prototype/mcsk_ecosystem/work_items/archive/REQ-20260729-world-step-movement-kernel.md`
 - Product contract: `docs/systems/scene-node-world-step-movement.md`

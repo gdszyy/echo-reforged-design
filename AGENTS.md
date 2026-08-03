@@ -31,10 +31,11 @@ An experiment PASS is not production evidence. The Python reference simulator is
 
 | Request | Status | Source of truth |
 | --- | --- | --- |
+| `REQ-20260803-visual-game-stage` | `Implementing` | `prototype/mcsk_game_ui/work_items/active/REQ-20260803-visual-game-stage.md` |
 | `REQ-20260803-github-railway-publish` | `Done / Railway Published / Archived` | `prototype/mcsk_game_ui/work_items/archive/REQ-20260803-github-railway-publish.md` |
 | `REQ-20260729-world-step-movement-kernel` | `Done / R4 Accepted / Archived` | `prototype/mcsk_ecosystem/work_items/archive/REQ-20260729-world-step-movement-kernel.md` |
 
-There is no active publication request. The Railway deployment is a public Python reference acceptance slice; it must not be described as Godot production.
+There is one active game-presentation request. It may replace the public fixed-scene presentation while preserving the same read-only Python reference boundary; it must not be described as Godot production.
 
 The active simulator and UI trees are currently part of a dirty, partly untracked checkout. Preserve them. Do not reset, clean, stash, relocate, or replace unrelated owner/agent work to make the tree look tidy.
 

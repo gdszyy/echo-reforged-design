@@ -1269,7 +1269,7 @@
     `;
   }
 
-  function renderMarkup(state) {
+  function renderTechnicalMarkup(state) {
     if (!state || !state.authoritative) {
       return `
         <section class="loading-card" aria-live="polite">
@@ -1513,6 +1513,251 @@
           </section>
         </aside>
       </div>
+    `;
+  }
+
+  // @section Visual world-stage markup
+
+  function actorInitial(actor) {
+    const displayName = actor.display_name.trim();
+    const displayNumber = displayName.match(/\d+$/);
+    if (displayNumber !== null) {
+      return displayNumber[0].slice(-2);
+    }
+    return displayName ? Array.from(displayName)[0] : "·";
+  }
+
+  function latestExpressionForScene(authoritative, sceneId, actorId = null) {
+    const matches = authoritative.publicExpressions.order
+      .map((expressionId) => authoritative.publicExpressions.byId[expressionId])
+      .filter(
+        (expression) =>
+          expression.current_scene_id === sceneId &&
+          (actorId === null || expression.sender_actor_id === actorId),
+      );
+    return matches.length > 0 ? matches[matches.length - 1] : null;
+  }
+
+  function objectsForActor(authoritative, actorId) {
+    return authoritative.objects.order
+      .map((objectId) => authoritative.objects.byId[objectId])
+      .filter((objectRecord) => objectRecord.holder_actor_id === actorId);
+  }
+
+  function storyBeat(authoritative) {
+    const event = authoritative.appliedEvents.at(-1) ?? null;
+    if (event === null) {
+      return {
+        kicker: "序章",
+        title: "世界安静地等待第一件事发生。",
+        detail: "人物、地点与物件已从权威快照中就位。",
+      };
+    }
+    const actorRecord = event.actor_id
+      ? authoritative.actors.byId[event.actor_id]
+      : null;
+    const actor = actorRecord?.display_name ?? "世界";
+    const scene = event.scene_id
+      ? authoritative.scenes.byId[event.scene_id]?.display_name ?? event.scene_id
+      : "这个世界";
+    const reason = event.payload.reason ?? "这是一件已经结算的公开事实。";
+    const expression = latestExpressionForScene(
+      authoritative,
+      event.scene_id,
+      event.actor_id,
+    );
+    let title = `${actor}在${scene}完成了一次行动。`;
+    if (event.kind.includes("move_progress")) {
+      title = `${actor}踏上道路，旅程仍在继续。`;
+    } else if (event.kind.includes("move_pause")) {
+      title = `${actor}暂时停下脚步，回应眼前的事。`;
+    } else if (event.kind === "actor_moved" || event.kind.includes("arriv")) {
+      title = `${actor}抵达了${scene}。`;
+    } else if (event.kind.includes("object") && event.kind.includes("pick")) {
+      title = `${actor}拿起了身边的物件。`;
+    } else if (event.kind.includes("expression") && expression !== null) {
+      title = `${actor}说：“${expression.display_text}”`;
+    } else if (event.kind.includes("time") || event.kind.includes("step")) {
+      title = "世界向前推进了一步。";
+    }
+    return {
+      kicker: `世界步 ${event.world_step} · 事件 ${event.sequence}`,
+      title,
+      detail: reason,
+    };
+  }
+
+  function renderWorldActor(actor, authoritative, sceneId) {
+    const expression = latestExpressionForScene(authoritative, sceneId, actor.actor_id);
+    const carried = objectsForActor(authoritative, actor.actor_id);
+    const pending = actor.pending_move;
+    const movement =
+      pending === null
+        ? ""
+        : `<div class="movement-mini">
+            <progress value="${pending.progress_work_u64}" max="${pending.required_work_u64}"
+              aria-label="${escapeHtml(`${actor.display_name} 的移动进度`)}"></progress>
+            ${pending.progress_work_u64} / ${pending.required_work_u64}
+          </div>`;
+    return `
+      <article class="world-actor" data-actor-id="${escapeHtml(actor.actor_id)}"
+        data-moving="${pending === null ? "false" : "true"}">
+        ${
+          expression === null
+            ? ""
+            : `<p class="actor-bubble"><span aria-hidden="true">${escapeHtml(
+                expression.emoji,
+              )}</span> ${escapeHtml(expression.display_text)}</p>`
+        }
+        <div class="actor-token" aria-hidden="true">${escapeHtml(actorInitial(actor))}</div>
+        <strong class="actor-name">${escapeHtml(actor.display_name)}</strong>
+        <span class="actor-action">${escapeHtml(actionLabel(actor.current_action))}</span>
+        ${movement}
+        ${carried
+          .map(
+            (objectRecord) =>
+              `<span class="carried-object" data-object-id="${escapeHtml(
+                objectRecord.object_id,
+              )}">◆ ${escapeHtml(objectRecord.display_name)}</span>`,
+          )
+          .join("")}
+      </article>`;
+  }
+
+  function renderWorldScene(scene, index, state) {
+    const authoritative = state.authoritative;
+    const actors = scene.occupant_actor_ids.map(
+      (actorId) => authoritative.actors.byId[actorId],
+    );
+    const looseObjects = authoritative.objects.order
+      .map((objectId) => authoritative.objects.byId[objectId])
+      .filter(
+        (objectRecord) =>
+          objectRecord.current_scene_id === scene.scene_id &&
+          objectRecord.holder_actor_id === null,
+      );
+    const selected = state.presentation.selectedSceneId === scene.scene_id;
+    return `
+      <section class="place-node scene-position-${index + 1}"
+        data-kind="${escapeHtml(scene.scene_type)}" data-selected="${selected}"
+        aria-labelledby="world-scene-title-${escapeHtml(scene.scene_id)}">
+        <button type="button" class="place-label" data-action="select-scene"
+          data-scene-id="${escapeHtml(scene.scene_id)}"
+          data-focus-key="world-scene-${escapeHtml(scene.scene_id)}"
+          aria-label="查看${escapeHtml(scene.display_name)}的技术细节">
+          <span>
+            <span class="place-type">${scene.scene_type === "route" ? "ROUTE" : "PLACE"}</span>
+            <strong id="world-scene-title-${escapeHtml(scene.scene_id)}">${escapeHtml(scene.display_name)}</strong>
+          </span>
+          <span class="resident-count">${actors.length} 人</span>
+        </button>
+        <span class="place-ground">
+          ${
+            actors.length > 0
+              ? actors.map((actor) => renderWorldActor(actor, authoritative, scene.scene_id)).join("")
+              : '<span class="empty-place">此刻无人停留</span>'
+          }
+          ${looseObjects
+            .map(
+              (objectRecord) =>
+                `<span class="ground-object" data-object-id="${escapeHtml(
+                  objectRecord.object_id,
+                )}">◆ ${escapeHtml(objectRecord.display_name)}</span>`,
+            )
+            .join("")}
+        </span>
+      </section>`;
+  }
+
+  function renderMarkup(state) {
+    if (!state || !state.authoritative || state.transport.error !== null) {
+      return renderTechnicalMarkup(state);
+    }
+    const authoritative = state.authoritative;
+    const beat = storyBeat(authoritative);
+    const statusLabel = {
+      ready: "等待故事",
+      fetching: "世界读取中",
+      playing: "故事正在发生",
+      caught_up: "已抵达此刻",
+      error: "世界已暂停",
+    }[state.transport.status] ?? state.transport.status;
+    const availableHead = Math.max(
+      authoritative.appliedSequence,
+      state.transport.availableHeadSequence,
+      1,
+    );
+    const progress = Math.min(
+      100,
+      Math.round((authoritative.appliedSequence / availableHead) * 100),
+    );
+    const routeSceneIds = authoritative.scenes.order.filter(
+      (sceneId) => authoritative.scenes.byId[sceneId].scene_type === "route",
+    );
+    const placeSceneIds = authoritative.scenes.order.filter(
+      (sceneId) => authoritative.scenes.byId[sceneId].scene_type !== "route",
+    );
+    const visualSceneOrder =
+      placeSceneIds.length >= 2
+        ? [placeSceneIds[0], ...routeSceneIds, ...placeSceneIds.slice(1)]
+        : authoritative.scenes.order;
+    const worldScenes = visualSceneOrder
+      .map((sceneId, index) =>
+        renderWorldScene(authoritative.scenes.byId[sceneId], index, state),
+      )
+      .join("");
+    return `
+      <section class="world-shell" aria-label="抽象小世界回放">
+        <div class="world-hud">
+          <p class="world-title"><span class="live-dot" aria-hidden="true"></span><strong>第 ${
+            authoritative.appliedWorldStep
+          } 步</strong><span>· 小世界实况</span></p>
+          <p class="world-status" role="status" aria-live="polite"
+            data-testid="transport-status"><span>${escapeHtml(statusLabel)}</span><strong>● 只读</strong></p>
+        </div>
+        <div class="world-stage" data-camera="${escapeHtml(
+          state.presentation.camera,
+        )}" data-testid="scene-stage">
+          <div class="world-map">
+            <div class="road-network" aria-hidden="true"></div>
+            ${worldScenes}
+          </div>
+        </div>
+        <section class="story-deck" aria-label="故事与播放控制">
+          <div class="story-copy">
+            <p class="section-kicker">${escapeHtml(beat.kicker)}</p>
+            <h2>${escapeHtml(beat.title)}</h2>
+            <p>${escapeHtml(beat.detail)}</p>
+          </div>
+          <div class="control-group">
+            <button type="button" class="primary-control" data-action="toggle-play"
+              data-focus-key="toggle-play" aria-pressed="${state.presentation.playing ? "true" : "false"}">
+              ${state.presentation.playing ? "Ⅱ 暂停" : "▶ 继续"}
+            </button>
+            <button type="button" class="icon-button" data-action="replay"
+              data-focus-key="replay" aria-label="从头重播">↺</button>
+            <button type="button" class="icon-button" data-action="toggle-camera"
+              data-focus-key="camera" aria-pressed="${state.presentation.camera === "detail" ? "true" : "false"}"
+              aria-label="切换世界镜头">${state.presentation.camera === "detail" ? "近" : "远"}</button>
+            <label>速度
+              <select data-action="rate" data-focus-key="rate" aria-label="播放速度">
+                ${[0.5, 1, 2, 4]
+                  .map(
+                    (rate) =>
+                      `<option value="${rate}" ${state.presentation.rate === rate ? "selected" : ""}>${rate}×</option>`,
+                  )
+                  .join("")}
+              </select>
+            </label>
+          </div>
+          <div class="timeline" aria-hidden="true"><span class="timeline-fill"
+            style="--timeline-progress: ${progress}%"></span></div>
+        </section>
+      </section>
+      <details class="developer-view">
+        <summary>开发者视图 · 场景、原始事件与校验信息</summary>
+        ${renderTechnicalMarkup(state)}
+      </details>
     `;
   }
 
