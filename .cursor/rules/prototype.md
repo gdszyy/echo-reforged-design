@@ -18,7 +18,7 @@ Status: `GOVERNANCE_STANDARD / CURRENT`
 - Core: `prototype/mcsk_ecosystem/README.md`
 - Game UI: `prototype/mcsk_game_ui/README.md`
 - Current fixed-scene UI: `prototype/mcsk_game_ui/fixed_scene_v1/README.md`
-- Active live mining-world request: `prototype/mcsk_game_ui/work_items/active/REQ-20260803-live-mining-world.md`
+- Archived live mining-world publication record: `prototype/mcsk_game_ui/work_items/archive/REQ-20260803-live-mining-world.md`
 - Archived semantic mining-world publication record: `prototype/mcsk_game_ui/work_items/archive/REQ-20260803-semantic-mining-world.md`
 - Archived visual game-stage record: `prototype/mcsk_game_ui/work_items/archive/REQ-20260803-visual-game-stage.md`
 - Archived GitHub/Railway publication record: `prototype/mcsk_game_ui/work_items/archive/REQ-20260803-github-railway-publish.md`
@@ -52,4 +52,4 @@ Run `verify full` before freezing a new public game read API. Regenerate the cod
 
 ## Parallel Work
 
-The live mining-world workstream uses branch `codex/REQ-20260803-live-mining-world` and is in M6 publication after Railway browser acceptance and current M5 evidence. Parallel agents must own disjoint files, preserve the frozen fixtures and legacy semantics, and leave GitHub `main` publication, final Railway confirmation, and archival to the parent workstream.
+There are no active prototype requests. Future work must start a new scoped work item, preserve the frozen fixtures and legacy semantics, and treat the archived live mining-world record as publication evidence rather than an active implementation queue.

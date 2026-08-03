@@ -125,6 +125,9 @@ step 49；公网 API 从 step 0 推进到 5、6，重复请求返回完全相同
 0。浏览器验收 deployment 为 `0e379ecb-7c17-4cfc-969b-e92e63dd3dfa`，来源提交为
 `020868b89e5b584a827dca45167f4b4c46103e1e`；完整脱敏证据见
 [live mining-world browser receipt](browser_receipts/LIVE_MINING_WORLD_20260803.json)。
+证据闭环提交 `c998b99c306e7390478e7714400e4da5d1066bc3` 随后在 clean tree 通过
+`verify full` 22/22，快进进入 GitHub `main`，并由 Railway deployment
+`21a4d93c-c222-4889-8b64-7e6a29e32496` 成功发布；REQ 已归档。
 
 2026-08-02 已用真实 `create_game_acceptance_service` 执行浏览器 smoke：桌面
 `1280×800` 与移动 `390×844` 均从 step 0 播放到 sequence 156 / World Step 7；暂停、

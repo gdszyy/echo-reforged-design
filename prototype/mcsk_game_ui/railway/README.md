@@ -13,13 +13,17 @@ API 与回放回归夹具；live factory 不会原地解锁或覆盖它们。
 - Railway service：`echo-reforged-design`（`d09b189c-5d85-4f4c-bd86-2641ec483a99`）
 - 当前 live 浏览器验收 deployment：`0e379ecb-7c17-4cfc-969b-e92e63dd3dfa`（`SUCCESS`）
 - 当前 live 验收源码：`020868b89e5b584a827dca45167f4b4c46103e1e`，分支 `codex/REQ-20260803-live-mining-world`
+- GitHub `main` 证据闭环提交：`c998b99c306e7390478e7714400e4da5d1066bc3`
+- `main` 对应 Railway deployment：`21a4d93c-c222-4889-8b64-7e6a29e32496`（`SUCCESS`）
 - 历史 frozen baseline 提交：`d432f1faa856d8e18295adcc4a7bcbe61e37dd48`，来自公开仓库 `main`
 
 当前仓库 Dockerfile 已切换到 live factory。M4 已在上面的分支来源 deployment 验证公网
 跨越 World Step 4、exact retry、合法移动、刷新恢复、暂停、回放、ended 新世界，以及桌面/
 手机响应式与 console。完整脱敏证据见
 [live mining-world browser receipt](../fixed_scene_v1/browser_receipts/LIVE_MINING_WORLD_20260803.json)。
-该 deployment 是实际浏览器验收对象，不冒充尚未完成的 GitHub `main` 最终发布来源。
+该 deployment 是实际浏览器验收对象；随后相同实现连同脱敏收据与 current evidence 由
+`c998b99…` 快进进入 GitHub `main`，并在 `21a4d93c…` 成功发布。后者的 `/`、`/app.js`
+与 `/styles.css` 均返回 HTTP 200。
 
 ## Railway 设置
 
@@ -59,4 +63,4 @@ python -B prototype/mcsk_ecosystem/run.py serve --host 127.0.0.1 --port 8766 --f
 M4 已覆盖 `/`、live create/resume/step、session-scoped snapshot/events、跨越 World
 Step 4、幂等/429/ended 新建、旧 frozen API 回归，以及桌面/手机 console 与响应式检查。
 clean-tree `verify full` 为 22/22 PASS；收据加入后的 E01～E15 rebuild/status 已 15/15 PASS。
-M6 将精确证据提交推入 GitHub `main`，并确认 main 对应的 Railway deployment 后归档。
+M6 已完成：精确证据提交已进入 GitHub `main`，对应 Railway deployment 成功，REQ 已归档。

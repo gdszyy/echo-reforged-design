@@ -1,9 +1,10 @@
 # REQ-20260803-live-mining-world：实时矿场世界会话
 
-状态：Implementing
+状态：Done / Railway Published / Archived
 负责人：Codex
 最后更新：2026-08-03
-当前里程碑：M6
+归档日期：2026-08-03
+当前里程碑：M6 完成
 
 ## 目标
 
@@ -97,7 +98,7 @@
 - [x] M3 UI 实现：实时/回放分离、玩家控制与明确状态完成
 - [x] M4 验证完成：专项、quick/full、浏览器与公网跨过第 4 步
 - [x] M5 索引与证据同步：auto index、system docs、E01～E15、链接与收据完成
-- [ ] M6 发布归档：GitHub main、Railway、清理、REQ 归档
+- [x] M6 发布归档：GitHub main、Railway、清理、REQ 归档
 
 ## 验收标准
 
@@ -126,14 +127,15 @@
 | 2026-08-03 | M4-clean | 将实现与阶段文档精确提交为 `020868b89e5b584a827dca45167f4b4c46103e1e`，在 clean worktree 重跑 full | `verify full` 22/22 PASS，Pilot05 clean-tree 闸门通过 | 部署该已验证源码到 Railway |
 | 2026-08-03 | M4-public | Railway CLI 部署 `0e379ecb-7c17-4cfc-969b-e92e63dd3dfa` 成功，并对公网 API、桌面与手机页面做独立验收 | API 从 step 0 推进到 5、6，exact retry 完全幂等，玩家由 `settlement` 到 `field`；桌面跨越 step 4、移动、暂停 54→54、回放返回 head 54、刷新续接到 57；手机忙碌期移动到 `river` 的 step 66、ended step 67 后成功新建 step-zero 世界；两视口无横向溢出，console 0 warning/error | 冻结脱敏收据并重建最终实验 current evidence |
 | 2026-08-03 | M5 | 冻结不含 session/run capability 的 live 浏览器收据，执行 quick、E01～E15 rebuild/status 与 full code index | quick 3/3 PASS；E01～E15 rebuild/status 15/15 PASS，33 manifests 统一 code hash `4ac3c1fec80a1fe7cca9be7844165da9644fdb367f2f8665b6dbf830db5ca00e`，index hash `479da19b713019c8c205835b49c7961bba25851873c2299f931db3191e1dafc3`；code index 32 files / 0 warnings | 精确提交证据，在 clean tree 重跑 full 后推送 main |
+| 2026-08-03 | M6 | 提交证据闭环 `c998b99c306e7390478e7714400e4da5d1066bc3`，在 clean tree 重跑 full，刷新远端并验证快进关系后推送 GitHub `main`，等待对应 Railway 发布并检查静态入口 | `verify full` 22/22 PASS；`origin/main` 由 `98ae4b9…` 快进到 `c998b99…`；Railway deployment `21a4d93c-c222-4889-8b64-7e6a29e32496` 来源为 `main` / `c998b99…` 且 `SUCCESS`；`/`、`/app.js`、`/styles.css` 均 HTTP 200 | M6 完成，REQ 归档 |
 
-M4、M5 已完成。浏览器验收部署来源于分支提交 `020868b…`；它证明 live runtime 与当前公网地址可用，但在最终证据提交进入 GitHub `main` 且 main 对应 Railway 部署确认前，不提前关闭 M6。
+M0～M6 均已完成。浏览器验收 deployment `0e379ecb…` 保留为真实 API、桌面与手机交互证据；`main` deployment `21a4d93c…` 证明同一实现与闭环证据已经从仓库默认分支成功发布。两者职责不同，不相互冒充。
 
 ## 收口清单
 
-- [ ] 无未归属临时文件
-- [ ] 无错误或过期文档留在活跃入口
-- [ ] 所有索引已更新或明确无需更新
-- [ ] 测试、浏览器与部署证据已记录
-- [ ] TODO/需求状态已同步或明确不涉及
-- [ ] 用户可从本卡理解实时/回放、权威/表现和持久化边界
+- [x] 无未归属临时文件
+- [x] 无错误或过期文档留在活跃入口
+- [x] 所有索引已更新或明确无需更新
+- [x] 测试、浏览器与部署证据已记录
+- [x] TODO/需求状态已同步或明确不涉及
+- [x] 用户可从本卡理解实时/回放、权威/表现和持久化边界

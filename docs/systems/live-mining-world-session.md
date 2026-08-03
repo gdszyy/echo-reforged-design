@@ -1,6 +1,6 @@
 # Live Mining World Session
 
-Status: `REFERENCE IMPLEMENTED / M4 RAILWAY BROWSER ACCEPTED / M5 EVIDENCE CURRENT / M6 PUBLICATION`
+Status: `REFERENCE IMPLEMENTED / RAILWAY PUBLISHED / REQ ARCHIVED`
 
 Owner request: `REQ-20260803-live-mining-world`
 
@@ -205,4 +205,9 @@ document-level horizontal overflow. After adding the final receipt, quick was
 `4ac3c1fec80a1fe7cca9be7844165da9644fdb367f2f8665b6dbf830db5ca00e`
 and index hash
 `479da19b713019c8c205835b49c7961bba25851873c2299f931db3191e1dafc3`.
-GitHub `main` publication and archival remain M6.
+The evidence closure commit `c998b99c306e7390478e7714400e4da5d1066bc3`
+passed clean-tree `verify full` 22/22, fast-forwarded to GitHub `main`, and
+produced successful Railway deployment
+`21a4d93c-c222-4889-8b64-7e6a29e32496`. The deployed `/`, `/app.js` and
+`/styles.css` endpoints returned HTTP 200. M6 is complete and the owner work
+item is archived.
