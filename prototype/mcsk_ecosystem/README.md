@@ -6,7 +6,7 @@
 
 本目录是社会模拟器核心，只保存状态、决策、结算、事件、服务接口、实验和核心测试。现有页面及其专属 UI 验收材料已迁至独立的 [MCSK Game UI 项目](../mcsk_game_ui/README.md)，核心仅通过显式静态目录适配它。
 
-[场景节点、世界步与移动进度规范](../../docs/systems/scene-node-world-step-movement.md) 是场景化改造的目标契约。当前 config-v3 已能在固定地点图上执行全员共同快照、统一结算和单边移动进度；慢速角色留在起点累积工作，主要行动可暂停，死亡先取消，到达仍只跨一个相邻节点。R4 已新增严格只读的 `mcsk-game-read-v1` snapshot/events 投影、确定性三场景验收 fixture 与独立固定场景 UI。上一已验证公网基线另使用独立的 `mcsk-mine-world-v1` fixture，把同一冻结 read contract 应用于 5 个地表地点、2 个内部空间、8 名居民和 12 件物品；当前仓库默认已切到独立 live session factory，但尚未完成 M4 公网验证，原 frozen mine 与 R4 fixtures 继续保留为回归证据。
+[场景节点、世界步与移动进度规范](../../docs/systems/scene-node-world-step-movement.md) 是场景化改造的目标契约。当前 config-v3 已能在固定地点图上执行全员共同快照、统一结算和单边移动进度；慢速角色留在起点累积工作，主要行动可暂停，死亡先取消，到达仍只跨一个相邻节点。R4 已新增严格只读的 `mcsk-game-read-v1` snapshot/events 投影、确定性三场景验收 fixture 与独立固定场景 UI。历史 frozen 公网基线另使用独立的 `mcsk-mine-world-v1` fixture，把同一 read contract 应用于 5 个地表地点、2 个内部空间、8 名居民和 12 件物品；当前仓库默认 live session factory 已完成 M4 Railway API、桌面与手机验收，原 frozen mine 与 R4 fixtures 继续保留为回归证据。
 
 完整实施与验收边界见 [World Step 与移动进度内核实施方案](../../docs/systems/world-step-movement-kernel-implementation-plan.md) 和 [归档需求记录](work_items/archive/REQ-20260729-world-step-movement-kernel.md)。R1～R4 均已在 Python 参考实现完成；旧 config-v1/v2 保持 byte-exact，Godot production 仍未实现。
 

@@ -1,0 +1,120 @@
+{
+  "schema_version": "mcsk-live-mining-world-browser-receipt-v1",
+  "request_id": "REQ-20260803-live-mining-world",
+  "recorded_at": "2026-08-03T23:19:29.1691371+08:00",
+  "producer": {
+    "kind": "independent-browser-control",
+    "browser": "Codex In-app Browser",
+    "surface": "browser plugin"
+  },
+  "publication": {
+    "github_repository": "https://github.com/gdszyy/echo-reforged-design",
+    "accepted_source_branch": "codex/REQ-20260803-live-mining-world",
+    "accepted_source_commit": "020868b89e5b584a827dca45167f4b4c46103e1e",
+    "railway_project_id": "de28faec-a2ea-4012-8302-7a1a5dba8db0",
+    "railway_service_id": "d09b189c-5d85-4f4c-bd86-2641ec483a99",
+    "railway_acceptance_deployment_id": "0e379ecb-7c17-4cfc-969b-e92e63dd3dfa",
+    "railway_status": "SUCCESS",
+    "url": "https://echo-reforged-design-production.up.railway.app/"
+  },
+  "capability_boundary": {
+    "session_id_recorded": false,
+    "run_id_recorded": false,
+    "reason": "The live session identifier is a bearer capability, and the live run identifier embeds it. Neither value is durable evidence."
+  },
+  "public_api_probe": {
+    "schema_version": "mcsk-game-read-v1",
+    "initial_world_step": 0,
+    "after_wait_world_step": 5,
+    "final_world_step": 6,
+    "server_envelope_world_step": 6,
+    "idempotent_retry_exact": true,
+    "initial_scene_id": "settlement",
+    "selected_destination_scene_id": "field",
+    "final_scene_id": "field",
+    "move_commands": 1,
+    "player_moved": true,
+    "scene_count": 7,
+    "actor_count": 8,
+    "object_count": 12,
+    "lifecycle_state": "ready"
+  },
+  "local_browser_acceptance": {
+    "url": "http://127.0.0.1:8768/",
+    "desktop_viewport": "1280x800",
+    "mobile_viewport": "390x844",
+    "world_step_crossed_four": true,
+    "final_world_step": 49,
+    "player_moved_to_field_by_world_step": 17,
+    "pause_stable_world_step": 24,
+    "refresh_resumed_world_step": 31,
+    "mobile_player_moved_to_river_by_world_step": 46,
+    "horizontal_overflow": false,
+    "console_warnings": 0,
+    "console_errors": 0
+  },
+  "public_browser_acceptance": {
+    "desktop": {
+      "requested_width": 1280,
+      "requested_height": 800,
+      "observed_client_width": 1265,
+      "scene_count": 7,
+      "actor_count": 8,
+      "unique_object_count": 12,
+      "world_step_crossed_four": true,
+      "observed_live_world_step": 30,
+      "busy_move_phase": "step_pending",
+      "player_destination_scene_id": "field",
+      "player_arrived_world_step": 51,
+      "pause_requested_world_step": 53,
+      "pause_settled_world_step": 54,
+      "pause_stable_world_step": 54,
+      "replay_anchor_world_step": 54,
+      "returned_live_world_step": 54,
+      "refresh_resumed_world_step": 57,
+      "horizontal_overflow": false
+    },
+    "mobile": {
+      "requested_width": 390,
+      "requested_height": 844,
+      "observed_client_width": 375,
+      "observed_scroll_width": 375,
+      "scene_count": 7,
+      "actor_count": 8,
+      "unique_object_count": 12,
+      "busy_move_phase": "applying",
+      "player_destination_scene_id": "river",
+      "player_arrived_world_step": 66,
+      "ended_world_step": 67,
+      "new_world_control_created_step_zero_session": true,
+      "horizontal_overflow": false
+    },
+    "console_warnings": 0,
+    "console_errors": 0
+  },
+  "verified_interactions": {
+    "one_step_requests_are_server_authoritative": true,
+    "busy_action_click_queues_the_following_intent": true,
+    "pause_allows_one_in_flight_step_to_settle_then_stops": true,
+    "replay_returns_to_the_same_authoritative_head": true,
+    "refresh_resumes_instead_of_resetting_to_step_zero": true,
+    "ended_session_offers_a_fresh_step_zero_world": true
+  },
+  "truth_boundary": {
+    "authoritative_source": "server-owned live session engine, journal, state hash, mcsk-game-read-v1 snapshot, and settled events",
+    "presentation_only": [
+      "Chinese display names",
+      "character descriptors",
+      "map coordinates",
+      "biomes and building shapes",
+      "icons and token colors",
+      "camera and animation",
+      "coalesced story layout"
+    ],
+    "browser_submits_result_state": false,
+    "cross_process_persistence_implemented": false,
+    "authenticated_multiplayer_implemented": false,
+    "k3_72_person_fixture_implemented": false,
+    "ui_is_godot_production": false
+  }
+}

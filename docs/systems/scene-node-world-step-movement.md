@@ -2,10 +2,10 @@
 
 文档状态：`CURRENT / R4 ACCEPTANCE EVIDENCE`；核心规则已由 Owner 确认  
 实现状态：`REFERENCE IMPLEMENTED / PRODUCTION PARTIAL`；opt-in config-v3、移动状态机、游戏只读投影与固定场景验收 UI 已在 Python 参考实现接通  
-阶段注记：R1～R4 已验收；`pending_move`、暂停、取消、相邻到达与 `mcsk-game-read-v1` 均为可重放/只读事实。另有独立 live session 参考路径进入 M4 验证，但不改写 R4 历史证据；Godot production 未实现
+阶段注记：R1～R4 已验收；`pending_move`、暂停、取消、相邻到达与 `mcsk-game-read-v1` 均为可重放/只读事实。独立 live session 参考路径也已完成 M4 Railway API、桌面与手机验收，但不改写 R4 历史证据；Godot production 未实现
 负责人：社会模拟器核心与游戏表现层共同维护  
 主要读者：产品设计、模拟器开发、游戏 UI 开发、测试与内容设计  
-版本：v1.3（2026-08-03）
+版本：v1.4（2026-08-03）
 
 ## 一句话结论
 
@@ -327,8 +327,9 @@ Step 规则。
 公网零参 factory 的 reference-service 边界是 6 sessions、idle 600 秒、按上一步完成时间
 计算的最小 step 间隔 0.5 秒和每 session 180 World Steps；满载时仅回收无在途调用的 LRU
 session，幂等 receipts 使用确定性压缩 JSON。ended 页面可创建新世界，但不会改写旧账本。
-聚焦实现与 DOM 验证已通过；full、真实浏览器与 Railway live 部署仍属于 M4，不能作为 R4
-历史验收的替代或追加结论。
+聚焦实现、198 组 DOM assertions、clean-tree full 22/22、真实桌面/手机浏览器与 Railway
+live deployment `0e379ecb-7c17-4cfc-969b-e92e63dd3dfa` 均已通过 M4；这些证据属于独立
+live extension，不能作为 R4 历史验收的替代或追加结论。
 
 ## 11. 验收场景
 
@@ -415,3 +416,4 @@ Then p000 的 50/100 移动在主要对话时暂停并保留，随后逐节点�
 | v1.1 | 2026-07-29 | 同步 R3 参考内核：v3 移动工作量、pending、暂停、取消、相邻到达、回放与快照续跑已实现；明确 R4/UI、道路关闭和复合速度公式仍未实现 |
 | v1.2 | 2026-08-02 | 同步 R4 参考验收：新增 `mcsk-game-read-v1`、确定性三场景 fixture、独立 fixed-scene UI、桌面/移动浏览器收据；保留 Godot、动态路线、道路关闭、连续减速和完整交易边界 |
 | v1.3 | 2026-08-03 | 追加独立 live session 参考路径、每页暂停/进程内恢复与公网资源边界；明确它不解锁 frozen factories、不改写 R4 历史证据，真实浏览器与部署仍待 M4 |
+| v1.4 | 2026-08-03 | 冻结 live M4 Railway API、桌面/手机、暂停、回放、刷新恢复、ended 新世界与脱敏浏览器收据；保留进程内 Python reference、非 Godot/非多人持久化边界 |

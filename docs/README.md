@@ -8,7 +8,7 @@ This page routes current Echo Reforged product rules, implementation work, theor
 
 | Topic | Status | Product truth | Implementation truth |
 | --- | --- | --- | --- |
-| Live mining-world session | Implementing; M4 local browser and full-evidence validation | [Live session contract](systems/live-mining-world-session.md) | [Active REQ](../prototype/mcsk_game_ui/work_items/active/REQ-20260803-live-mining-world.md) |
+| Live mining-world session | Implementing; M4 Railway browser accepted, M5 evidence current, M6 publication | [Live session contract](systems/live-mining-world-session.md) | [Active REQ](../prototype/mcsk_game_ui/work_items/active/REQ-20260803-live-mining-world.md) and [live browser receipt](../prototype/mcsk_game_ui/fixed_scene_v1/browser_receipts/LIVE_MINING_WORLD_20260803.json) |
 | Scene nodes, World Step, and movement | R4 acceptance complete; REQ archived | [Topic landing index](systems/world-step-movement-repo-landing-index.md) and [scene-node specification](systems/scene-node-world-step-movement.md) | [Implementation plan](systems/world-step-movement-kernel-implementation-plan.md) and [archived REQ](../prototype/mcsk_ecosystem/work_items/archive/REQ-20260729-world-step-movement-kernel.md) |
 | Social simulator | Deterministic Python reference implementation | System rules and MCSK theory below | [MCSK ecosystem README](../prototype/mcsk_ecosystem/README.md) |
 | Game presentation | Separate project; fixed-scene reference UI connected | Scene-node specification | [MCSK Game UI README](../prototype/mcsk_game_ui/README.md) and [R4 browser receipt](../prototype/mcsk_game_ui/fixed_scene_v1/browser_receipts/R4.json) |

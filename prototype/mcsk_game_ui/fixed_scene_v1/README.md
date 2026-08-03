@@ -38,7 +38,8 @@ fixed_scene_v1/
 ├─ browser_receipts/
 │  ├─ R4.json
 │  ├─ GAME_STAGE_20260803.json
-│  └─ SEMANTIC_MINE_WORLD_20260803.json
+│  ├─ SEMANTIC_MINE_WORLD_20260803.json
+│  └─ LIVE_MINING_WORLD_20260803.json
 ├─ static/
 │  ├─ index.html
 │  ├─ app.js
@@ -102,8 +103,8 @@ DOM harness 同时覆盖旧三场景 payload 与 7 scene / 8 actor / 12 object �
 200-event 分页、重播/速度等价、暂停后继续的单播放链、气泡点击命中与负向 fail-closed，
 最终共 198 组断言，Python UI 测试 6/6。结算进行中仍可把行动明确排给下一步，修订号保证
 它不会被当前 in-flight 请求覆盖；慢结算期间也可暂停，当前请求完成校验后不再提交下一步。
-该聚焦证据已通过；M4 的 full、真实浏览器和
-Railway live 部署验证仍待完成。
+该聚焦证据已通过；clean-tree `verify full` 为 22/22 PASS，真实浏览器与 Railway live
+部署的 M4 验收也已完成。
 
 实时控制器会在本页运行时递归提交单步请求；暂停后不再提交，继续前重新核对最后验证
 head。达到服务端 180 World Steps 上限或玩家生命周期结束时，页面显示 `ended` 并提供
@@ -114,6 +115,16 @@ head。达到服务端 180 World Steps 上限或玩家生命周期结束时，�
 出口边；世界/判断/开发者视图、角色下钻、从 step 0 重播、暂停、继续到 World Step 4
 均通过，控制台 warning/error 为 0，两个视口都没有文档级横向溢出。完整证据见
 [semantic mine-world browser receipt](browser_receipts/SEMANTIC_MINE_WORLD_20260803.json)。
+
+2026-08-03 已用 `create_live_mine_world_service` 完成本地与 Railway 公网验收。本地世界运行至
+step 49；公网 API 从 step 0 推进到 5、6，重复请求返回完全相同的 receipt，玩家由
+`settlement` 合法移动到 `field`。公网桌面 `1280×800` 在忙碌期排队移动，暂停于 step 54
+保持稳定，只读回放返回同一 head，刷新续接到 step 57；手机 `390×844` 在 `applying`
+阶段排队移动到 `river` 的 step 66，玩家生命周期结束于 step 67 后成功创建 step-zero 新世界。
+两端均保留 7 场景、8 角色、12 件唯一物件，无文档级横向溢出，console warning/error 为
+0。浏览器验收 deployment 为 `0e379ecb-7c17-4cfc-969b-e92e63dd3dfa`，来源提交为
+`020868b89e5b584a827dca45167f4b4c46103e1e`；完整脱敏证据见
+[live mining-world browser receipt](browser_receipts/LIVE_MINING_WORLD_20260803.json)。
 
 2026-08-02 已用真实 `create_game_acceptance_service` 执行浏览器 smoke：桌面
 `1280×800` 与移动 `390×844` 均从 step 0 播放到 sequence 156 / World Step 7；暂停、
@@ -137,10 +148,11 @@ World Steps；满载时回收无在途调用的 LRU session，幂等 receipts �
 公网部署仍是 Python reference 展示，不是 Godot production，也不提供应用层身份认证或
 多租户安全边界。
 
-上一已验证的只读公网基线：<https://echo-reforged-design-production.up.railway.app/>。2026-08-03
+当前公网 live 地址：<https://echo-reforged-design-production.up.railway.app/>。上一已验证的只读
+frozen 基线仍保留为历史证据：2026-08-03
 历史验收确认 run 为 `mcsk-mine-world-v1`，可回放至 `sequence 306 / World Step 4`；桌面
 `1280×800` 与手机 `390×844` 均显示 7 场景、8 角色、12 物件和 7 条去重道路，无文档级
 横向溢出。罗克人物按钮已用真实点击打开检查器，世界/判断/开发者视图均可切换，console
 日志为 0。实现提交为 `d432f1f`；完整收口记录见
 [REQ-20260803-semantic-mining-world](../work_items/archive/REQ-20260803-semantic-mining-world.md)。
-该历史收据不证明当前 live factory 已部署；live 公网跨越 World Step 4 属于 M4 待验证项。
+该历史收据只证明 frozen baseline；当前 live factory 使用上面的独立 live receipt。

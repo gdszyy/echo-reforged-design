@@ -6,16 +6,20 @@
 冻结的 `create_mine_world_service` 与 `create_game_acceptance_service` 继续保留为矿场/R4
 API 与回放回归夹具；live factory 不会原地解锁或覆盖它们。
 
-## 当前包装与上一已验证发布
+## 当前包装与已验证发布
 
 - 公网地址：<https://echo-reforged-design-production.up.railway.app/>
 - Railway project：`agile-balance`（`de28faec-a2ea-4012-8302-7a1a5dba8db0`）
 - Railway service：`echo-reforged-design`（`d09b189c-5d85-4f4c-bd86-2641ec483a99`）
-- 上一已验证只读提交：`d432f1faa856d8e18295adcc4a7bcbe61e37dd48`
-- 来源：公开 GitHub 仓库 `gdszyy/echo-reforged-design` 的 `main`
+- 当前 live 浏览器验收 deployment：`0e379ecb-7c17-4cfc-969b-e92e63dd3dfa`（`SUCCESS`）
+- 当前 live 验收源码：`020868b89e5b584a827dca45167f4b4c46103e1e`，分支 `codex/REQ-20260803-live-mining-world`
+- 历史 frozen baseline 提交：`d432f1faa856d8e18295adcc4a7bcbe61e37dd48`，来自公开仓库 `main`
 
-当前仓库 Dockerfile 已切换到 live factory，但 M4 的 GitHub、Railway 部署和真实公网跨越
-World Step 4 尚未验证；上面的地址和提交只记录冻结矿场历史基线，不能作为 live 发布证据。
+当前仓库 Dockerfile 已切换到 live factory。M4 已在上面的分支来源 deployment 验证公网
+跨越 World Step 4、exact retry、合法移动、刷新恢复、暂停、回放、ended 新世界，以及桌面/
+手机响应式与 console。完整脱敏证据见
+[live mining-world browser receipt](../fixed_scene_v1/browser_receipts/LIVE_MINING_WORLD_20260803.json)。
+该 deployment 是实际浏览器验收对象，不冒充尚未完成的 GitHub `main` 最终发布来源。
 
 ## Railway 设置
 
@@ -52,6 +56,7 @@ M reference runtime 与 consumer policy。它以非 root UID `65534` 运行，�
 python -B prototype/mcsk_ecosystem/run.py serve --host 127.0.0.1 --port 8766 --factory mcsk_ecosystem.live_session:create_live_mine_world_service --static-dir prototype/mcsk_game_ui/fixed_scene_v1/static
 ```
 
-M4 验收至少覆盖 `/`、live create/resume/step、session-scoped snapshot/events、跨越 World
+M4 已覆盖 `/`、live create/resume/step、session-scoped snapshot/events、跨越 World
 Step 4、幂等/429/ended 新建、旧 frozen API 回归，以及桌面/手机 console 与响应式检查。
-当前聚焦自动化已经通过；本文件不宣称 full、真实浏览器或 Railway live 部署已通过。
+clean-tree `verify full` 为 22/22 PASS；收据加入后的 E01～E15 rebuild/status 已 15/15 PASS。
+M6 将精确证据提交推入 GitHub `main`，并确认 main 对应的 Railway deployment 后归档。

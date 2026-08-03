@@ -3,7 +3,7 @@
 状态：Implementing
 负责人：Codex
 最后更新：2026-08-03
-当前里程碑：M4
+当前里程碑：M6
 
 ## 目标
 
@@ -95,8 +95,8 @@
 - [x] M1 方案确认：冻结 session、intent、step、幂等、恢复与 UI 状态合同
 - [x] M2 核心实现：live session/service/API 与玩家最小意图完成
 - [x] M3 UI 实现：实时/回放分离、玩家控制与明确状态完成
-- [ ] M4 验证完成：专项、quick/full、浏览器与公网跨过第 4 步
-- [ ] M5 索引与证据同步：auto index、system docs、E01～E15、链接与收据完成
+- [x] M4 验证完成：专项、quick/full、浏览器与公网跨过第 4 步
+- [x] M5 索引与证据同步：auto index、system docs、E01～E15、链接与收据完成
 - [ ] M6 发布归档：GitHub main、Railway、清理、REQ 归档
 
 ## 验收标准
@@ -123,8 +123,11 @@
 | 2026-08-03 | M3 | 实现每页实时会话、两秒递归调度、等待/相邻移动、本页暂停、只读回放、刷新恢复、忙碌期下一步排队、慢结算可暂停与 ended 新建世界 | JavaScript 语法、Python UI 专项与 198 组确定性 DOM assertions 通过 | 进入 M4 全量与真实环境验证 |
 | 2026-08-03 | M4-local | 用真实本地 HTTP 服务和独立浏览器完成桌面/手机交互验收；重建 E01～E15 并运行 status；全量重建代码索引 | 世界从第 4 步持续到第 49 步，玩家依次抵达北坡农田与河湾；暂停、回放、返回实时、刷新恢复均通过；两视口无横向溢出且 console 0 warning/error；实验 15/15、索引 32 files / 0 warning | 精确提交后在 clean tree 重跑 full，再部署公网 |
 | 2026-08-03 | M4-gate | 首次 `verify full` 暴露 3 个治理闸门而非业务回归：根 README 的 M-runtime lock 需同步，Pilot05 明确拒绝 dirty worktree | artifact lock 已按新 README 字节重锁；M-runtime 67/67 与 independent 160/160 随即恢复 PASS；不放宽 validator | 将授权改动精确 stage/commit 后重跑 22/22 |
+| 2026-08-03 | M4-clean | 将实现与阶段文档精确提交为 `020868b89e5b584a827dca45167f4b4c46103e1e`，在 clean worktree 重跑 full | `verify full` 22/22 PASS，Pilot05 clean-tree 闸门通过 | 部署该已验证源码到 Railway |
+| 2026-08-03 | M4-public | Railway CLI 部署 `0e379ecb-7c17-4cfc-969b-e92e63dd3dfa` 成功，并对公网 API、桌面与手机页面做独立验收 | API 从 step 0 推进到 5、6，exact retry 完全幂等，玩家由 `settlement` 到 `field`；桌面跨越 step 4、移动、暂停 54→54、回放返回 head 54、刷新续接到 57；手机忙碌期移动到 `river` 的 step 66、ended step 67 后成功新建 step-zero 世界；两视口无横向溢出，console 0 warning/error | 冻结脱敏收据并重建最终实验 current evidence |
+| 2026-08-03 | M5 | 冻结不含 session/run capability 的 live 浏览器收据，执行 quick、E01～E15 rebuild/status 与 full code index | quick 3/3 PASS；E01～E15 rebuild/status 15/15 PASS，33 manifests 统一 code hash `4ac3c1fec80a1fe7cca9be7844165da9644fdb367f2f8665b6dbf830db5ca00e`，index hash `479da19b713019c8c205835b49c7961bba25851873c2299f931db3191e1dafc3`；code index 32 files / 0 warnings | 精确提交证据，在 clean tree 重跑 full 后推送 main |
 
-M4 尚未完成：本卡当前不宣称 `verify full`、真实桌面/手机浏览器或 Railway live 部署已经通过。
+M4、M5 已完成。浏览器验收部署来源于分支提交 `020868b…`；它证明 live runtime 与当前公网地址可用，但在最终证据提交进入 GitHub `main` 且 main 对应 Railway 部署确认前，不提前关闭 M6。
 
 ## 收口清单
 

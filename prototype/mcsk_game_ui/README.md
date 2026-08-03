@@ -48,11 +48,15 @@ python -B prototype/mcsk_ecosystem/run.py serve --host 127.0.0.1 --port 8000 --f
 在请求时计算一个新 World Step；镜头、tab、动画和回放速度只属于表现层。“暂停”只停止
 本标签页自动提交，刷新仅在同一服务进程且 session 未过期/回收时恢复。核心 reducer/journal
 仍是人物位置、物品关系、表达与时间的唯一真值；ended 页面可新建独立世界。当前 live
-边界与待验证项见 [fixed_scene_v1 README](fixed_scene_v1/README.md) 和
-[active live REQ](work_items/active/REQ-20260803-live-mining-world.md)。上一 frozen mine 公网证据见
+边界与发布收口见 [fixed_scene_v1 README](fixed_scene_v1/README.md) 和
+[active live REQ](work_items/active/REQ-20260803-live-mining-world.md)。分支提交 `020868b…` 已由
+Railway deployment `0e379ecb-7c17-4cfc-969b-e92e63dd3dfa` 在公网完成 API、桌面与手机验收，
+证据冻结在 [live mining-world receipt](fixed_scene_v1/browser_receipts/LIVE_MINING_WORLD_20260803.json)。
+上一 frozen mine 公网证据见
 [semantic mine-world receipt](fixed_scene_v1/browser_receipts/SEMANTIC_MINE_WORLD_20260803.json)；
-旧三场景回归证据仍保留在 [R4 receipt](fixed_scene_v1/browser_receipts/R4.json)。这些历史收据
-不证明当前 live factory 已完成真实浏览器或 Railway 部署验收。
+旧三场景回归证据仍保留在 [R4 receipt](fixed_scene_v1/browser_receipts/R4.json)。收据加入后的
+E01～E15 rebuild/status 已 15/15 PASS；当前进入 M6，在最终证据提交进入 GitHub `main` 且
+main 对应 Railway deployment 确认前不提前归档。
 
 这些页面都由同源静态适配器托管，因此未引入双端口、CORS 或 CSP 例外。公网零参 factory
 限制为 6 sessions、idle 600 秒、按上一步完成时间计算的最小 step 间隔 0.5 秒、每 session

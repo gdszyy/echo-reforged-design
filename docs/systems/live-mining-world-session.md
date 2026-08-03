@@ -1,6 +1,6 @@
 # Live Mining World Session
 
-Status: `REFERENCE IMPLEMENTED / M3`
+Status: `REFERENCE IMPLEMENTED / M4 RAILWAY BROWSER ACCEPTED / M5 EVIDENCE CURRENT / M6 PUBLICATION`
 
 Owner request: `REQ-20260803-live-mining-world`
 
@@ -167,7 +167,12 @@ becomes `ended` and exposes no further intents. The page offers “新建矿场�
 to create a separate step-zero session; it does not reset or rewrite the ended
 journal.
 
-## M4 Acceptance Evidence Still Required
+## M4 Acceptance Evidence
+
+The implementation source commit `020868b89e5b584a827dca45167f4b4c46103e1e`
+passed clean-tree `verify full` 22/22 and was accepted on Railway deployment
+`0e379ecb-7c17-4cfc-969b-e92e63dd3dfa`. The durable, capability-redacted record is
+[`LIVE_MINING_WORLD_20260803.json`](../../prototype/mcsk_game_ui/fixed_scene_v1/browser_receipts/LIVE_MINING_WORLD_20260803.json).
 
 - A new session starts at World Step 0 with 7 scenes, 8 actors and 12 objects.
 - Five accepted step requests cross World Step 4 and change journal head and
@@ -188,7 +193,16 @@ journal.
   errors or document-level horizontal overflow.
 
 Implementation-focused live engine/session/server tests and the deterministic
-UI DOM harness pass at M3, including concurrency, exact retry, faulted
-last-good behavior, public bounds, live/replay switching and the ended-session
-new-world control. Full regression, real desktop/mobile browser evidence and a
-deployed Railway live run remain M4 work and are not claimed by this document.
+UI DOM harness pass, including concurrency, exact retry, faulted last-good
+behavior, public bounds, live/replay switching and the ended-session new-world
+control. Public API acceptance reached steps 5 and 6 with an exact idempotent
+retry and a settled adjacent move. Desktop acceptance crossed step 4, paused
+stably at 54, replayed and returned to the same head, then refreshed to 57;
+mobile acceptance moved during `applying`, reached 66, ended at 67 and created
+a fresh step-zero world. Both viewports had zero console warnings/errors and no
+document-level horizontal overflow. After adding the final receipt, quick was
+3/3 PASS and E01-E15 rebuild/status was 15/15 PASS with code hash
+`4ac3c1fec80a1fe7cca9be7844165da9644fdb367f2f8665b6dbf830db5ca00e`
+and index hash
+`479da19b713019c8c205835b49c7961bba25851873c2299f931db3191e1dafc3`.
+GitHub `main` publication and archival remain M6.
