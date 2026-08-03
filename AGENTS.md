@@ -31,7 +31,7 @@ An experiment PASS is not production evidence. The Python reference simulator is
 
 | Request | Status | Source of truth |
 | --- | --- | --- |
-| `REQ-20260803-semantic-mining-world` | `Implementing / M2` | `prototype/mcsk_game_ui/work_items/active/REQ-20260803-semantic-mining-world.md` |
+| `REQ-20260803-semantic-mining-world` | `Ready to Publish / M5` | `prototype/mcsk_game_ui/work_items/active/REQ-20260803-semantic-mining-world.md` |
 | `REQ-20260803-visual-game-stage` | `Done / Published / Archived` | `prototype/mcsk_game_ui/work_items/archive/REQ-20260803-visual-game-stage.md` |
 | `REQ-20260803-github-railway-publish` | `Done / Railway Published / Archived` | `prototype/mcsk_game_ui/work_items/archive/REQ-20260803-github-railway-publish.md` |
 | `REQ-20260729-world-step-movement-kernel` | `Done / R4 Accepted / Archived` | `prototype/mcsk_ecosystem/work_items/archive/REQ-20260729-world-step-movement-kernel.md` |

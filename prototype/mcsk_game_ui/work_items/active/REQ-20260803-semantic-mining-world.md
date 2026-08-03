@@ -1,9 +1,9 @@
 # REQ-20260803-semantic-mining-world：具象完整矿场世界
 
-状态：Implementing
+状态：Ready to publish
 负责人：Codex
 最后更新：2026-08-03
-当前里程碑：M3
+当前里程碑：M5
 
 ## 目标
 
@@ -80,7 +80,7 @@
 - [x] M0 需求澄清：确认不换皮，先做可运行的 7 场景、8 人、12 物完整矿场
 - [x] M1 方案确认：独立 fixture/service、数据驱动地图、三层视图、保留 R4 回归夹具
 - [x] M2 实现完成：核心 fixture、UI、Railway 包装和专项测试完成
-- [ ] M3 本地验证：专项、quick/full、桌面/移动真实浏览器通过
+- [x] M3 本地验证：专项、quick/full、桌面/移动真实浏览器通过
 - [x] M4 索引与证据同步：auto index、模块文档、E01～E15 和收据同步
 - [ ] M5 发布收口：GitHub main、Railway Active、公网页面复验、REQ 归档
 
@@ -107,6 +107,7 @@
 | 2026-08-03 | Implementing | 完成具象拓扑地图、实体检查器、三层视图、World Step 故事合帧与播放并发修复 | DOM 131 组、UI 5/5、矿场专项 4/4、独立兼容性审计 76/76 通过 | 执行仓库级验证 |
 | 2026-08-03 | Verifying | 桌面 `1280×800` 与移动 `390×844` 真实浏览器验收 | 7 场景、8 角色、12 唯一物件、7 条无向出口边；无横向溢出或 console warning/error | 刷新实验与索引 |
 | 2026-08-03 | Verifying | 全量重建 E01～E15、实验状态与索引，并执行 `verify quick` | 15/15、33 manifests、统一 code hash `da9432c1571f6cb79b124c7b85daf8938b6460a16235e7bae4877b1bb11a36d8`；quick 3/3 PASS（282+22+5 tests） | 提交后在干净工作区执行 `verify full` |
+| 2026-08-03 | Verifying | 在提交 `aeb4620` 的干净工作区执行 `verify full` | 首轮 21/22：前置 M-runtime 步骤生成 `__pycache__`，独立封装闸门按设计拒绝；删除该可再生缓存并向所有子进程传递 `PYTHONDONTWRITEBYTECODE=1` 后，同一代码 22/22 PASS，独立检查 160/160 | 推送 GitHub main 并等待 Railway |
 
 ## 收口清单
 
