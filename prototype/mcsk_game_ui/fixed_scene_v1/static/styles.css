@@ -456,6 +456,7 @@ h3 {
 .actor-bubble {
   position: absolute;
   z-index: 4;
+  pointer-events: none;
   bottom: calc(100% + 0.3rem);
   left: 50%;
   width: max-content;

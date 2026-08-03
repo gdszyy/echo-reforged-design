@@ -112,6 +112,13 @@ class FixedSceneUITest(unittest.TestCase):
         self.assertIn(".judgment-panel", css)
         self.assertIn(".story-timeline", css)
 
+    def test_actor_bubbles_do_not_intercept_pointer_input(self) -> None:
+        css = (STATIC_ROOT / "styles.css").read_text(encoding="utf-8")
+        self.assertRegex(
+            css,
+            r"(?s)\.actor-bubble\s*\{[^}]*pointer-events:\s*none\s*;",
+        )
+
     def test_readme_freezes_boundary_factory_and_verification(self) -> None:
         readme = (APP_ROOT / "README.md").read_text(encoding="utf-8")
         self.assertIn("mcsk-game-read-v1", readme)
