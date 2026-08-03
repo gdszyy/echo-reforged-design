@@ -46,7 +46,9 @@ python -B prototype/mcsk_ecosystem/run.py serve --host 127.0.0.1 --port 8000 --f
 `GET /api/game/events`；镜头、tab、动画、暂停和速度只属于表现层。核心 reducer/journal
 仍是人物位置、物品关系、表达与时间的唯一真值。浏览器验收及边界见
 [fixed_scene_v1 README](fixed_scene_v1/README.md) 与
-[R4 receipt](fixed_scene_v1/browser_receipts/R4.json)。
+[semantic mine-world receipt](fixed_scene_v1/browser_receipts/SEMANTIC_MINE_WORLD_20260803.json)；
+旧三场景回归证据仍保留在 [R4 receipt](fixed_scene_v1/browser_receipts/R4.json)。当前公网发布与
+收口结论见 [semantic mining-world archived REQ](work_items/archive/REQ-20260803-semantic-mining-world.md)。
 
 这两个页面都由同源静态适配器托管，因此未引入双端口、CORS 或 CSP 例外。当前连接只证明
 Python 参考实现的固定切片；Godot production、部署反向代理和正式游戏 shell 仍未实现。

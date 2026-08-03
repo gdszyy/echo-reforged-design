@@ -10,7 +10,7 @@
 - 公网地址：<https://echo-reforged-design-production.up.railway.app/>
 - Railway project：`agile-balance`（`de28faec-a2ea-4012-8302-7a1a5dba8db0`）
 - Railway service：`echo-reforged-design`（`d09b189c-5d85-4f4c-bd86-2641ec483a99`）
-- 成功 deployment：`7bcf536e-c3bd-4de0-bd67-3414e5d8d670`
+- 已验证可执行提交：`d432f1faa856d8e18295adcc4a7bcbe61e37dd48`
 - 来源：公开 GitHub 仓库 `gdszyy/echo-reforged-design` 的 `main`
 
 ## Railway 设置

@@ -31,14 +31,12 @@ An experiment PASS is not production evidence. The Python reference simulator is
 
 | Request | Status | Source of truth |
 | --- | --- | --- |
-| `REQ-20260803-semantic-mining-world` | `Ready to Publish / M5` | `prototype/mcsk_game_ui/work_items/active/REQ-20260803-semantic-mining-world.md` |
+| `REQ-20260803-semantic-mining-world` | `Done / Railway Published / Archived` | `prototype/mcsk_game_ui/work_items/archive/REQ-20260803-semantic-mining-world.md` |
 | `REQ-20260803-visual-game-stage` | `Done / Published / Archived` | `prototype/mcsk_game_ui/work_items/archive/REQ-20260803-visual-game-stage.md` |
 | `REQ-20260803-github-railway-publish` | `Done / Railway Published / Archived` | `prototype/mcsk_game_ui/work_items/archive/REQ-20260803-github-railway-publish.md` |
 | `REQ-20260729-world-step-movement-kernel` | `Done / R4 Accepted / Archived` | `prototype/mcsk_ecosystem/work_items/archive/REQ-20260729-world-step-movement-kernel.md` |
 
-The active request replaces the public three-node presentation with a separate, deterministic seven-scene mining-world fixture and semantic map while preserving the original R4 acceptance fixture. The published result remains a Python reference UI and must not be silently promoted to Godot production or to the unimplemented 72-person K3 paper fixture.
-
-The active simulator and UI trees are currently part of a dirty, partly untracked checkout. Preserve them. Do not reset, clean, stash, relocate, or replace unrelated owner/agent work to make the tree look tidy.
+There are no active requests. The published public page uses a separate, deterministic seven-scene mining-world fixture and semantic map while preserving the original R4 acceptance fixture. It remains a Python reference UI and must not be silently promoted to Godot production or to the unimplemented 72-person K3 paper fixture.
 
 ## Safety Rules
 

@@ -18,7 +18,7 @@ Status: `GOVERNANCE_STANDARD / CURRENT`
 - Core: `prototype/mcsk_ecosystem/README.md`
 - Game UI: `prototype/mcsk_game_ui/README.md`
 - Current fixed-scene UI: `prototype/mcsk_game_ui/fixed_scene_v1/README.md`
-- Active semantic mining-world request: `prototype/mcsk_game_ui/work_items/active/REQ-20260803-semantic-mining-world.md`
+- Archived semantic mining-world publication record: `prototype/mcsk_game_ui/work_items/archive/REQ-20260803-semantic-mining-world.md`
 - Archived visual game-stage record: `prototype/mcsk_game_ui/work_items/archive/REQ-20260803-visual-game-stage.md`
 - Archived GitHub/Railway publication record: `prototype/mcsk_game_ui/work_items/archive/REQ-20260803-github-railway-publish.md`
 - Archived implementation record: `prototype/mcsk_ecosystem/work_items/archive/REQ-20260729-world-step-movement-kernel.md`
@@ -32,7 +32,7 @@ Status: `GOVERNANCE_STANDARD / CURRENT`
 - `config-v3 + runtime_mode=world_step_v1` is the only World Step path.
 - R2 historically introduced the shared snapshot and centralized resolution; R3 added movement progress. Whole-step crash-atomic rollback remains unimplemented.
 - R3/R4 movement remains graph/node based: no 2D coordinates, velocity vectors, collision bodies, navmesh, or per-frame sight.
-- R4 `mcsk-game-read-v1` and `fixed_scene_v1` are connected only to the Python reference acceptance fixture; they are not the Godot production implementation.
+- R4 `mcsk-game-read-v1` and `fixed_scene_v1` are connected to the frozen Python reference acceptance fixture and the separate seven-scene mining-world fixture; neither is the Godot production implementation.
 - UI state is read-only projection. Animation, camera, emoji, and dialogue presentation cannot mutate simulator truth.
 
 ## Verification
@@ -46,8 +46,8 @@ python -B prototype/mcsk_ecosystem/run.py experiments --all
 python -B prototype/mcsk_ecosystem/run.py experiments status
 ```
 
-Run `verify full` before freezing a new public game read API. Regenerate the code index after indexed source changes. R4 closure also requires the desktop/mobile browser receipt and an archived REQ.
+Run `verify full` before freezing a new public game read API. Regenerate the code index after indexed source changes. A public game-UI closure also requires desktop/mobile browser evidence and an archived REQ.
 
 ## Parallel Work
 
-The current simulator subtree is partly untracked, so a new Git worktree cannot reproduce its real baseline. Parallel agents may work only on disjoint files in this checkout, must preserve unrelated changes, and must leave final integration and central-runtime verification to the parent agent.
+There is no active prototype request. Future parallel work must use the current checked-in baseline, preserve unrelated owner changes, and leave central-runtime verification and final integration to the owning workstream.

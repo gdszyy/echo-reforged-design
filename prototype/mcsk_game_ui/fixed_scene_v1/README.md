@@ -89,8 +89,8 @@ python -B -m unittest discover -s prototype/mcsk_game_ui/fixed_scene_v1/tests -p
 
 DOM harness 同时覆盖旧三场景 payload 与 7 scene / 8 actor / 12 object 矿场 payload：
 真实出口 SVG、全实体检查器、容器内物、三层视图、World Step 故事合帧、默认石坳镇、
-200-event 分页、重播/速度等价、暂停后继续的单播放链与负向 fail-closed，当前共 126 组
-断言。
+200-event 分页、重播/速度等价、暂停后继续的单播放链、气泡点击命中与负向 fail-closed，
+最终共 131 组断言，Python UI 测试 6/6。
 
 2026-08-03 已用真实 `create_mine_world_service` 完成本地浏览器验收：桌面
 `1280×800` 与移动 `390×844` 都渲染 7 个场景、8 名居民、12 件唯一物件和 7 条去重
@@ -119,6 +119,8 @@ warning/error。完整证据见
 多租户安全边界。
 
 当前只读公网演示：<https://echo-reforged-design-production.up.railway.app/>。2026-08-03
-公网验收从 step 0 播放到 `sequence 156 / World Step 7`，run 为
-`mcsk-r4-acceptance-v1`，console error 为 0；完整发布记录见
-[REQ-20260803-github-railway-publish](../work_items/archive/REQ-20260803-github-railway-publish.md)。
+公网验收确认 run 为 `mcsk-mine-world-v1`，可回放至 `sequence 306 / World Step 4`；桌面
+`1280×800` 与手机 `390×844` 均显示 7 场景、8 角色、12 物件和 7 条去重道路，无文档级
+横向溢出。罗克人物按钮已用真实点击打开检查器，世界/判断/开发者视图均可切换，console
+日志为 0。实现提交为 `d432f1f`；完整收口记录见
+[REQ-20260803-semantic-mining-world](../work_items/archive/REQ-20260803-semantic-mining-world.md)。
