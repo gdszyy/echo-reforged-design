@@ -1,17 +1,21 @@
 # Railway Deployment Packaging
 
-本目录只负责把 `fixed_scene_v1` 与冻结的
-`create_mine_world_service` 打包为 Railway Web service。它不修改模拟器事件账本、
+本目录只负责把 `fixed_scene_v1` 与
+`mcsk_ecosystem.live_session:create_live_mine_world_service` 打包为 Railway Web service。它不修改模拟器事件账本、
 `mcsk-game-read-v1` contract 或 UI 权威边界，也不把 Python reference 晋级为 Godot production。
-原 `create_game_acceptance_service` 继续保留为三场景 API/回放回归夹具，但不再作为公网默认内容。
+冻结的 `create_mine_world_service` 与 `create_game_acceptance_service` 继续保留为矿场/R4
+API 与回放回归夹具；live factory 不会原地解锁或覆盖它们。
 
-## 当前发布
+## 当前包装与上一已验证发布
 
 - 公网地址：<https://echo-reforged-design-production.up.railway.app/>
 - Railway project：`agile-balance`（`de28faec-a2ea-4012-8302-7a1a5dba8db0`）
 - Railway service：`echo-reforged-design`（`d09b189c-5d85-4f4c-bd86-2641ec483a99`）
-- 已验证可执行提交：`d432f1faa856d8e18295adcc4a7bcbe61e37dd48`
+- 上一已验证只读提交：`d432f1faa856d8e18295adcc4a7bcbe61e37dd48`
 - 来源：公开 GitHub 仓库 `gdszyy/echo-reforged-design` 的 `main`
+
+当前仓库 Dockerfile 已切换到 live factory，但 M4 的 GitHub、Railway 部署和真实公网跨越
+World Step 4 尚未验证；上面的地址和提交只记录冻结矿场历史基线，不能作为 live 发布证据。
 
 ## Railway 设置
 
@@ -29,17 +33,25 @@ M reference runtime 与 consumer policy。它以非 root UID `65534` 运行，�
 
 ## 公网边界
 
-- fixture 数据是确定性合成的完整矿场参考数据，不是用户或生产数据；
-- `create_mine_world_service` 固定 `allow_advance=False`；`POST /api/control`
-  会 fail closed，不能推进世界；
-- 页面只使用 `GET /api/game/snapshot` 与 `GET /api/game/events`；
-- 服务没有应用层公网认证、速率限制或多租户隔离，只适合展示该固定验收切片。
+- 初始世界是确定性合成的完整矿场参考数据，不是用户或生产数据；每个 accepted live step
+  都在请求时通过同一 World Step 内核计算，不读取预录未来帧；
+- 页面使用 live create/resume、session-scoped snapshot/events 和单步 POST；本页暂停只停止
+  当前标签页提交，服务端没有后台时钟；同一进程内可刷新恢复，重启后不可恢复；
+- 公网零参 factory 最多 6 sessions、idle TTL 600 秒、按上一步完成时间计算的最小 step
+  间隔 0.5 秒、每 session 最多 180 World Steps；满载时回收无在途调用的 LRU session，
+  若全部在途则返回 capacity error；
+- create/step 幂等 receipts 以确定性压缩 JSON 存于进程内；它们不是数据库或跨进程证据库；
+- 达到 `ended` 后页面可创建新的独立矿场世界，不会重置或改写原 session journal；
+- 冻结 `create_mine_world_service`/`create_game_acceptance_service`、旧 `/api/game/*` 与
+  `/api/control` 保持回归合同，live activity 不能推进 frozen run；
+- 服务没有应用层公网认证或多租户隔离；上述资源边界是 reference-service 防护，不是正式安全配额。
 
 ## 本地等价启动
 
 ```text
-python -B prototype/mcsk_ecosystem/run.py serve --host 127.0.0.1 --port 8766 --factory mcsk_ecosystem.service:create_mine_world_service --static-dir prototype/mcsk_game_ui/fixed_scene_v1/static
+python -B prototype/mcsk_ecosystem/run.py serve --host 127.0.0.1 --port 8766 --factory mcsk_ecosystem.live_session:create_live_mine_world_service --static-dir prototype/mcsk_game_ui/fixed_scene_v1/static
 ```
 
-验收至少覆盖 `/`、`/api/game/snapshot?step=0`、events 分页、只读 control 拒绝、页面完整
-播放与 console/响应式检查。
+M4 验收至少覆盖 `/`、live create/resume/step、session-scoped snapshot/events、跨越 World
+Step 4、幂等/429/ended 新建、旧 frozen API 回归，以及桌面/手机 console 与响应式检查。
+当前聚焦自动化已经通过；本文件不宣称 full、真实浏览器或 Railway live 部署已通过。

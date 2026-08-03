@@ -18,6 +18,7 @@ Status: `GOVERNANCE_STANDARD / CURRENT`
 - Core: `prototype/mcsk_ecosystem/README.md`
 - Game UI: `prototype/mcsk_game_ui/README.md`
 - Current fixed-scene UI: `prototype/mcsk_game_ui/fixed_scene_v1/README.md`
+- Active live mining-world request: `prototype/mcsk_game_ui/work_items/active/REQ-20260803-live-mining-world.md`
 - Archived semantic mining-world publication record: `prototype/mcsk_game_ui/work_items/archive/REQ-20260803-semantic-mining-world.md`
 - Archived visual game-stage record: `prototype/mcsk_game_ui/work_items/archive/REQ-20260803-visual-game-stage.md`
 - Archived GitHub/Railway publication record: `prototype/mcsk_game_ui/work_items/archive/REQ-20260803-github-railway-publish.md`
@@ -33,7 +34,8 @@ Status: `GOVERNANCE_STANDARD / CURRENT`
 - R2 historically introduced the shared snapshot and centralized resolution; R3 added movement progress. Whole-step crash-atomic rollback remains unimplemented.
 - R3/R4 movement remains graph/node based: no 2D coordinates, velocity vectors, collision bodies, navmesh, or per-frame sight.
 - R4 `mcsk-game-read-v1` and `fixed_scene_v1` are connected to the frozen Python reference acceptance fixture and the separate seven-scene mining-world fixture; neither is the Godot production implementation.
-- UI state is read-only projection. Animation, camera, emoji, and dialogue presentation cannot mutate simulator truth.
+- The public zero-argument factory is being upgraded to `mcsk_ecosystem.live_session:create_live_mine_world_service`: each browser tab holds only a bearer session reference, while the server validates one `wait` or adjacent `move`, advances one authoritative World Step, and returns a receipt. Sessions are bounded, in-memory reference state, not authenticated multiplayer or cross-process persistence.
+- UI state remains a read-only projection of each settled receipt. Animation, camera, emoji, and dialogue presentation cannot mutate simulator truth.
 
 ## Verification
 
@@ -50,4 +52,4 @@ Run `verify full` before freezing a new public game read API. Regenerate the cod
 
 ## Parallel Work
 
-There is no active prototype request. Future parallel work must use the current checked-in baseline, preserve unrelated owner changes, and leave central-runtime verification and final integration to the owning workstream.
+The active live mining-world workstream uses branch `codex/REQ-20260803-live-mining-world`. Parallel agents must own disjoint files, preserve the frozen fixtures and legacy semantics, and leave central runtime integration, generated evidence, publication, and final verification to the parent workstream.

@@ -2,8 +2,8 @@
 
 > **项目状态**: 设计阶段；Owner 已选择 M 为 DH-PILOT-05 唯一主目标，M 测量架构与 scoped conditional falsifier 治理均已资格化
 > **目标引擎**: Godot 4.x
-> **当前焦点**: M 已完成可执行 reference system design；场景节点、World Step、移动进度、`mcsk-game-read-v1` 与独立固定场景 UI 已在 Python 参考实现完成 R4 验收。生产 Godot 接入未实现，当前无 Pilot05 M empirical verdict
-> **最后更新**: 2026-08-02
+> **当前焦点**: M 已完成可执行 reference system design；场景节点、World Step、移动进度与 `mcsk-game-read-v1` 已在 Python 参考实现完成 R4 验收，独立 Game UI 正在将七场景矿场升级为请求时结算的单人 live session。生产 Godot 接入未实现，当前无 Pilot05 M empirical verdict
+> **最后更新**: 2026-08-03
 
 ## MCSK V0 运行状态
 
@@ -27,7 +27,7 @@
 - [场景节点、世界步与移动进度规范](docs/systems/scene-node-world-step-movement.md)已经沉淀离散场景、相邻移动、全体世界步、慢速进度、沟通/物品交互打断及 UI 投影边界；R1～R4 已在 Python 参考实现验收，Godot production 仍为 `NOT IMPLEMENTED`。
 - [World Step 与移动进度内核实施方案](docs/systems/world-step-movement-kernel-implementation-plan.md)采用显式 opt-in 双路径迁移；config-v1/v2 继续 byte-exact，config-v3 的 World Step、移动状态机与 `mcsk-game-read-v1` 已完成。
 - [MCSK 核心模拟器](prototype/mcsk_ecosystem/README.md)只负责世界状态、决策、结算、事件、API 与实验，不再保存游戏化页面源码。
-- [MCSK Game UI](prototype/mcsk_game_ui/README.md)是独立表现层项目；历史社会观察器保持冻结，当前 [fixed_scene_v1](prototype/mcsk_game_ui/fixed_scene_v1/README.md) 只读连接 Python 验收 fixture，不是 Godot production。
+- [MCSK Game UI](prototype/mcsk_game_ui/README.md)是独立表现层项目；历史社会观察器保持冻结，当前 [fixed_scene_v1](prototype/mcsk_game_ui/fixed_scene_v1/README.md) 默认创建进程内单人 live session，由 Python 参考服务按请求权威结算；冻结矿场与 R4 fixture 仍作为独立回归证据。它不是 Godot production。
 
 ## Codex 交付驱动迭代规范
 

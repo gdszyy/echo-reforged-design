@@ -310,6 +310,87 @@ function mineSnapshotFixture() {
   };
 }
 
+function liveSessionEnvelopeFixture({ worldStep = 0, headSequence = 7 } = {}) {
+  const snapshot = mineSnapshotFixture();
+  snapshot.run_id = "mcsk-live-mine:live-test-session";
+  snapshot.as_of_world_step = worldStep;
+  snapshot.head_sequence = headSequence;
+  snapshot.head_event_id = worldStep === 0 ? "evt:mine-initial-state" : `evt:live-step-${worldStep}`;
+  snapshot.state_hash = (worldStep === 0 ? "b" : "c").repeat(64);
+  snapshot.selected_scene_id = "settlement";
+  snapshot.actors.find((item) => item.actor_id === "p003").stage = "capable";
+  return {
+    schema_version: "mcsk-live-session-v1",
+    session_id: "live-test-session",
+    run_id: snapshot.run_id,
+    player_actor_id: "p003",
+    lifecycle_state: "ready",
+    persistence_mode: "process_memory",
+    step_interval_ms: 2000,
+    world_step: worldStep,
+    head_sequence: headSequence,
+    head_event_id: snapshot.head_event_id,
+    state_hash: snapshot.state_hash,
+    available_intents: [
+      { kind: "wait" },
+      { kind: "move", to_scene_id: "field" },
+      { kind: "move", to_scene_id: "mine" },
+      { kind: "move", to_scene_id: "outpost" },
+    ],
+    snapshot,
+  };
+}
+
+function liveStepReceiptFixture(intent = { kind: "wait" }) {
+  const session = liveSessionEnvelopeFixture({ worldStep: 1, headSequence: 8 });
+  const event = {
+    event_id: "evt:live-step-1",
+    sequence: 8,
+    world_step: 1,
+    phase: "time",
+    kind: "time_advanced",
+    actor_id: "system:clock",
+    scene_id: null,
+    scope: "world",
+    parent_event_ids: ["evt:mine-initial-state"],
+    actor: null,
+    scene: null,
+    payload: {
+      reason: null,
+      parent_events: [
+        { event_id: "evt:mine-initial-state", relationship: "public_parent" },
+      ],
+      hidden_parent_count: 0,
+      changes: [],
+    },
+  };
+  return {
+    schema_version: "mcsk-live-step-v1",
+    session_id: session.session_id,
+    run_id: session.run_id,
+    request_id: "request-step-1",
+    expected_world_step: 0,
+    applied_world_step: 1,
+    normalized_intent: clone(intent),
+    from_head_sequence: 7,
+    to_head_sequence: 8,
+    state_hash: session.state_hash,
+    events_page: {
+      schema_version: "mcsk-game-read-v1",
+      projection_version: "mcsk-game-projection-v1",
+      run_id: session.run_id,
+      after_sequence: 7,
+      next_sequence: 8,
+      head_sequence: 8,
+      head_world_step: 1,
+      head_state_hash: session.state_hash,
+      has_more: false,
+      events: [event],
+    },
+    session,
+  };
+}
+
 function eventEnvelope({
   eventId,
   sequence,
@@ -1082,6 +1163,87 @@ function exitContractScenario() {
   return 2;
 }
 
+function liveContractAndMarkupScenario() {
+  const envelope = liveSessionEnvelopeFixture();
+  const validated = UI.validateLiveSessionEnvelope(envelope);
+  assert.equal(validated.player_actor_id, "p003");
+  assert.deepEqual(
+    validated.available_intents,
+    UI.expectedLiveIntents(validated.snapshot, "p003"),
+  );
+  assert.equal(
+    validated.available_intents.some(
+      (intent) => intent.kind === "move" && intent.to_scene_id === "space:cedar-house",
+    ),
+    false,
+    "portal exits must not become live player moves",
+  );
+
+  let state = UI.attachLiveRuntime(
+    UI.createClientState(envelope.snapshot),
+    envelope,
+  );
+  assert.equal(state.runtime.mode, "live");
+  assert.equal(state.runtime.pendingIntent.kind, "wait");
+  let markup = UI.renderMarkup(state);
+  assert.match(markup, /实时会话/);
+  assert.match(markup, /本会话回放/);
+  assert.match(markup, /你控制 伊莱/);
+  assert.match(markup, /下一步：等待/);
+  assert.match(markup, /前往板岩矿场/);
+  assert.match(markup, /data-action="queue-intent"/);
+  assert.match(markup, /本页自动推进/);
+  assert.doesNotMatch(markup, /前往雪松屋内/);
+
+  state = UI.withPendingLiveIntent(state, { kind: "move", to_scene_id: "mine" });
+  assert.equal(state.runtime.pendingIntent.to_scene_id, "mine");
+  assert.match(UI.renderMarkup(state), /下一步：前往板岩矿场/);
+  state = UI.withLocalLivePause(state, true);
+  markup = UI.renderMarkup(state);
+  assert.match(markup, /本页自动推进已暂停；其他页面仍可能推进同一会话/);
+  assert.equal(UI.authoritativeFingerprint(state), UI.authoritativeFingerprint(
+    UI.attachLiveRuntime(UI.createClientState(envelope.snapshot), envelope),
+  ));
+
+  const request = {
+    requestId: "request-step-1",
+    expectedWorldStep: 0,
+    intent: { kind: "wait" },
+  };
+  const readyState = UI.attachLiveRuntime(
+    UI.createClientState(envelope.snapshot),
+    envelope,
+  );
+  const planned = UI.planLiveStepReceipt(
+    readyState,
+    liveStepReceiptFixture(),
+    request,
+  );
+  assert.equal(planned.session.world_step, 1);
+  assert.equal(planned.plan.finalAuthoritative.appliedWorldStep, 1);
+  assert.equal(planned.plan.finalTransport.availableHeadStateHash, "c".repeat(64));
+
+  const extraSnapshotField = liveSessionEnvelopeFixture();
+  extraSnapshotField.snapshot.live_status = "forbidden";
+  expectContractCode(
+    () => UI.validateLiveSessionEnvelope(extraSnapshotField),
+    "invalid_fields",
+  );
+  const portalIntent = liveSessionEnvelopeFixture();
+  portalIntent.available_intents.push({ kind: "move", to_scene_id: "space:cedar-house" });
+  expectContractCode(
+    () => UI.validateLiveSessionEnvelope(portalIntent),
+    "live_intents_mismatch",
+  );
+  const wrongReceipt = liveStepReceiptFixture();
+  wrongReceipt.request_id = "another-request";
+  expectContractCode(
+    () => UI.planLiveStepReceipt(readyState, wrongReceipt, request),
+    "request_mismatch",
+  );
+  return 22;
+}
+
 async function controllerApiScenario() {
   class FakeRoot {
     constructor() {
@@ -1136,6 +1298,7 @@ async function controllerApiScenario() {
     rootElement: root,
     fetchImpl,
     timerApi,
+    mode: "replay",
     eventDelayMs: 0,
     pollIntervalMs: 50_000,
     locationLike: { hash: "#scene=R1" },
@@ -1256,6 +1419,7 @@ async function controllerPauseResumeScenario() {
     rootElement: root,
     fetchImpl,
     timerApi,
+    mode: "replay",
     eventDelayMs: 10,
     pollIntervalMs: 50_000,
     locationLike: { hash: "" },
@@ -1319,6 +1483,316 @@ async function controllerPauseResumeScenario() {
   return 8;
 }
 
+async function liveControllerScenario() {
+  class FakeRoot {
+    constructor() {
+      this.innerHTML = "";
+      this.attributes = {};
+      this.listeners = {};
+      this.ownerDocument = { activeElement: null };
+    }
+
+    addEventListener(name, callback) {
+      this.listeners[name] = callback;
+    }
+
+    setAttribute(name, value) {
+      this.attributes[name] = value;
+    }
+
+    querySelectorAll() {
+      return [];
+    }
+  }
+
+  class FakeStorage {
+    constructor() {
+      this.values = new Map();
+    }
+
+    getItem(key) {
+      return this.values.has(key) ? this.values.get(key) : null;
+    }
+
+    setItem(key, value) {
+      this.values.set(key, value);
+    }
+
+    removeItem(key) {
+      this.values.delete(key);
+    }
+  }
+
+  const calls = [];
+  const timers = new Map();
+  let timerId = 0;
+  let nowMs = 0;
+  const timerApi = {
+    setTimeout(callback, milliseconds) {
+      timerId += 1;
+      timers.set(timerId, { callback, milliseconds });
+      return timerId;
+    },
+    clearTimeout(id) {
+      timers.delete(id);
+    },
+  };
+  const initialEnvelope = liveSessionEnvelopeFixture();
+  const nextEnvelope = liveSessionEnvelopeFixture({ worldStep: 1, headSequence: 8 });
+  const replacementEnvelope = liveSessionEnvelopeFixture();
+  replacementEnvelope.session_id = "live-replacement-session";
+  replacementEnvelope.run_id = "mcsk-live-mine:live-replacement-session";
+  replacementEnvelope.snapshot.run_id = replacementEnvelope.run_id;
+  const stepPage = liveStepReceiptFixture().events_page;
+  let stepAttempts = 0;
+  let createAttempts = 0;
+  let expireNextStep = false;
+  const fetchImpl = async (url, options) => {
+    const body = options.body ? JSON.parse(options.body) : null;
+    calls.push({ url, method: options.method, body, headers: clone(options.headers) });
+    let payload;
+    let status = 200;
+    if (url === "/api/live/sessions" && options.method === "POST") {
+      createAttempts += 1;
+      payload = createAttempts === 1 ? initialEnvelope : replacementEnvelope;
+      status = 201;
+    } else if (url === "/api/live/sessions/live-test-session/steps") {
+      if (expireNextStep) {
+        return {
+          ok: false,
+          status: 404,
+          async json() {
+            return { error: { code: "not_found", message: "expired" }, status: 404 };
+          },
+        };
+      }
+      stepAttempts += 1;
+      if (stepAttempts === 1) {
+        return {
+          ok: false,
+          status: 503,
+          async json() {
+            throw new SyntaxError("simulated non-JSON proxy response");
+          },
+        };
+      }
+      nowMs += 650;
+      payload = liveStepReceiptFixture(body.intent);
+      payload.request_id = body.request_id;
+    } else if (url === "/api/live/sessions/live-test-session") {
+      payload = nextEnvelope;
+    } else if (url === "/api/live/sessions/live-test-session/snapshot?step=0") {
+      payload = initialEnvelope.snapshot;
+    } else if (
+      url ===
+      "/api/live/sessions/live-test-session/events?after_sequence=7&limit=200"
+    ) {
+      payload = clone(stepPage);
+      payload.head_sequence = 9;
+      payload.head_world_step = 2;
+      payload.head_state_hash = "d".repeat(64);
+      payload.has_more = true;
+    } else {
+      throw new Error(`unexpected live URL ${url}`);
+    }
+    return {
+      ok: true,
+      status,
+      async json() {
+        return clone(payload);
+      },
+    };
+  };
+  const requestIds = [
+    "request-create-1",
+    "request-step-1",
+    "request-expired-step",
+    "request-create-2",
+  ];
+  const storage = new FakeStorage();
+  const root = new FakeRoot();
+  const controller = UI.createBrowserController({
+    rootElement: root,
+    fetchImpl,
+    timerApi,
+    nowImpl: () => nowMs,
+    storageLike: storage,
+    requestIdFactory: () => requestIds.shift(),
+    eventDelayMs: 0,
+    locationLike: { hash: "" },
+    historyLike: { replaceState() {} },
+    matchMediaImpl: () => ({ matches: false }),
+  });
+
+  async function flushMicrotasks() {
+    for (let index = 0; index < 30; index += 1) {
+      await Promise.resolve();
+    }
+  }
+
+  function click(attributes) {
+    const target = {
+      closest() {
+        return target;
+      },
+      getAttribute(name) {
+        return Object.hasOwn(attributes, name) ? attributes[name] : null;
+      },
+    };
+    root.listeners.click({ target });
+  }
+
+  await controller.boot();
+  let state = controller.getState();
+  assert.equal(state.runtime.mode, "live");
+  assert.equal(state.runtime.worldStep, 0);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].method, "POST");
+  assert.deepEqual(calls[0].body, { request_id: "request-create-1" });
+  assert.equal(calls[0].headers["Content-Type"], "application/json");
+  const stored = JSON.parse(storage.getItem(UI.LIVE_SESSION_STORAGE_KEY));
+  assert.equal(stored.session_id, "live-test-session");
+  assert.equal(
+    [...timers.values()].filter((timer) => timer.milliseconds === 2000).length,
+    1,
+  );
+
+  click({
+    "data-action": "queue-intent",
+    "data-intent-kind": "move",
+    "data-to-scene-id": "mine",
+  });
+  assert.deepEqual(controller.getState().runtime.pendingIntent, {
+    kind: "move",
+    to_scene_id: "mine",
+  });
+  const stepTimer = [...timers.entries()].find(([, timer]) => timer.milliseconds === 2000);
+  assert.ok(stepTimer);
+  timers.delete(stepTimer[0]);
+  nowMs += stepTimer[1].milliseconds;
+  stepTimer[1].callback();
+  assert.equal(controller.getState().runtime.phase, "step_pending");
+  const busyPauseButton = root.innerHTML.match(
+    /<button[^>]+data-action="toggle-live-pause"[^>]*>/,
+  )?.[0];
+  assert.ok(busyPauseButton, "live pause control must remain rendered while a step is pending");
+  assert.doesNotMatch(
+    busyPauseButton,
+    /\sdisabled(?:\s|>)/,
+    "a slow authoritative step must not make local pause unreachable",
+  );
+  click({ "data-action": "toggle-live-pause" });
+  assert.equal(controller.getState().runtime.localPaused, true);
+  assert.equal(controller.getState().runtime.phase, "step_pending");
+  click({ "data-action": "toggle-live-pause" });
+  assert.equal(controller.getState().runtime.localPaused, false);
+  assert.equal(controller.getState().runtime.phase, "step_pending");
+  click({
+    "data-action": "queue-intent",
+    "data-intent-kind": "move",
+    "data-to-scene-id": "field",
+  });
+  assert.deepEqual(controller.getState().runtime.pendingIntent, {
+    kind: "move",
+    to_scene_id: "field",
+  });
+  await flushMicrotasks();
+  state = controller.getState();
+  assert.equal(state.runtime.phase, "recovering");
+  const retryTimer = [...timers.entries()].find(([, timer]) => timer.milliseconds === 1000);
+  assert.ok(retryTimer, "uncertain step must schedule one retry");
+  timers.delete(retryTimer[0]);
+  nowMs += retryTimer[1].milliseconds;
+  retryTimer[1].callback();
+  await flushMicrotasks();
+  state = controller.getState();
+  assert.equal(state.runtime.worldStep, 1);
+  assert.equal(state.authoritative.appliedWorldStep, 1);
+  assert.deepEqual(
+    state.runtime.pendingIntent,
+    { kind: "move", to_scene_id: "field" },
+    "an intent queued while the prior request is pending must survive for the next step",
+  );
+  assert.deepEqual(calls[1].body, {
+    request_id: "request-step-1",
+    expected_world_step: 0,
+    intent: { kind: "move", to_scene_id: "mine" },
+  });
+  assert.deepEqual(
+    calls[2].body,
+    calls[1].body,
+    "network retry must reuse the exact request ID and payload",
+  );
+  assert.equal(
+    [...timers.values()].some((timer) => timer.milliseconds === 1350),
+    true,
+    "the next live request must subtract request/animation time from the 2s cadence",
+  );
+
+  click({ "data-action": "toggle-live-pause" });
+  state = controller.getState();
+  assert.equal(state.runtime.localPaused, true);
+  assert.equal(
+    [...timers.values()].some((timer) => timer.milliseconds === 1350),
+    false,
+  );
+  assert.match(root.innerHTML, /其他页面仍可能推进同一会话/);
+
+  const postCountBeforeReplay = calls.filter((call) => call.method === "POST").length;
+  click({ "data-action": "set-runtime-mode", "data-runtime-mode": "replay" });
+  await flushMicrotasks();
+  state = controller.getState();
+  assert.equal(state.runtime.mode, "replay");
+  assert.equal(state.runtime.phase, "replay_caught_up");
+  assert.equal(state.authoritative.appliedWorldStep, 1);
+  assert.equal(
+    calls.filter((call) => call.method === "POST").length,
+    postCountBeforeReplay,
+    "session replay must be GET-only",
+  );
+  assert.equal(
+    calls.some((call) => call.url.endsWith("/snapshot?step=0")),
+    true,
+  );
+
+  click({ "data-action": "toggle-play" });
+  assert.equal(controller.getState().presentation.playing, false);
+
+  click({ "data-action": "set-runtime-mode", "data-runtime-mode": "live" });
+  await flushMicrotasks();
+  state = controller.getState();
+  assert.equal(state.runtime.mode, "live");
+  assert.equal(state.runtime.localPaused, true);
+  assert.equal(state.runtime.worldStep, 1);
+  assert.equal(
+    state.presentation.playing,
+    true,
+    "returning from a paused replay must not strand live receipt playback",
+  );
+  assert.match(root.innerHTML, /本页仍保持暂停/);
+
+  expireNextStep = true;
+  click({ "data-action": "toggle-live-pause" });
+  const expiredStepTimer = [...timers.entries()].find(
+    ([, timer]) => timer.milliseconds === 2000,
+  );
+  assert.ok(expiredStepTimer);
+  timers.delete(expiredStepTimer[0]);
+  nowMs += expiredStepTimer[1].milliseconds;
+  expiredStepTimer[1].callback();
+  await flushMicrotasks();
+  state = controller.getState();
+  assert.equal(state.runtime.sessionId, "live-replacement-session");
+  assert.equal(state.runtime.worldStep, 0);
+  assert.match(state.runtime.notice, /已创建新的独立矿场世界/);
+  assert.equal(
+    JSON.parse(storage.getItem(UI.LIVE_SESSION_STORAGE_KEY)).session_id,
+    "live-replacement-session",
+  );
+  controller.stop();
+  return 45;
+}
+
 const summary = {
   schema_version: "mcsk-fixed-scene-dom-harness-v1",
   lifecycle_assertions: lifecycleDomScenario(),
@@ -1331,6 +1805,8 @@ const summary = {
   exit_contract_assertions: exitContractScenario(),
   controller_api_assertions: await controllerApiScenario(),
   controller_pause_resume_assertions: await controllerPauseResumeScenario(),
+  live_contract_markup_assertions: liveContractAndMarkupScenario(),
+  live_controller_assertions: await liveControllerScenario(),
 };
 summary.total_assertion_groups = Object.values(summary)
   .filter((value) => Number.isInteger(value))

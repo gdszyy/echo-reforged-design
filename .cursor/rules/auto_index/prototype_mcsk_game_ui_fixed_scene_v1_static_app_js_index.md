@@ -1,6 +1,6 @@
 # prototype/mcsk_game_ui/fixed_scene_v1/static/app.js 函数索引
 
-> 确定性生成 | 总行数: 2484 | 定义数: 113 | 语言: javascript
+> 确定性生成 | 总行数: 3748 | 定义数: 159 | 语言: javascript
 > **本文件由仓库内 code-indexer 脚本自动生成，严禁手动编辑。**
 
 **巨型函数警告**：本文件包含 1 个实际范围超过 200 行的调用对象。
@@ -38,6 +38,12 @@
 | `validateEntity` | function | `validateEntity(entityType, value, label)` |  |
 | `collectionFromRecords` | function | `collectionFromRecords(records, idField, label)` |  |
 | `validateSnapshot` | function | `validateSnapshot(snapshot)` |  |
+| `requireSessionId` | function | `requireSessionId(value, label = "session_id")` |  |
+| `validateLiveIntent` | function | `validateLiveIntent(intent, label = "intent")` |  |
+| `liveIntentKey` | function | `liveIntentKey(intent)` |  |
+| `expectedLiveIntents` | function | `expectedLiveIntents(snapshot, playerActorId)` |  |
+| `validateLiveSessionEnvelope` | function | `validateLiveSessionEnvelope(rawEnvelope, label = "live_session")` |  |
+| `validateLiveSessionReference` | function | `validateLiveSessionReference(rawReference)` |  |
 | `authoritativeFromSnapshot` | function | `authoritativeFromSnapshot(snapshot)` |  |
 | `setOf` | function | `setOf(values)` |  |
 | `sameSet` | function | `sameSet(left, right)` |  |
@@ -51,6 +57,12 @@
 | `planEventsPage` | function | `planEventsPage(state, rawPage)` |  |
 | `applyEventsPage` | function | `applyEventsPage(state, page)` |  |
 | `authoritativeFingerprint` | function | `authoritativeFingerprint(state)` |  |
+| `settledProjectionFingerprint` | function | `settledProjectionFingerprint(authoritative)` |  |
+| `createLiveRuntime` | function | `createLiveRuntime(envelope, options = {})` |  |
+| `attachLiveRuntime` | function | `attachLiveRuntime(clientState, envelope, options = {})` |  |
+| `withPendingLiveIntent` | function | `withPendingLiveIntent(state, intent)` |  |
+| `withLocalLivePause` | function | `withLocalLivePause(state, paused)` |  |
+| `planLiveStepReceipt` | function | `planLiveStepReceipt(state, rawReceipt, request)` |  |
 | `withSelectedScene` | function | `withSelectedScene(state, sceneId)` |  |
 | `withSelectedEntity` | function | `withSelectedEntity(state, entityType, entityId)` |  |
 | `withPlaying` | function | `withPlaying(state, playing)` |  |
@@ -59,6 +71,13 @@
 | `withViewMode` | function | `withViewMode(state, viewMode)` |  |
 | `snapshotRequestUrl` | function | `snapshotRequestUrl(step = DEFAULT_START_STEP)` |  |
 | `eventsRequestUrl` | function | `eventsRequestUrl(afterSequence, limit = DEFAULT_PAGE_LIMIT)` |  |
+| `liveSessionsRequestUrl` | function | `liveSessionsRequestUrl()` |  |
+| `liveSessionRequestUrl` | function | `liveSessionRequestUrl(sessionId)` |  |
+| `liveStepRequestUrl` | function | `liveStepRequestUrl(sessionId)` |  |
+| `liveSnapshotRequestUrl` | function | `liveSnapshotRequestUrl(sessionId, step = DEFAULT_START_STEP)` |  |
+| `readLiveSessionReference` | function | `readLiveSessionReference(storageLike)` |  |
+| `writeLiveSessionReference` | function | `writeLiveSessionReference(storageLike, sessionId)` |  |
+| `clearLiveSessionReference` | function | `clearLiveSessionReference(storageLike)` |  |
 | `escapeHtml` | function | `escapeHtml(value)` |  |
 | `String` | method | `String(value)` |  |
 | `labelForActor` | function | `labelForActor(authoritative, actorId)` |  |
@@ -103,10 +122,17 @@
 | `renderWorldInspector` | function | `renderWorldInspector(state)` |  |
 | `renderJudgmentPanel` | function | `renderJudgmentPanel(authoritative)` |  |
 | `renderViewSwitcher` | function | `renderViewSwitcher(state)` |  |
+| `runtimeStatusLabel` | function | `runtimeStatusLabel(state)` |  |
+| `renderRuntimeModeSwitcher` | function | `renderRuntimeModeSwitcher(state)` |  |
+| `renderRuntimeNotice` | function | `renderRuntimeNotice(state)` |  |
+| `renderLiveCommandPanel` | function | `renderLiveCommandPanel(state)` |  |
+| `renderExperienceControls` | function | `renderExperienceControls(state)` |  |
 | `renderStoryTimeline` | function | `renderStoryTimeline(authoritative)` |  |
 | `renderMarkup` | function | `renderMarkup(state)` |  |
 | `renderInto` | function | `renderInto(rootElement, state)` |  |
-| `readJson` | function | `async readJson(fetchImpl, url, signal)` |  |
+| `requestJson` | function | `async requestJson(fetchImpl, url, method, requestPayload, signal)` |  |
+| `readJson` | function | `readJson(fetchImpl, url, signal)` |  |
+| `writeJson` | function | `writeJson(fetchImpl, url, payload, signal)` |  |
 | `hashOptions` | function | `hashOptions(locationLike)` |  |
 | `delay` | function | `delay(milliseconds, timerApi)` |  |
 | `createBrowserController` | function | `createBrowserController(options)` | ⚠️ 巨型函数，见 @section 导航 |
@@ -116,12 +142,32 @@
 | `fail` | function | `fail(error)` |  |
 | `waitForPlayback` | function | `async waitForPlayback(localGeneration)` |  |
 | `playPlan` | function | `async playPlan(plan, localGeneration)` |  |
-| `schedulePoll` | function | `schedulePoll(localGeneration, delayMs)` |  |
-| `pump` | function | `async pump(localGeneration = generation)` |  |
-| `boot` | function | `async boot()` |  |
+| `scheduleLegacyPoll` | function | `scheduleLegacyPoll(localGeneration, delayMs)` |  |
+| `pumpLegacy` | function | `async pumpLegacy(localGeneration = generation)` |  |
+| `bootLegacyReplay` | function | `async bootLegacyReplay()` |  |
+| `reducedMotionPreference` | function | `reducedMotionPreference()` |  |
+| `clientOptionsFromCurrent` | function | `clientOptionsFromCurrent()` |  |
+| `stateFromLiveEnvelope` | function | `stateFromLiveEnvelope(envelope, runtimeOptions = {})` |  |
+| `scheduleLiveStep` | function | `scheduleLiveStep(localGeneration, delayMs = null)` |  |
+| `remainingLiveCadenceMs` | function | `remainingLiveCadenceMs(startedAtMs)` |  |
+| `completeLiveBoot` | function | `completeLiveBoot(envelope, localGeneration, notice = null)` |  |
+| `createLiveSession` | function | `async createLiveSession(localGeneration, notice = null)` |  |
+| `startNewLiveSession` | function | `async startNewLiveSession(notice)` |  |
+| `bootLive` | function | `async bootLive()` |  |
+| `resyncLive` | function | `async resyncLive(localGeneration, notice)` |  |
+| `submitLiveStep` | function | `async submitLiveStep(localGeneration = generation)` |  |
+| `scheduleSessionReplay` | function | `scheduleSessionReplay(localGeneration, delayMs)` |  |
+| `clipReplayPageToAnchor` | function | `clipReplayPageToAnchor(rawPage)` |  |
+| `verifyReplayAnchor` | function | `verifyReplayAnchor()` |  |
+| `pumpSessionReplay` | function | `async pumpSessionReplay(localGeneration = generation)` |  |
+| `startSessionReplay` | function | `async startSessionReplay()` |  |
+| `returnToLive` | function | `async returnToLive()` |  |
+| `boot` | function | `boot()` |  |
 | `updateHash` | function | `updateHash(sceneId)` |  |
 | `handleClick` | function | `handleClick(event)` |  |
 | `handleChange` | function | `handleChange(event)` |  |
+| `replay` | method | `replay()` |  |
+| `pump` | method | `pump()` |  |
 | `stop` | method | `stop()` |  |
 | `bootstrapBrowser` | function | `bootstrapBrowser()` |  |
 
@@ -131,10 +177,14 @@
 |---|---|
 | `@section:contract_constants_and_scalar_guards` |  |
 | `@section:frozen_record_validation` |  |
+| `@section:live_session_contract_and_validation` |  |
 | `@section:authoritative_projection_and_consistency` |  |
 | `@section:events_page_transactional_application` |  |
 | `@section:presentation_only_transitions` |  |
+| `@section:live_session_urls_and_storage` |  |
 | `@section:safe_fixed_scene_markup` |  |
 | `@section:world_presentation_manifest_and_graph` |  |
 | `@section:semantic_mine_world_markup` |  |
-| `@section:same_origin_read_only_controller` |  |
+| `@section:same_origin_json_transport` |  |
+| `@section:live_and_replay_browser_controller` |  |
+| `@section:browser_bootstrap` |  |

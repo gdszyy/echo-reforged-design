@@ -31,12 +31,13 @@ An experiment PASS is not production evidence. The Python reference simulator is
 
 | Request | Status | Source of truth |
 | --- | --- | --- |
+| `REQ-20260803-live-mining-world` | `Implementing / M4` | `prototype/mcsk_game_ui/work_items/active/REQ-20260803-live-mining-world.md` |
 | `REQ-20260803-semantic-mining-world` | `Done / Railway Published / Archived` | `prototype/mcsk_game_ui/work_items/archive/REQ-20260803-semantic-mining-world.md` |
 | `REQ-20260803-visual-game-stage` | `Done / Published / Archived` | `prototype/mcsk_game_ui/work_items/archive/REQ-20260803-visual-game-stage.md` |
 | `REQ-20260803-github-railway-publish` | `Done / Railway Published / Archived` | `prototype/mcsk_game_ui/work_items/archive/REQ-20260803-github-railway-publish.md` |
 | `REQ-20260729-world-step-movement-kernel` | `Done / R4 Accepted / Archived` | `prototype/mcsk_ecosystem/work_items/archive/REQ-20260729-world-step-movement-kernel.md` |
 
-There are no active requests. The published public page uses a separate, deterministic seven-scene mining-world fixture and semantic map while preserving the original R4 acceptance fixture. It remains a Python reference UI and must not be silently promoted to Godot production or to the unimplemented 72-person K3 paper fixture.
+The active request replaces the public frozen four-step presentation with an isolated live-session path while preserving the deterministic seven-scene mine fixture and original R4 acceptance fixture as regression evidence. The target remains a Python reference UI: it must not be silently promoted to Godot production, cross-process persistence, authenticated multiplayer, or the unimplemented 72-person K3 paper fixture.
 
 ## Safety Rules
 

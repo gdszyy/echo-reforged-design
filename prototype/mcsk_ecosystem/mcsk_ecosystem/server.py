@@ -24,7 +24,14 @@ from typing import Any, Protocol, runtime_checkable
 from urllib.parse import parse_qsl, unquote, urlsplit
 
 from .canonical import strict_json_loads
-from .errors import ContractViolation, PrivacyViolation
+from .errors import (
+    ContractViolation,
+    LiveSessionCapacityError,
+    LiveSessionConflict,
+    LiveSessionInternalError,
+    LiveSessionRateLimitError,
+    PrivacyViolation,
+)
 
 
 LOGGER = logging.getLogger(__name__)
@@ -93,6 +100,38 @@ class ObserverService(Protocol):
     def compare(self, left: Mapping[str, Any], right: Mapping[str, Any]) -> Any: ...
 
     def control(self, action: str, value: int) -> Any: ...
+
+
+@runtime_checkable
+class LiveSessionService(Protocol):
+    """Optional live-session surface implemented by the mining-world factory."""
+
+    def live_create_session(self, request_id: str) -> Any: ...
+
+    def live_get_session(self, session_id: str) -> Any: ...
+
+    def live_game_snapshot(
+        self,
+        session_id: str,
+        scene_id: str | None,
+        step: int | None,
+    ) -> Any: ...
+
+    def live_game_events(
+        self,
+        session_id: str,
+        after_sequence: int,
+        limit: int,
+    ) -> Any: ...
+
+    def live_step_session(
+        self,
+        session_id: str,
+        *,
+        request_id: str,
+        expected_world_step: int,
+        intent: Mapping[str, Any],
+    ) -> Any: ...
 
 
 AUDIT_VIEW = {
@@ -190,6 +229,15 @@ class ObserverRequestHandler(BaseHTTPRequestHandler):
             self._send_error(failure.status, failure.code, failure.message)
         except PrivacyViolation:
             self._send_error(HTTPStatus.FORBIDDEN, "privacy_violation", "该主体无权查看请求的私人证据。")
+        except LiveSessionConflict as exc:
+            self._send_error(HTTPStatus.CONFLICT, exc.code, str(exc))
+        except LiveSessionCapacityError as exc:
+            self._send_error(HTTPStatus.SERVICE_UNAVAILABLE, exc.code, str(exc))
+        except LiveSessionRateLimitError as exc:
+            self._send_error(HTTPStatus.TOO_MANY_REQUESTS, exc.code, str(exc))
+        except LiveSessionInternalError as exc:
+            LOGGER.exception("live-session request failed inside its trusted boundary")
+            self._send_error(HTTPStatus.INTERNAL_SERVER_ERROR, exc.code, str(exc))
         except KeyError:
             self._send_error(HTTPStatus.NOT_FOUND, "not_found", "请求的实体不存在。")
         except ContractViolation as exc:
@@ -236,6 +284,151 @@ class ObserverRequestHandler(BaseHTTPRequestHandler):
         return path, query
 
     def _handle_api(self, method: str, path: str, query: dict[str, str]) -> None:
+        if path == "/api/live/sessions":
+            if method != "POST":
+                self._method_not_allowed()
+                return
+            self._expect_query(query, set())
+            payload = self._read_json_object("live session create")
+            if set(payload) != {"request_id"}:
+                raise RequestFailure(
+                    HTTPStatus.BAD_REQUEST,
+                    "invalid_live_session_create",
+                    "live session create 字段必须严格为 request_id。",
+                )
+            request_id = self._identifier(payload["request_id"], "request_id")
+            self._send_json(
+                HTTPStatus.CREATED,
+                self._invoke("live_create_session", request_id),
+            )
+            return
+
+        segments = path.strip("/").split("/")
+        if len(segments) >= 3 and segments[:3] == ["api", "live", "sessions"]:
+            if len(segments) == 4:
+                if method != "GET":
+                    self._method_not_allowed()
+                    return
+                self._expect_query(query, set())
+                session_id = self._identifier(segments[3], "session_id")
+                self._send_json(
+                    HTTPStatus.OK,
+                    self._invoke("live_get_session", session_id),
+                )
+                return
+            if len(segments) == 5 and segments[4] == "snapshot":
+                if method != "GET":
+                    self._method_not_allowed()
+                    return
+                self._expect_query(query, {"scene_id", "step"})
+                session_id = self._identifier(segments[3], "session_id")
+                scene_id = (
+                    self._identifier(query["scene_id"], "scene_id")
+                    if "scene_id" in query
+                    else None
+                )
+                step = self._optional_integer(query, "step")
+                self._send_json(
+                    HTTPStatus.OK,
+                    self._invoke(
+                        "live_game_snapshot",
+                        session_id,
+                        scene_id,
+                        step,
+                    ),
+                )
+                return
+            if len(segments) == 5 and segments[4] == "events":
+                if method != "GET":
+                    self._method_not_allowed()
+                    return
+                self._expect_query(query, {"after_sequence", "limit"})
+                session_id = self._identifier(segments[3], "session_id")
+                after_sequence = (
+                    self._required_integer(query, "after_sequence")
+                    if "after_sequence" in query
+                    else 0
+                )
+                limit = (
+                    self._required_integer(query, "limit")
+                    if "limit" in query
+                    else 100
+                )
+                self._send_json(
+                    HTTPStatus.OK,
+                    self._invoke(
+                        "live_game_events",
+                        session_id,
+                        after_sequence,
+                        limit,
+                    ),
+                )
+                return
+            if len(segments) == 5 and segments[4] == "steps":
+                if method != "POST":
+                    self._method_not_allowed()
+                    return
+                self._expect_query(query, set())
+                session_id = self._identifier(segments[3], "session_id")
+                payload = self._read_json_object("live session step")
+                if set(payload) != {
+                    "request_id",
+                    "expected_world_step",
+                    "intent",
+                }:
+                    raise RequestFailure(
+                        HTTPStatus.BAD_REQUEST,
+                        "invalid_live_step",
+                        "live step 字段必须严格为 request_id、expected_world_step 和 intent。",
+                    )
+                request_id = self._identifier(payload["request_id"], "request_id")
+                expected_world_step = self._json_non_negative_integer(
+                    payload["expected_world_step"],
+                    "expected_world_step",
+                )
+                intent = payload["intent"]
+                if not isinstance(intent, dict):
+                    raise RequestFailure(
+                        HTTPStatus.BAD_REQUEST,
+                        "invalid_live_intent",
+                        "intent 必须是 JSON 对象。",
+                    )
+                if intent.get("kind") == "wait" and set(intent) == {"kind"}:
+                    normalized_intent: dict[str, Any] = {"kind": "wait"}
+                elif intent.get("kind") == "move" and set(intent) == {
+                    "kind",
+                    "to_scene_id",
+                }:
+                    normalized_intent = {
+                        "kind": "move",
+                        "to_scene_id": self._identifier(
+                            intent["to_scene_id"],
+                            "intent.to_scene_id",
+                        ),
+                    }
+                else:
+                    raise RequestFailure(
+                        HTTPStatus.BAD_REQUEST,
+                        "invalid_live_intent",
+                        "intent 必须严格为 wait 或带 to_scene_id 的 move。",
+                    )
+                self._send_json(
+                    HTTPStatus.OK,
+                    self._invoke(
+                        "live_step_session",
+                        session_id,
+                        request_id=request_id,
+                        expected_world_step=expected_world_step,
+                        intent=normalized_intent,
+                    ),
+                )
+                return
+            raise RequestFailure(
+                HTTPStatus.NOT_FOUND,
+                "route_not_found",
+                "API 路由不存在。",
+            )
+
         if path in {"/api/game/snapshot", "/api/game/events"} and method != "GET":
             self._method_not_allowed()
             return
@@ -462,9 +655,40 @@ class ObserverRequestHandler(BaseHTTPRequestHandler):
         raise RequestFailure(HTTPStatus.NOT_FOUND, "route_not_found", "API 路由不存在。")
 
     def _handle_control(self) -> None:
+        payload = self._read_json_object(
+            "control",
+            non_object_error=(
+                "invalid_control",
+                "control 字段必须严格为 action 和 value。",
+            ),
+        )
+        if set(payload) != {"action", "value"}:
+            raise RequestFailure(HTTPStatus.BAD_REQUEST, "invalid_control", "control 字段必须严格为 action 和 value。")
+        if payload["action"] != "advance":
+            raise RequestFailure(HTTPStatus.BAD_REQUEST, "read_only_control", "仅允许 advance；播放、暂停、倍速和 seek 属于客户端只读控制。")
+        value = payload["value"]
+        if not isinstance(value, int) or isinstance(value, bool) or not 1 <= value <= MAX_ADVANCE_TICKS:
+            raise RequestFailure(
+                HTTPStatus.BAD_REQUEST,
+                "invalid_advance",
+                f"advance value 必须是 1 到 {MAX_ADVANCE_TICKS} 的整数。",
+            )
+        result = self._invoke("control", "advance", value)
+        self._send_view(result, AUDIT_VIEW)
+
+    def _read_json_object(
+        self,
+        label: str,
+        *,
+        non_object_error: tuple[str, str] | None = None,
+    ) -> dict[str, Any]:
         content_type = self.headers.get("Content-Type", "").split(";", 1)[0].strip().lower()
         if content_type != "application/json":
-            raise RequestFailure(HTTPStatus.UNSUPPORTED_MEDIA_TYPE, "content_type", "control 只接受 application/json。")
+            raise RequestFailure(
+                HTTPStatus.UNSUPPORTED_MEDIA_TYPE,
+                "content_type",
+                f"{label} 只接受 application/json。",
+            )
         if self.headers.get("Transfer-Encoding"):
             raise RequestFailure(HTTPStatus.BAD_REQUEST, "transfer_encoding", "不接受分块请求体。")
         raw_length = self.headers.get("Content-Length")
@@ -480,19 +704,17 @@ class ObserverRequestHandler(BaseHTTPRequestHandler):
             payload = strict_json_loads(self.rfile.read(length))
         except (UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
             raise RequestFailure(HTTPStatus.BAD_REQUEST, "invalid_json", "请求体不是严格 JSON。") from exc
-        if not isinstance(payload, dict) or set(payload) != {"action", "value"}:
-            raise RequestFailure(HTTPStatus.BAD_REQUEST, "invalid_control", "control 字段必须严格为 action 和 value。")
-        if payload["action"] != "advance":
-            raise RequestFailure(HTTPStatus.BAD_REQUEST, "read_only_control", "仅允许 advance；播放、暂停、倍速和 seek 属于客户端只读控制。")
-        value = payload["value"]
-        if not isinstance(value, int) or isinstance(value, bool) or not 1 <= value <= MAX_ADVANCE_TICKS:
+        if not isinstance(payload, dict):
+            code, message = non_object_error or (
+                "invalid_json",
+                "请求体必须是 JSON 对象。",
+            )
             raise RequestFailure(
                 HTTPStatus.BAD_REQUEST,
-                "invalid_advance",
-                f"advance value 必须是 1 到 {MAX_ADVANCE_TICKS} 的整数。",
+                code,
+                message,
             )
-        result = self._invoke("control", "advance", value)
-        self._send_view(result, AUDIT_VIEW)
+        return payload
 
     def _handle_static(self, path: str, query: dict[str, str], *, head_only: bool) -> None:
         self._expect_query(query, set())
@@ -560,8 +782,23 @@ class ObserverRequestHandler(BaseHTTPRequestHandler):
         return self._required_integer(query, name) if name in query else None
 
     @staticmethod
-    def _identifier(value: str, name: str) -> str:
-        if not ID_PATTERN.fullmatch(value):
+    def _json_non_negative_integer(value: Any, name: str) -> int:
+        if (
+            not isinstance(value, int)
+            or isinstance(value, bool)
+            or value < 0
+            or value > MAX_INTEGER
+        ):
+            raise RequestFailure(
+                HTTPStatus.BAD_REQUEST,
+                "invalid_integer",
+                f"{name} 必须是允许范围内的非负整数。",
+            )
+        return value
+
+    @staticmethod
+    def _identifier(value: Any, name: str) -> str:
+        if not isinstance(value, str) or not ID_PATTERN.fullmatch(value):
             raise RequestFailure(HTTPStatus.BAD_REQUEST, "invalid_identifier", f"{name} 格式无效。")
         return value
 

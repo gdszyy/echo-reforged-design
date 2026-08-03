@@ -43,10 +43,12 @@ class FixedSceneUITest(unittest.TestCase):
         self.assertGreaterEqual(summary["exit_contract_assertions"], 2)
         self.assertGreaterEqual(summary["controller_api_assertions"], 12)
         self.assertGreaterEqual(summary["controller_pause_resume_assertions"], 8)
-        self.assertGreaterEqual(summary["total_assertion_groups"], 131)
+        self.assertGreaterEqual(summary["live_contract_markup_assertions"], 22)
+        self.assertGreaterEqual(summary["live_controller_assertions"], 24)
+        self.assertEqual(summary["total_assertion_groups"], 198)
 
     @unittest.skipUnless(NODE, "node is required for JavaScript syntax validation")
-    def test_javascript_is_valid_and_uses_only_game_read_get_urls(self) -> None:
+    def test_javascript_is_valid_and_scopes_mutation_to_live_session_posts(self) -> None:
         app_path = STATIC_ROOT / "app.js"
         completed = subprocess.run(
             [NODE, "--check", str(app_path)],
@@ -61,6 +63,13 @@ class FixedSceneUITest(unittest.TestCase):
         source = app_path.read_text(encoding="utf-8")
         self.assertIn("/api/game/snapshot?step=", source)
         self.assertIn("/api/game/events?after_sequence=", source)
+        self.assertIn('return "/api/live/sessions"', source)
+        self.assertIn('}/steps`', source)
+        self.assertIn('method,', source)
+        self.assertIn('return requestJson(fetchImpl, url, "POST", payload, signal)', source)
+        self.assertIn("globalScope.sessionStorage", source)
+        self.assertNotIn("globalScope.localStorage", source)
+        self.assertNotIn("setInterval", source)
         self.assertNotIn("style=", source)
         for forbidden in (
             "/api/control",
@@ -68,7 +77,6 @@ class FixedSceneUITest(unittest.TestCase):
             "/api/world",
             "/api/timeline",
             "/api/events/",
-            'method: "POST"',
             'method: "PUT"',
             'method: "PATCH"',
             'method: "DELETE"',
@@ -86,6 +94,9 @@ class FixedSceneUITest(unittest.TestCase):
         self.assertIn('href="/styles.css"', html)
         self.assertIn("石坳镇矿场世界", html)
         self.assertIn("石坳镇：矿门之下", html)
+        self.assertIn("实时单人会话", html)
+        self.assertIn("进程内保存", html)
+        self.assertNotIn("只读回放 ·", html)
         self.assertNotIn("<style", html.lower())
         self.assertNotIn("onclick=", html.lower())
         self.assertNotIn("onchange=", html.lower())
@@ -111,6 +122,9 @@ class FixedSceneUITest(unittest.TestCase):
         self.assertIn(".view-switcher", css)
         self.assertIn(".judgment-panel", css)
         self.assertIn(".story-timeline", css)
+        self.assertIn(".runtime-switcher", css)
+        self.assertIn(".live-command-panel", css)
+        self.assertIn(".intent-button", css)
 
     def test_actor_bubbles_do_not_intercept_pointer_input(self) -> None:
         css = (STATIC_ROOT / "styles.css").read_text(encoding="utf-8")
@@ -122,6 +136,10 @@ class FixedSceneUITest(unittest.TestCase):
     def test_readme_freezes_boundary_factory_and_verification(self) -> None:
         readme = (APP_ROOT / "README.md").read_text(encoding="utf-8")
         self.assertIn("mcsk-game-read-v1", readme)
+        self.assertIn(
+            "mcsk_ecosystem.live_session:create_live_mine_world_service",
+            readme,
+        )
         self.assertIn("mcsk_ecosystem.service:create_mine_world_service", readme)
         self.assertIn("mcsk_ecosystem.service:create_game_acceptance_service", readme)
         self.assertIn("--static-dir prototype/mcsk_game_ui/fixed_scene_v1/static", readme)

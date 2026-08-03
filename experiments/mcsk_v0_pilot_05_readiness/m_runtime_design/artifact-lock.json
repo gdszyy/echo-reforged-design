@@ -1,12 +1,12 @@
 {
   "schema_version": "echo-reforged-m-runtime-artifact-lock-v1",
-  "lock_id": "M-RUNTIME-DESIGN-LOCK-2026-08-02-R4-ENTRY-SYNC",
-  "generated_on": "2026-08-02",
+  "lock_id": "M-RUNTIME-DESIGN-LOCK-2026-08-03-LIVE-ENTRY-SYNC",
+  "generated_on": "2026-08-03",
   "hash_algorithm": "sha256",
   "entries": [
     {
       "path": "README.md",
-      "sha256": "e37ad8c9c18f1886c2fe987e2c2c8c1dfc97d2e319513fc7cf09fc1536b9f42f"
+      "sha256": "455b40a492c4c4a4d8600f84f359ecffc9bbca38d12b350462acbe99b936986a"
     },
     {
       "path": "experiments/mcsk_v0_pilot_05_readiness/.cursor/rules/auto_index/INDEX.md",

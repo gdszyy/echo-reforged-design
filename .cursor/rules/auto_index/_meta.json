@@ -97,6 +97,14 @@
       "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_mcsk_ecosystem_game_read_py_index.md"
     },
     {
+      "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/live_session.py",
+      "lines": 613,
+      "funcs": 26,
+      "sections": 0,
+      "mega_funcs": 0,
+      "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_mcsk_ecosystem_live_session_py_index.md"
+    },
+    {
       "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/model.py",
       "lines": 509,
       "funcs": 8,
@@ -122,8 +130,8 @@
     },
     {
       "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/server.py",
-      "lines": 681,
-      "funcs": 50,
+      "lines": 918,
+      "funcs": 58,
       "sections": 0,
       "mega_funcs": 1,
       "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_mcsk_ecosystem_server_py_index.md"
@@ -185,6 +193,14 @@
       "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_tests_test_cli_py_index.md"
     },
     {
+      "file": "prototype/mcsk_ecosystem/tests/test_live_session.py",
+      "lines": 536,
+      "funcs": 26,
+      "sections": 0,
+      "mega_funcs": 0,
+      "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_tests_test_live_session_py_index.md"
+    },
+    {
       "file": "prototype/mcsk_ecosystem/tests/test_movement.py",
       "lines": 336,
       "funcs": 22,
@@ -194,7 +210,7 @@
     },
     {
       "file": "prototype/mcsk_ecosystem/tests/test_server.py",
-      "lines": 345,
+      "lines": 359,
       "funcs": 26,
       "sections": 0,
       "mega_funcs": 0,
@@ -226,9 +242,9 @@
     },
     {
       "file": "prototype/mcsk_game_ui/fixed_scene_v1/static/app.js",
-      "lines": 2484,
-      "funcs": 113,
-      "sections": 9,
+      "lines": 3748,
+      "funcs": 159,
+      "sections": 13,
       "mega_funcs": 1,
       "index_path": ".cursor/rules/auto_index/prototype_mcsk_game_ui_fixed_scene_v1_static_app_js_index.md"
     },
@@ -262,9 +278,9 @@
     },
     {
       "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/errors.py",
-      "lines": 22,
-      "funcs": 5,
-      "reason": "未达阈值 (行数=22<=500, 定义数=5<=20)"
+      "lines": 47,
+      "funcs": 10,
+      "reason": "未达阈值 (行数=47<=500, 定义数=10<=20)"
     },
     {
       "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/intent.py",
@@ -277,6 +293,12 @@
       "lines": 454,
       "funcs": 17,
       "reason": "未达阈值 (行数=454<=500, 定义数=17<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/live_mine_world.py",
+      "lines": 396,
+      "funcs": 17,
+      "reason": "未达阈值 (行数=396<=500, 定义数=17<=20)"
     },
     {
       "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/memory.py",
@@ -373,6 +395,18 @@
       "lines": 209,
       "funcs": 7,
       "reason": "未达阈值 (行数=209<=500, 定义数=7<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_live_mine_world.py",
+      "lines": 414,
+      "funcs": 14,
+      "reason": "未达阈值 (行数=414<=500, 定义数=14<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_live_session_server.py",
+      "lines": 334,
+      "funcs": 13,
+      "reason": "未达阈值 (行数=334<=500, 定义数=13<=20)"
     },
     {
       "file": "prototype/mcsk_ecosystem/tests/test_memory_adapter.py",

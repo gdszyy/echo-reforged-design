@@ -1,6 +1,6 @@
 # prototype/mcsk_ecosystem/tests/test_server.py 函数索引
 
-> 确定性生成 | 总行数: 345 | 定义数: 26 | 语言: python
+> 确定性生成 | 总行数: 359 | 定义数: 26 | 语言: python
 > **本文件由仓库内 code-indexer 脚本自动生成，严禁手动编辑。**
 
 ## 定义列表

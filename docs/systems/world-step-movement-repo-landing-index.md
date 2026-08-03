@@ -12,7 +12,7 @@ Current conclusion:
 
 `config-v3 + runtime_mode=world_step_v1` 已具备共享快照、全员准备、确定性冲突解析、统一结算、单边移动进度，以及 R4 `mcsk-game-read-v1`。独立 `fixed_scene_v1` 用真实 API 回放 A→R1→B、两居民与一物品切片；旧 `config-v1/v2` 继续保持即时移动与 byte-exact legacy 语义。该结论仅覆盖 Python reference，不覆盖 Godot production。
 
-Status note: R1～R3 receipts below are predecessor history. Current maturity is R4 acceptance evidence; no active REQ remains.
+Status note: R1～R3 receipts below are predecessor history. The movement-kernel REQ remains archived at R4; the adjacent Game UI live-session extension has its own active REQ and does not rewrite that verdict.
 
 Do not misread as:
 
@@ -41,14 +41,15 @@ Do not misread as:
 | `docs/systems/world-step-movement-kernel-implementation-plan.md` | `R1～R4 REFERENCE IMPLEMENTED` | 兼容策略、事件形状、阶段闸门 | 动态路线、道路关闭、连续减速与生产加固仍后置 |
 | `prototype/mcsk_ecosystem/work_items/archive/REQ-20260729-world-step-movement-kernel.md` | `DONE / R4 ARCHIVED` | 最终范围、里程碑、验证账和决策记录 | 历史实施账本，不是活跃任务 |
 | `prototype/mcsk_ecosystem/README.md` | `CURRENT` | 运行入口、核心能力和限制 | Python 参考实现，不是 Godot production |
-| `prototype/mcsk_game_ui/fixed_scene_v1/README.md` | `CURRENT / R4 ACCEPTED` | UI read contract、运行命令与浏览器证据 | 固定 fixture UI，不是正式游戏 shell |
+| `prototype/mcsk_game_ui/fixed_scene_v1/README.md` | `CURRENT / LIVE M4; R4 REGRESSION PRESERVED` | live session、冻结回放、运行命令与浏览器证据 | Python 参考 UI，不是正式游戏 shell |
+| `docs/systems/live-mining-world-session.md` | `REFERENCE IMPLEMENTED / M3` | live 会话、意图、幂等 step 与回放合同 | 进程内单人参考路径，不是生产持久化或认证多人服务 |
 | `.cursor/rules/auto_index/INDEX.md` | `L0 / GENERATED` | 函数与 `@section` 定位 | 只回答位置，不判断业务是否 current |
 
 ## 3. Workspace Items
 
 | File / REQ | Status | Blocker | Exit condition |
 | --- | --- | --- | --- |
-| Active simulator/game-UI REQ | `NONE` | 无 | 新工作必须创建新的 active REQ |
+| `REQ-20260803-live-mining-world` | `IMPLEMENTING / M4` | full、最终实验、索引与公网部署证据尚未冻结 | 所有闸门通过后移入 Game UI archive |
 | `REQ-20260729-world-step-movement-kernel` | `DONE / ARCHIVED` | 无 | 已完成 R4 验收与归档 |
 | Godot production integration | `NOT IMPLEMENTED` | 需要独立生产方案、运行时与验收 | 不得从 Python reference 自动晋级 |
 

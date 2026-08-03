@@ -2,10 +2,10 @@
 
 文档状态：`CURRENT / R4 ACCEPTANCE EVIDENCE`；核心规则已由 Owner 确认  
 实现状态：`REFERENCE IMPLEMENTED / PRODUCTION PARTIAL`；opt-in config-v3、移动状态机、游戏只读投影与固定场景验收 UI 已在 Python 参考实现接通  
-阶段注记：R1～R4 已验收；`pending_move`、暂停、取消、相邻到达与 `mcsk-game-read-v1` 均为可重放/只读事实，Godot production 未实现  
+阶段注记：R1～R4 已验收；`pending_move`、暂停、取消、相邻到达与 `mcsk-game-read-v1` 均为可重放/只读事实。另有独立 live session 参考路径进入 M4 验证，但不改写 R4 历史证据；Godot production 未实现
 负责人：社会模拟器核心与游戏表现层共同维护  
 主要读者：产品设计、模拟器开发、游戏 UI 开发、测试与内容设计  
-版本：v1.2（2026-08-02）
+版本：v1.3（2026-08-03）
 
 ## 一句话结论
 
@@ -311,6 +311,25 @@ clamp(
 
 这意味着当前系统已经有一条可选的“地点图 + 全员 World Step + 确定性统一结算 + 单边移动进度 + 游戏只读投影”参考路径。角色始终留在起点场景，直到工作量完成才原子进入相邻节点；主要行动可暂停，死亡会先取消。独立固定场景 UI 已连接这条路径，但整体仍是 Python 事件驱动参考模拟器，不是 2D 连续物理世界或 Godot production。
 
+### 10.1 独立 live session 路径
+
+`mcsk_ecosystem.live_session:create_live_mine_world_service` 为每个浏览器会话创建新的
+step-zero config-v3 engine。玩家仅提交 `p003` 的 exact `wait` 或相邻 `move` 意图；其余
+7 名角色仍基于同一步冻结快照生成候选，并经过同一 resolver、settlement 与事实发布屏障。
+每个 accepted step 都在请求时计算，不选择 `mcsk-mine-world-v1` 的预录未来帧。
+
+该路径使用版本化 live create/resume/step envelopes 和 session-scoped snapshot/events；
+冻结的 `create_mine_world_service`、`create_game_acceptance_service`、旧 `/api/game/*` 与 R4
+sequence 156 / World Step 7 收据均保持历史原义。页面暂停只停止本标签页提交，刷新恢复只在
+同一进程且 session 未过期/回收时成立；这些会话语义不改变本文的移动、相邻节点和 World
+Step 规则。
+
+公网零参 factory 的 reference-service 边界是 6 sessions、idle 600 秒、按上一步完成时间
+计算的最小 step 间隔 0.5 秒和每 session 180 World Steps；满载时仅回收无在途调用的 LRU
+session，幂等 receipts 使用确定性压缩 JSON。ended 页面可创建新世界，但不会改写旧账本。
+聚焦实现与 DOM 验证已通过；full、真实浏览器与 Railway live 部署仍属于 M4，不能作为 R4
+历史验收的替代或追加结论。
+
 ## 11. 验收场景
 
 R3 已自动化覆盖 A、C、D、F、G、H，以及 B 的逐边版本；E 的“先取消、后死亡”强制链已覆盖，具体“道路关闭”世界事件仍待后续触发源。R4 另以场景 I 覆盖 API、fixture 与 UI。
@@ -395,3 +414,4 @@ Then p000 的 50/100 移动在主要对话时暂停并保留，随后逐节点�
 | v1.0 | 2026-07-29 | 沉淀 Owner 已确认的场景节点、世界步、最大移动速度、慢速进度与交互打断规则，并补充行动预算、结算阶段、UI 投影边界和当前实现映射 |
 | v1.1 | 2026-07-29 | 同步 R3 参考内核：v3 移动工作量、pending、暂停、取消、相邻到达、回放与快照续跑已实现；明确 R4/UI、道路关闭和复合速度公式仍未实现 |
 | v1.2 | 2026-08-02 | 同步 R4 参考验收：新增 `mcsk-game-read-v1`、确定性三场景 fixture、独立 fixed-scene UI、桌面/移动浏览器收据；保留 Godot、动态路线、道路关闭、连续减速和完整交易边界 |
+| v1.3 | 2026-08-03 | 追加独立 live session 参考路径、每页暂停/进程内恢复与公网资源边界；明确它不解锁 frozen factories、不改写 R4 历史证据，真实浏览器与部署仍待 M4 |

@@ -230,6 +230,20 @@ class ObserverServerTest(unittest.TestCase):
         self.assertEqual(payload["error"]["code"], "read_only_control")
         self.assertEqual(self.service.calls, [("control", ("advance", 3))])
 
+        non_object = json.dumps([]).encode("utf-8")
+        status, _headers, payload = self.json_request(
+            "POST",
+            "/api/control",
+            body=non_object,
+            headers={
+                "Content-Type": "application/json",
+                "Content-Length": str(len(non_object)),
+            },
+        )
+        self.assertEqual(status, 400)
+        self.assertEqual(payload["error"]["code"], "invalid_control")
+        self.assertEqual(self.service.calls, [("control", ("advance", 3))])
+
     def test_privacy_mode_is_explicit_and_normalized_for_service(self) -> None:
         status, _headers, audit = self.json_request(
             "GET",

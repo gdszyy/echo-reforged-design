@@ -14,4 +14,4 @@ USER 65534:65534
 
 EXPOSE 8000
 
-CMD ["sh", "-c", "exec python -B prototype/mcsk_ecosystem/run.py serve --host 0.0.0.0 --port \"${PORT:-8000}\" --factory mcsk_ecosystem.service:create_mine_world_service --static-dir prototype/mcsk_game_ui/fixed_scene_v1/static"]
+CMD ["sh", "-c", "exec python -B prototype/mcsk_ecosystem/run.py serve --host 0.0.0.0 --port \"${PORT:-8000}\" --factory mcsk_ecosystem.live_session:create_live_mine_world_service --static-dir prototype/mcsk_game_ui/fixed_scene_v1/static"]

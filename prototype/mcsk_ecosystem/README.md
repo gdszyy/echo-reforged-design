@@ -6,7 +6,7 @@
 
 本目录是社会模拟器核心，只保存状态、决策、结算、事件、服务接口、实验和核心测试。现有页面及其专属 UI 验收材料已迁至独立的 [MCSK Game UI 项目](../mcsk_game_ui/README.md)，核心仅通过显式静态目录适配它。
 
-[场景节点、世界步与移动进度规范](../../docs/systems/scene-node-world-step-movement.md) 是场景化改造的目标契约。当前 config-v3 已能在固定地点图上执行全员共同快照、统一结算和单边移动进度；慢速角色留在起点累积工作，主要行动可暂停，死亡先取消，到达仍只跨一个相邻节点。R4 已新增严格只读的 `mcsk-game-read-v1` snapshot/events 投影、确定性三场景验收 fixture 与独立固定场景 UI。当前公网展示另使用独立的 `mcsk-mine-world-v1` fixture，把同一冻结 read contract 应用于 5 个地表地点、2 个内部空间、8 名居民和 12 件物品；原 R4 fixture 继续保留为回归证据。
+[场景节点、世界步与移动进度规范](../../docs/systems/scene-node-world-step-movement.md) 是场景化改造的目标契约。当前 config-v3 已能在固定地点图上执行全员共同快照、统一结算和单边移动进度；慢速角色留在起点累积工作，主要行动可暂停，死亡先取消，到达仍只跨一个相邻节点。R4 已新增严格只读的 `mcsk-game-read-v1` snapshot/events 投影、确定性三场景验收 fixture 与独立固定场景 UI。上一已验证公网基线另使用独立的 `mcsk-mine-world-v1` fixture，把同一冻结 read contract 应用于 5 个地表地点、2 个内部空间、8 名居民和 12 件物品；当前仓库默认已切到独立 live session factory，但尚未完成 M4 公网验证，原 frozen mine 与 R4 fixtures 继续保留为回归证据。
 
 完整实施与验收边界见 [World Step 与移动进度内核实施方案](../../docs/systems/world-step-movement-kernel-implementation-plan.md) 和 [归档需求记录](work_items/archive/REQ-20260729-world-step-movement-kernel.md)。R1～R4 均已在 Python 参考实现完成；旧 config-v1/v2 保持 byte-exact，Godot production 仍未实现。
 
@@ -28,14 +28,23 @@ python -B prototype/mcsk_ecosystem/run.py serve --host 127.0.0.1 --port 8000 --f
 python -B prototype/mcsk_ecosystem/run.py serve --host 127.0.0.1 --port 8000 --factory mcsk_ecosystem.service:create_game_acceptance_service --static-dir prototype/mcsk_game_ui/fixed_scene_v1/static
 ```
 
-启动当前具象矿场世界：
+启动当前按请求实时计算的具象矿场世界：
 
 ```text
-python -B prototype/mcsk_ecosystem/run.py serve --host 127.0.0.1 --port 8000 --factory mcsk_ecosystem.service:create_mine_world_service --static-dir prototype/mcsk_game_ui/fixed_scene_v1/static
+python -B prototype/mcsk_ecosystem/run.py serve --host 127.0.0.1 --port 8000 --factory mcsk_ecosystem.live_session:create_live_mine_world_service --static-dir prototype/mcsk_game_ui/fixed_scene_v1/static
 ```
 
-页面只读取 `GET /api/game/snapshot?step=0` 与
-`GET /api/game/events?after_sequence=<raw-cursor>&limit=<limit>`。events 的
+实时页面使用 `POST /api/live/sessions` 创建、`GET /api/live/sessions/{id}` 恢复、session-scoped
+snapshot/events 只读回放，以及 `POST /api/live/sessions/{id}/steps` 单步提交 exact 玩家意图。
+每个 accepted request 都在服务端计算一个新 World Step；本页暂停只停止本标签页继续提交，
+刷新恢复只在同一进程且 session 未过期或被回收时成立。默认公网 factory 最多 6 sessions、
+idle 600 秒、按上一步完成时间计算的最小 step 间隔 0.5 秒、每 session 180 World Steps；
+满载时回收无在途调用的 LRU session，create/step 幂等 receipts 使用确定性压缩 JSON。
+
+冻结的 `mcsk_ecosystem.service:create_mine_world_service` 与
+`mcsk_ecosystem.service:create_game_acceptance_service` 继续保留，并仍通过旧
+`GET /api/game/snapshot`、`GET /api/game/events` 和只读 `/api/control` 合同回归；live 路径
+不会推进这些冻结 runs。events 的
 `next_sequence` 是已扫描到的 raw journal sequence，允许 privacy/audit 事件形成可见间隔；UI
 必须在整页 schema/run/cursor/before/after 校验成功后才提交状态。公开整数超过 JavaScript
 安全范围、非法 ID、未知 world kind 或私有载荷都会 fail closed。
@@ -69,6 +78,7 @@ node --check prototype/mcsk_game_ui/fixed_scene_v1/static/app.js
 - `mcsk-game-read-v1` 一次返回唯一 `current_scene_id`、typed exits、alive-only occupants、物品持有/保管、公开行动与表达；events 使用显式公开 allowlist 和 raw-sequence 分页，不把 private/audit 事实泄漏给游戏 UI。
 - `mcsk-r4-acceptance-v1` 以 7 个 World Steps 演示 A→R1→B、两居民、一物品、50/100 慢速移动、对话暂停保留、继续到达、公开表达与 reachable/capacity-checked pickup。该交接不是双边 give/accept、产权、许可或原子交易。
 - `mcsk-mine-world-v1` 使用默认 config-v3 矿区配置的 5 个地表地点、2 个内部空间、8 名居民和 12 件物品，提供独立的确定性只读回放；中文人名、地貌、建筑、地图位置和角色称谓均为 UI 表现语义，不是职业、产权、许可或连续 2D 坐标真值。
+- live mine path 为每个 session 创建新的 step-zero config-v3 engine；玩家只提交 `p003` 的 `wait` 或相邻 `move`，其余 7 人仍在该 World Step 当下经过普通候选与统一 resolver。版本化 session/step envelopes 不修改冻结的 `mcsk-game-read-v1` DTO。
 - 物、容器和空间都有真实位置、实际持有/保管关系、访问路径和物理状态。随身物随身体移动并计入统一携带容量；离身存放物在人物离开后仍留在原处。
 - 实际占有、权利主张、个人所知、对他人响应的预期、个人准备采取的行动和公开表达彼此独立。主张或 `owner_id` 不会直接产生权限或物理保护。
 - 住处支持居住、共同居住、进入请求、允许、拒绝、未获许可进入、离开以及门锁/身体阻拦等真实物理约束。社会规则本身不是空气墙。
@@ -111,12 +121,13 @@ R4 固定场景 UI 另以真实浏览器验证：桌面 `1280×800` 与移动 `3
 
 ## 隐私与因果边界
 
-所有状态变化都必须带父事件、主体、时间、原因和结算。主体页面不能沿父因边读取另一主体的私有载荷；审计视图可读世界真值，但会明确标为审计内容。普通 GET、指标、识别、叙述和 verdict 均只读；Web 唯一的推进操作是显式 `advance`，且仍通过内核事件链执行。
+所有状态变化都必须带父事件、主体、时间、原因和结算。主体页面不能沿父因边读取另一主体的私有载荷；审计视图可读世界真值，但会明确标为审计内容。普通 GET、指标、识别、叙述和 verdict 均只读；旧控制面只有显式 `advance`，live 控制面只有 session-scoped step POST，两者都必须通过内核事件链执行。
 
 ## 已知限制
 
 - Web 服务不提供公网身份认证、TLS 或多租户安全边界；主体隔离是应用层和因果层隔离，不是针对本机管理员的加密隔离。
 - 运行时是单进程确定性参考实现，不提供分布式多写者、跨机器共识或热备切换。
+- live session 仅保存在进程内；重启、600 秒 idle 过期、容量 LRU 回收或达到 180 World Steps 都会结束该引用的继续推进能力，页面只能创建新的独立世界，不能从浏览器状态恢复权威账本。
 - narrative 是有限、版本化、证据约束的自然语言模板，优先保证可追溯与隐私，不追求开放式文学表达。
 - 只读识别结果表示账本中可复算的重复结构和响应链，不证明人物共享动机、合法性、制度真值或全体共识。
 - E09 的 20 主体、10,000 ticks 基线只约束固定配置、seed 和初态，不是对任意配置或无限时长的稳定性保证。

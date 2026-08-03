@@ -23,7 +23,7 @@ prototype/mcsk_game_ui/
    └─ archive/           # 已收口需求卡
 ```
 
-`observer_v1` 是冻结的研究/证据观察器，不是当前游戏界面的设计承诺，也不会被改写成新游戏壳。`fixed_scene_v1` 是独立活动应用：它用具象的矿区微缩地图同时呈现地点、真实出口拓扑、人物、物件、公开表达和人类可读故事，只消费 `mcsk-game-read-v1`，不复用 archive 页面，不调用旧 observer 或控制 API。地图坐标、地貌、中文别名和动画属于表现清单；原始事件与 hash 默认隐藏在开发者视图。
+`observer_v1` 是冻结的研究/证据观察器，不是当前游戏界面的设计承诺，也不会被改写成新游戏壳。`fixed_scene_v1` 是独立活动应用：它用具象的矿区微缩地图同时呈现地点、真实出口拓扑、人物、物件、公开表达和人类可读故事；实时模式只向独立 live session 提交玩家意图，历史模式只消费 `mcsk-game-read-v1`，不复用 archive 页面，不调用旧 observer 或控制 API。地图坐标、地貌、中文别名和动画属于表现清单；原始事件与 hash 默认隐藏在开发者视图。
 
 ## 当前集成方式
 
@@ -33,25 +33,32 @@ prototype/mcsk_game_ui/
 python -B prototype/mcsk_ecosystem/run.py serve --host 127.0.0.1 --port 8000 --factory mcsk_ecosystem.service:create_civilization_demo_service --static-dir prototype/mcsk_game_ui/archive/observer_v1/static
 ```
 
-当前公网矿场 UI 使用独立的 config-v3 完整矿区 fixture factory：
+当前仓库的矿场 UI 默认使用按请求实时计算的 session factory：
 
 ```text
-python -B prototype/mcsk_ecosystem/run.py serve --host 127.0.0.1 --port 8000 --factory mcsk_ecosystem.service:create_mine_world_service --static-dir prototype/mcsk_game_ui/fixed_scene_v1/static
+python -B prototype/mcsk_ecosystem/run.py serve --host 127.0.0.1 --port 8000 --factory mcsk_ecosystem.live_session:create_live_mine_world_service --static-dir prototype/mcsk_game_ui/fixed_scene_v1/static
 ```
 
-旧 `create_game_acceptance_service` 仍冻结保留，用于两居民、三场景、一物品的 R4 API 与
-回放回归；它不再是公网默认世界，也没有被新 fixture 覆盖。
+旧 `mcsk_ecosystem.service:create_mine_world_service` 仍冻结保留 7/8/12 四步矿场，
+`create_game_acceptance_service` 仍冻结保留两居民、三场景、一物品的 R4 API 与回放回归；
+两者都没有被 live path 解锁或覆盖。
 
-页面以 `GET /api/game/snapshot?step=0` 初始化，再按 raw journal cursor 轮询
-`GET /api/game/events`；镜头、tab、动画、暂停和速度只属于表现层。核心 reducer/journal
-仍是人物位置、物品关系、表达与时间的唯一真值。浏览器验收及边界见
-[fixed_scene_v1 README](fixed_scene_v1/README.md) 与
+页面通过 `POST /api/live/sessions` 创建会话，以 session GET 恢复、snapshot/events 只读
+回放，并仅向 `POST /api/live/sessions/{id}/steps` 提交 exact `wait` 或相邻 `move`。服务端
+在请求时计算一个新 World Step；镜头、tab、动画和回放速度只属于表现层。“暂停”只停止
+本标签页自动提交，刷新仅在同一服务进程且 session 未过期/回收时恢复。核心 reducer/journal
+仍是人物位置、物品关系、表达与时间的唯一真值；ended 页面可新建独立世界。当前 live
+边界与待验证项见 [fixed_scene_v1 README](fixed_scene_v1/README.md) 和
+[active live REQ](work_items/active/REQ-20260803-live-mining-world.md)。上一 frozen mine 公网证据见
 [semantic mine-world receipt](fixed_scene_v1/browser_receipts/SEMANTIC_MINE_WORLD_20260803.json)；
-旧三场景回归证据仍保留在 [R4 receipt](fixed_scene_v1/browser_receipts/R4.json)。当前公网发布与
-收口结论见 [semantic mining-world archived REQ](work_items/archive/REQ-20260803-semantic-mining-world.md)。
+旧三场景回归证据仍保留在 [R4 receipt](fixed_scene_v1/browser_receipts/R4.json)。这些历史收据
+不证明当前 live factory 已完成真实浏览器或 Railway 部署验收。
 
-这两个页面都由同源静态适配器托管，因此未引入双端口、CORS 或 CSP 例外。当前连接只证明
-Python 参考实现的固定切片；Godot production、部署反向代理和正式游戏 shell 仍未实现。
+这些页面都由同源静态适配器托管，因此未引入双端口、CORS 或 CSP 例外。公网零参 factory
+限制为 6 sessions、idle 600 秒、按上一步完成时间计算的最小 step 间隔 0.5 秒、每 session
+180 World Steps；容量满时回收无在途调用的 LRU session，幂等 receipts 使用确定性压缩
+JSON。当前连接仍只证明 Python 参考实现；Godot production、正式认证、跨进程持久化和
+正式游戏 shell 仍未实现。
 
 ## 验证
 

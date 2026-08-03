@@ -9,6 +9,12 @@
   const DEFAULT_PAGE_LIMIT = 200;
   const DEFAULT_EVENT_DELAY_MS = 720;
   const DEFAULT_POLL_INTERVAL_MS = 2_000;
+  const LIVE_SESSION_SCHEMA_VERSION = "mcsk-live-session-v1";
+  const LIVE_STEP_SCHEMA_VERSION = "mcsk-live-step-v1";
+  const LIVE_SESSION_REFERENCE_VERSION = "mcsk-live-session-ref-v1";
+  const LIVE_SESSION_STORAGE_KEY = "echo-reforged.live-session.v1";
+  const LIVE_LIFECYCLE_STATES = new Set(["ready", "ended", "faulted"]);
+  const LIVE_PERSISTENCE_MODE = "process_memory";
   const ALLOWED_ENTITY_TYPES = new Set([
     "scene",
     "actor",
@@ -147,6 +153,38 @@
     "started_at_world_step",
     "last_progress_world_step",
   ];
+  const LIVE_SESSION_KEYS = [
+    "schema_version",
+    "session_id",
+    "run_id",
+    "player_actor_id",
+    "lifecycle_state",
+    "persistence_mode",
+    "step_interval_ms",
+    "world_step",
+    "head_sequence",
+    "head_event_id",
+    "state_hash",
+    "available_intents",
+    "snapshot",
+  ];
+  const LIVE_STEP_KEYS = [
+    "schema_version",
+    "session_id",
+    "run_id",
+    "request_id",
+    "expected_world_step",
+    "applied_world_step",
+    "normalized_intent",
+    "from_head_sequence",
+    "to_head_sequence",
+    "state_hash",
+    "events_page",
+    "session",
+  ];
+  const LIVE_SESSION_REFERENCE_KEYS = ["schema_version", "session_id"];
+  const WAIT_INTENT_KEYS = ["kind"];
+  const MOVE_INTENT_KEYS = ["kind", "to_scene_id"];
 
   class ProjectionContractError extends Error {
     constructor(message, code = "projection_contract_error") {
@@ -489,6 +527,143 @@
 
     contract(snapshot.scenes.length > 0, "snapshot 至少需要一个 scene。", "empty_scenes");
     return snapshot;
+  }
+
+  // @section:live_session_contract_and_validation
+
+  function requireSessionId(value, label = "session_id") {
+    requireString(value, label);
+    contract(
+      /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/u.test(value),
+      `${label} 必须以字母或数字开头，且总长度不能超过 128。`,
+      "invalid_session_id",
+    );
+    return value;
+  }
+
+  function validateLiveIntent(intent, label = "intent") {
+    requireRecord(intent, label);
+    if (intent.kind === "wait") {
+      requireExactKeys(intent, WAIT_INTENT_KEYS, label);
+      return intent;
+    }
+    if (intent.kind === "move") {
+      requireExactKeys(intent, MOVE_INTENT_KEYS, label);
+      requireString(intent.to_scene_id, `${label}.to_scene_id`);
+      return intent;
+    }
+    throw new ProjectionContractError(
+      `${label}.kind 必须是 wait 或 move。`,
+      "invalid_live_intent",
+    );
+  }
+
+  function liveIntentKey(intent) {
+    validateLiveIntent(intent);
+    return intent.kind === "wait" ? "wait" : `move:${intent.to_scene_id}`;
+  }
+
+  function expectedLiveIntents(snapshot, playerActorId) {
+    validateSnapshot(snapshot);
+    requireString(playerActorId, "player_actor_id");
+    const actor = snapshot.actors.find((item) => item.actor_id === playerActorId);
+    contract(Boolean(actor), "player_actor_id 不存在于 snapshot.actors。", "unknown_player_actor");
+    if (!actor.alive) {
+      return [];
+    }
+    if (actor.stage !== "capable") {
+      return [{ kind: "wait" }];
+    }
+    const scene = snapshot.scenes.find(
+      (item) => item.scene_id === actor.current_scene_id,
+    );
+    contract(Boolean(scene), "玩家 current_scene_id 不存在。", "dangling_actor_scene");
+    const moveTargets = actor.pending_move === null
+      ? scene.exits
+          .filter((exit) => exit.exit_kind === "movement")
+          .map((exit) => exit.to_scene_id)
+      : [actor.pending_move.to_scene_id];
+    return [
+      { kind: "wait" },
+      ...[...new Set(moveTargets)]
+        .sort()
+        .map((toSceneId) => ({ kind: "move", to_scene_id: toSceneId })),
+    ];
+  }
+
+  function validateLiveSessionEnvelope(rawEnvelope, label = "live_session") {
+    const envelope = cloneJson(rawEnvelope);
+    requireExactKeys(envelope, LIVE_SESSION_KEYS, label);
+    contract(
+      envelope.schema_version === LIVE_SESSION_SCHEMA_VERSION,
+      `${label}.schema_version 必须是 ${LIVE_SESSION_SCHEMA_VERSION}。`,
+      "unknown_live_session_version",
+    );
+    requireSessionId(envelope.session_id, `${label}.session_id`);
+    requireString(envelope.run_id, `${label}.run_id`);
+    requireString(envelope.player_actor_id, `${label}.player_actor_id`);
+    contract(
+      LIVE_LIFECYCLE_STATES.has(envelope.lifecycle_state),
+      `${label}.lifecycle_state 未知：${envelope.lifecycle_state}。`,
+      "invalid_live_lifecycle",
+    );
+    contract(
+      envelope.persistence_mode === LIVE_PERSISTENCE_MODE,
+      `${label}.persistence_mode 必须是 ${LIVE_PERSISTENCE_MODE}。`,
+      "invalid_live_persistence",
+    );
+    requirePositiveInteger(envelope.step_interval_ms, `${label}.step_interval_ms`);
+    requireNonNegativeInteger(envelope.world_step, `${label}.world_step`);
+    requireNonNegativeInteger(envelope.head_sequence, `${label}.head_sequence`);
+    requireNullableString(envelope.head_event_id, `${label}.head_event_id`);
+    requireString(envelope.state_hash, `${label}.state_hash`);
+    contract(
+      Array.isArray(envelope.available_intents),
+      `${label}.available_intents 必须是 array。`,
+      "invalid_array",
+    );
+    const intentKeys = new Set();
+    envelope.available_intents.forEach((intent, index) => {
+      validateLiveIntent(intent, `${label}.available_intents[${index}]`);
+      const key = liveIntentKey(intent);
+      contract(!intentKeys.has(key), `${label}.available_intents 包含重复意图 ${key}。`, "duplicate_intent");
+      intentKeys.add(key);
+    });
+    validateSnapshot(envelope.snapshot);
+    contract(envelope.snapshot.run_id === envelope.run_id, `${label}.run_id 与 snapshot 不一致。`, "run_mismatch");
+    contract(
+      envelope.snapshot.as_of_world_step === envelope.world_step,
+      `${label}.world_step 与 snapshot 不一致。`,
+      "live_world_step_mismatch",
+    );
+    contract(
+      envelope.snapshot.head_sequence === envelope.head_sequence &&
+        envelope.snapshot.head_event_id === envelope.head_event_id &&
+        envelope.snapshot.state_hash === envelope.state_hash,
+      `${label} 的 head/hash 与 snapshot 不一致。`,
+      "live_head_mismatch",
+    );
+    const expectedIntents = envelope.lifecycle_state === "ready"
+      ? expectedLiveIntents(envelope.snapshot, envelope.player_actor_id)
+      : [];
+    contract(
+      jsonEqual(envelope.available_intents, expectedIntents),
+      `${label}.available_intents 与权威玩家位置/移动状态不一致。`,
+      "live_intents_mismatch",
+    );
+    return envelope;
+  }
+
+  function validateLiveSessionReference(rawReference) {
+    const reference = cloneJson(rawReference);
+    requireExactKeys(reference, LIVE_SESSION_REFERENCE_KEYS, "live_session_reference");
+    contract(
+      reference.schema_version === LIVE_SESSION_REFERENCE_VERSION,
+      "live session reference 版本未知。",
+      "unknown_live_session_reference_version",
+    );
+    requireSessionId(reference.session_id, "live_session_reference.session_id");
+    return reference;
   }
 
   // @section:authoritative_projection_and_consistency
@@ -1041,6 +1216,181 @@
     return stableJson(state.authoritative);
   }
 
+  function settledProjectionFingerprint(authoritative) {
+    return stableJson({
+      appliedWorldStep: authoritative.appliedWorldStep,
+      scenes: authoritative.scenes,
+      actors: authoritative.actors,
+      objects: authoritative.objects,
+      publicExpressions: authoritative.publicExpressions,
+    });
+  }
+
+  function createLiveRuntime(envelope, options = {}) {
+    const session = validateLiveSessionEnvelope(envelope);
+    const localPaused = options.localPaused === true;
+    const mode = options.mode === "replay" ? "replay" : "live";
+    const requestedIntent = options.pendingIntent ?? { kind: "wait" };
+    const pendingIntent = session.available_intents.some(
+      (intent) => jsonEqual(intent, requestedIntent),
+    )
+      ? cloneJson(requestedIntent)
+      : session.available_intents[0]
+        ? cloneJson(session.available_intents[0])
+        : null;
+    return {
+      mode,
+      phase:
+        session.lifecycle_state === "ready"
+          ? mode === "replay"
+            ? "replay_loading"
+            : localPaused
+              ? "paused"
+              : "ready"
+          : session.lifecycle_state,
+      sessionId: session.session_id,
+      runId: session.run_id,
+      playerActorId: session.player_actor_id,
+      lifecycleState: session.lifecycle_state,
+      persistenceMode: session.persistence_mode,
+      stepIntervalMs: session.step_interval_ms,
+      worldStep: session.world_step,
+      headSequence: session.head_sequence,
+      headEventId: session.head_event_id,
+      stateHash: session.state_hash,
+      availableIntents: cloneJson(session.available_intents),
+      localPaused,
+      pendingIntent,
+      intentRevision:
+        options.intentRevision === undefined
+          ? 0
+          : requireNonNegativeInteger(options.intentRevision, "intentRevision"),
+      inFlightRequestId: null,
+      replayAnchorSequence:
+        options.replayAnchorSequence ?? session.head_sequence,
+      replayAnchorWorldStep:
+        options.replayAnchorWorldStep ?? session.world_step,
+      replayAnchorStateHash:
+        options.replayAnchorStateHash ?? session.state_hash,
+      replayAnchorProjectionFingerprint:
+        options.replayAnchorProjectionFingerprint ??
+        settledProjectionFingerprint(createClientState(session.snapshot).authoritative),
+      notice: options.notice ?? null,
+      error: null,
+    };
+  }
+
+  function attachLiveRuntime(clientState, envelope, options = {}) {
+    const next = cloneJson(clientState);
+    next.runtime = createLiveRuntime(envelope, options);
+    next.transport.status = "caught_up";
+    next.transport.cursorSequence = envelope.head_sequence;
+    next.transport.availableHeadSequence = envelope.head_sequence;
+    next.transport.availableHeadWorldStep = envelope.world_step;
+    next.transport.availableHeadStateHash = envelope.state_hash;
+    next.transport.hasMore = false;
+    return next;
+  }
+
+  function withPendingLiveIntent(state, intent) {
+    contract(state.runtime && state.runtime.mode === "live", "当前不是实时会话。", "not_live_mode");
+    validateLiveIntent(intent);
+    contract(
+      state.runtime.availableIntents.some((available) => jsonEqual(available, intent)),
+      "选择的玩家意图不在服务端 available_intents 中。",
+      "unavailable_live_intent",
+    );
+    const next = cloneJson(state);
+    next.runtime.pendingIntent = cloneJson(intent);
+    next.runtime.intentRevision += 1;
+    return next;
+  }
+
+  function withLocalLivePause(state, paused) {
+    requireBoolean(paused, "paused");
+    contract(state.runtime && state.runtime.mode === "live", "当前不是实时会话。", "not_live_mode");
+    const next = cloneJson(state);
+    next.runtime.localPaused = paused;
+    const inFlightPhase = ["step_pending", "applying"].includes(next.runtime.phase);
+    if (next.runtime.lifecycleState === "ready" && !inFlightPhase) {
+      next.runtime.phase = paused ? "paused" : "ready";
+    }
+    return next;
+  }
+
+  function planLiveStepReceipt(state, rawReceipt, request) {
+    contract(state.runtime && state.runtime.mode === "live", "当前不是实时会话。", "not_live_mode");
+    validateLiveIntent(request.intent, "step_request.intent");
+    requireString(request.requestId, "step_request.request_id");
+    requireNonNegativeInteger(request.expectedWorldStep, "step_request.expected_world_step");
+    const receipt = cloneJson(rawReceipt);
+    requireExactKeys(receipt, LIVE_STEP_KEYS, "live_step");
+    contract(
+      receipt.schema_version === LIVE_STEP_SCHEMA_VERSION,
+      `live_step.schema_version 必须是 ${LIVE_STEP_SCHEMA_VERSION}。`,
+      "unknown_live_step_version",
+    );
+    requireSessionId(receipt.session_id, "live_step.session_id");
+    requireString(receipt.run_id, "live_step.run_id");
+    requireString(receipt.request_id, "live_step.request_id");
+    requireNonNegativeInteger(receipt.expected_world_step, "live_step.expected_world_step");
+    requireNonNegativeInteger(receipt.applied_world_step, "live_step.applied_world_step");
+    validateLiveIntent(receipt.normalized_intent, "live_step.normalized_intent");
+    requireNonNegativeInteger(receipt.from_head_sequence, "live_step.from_head_sequence");
+    requireNonNegativeInteger(receipt.to_head_sequence, "live_step.to_head_sequence");
+    requireString(receipt.state_hash, "live_step.state_hash");
+    contract(receipt.session_id === state.runtime.sessionId, "live_step session 不匹配。", "session_mismatch");
+    contract(receipt.run_id === state.runtime.runId, "live_step run 不匹配。", "run_mismatch");
+    contract(receipt.request_id === request.requestId, "live_step request_id 不匹配。", "request_mismatch");
+    contract(
+      receipt.expected_world_step === request.expectedWorldStep &&
+        receipt.expected_world_step === state.runtime.worldStep,
+      "live_step expected_world_step 不匹配。",
+      "expected_world_step_mismatch",
+    );
+    contract(
+      receipt.applied_world_step === receipt.expected_world_step + 1,
+      "成功 step 必须只推进一个 World Step。",
+      "invalid_applied_world_step",
+    );
+    contract(jsonEqual(receipt.normalized_intent, request.intent), "服务端 normalized_intent 与请求不一致。", "intent_mismatch");
+    contract(
+      receipt.from_head_sequence === state.runtime.headSequence &&
+        receipt.to_head_sequence >= receipt.from_head_sequence,
+      "live_step head sequence 不连续。",
+      "live_head_mismatch",
+    );
+    const session = validateLiveSessionEnvelope(receipt.session, "live_step.session");
+    contract(
+      session.session_id === receipt.session_id && session.run_id === receipt.run_id,
+      "live_step.session 身份不一致。",
+      "session_mismatch",
+    );
+    contract(
+      session.world_step === receipt.applied_world_step &&
+        session.head_sequence === receipt.to_head_sequence &&
+        session.state_hash === receipt.state_hash,
+      "live_step receipt 与 session head 不一致。",
+      "live_head_mismatch",
+    );
+    const plan = planEventsPage(state, receipt.events_page);
+    contract(
+      receipt.events_page.head_sequence === receipt.to_head_sequence &&
+        receipt.events_page.head_world_step === receipt.applied_world_step &&
+        receipt.events_page.head_state_hash === receipt.state_hash,
+      "live_step events_page 与 receipt head 不一致。",
+      "live_head_mismatch",
+    );
+    const snapshotProjection = authoritativeFromSnapshot(session.snapshot);
+    contract(
+      settledProjectionFingerprint(plan.finalAuthoritative) ===
+        settledProjectionFingerprint(snapshotProjection),
+      "live_step events_page 应用结果与 session snapshot 不一致。",
+      "live_projection_mismatch",
+    );
+    return { receipt, session, plan };
+  }
+
   // @section:presentation_only_transitions
 
   function withSelectedScene(state, sceneId) {
@@ -1127,6 +1477,97 @@
     return `/api/game/events?after_sequence=${encodeURIComponent(
       String(afterSequence),
     )}&limit=${encodeURIComponent(String(limit))}`;
+  }
+
+  // @section:live_session_urls_and_storage
+
+  function liveSessionsRequestUrl() {
+    return "/api/live/sessions";
+  }
+
+  function liveSessionRequestUrl(sessionId) {
+    requireSessionId(sessionId);
+    return `/api/live/sessions/${encodeURIComponent(sessionId)}`;
+  }
+
+  function liveStepRequestUrl(sessionId) {
+    return `${liveSessionRequestUrl(sessionId)}/steps`;
+  }
+
+  function liveSnapshotRequestUrl(sessionId, step = DEFAULT_START_STEP) {
+    requireNonNegativeInteger(step, "step");
+    return `${liveSessionRequestUrl(sessionId)}/snapshot?step=${encodeURIComponent(
+      String(step),
+    )}`;
+  }
+
+  function liveEventsRequestUrl(
+    sessionId,
+    afterSequence,
+    limit = DEFAULT_PAGE_LIMIT,
+  ) {
+    requireNonNegativeInteger(afterSequence, "afterSequence");
+    requirePositiveInteger(limit, "limit");
+    return `${liveSessionRequestUrl(
+      sessionId,
+    )}/events?after_sequence=${encodeURIComponent(
+      String(afterSequence),
+    )}&limit=${encodeURIComponent(String(limit))}`;
+  }
+
+  function readLiveSessionReference(storageLike) {
+    if (!storageLike || typeof storageLike.getItem !== "function") {
+      return null;
+    }
+    let raw;
+    try {
+      raw = storageLike.getItem(LIVE_SESSION_STORAGE_KEY);
+    } catch (_error) {
+      return null;
+    }
+    if (raw === null) {
+      return null;
+    }
+    try {
+      return validateLiveSessionReference(JSON.parse(raw));
+    } catch (_error) {
+      try {
+        storageLike.removeItem(LIVE_SESSION_STORAGE_KEY);
+      } catch (_removeError) {
+        // Storage may be unavailable; the invalid reference is ignored in memory.
+      }
+      return null;
+    }
+  }
+
+  function writeLiveSessionReference(storageLike, sessionId) {
+    if (!storageLike || typeof storageLike.setItem !== "function") {
+      return false;
+    }
+    requireSessionId(sessionId);
+    try {
+      storageLike.setItem(
+        LIVE_SESSION_STORAGE_KEY,
+        JSON.stringify({
+          schema_version: LIVE_SESSION_REFERENCE_VERSION,
+          session_id: sessionId,
+        }),
+      );
+      return true;
+    } catch (_error) {
+      return false;
+    }
+  }
+
+  function clearLiveSessionReference(storageLike) {
+    if (!storageLike || typeof storageLike.removeItem !== "function") {
+      return;
+    }
+    try {
+      storageLike.removeItem(LIVE_SESSION_STORAGE_KEY);
+    } catch (_error) {
+      // A disabled storage implementation is an explicit no-resume boundary.
+    }
   }
 
   // @section:safe_fixed_scene_markup
@@ -2019,6 +2460,142 @@
     return `<nav class="view-switcher" role="tablist" aria-label="观察层级">${Object.entries(labels).map(([mode, label]) => `<button id="view-tab-${mode}" type="button" class="view-tab" role="tab" data-action="set-view" data-view-mode="${mode}" data-focus-key="view-${mode}" aria-selected="${state.presentation.viewMode === mode}" aria-controls="${mode === "developer" ? "developer-panel" : `${mode}-panel`}">${label}</button>`).join("")}</nav>`;
   }
 
+  function runtimeStatusLabel(state) {
+    const runtime = state.runtime;
+    if (!runtime) {
+      return { label: null, badge: "● 只读", tone: "replay" };
+    }
+    if (runtime.mode === "replay") {
+      const labels = {
+        replay_loading: "正在读取本会话历史",
+        replay_playing: "正在回放已结算历史",
+        replay_paused: "历史回放已暂停",
+        replay_caught_up: "已回放至进入回放时的世界头",
+        fatal: "历史回放校验失败",
+      };
+      return {
+        label: labels[runtime.phase] ?? "本会话只读历史",
+        badge: "● 只读回放",
+        tone: "replay",
+      };
+    }
+    if (runtime.lifecycleState === "ended") {
+      return { label: "玩家角色已结束，世界不再接受行动", badge: "● 已结束", tone: "ended" };
+    }
+    if (runtime.lifecycleState === "faulted") {
+      return { label: "会话发生服务端故障，已停止推进", badge: "● 故障", tone: "faulted" };
+    }
+    const labels = {
+      creating: "正在创建独立矿场会话",
+      resuming: "正在恢复本浏览器会话",
+      ready: "实时运行：等待下一次服务端结算",
+      step_pending: "服务端正在计算下一个 World Step",
+      applying: "正在校验并应用已结算事件",
+      paused: "本页自动推进已暂停；其他页面仍可能推进同一会话",
+      recovering: "网络未确认；正在用同一 request ID 重试",
+      resyncing: "请求发生并发冲突；正在读取服务端当前头",
+      fatal: "实时会话契约校验失败，已安全停止",
+    };
+    return {
+      label: labels[runtime.phase] ?? runtime.phase,
+      badge: runtime.localPaused ? "Ⅱ 本页暂停" : "● 实时会话",
+      tone: runtime.localPaused ? "paused" : runtime.phase,
+    };
+  }
+
+  function renderRuntimeModeSwitcher(state) {
+    if (!state.runtime) {
+      return "";
+    }
+    const busy = ["step_pending", "applying", "resyncing", "recovering"].includes(
+      state.runtime.phase,
+    );
+    return `<nav class="runtime-switcher" role="tablist" aria-label="运行模式">
+      <button type="button" role="tab" class="runtime-tab" data-action="set-runtime-mode"
+        data-runtime-mode="live" data-focus-key="runtime-live"
+        aria-selected="${state.runtime.mode === "live"}" ${busy ? "disabled" : ""}>实时会话</button>
+      <button type="button" role="tab" class="runtime-tab" data-action="set-runtime-mode"
+        data-runtime-mode="replay" data-focus-key="runtime-replay"
+        aria-selected="${state.runtime.mode === "replay"}" ${busy ? "disabled" : ""}>本会话回放</button>
+    </nav>`;
+  }
+
+  function renderRuntimeNotice(state) {
+    if (!state.runtime || (!state.runtime.notice && !state.runtime.error)) {
+      return "";
+    }
+    const message = state.runtime.error?.message ?? state.runtime.notice;
+    return `<p class="runtime-notice" ${state.runtime.error ? 'role="alert"' : 'role="status"'}>${escapeHtml(message)}</p>`;
+  }
+
+  function renderLiveCommandPanel(state) {
+    if (!state.runtime || state.runtime.mode !== "live") {
+      return "";
+    }
+    const runtime = state.runtime;
+    const actor = state.authoritative.actors.byId[runtime.playerActorId];
+    const actionable =
+      runtime.lifecycleState === "ready" &&
+      ["ready", "paused", "step_pending", "applying"].includes(runtime.phase);
+    const pendingKey = runtime.pendingIntent
+      ? liveIntentKey(runtime.pendingIntent)
+      : null;
+    const actions = runtime.availableIntents
+      .map((intent) => {
+        const key = liveIntentKey(intent);
+        const selected = key === pendingKey;
+        const label = intent.kind === "wait"
+          ? "等待一轮"
+          : `${actor?.pending_move?.to_scene_id === intent.to_scene_id ? "继续前往" : "前往"}${friendlySceneName(
+              state.authoritative,
+              intent.to_scene_id,
+            )}`;
+        return `<button type="button" class="intent-button" data-action="queue-intent"
+          data-intent-kind="${escapeHtml(intent.kind)}"
+          ${intent.kind === "move" ? `data-to-scene-id="${escapeHtml(intent.to_scene_id)}"` : ""}
+          data-focus-key="intent-${escapeHtml(key)}" aria-pressed="${selected}"
+          ${actionable ? "" : "disabled"}>${escapeHtml(label)}</button>`;
+      })
+      .join("");
+    const queuedLabel = runtime.pendingIntent === null
+      ? "没有可提交行动"
+      : runtime.pendingIntent.kind === "wait"
+        ? "下一步：等待"
+        : `下一步：前往${friendlySceneName(
+            state.authoritative,
+            runtime.pendingIntent.to_scene_id,
+          )}`;
+    return `<section class="live-command-panel" data-live-phase="${escapeHtml(runtime.phase)}" aria-label="玩家下一步行动">
+      <div class="player-command-copy">
+        <p class="section-kicker">你控制 ${escapeHtml(actor ? friendlyActorName(state.authoritative, actor.actor_id) : runtime.playerActorId)}</p>
+        <p><strong>${escapeHtml(queuedLabel)}</strong><span>当前位置：${escapeHtml(actor ? friendlySceneName(state.authoritative, actor.current_scene_id) : "未知")}</span></p>
+        <p class="session-boundary">每次点击只安排下一步；浏览器不提交位置、进度或结算结果。</p>
+      </div>
+      <div class="intent-list" role="group" aria-label="服务端允许的下一步意图">
+        ${actions || '<span class="empty-live-actions">服务端没有可用行动</span>'}
+      </div>
+    </section>`;
+  }
+
+  function renderExperienceControls(state) {
+    const runtime = state.runtime;
+    if (!runtime) {
+      return `<div class="control-group"><button type="button" class="primary-control" data-action="toggle-play" data-focus-key="toggle-play" aria-pressed="${state.presentation.playing ? "true" : "false"}">${state.presentation.playing ? "Ⅱ 暂停" : "▶ 继续"}</button><button type="button" class="icon-button" data-action="replay" data-focus-key="replay" aria-label="从头重播">↺</button><button type="button" class="icon-button" data-action="toggle-camera" data-focus-key="camera" aria-pressed="${state.presentation.camera === "detail" ? "true" : "false"}" aria-label="切换世界镜头">${state.presentation.camera === "detail" ? "近" : "远"}</button><label>速度<select data-action="rate" data-focus-key="rate" aria-label="播放速度">${[0.5, 1, 2, 4].map((rate) => `<option value="${rate}" ${state.presentation.rate === rate ? "selected" : ""}>${rate}×</option>`).join("")}</select></label></div>`;
+    }
+    if (runtime.mode === "live") {
+      if (runtime.lifecycleState === "ended") {
+        return `<div class="control-group live-controls"><button type="button" class="primary-control" data-action="new-live-session" data-focus-key="new-live-session">✦ 新建矿场世界</button><button type="button" class="icon-button" data-action="set-runtime-mode" data-runtime-mode="replay" data-focus-key="open-replay" aria-label="回放本会话历史">↺</button><button type="button" class="icon-button" data-action="toggle-camera" data-focus-key="camera" aria-pressed="${state.presentation.camera === "detail" ? "true" : "false"}" aria-label="切换世界镜头">${state.presentation.camera === "detail" ? "近" : "远"}</button></div>`;
+      }
+      const pauseLabel = runtime.localPaused
+        ? "▶ 恢复本页自动推进"
+        : "Ⅱ 暂停本页自动推进";
+      const replayBusy = ["step_pending", "applying", "resyncing", "recovering"].includes(runtime.phase);
+      const pauseBlocked = ["resyncing", "recovering", "fatal"].includes(runtime.phase);
+      return `<div class="control-group live-controls"><button type="button" class="primary-control" data-action="toggle-live-pause" data-focus-key="toggle-live-pause" aria-pressed="${runtime.localPaused}" ${runtime.lifecycleState === "ready" && !pauseBlocked ? "" : "disabled"}>${pauseLabel}</button><button type="button" class="icon-button" data-action="set-runtime-mode" data-runtime-mode="replay" data-focus-key="open-replay" aria-label="回放本会话历史" ${replayBusy ? "disabled" : ""}>↺</button><button type="button" class="icon-button" data-action="toggle-camera" data-focus-key="camera" aria-pressed="${state.presentation.camera === "detail" ? "true" : "false"}" aria-label="切换世界镜头">${state.presentation.camera === "detail" ? "近" : "远"}</button><label>动画速度<select data-action="rate" data-focus-key="rate" aria-label="结算动画速度">${[0.5, 1, 2, 4].map((rate) => `<option value="${rate}" ${state.presentation.rate === rate ? "selected" : ""}>${rate}×</option>`).join("")}</select></label></div>`;
+    }
+    return `<div class="control-group replay-controls"><button type="button" class="primary-control" data-action="toggle-play" data-focus-key="toggle-play" aria-pressed="${state.presentation.playing ? "true" : "false"}">${state.presentation.playing ? "Ⅱ 暂停回放" : "▶ 继续回放"}</button><button type="button" class="icon-button" data-action="replay" data-focus-key="replay" aria-label="从头重播本会话">↺</button><button type="button" data-action="set-runtime-mode" data-runtime-mode="live" data-focus-key="return-live">返回实时</button><button type="button" class="icon-button" data-action="toggle-camera" data-focus-key="camera" aria-pressed="${state.presentation.camera === "detail" ? "true" : "false"}" aria-label="切换世界镜头">${state.presentation.camera === "detail" ? "近" : "远"}</button><label>回放速度<select data-action="rate" data-focus-key="rate" aria-label="历史回放速度">${[0.5, 1, 2, 4].map((rate) => `<option value="${rate}" ${state.presentation.rate === rate ? "selected" : ""}>${rate}×</option>`).join("")}</select></label></div>`;
+  }
+
   function renderStoryTimeline(authoritative) {
     const beats = storyBeats(authoritative);
     return `<div class="story-timeline" aria-label="按世界步合帧的故事时间线">${beats.map((beat, index) => `<article class="story-beat" data-world-step="${beat.worldStep}" data-active="${index === beats.length - 1}"><strong>第 ${beat.worldStep} 步</strong><span>${escapeHtml(beat.title)}</span></article>`).join("")}</div>`;
@@ -2032,15 +2609,19 @@
     const graph = graphPresentation(authoritative);
     const beats = storyBeats(authoritative);
     const beat = beats.at(-1);
-    const statusLabel = { ready: "等待故事", fetching: "世界读取中", playing: "故事正在发生", caught_up: "已抵达此刻", error: "世界已暂停" }[state.transport.status] ?? state.transport.status;
+    const legacyStatusLabel = { ready: "等待故事", fetching: "世界读取中", playing: "故事正在发生", caught_up: "已抵达此刻", error: "世界已暂停" }[state.transport.status] ?? state.transport.status;
+    const runtimeStatus = runtimeStatusLabel(state);
+    const statusLabel = runtimeStatus.label ?? legacyStatusLabel;
     const availableHead = Math.max(authoritative.appliedSequence, state.transport.availableHeadSequence, 1);
     const progress = Math.min(100, Math.round((authoritative.appliedSequence / availableHead) * 100));
     const worldScenes = authoritative.scenes.order.map((sceneId, index) => renderWorldScene(authoritative.scenes.byId[sceneId], index, state, graph.positions[sceneId])).join("");
     const viewMode = state.presentation.viewMode ?? "world";
     return `
-      <section class="world-shell" data-view-mode="${escapeHtml(viewMode)}" aria-label="${graph.kind === "mine" ? "石坳镇矿场世界回放" : "小世界回放"}">
-        <div class="world-hud"><div><p class="world-title"><span class="live-dot" aria-hidden="true"></span><strong>第 ${authoritative.appliedWorldStep} 步</strong><span>· ${graph.kind === "mine" ? "石坳镇实况" : "世界实况"}</span></p><p class="presentation-caption">具象名称与地图位置属于展示层，不写回模拟器。</p></div><p class="world-status" role="status" aria-live="polite" data-testid="transport-status"><span>${escapeHtml(statusLabel)}</span><strong>● 只读</strong></p></div>
-        ${renderViewSwitcher(state)}
+      <section class="world-shell" data-view-mode="${escapeHtml(viewMode)}" data-runtime-mode="${escapeHtml(state.runtime?.mode ?? "legacy-replay")}" data-runtime-tone="${escapeHtml(runtimeStatus.tone)}" aria-label="${graph.kind === "mine" ? "石坳镇矿场世界" : "小世界"}${state.runtime?.mode === "live" ? "实时会话" : "回放"}">
+        <div class="world-hud"><div><p class="world-title"><span class="live-dot" aria-hidden="true"></span><strong>第 ${authoritative.appliedWorldStep} 步</strong><span>· ${graph.kind === "mine" ? "石坳镇实况" : "世界实况"}</span></p><p class="presentation-caption">具象名称与地图位置属于展示层，不写回模拟器。</p></div><p class="world-status" role="status" aria-live="polite" data-testid="transport-status"><span>${escapeHtml(statusLabel)}</span><strong>${escapeHtml(runtimeStatus.badge)}</strong></p></div>
+        <div class="switcher-row">${renderRuntimeModeSwitcher(state)}
+        ${renderViewSwitcher(state)}</div>
+        ${renderRuntimeNotice(state)}
         <div class="world-layout" ${viewMode === "developer" ? "hidden" : ""}>
           <div class="world-primary">
             <section id="world-panel" class="world-view-panel" role="tabpanel" aria-labelledby="view-tab-world" ${viewMode === "world" ? "" : "hidden"}>
@@ -2050,8 +2631,9 @@
           </div>
           ${renderWorldInspector(state)}
         </div>
+        ${renderLiveCommandPanel(state)}
         <section class="story-deck" aria-label="故事与播放控制"><div class="story-copy"><p class="section-kicker">${escapeHtml(beat.kicker)}</p><h2>${escapeHtml(beat.title)}</h2><p>${escapeHtml(beat.detail)}</p></div>
-          <div class="control-group"><button type="button" class="primary-control" data-action="toggle-play" data-focus-key="toggle-play" aria-pressed="${state.presentation.playing ? "true" : "false"}">${state.presentation.playing ? "Ⅱ 暂停" : "▶ 继续"}</button><button type="button" class="icon-button" data-action="replay" data-focus-key="replay" aria-label="从头重播">↺</button><button type="button" class="icon-button" data-action="toggle-camera" data-focus-key="camera" aria-pressed="${state.presentation.camera === "detail" ? "true" : "false"}" aria-label="切换世界镜头">${state.presentation.camera === "detail" ? "近" : "远"}</button><label>速度<select data-action="rate" data-focus-key="rate" aria-label="播放速度">${[0.5, 1, 2, 4].map((rate) => `<option value="${rate}" ${state.presentation.rate === rate ? "selected" : ""}>${rate}×</option>`).join("")}</select></label></div>
+          ${renderExperienceControls(state)}
           <div class="timeline" aria-label="回放总进度"><progress class="timeline-fill" value="${progress}" max="100">${progress}%</progress></div>${renderStoryTimeline(authoritative)}
         </section>
       </section>
@@ -2068,7 +2650,11 @@
     rootElement.innerHTML = renderMarkup(state);
     rootElement.setAttribute(
       "aria-busy",
-      state && state.transport && state.transport.status === "fetching"
+      state &&
+        ((state.transport && state.transport.status === "fetching") ||
+          ["creating", "resuming", "step_pending", "applying", "resyncing", "replay_loading"].includes(
+            state.runtime?.phase,
+          ))
         ? "true"
         : "false",
     );
@@ -2086,24 +2672,34 @@
     }
   }
 
-  // @section:same_origin_read_only_controller
+  // @section:same_origin_json_transport
 
-  async function readJson(fetchImpl, url, signal) {
-    const response = await fetchImpl(url, {
-      method: "GET",
-      headers: { Accept: "application/json" },
+  async function requestJson(fetchImpl, url, method, requestPayload, signal) {
+    const headers = { Accept: "application/json" };
+    const request = {
+      method,
+      headers,
       cache: "no-store",
       credentials: "same-origin",
       signal,
-    });
+    };
+    if (requestPayload !== undefined) {
+      headers["Content-Type"] = "application/json";
+      request.body = JSON.stringify(requestPayload);
+    }
+    const response = await fetchImpl(url, request);
     let payload;
     try {
       payload = await response.json();
     } catch (_error) {
-      throw new ProjectionContractError(
-        `GET ${url} 未返回有效 JSON。`,
-        "invalid_json_response",
+      const error = new ProjectionContractError(
+        response.ok
+          ? `${method} ${url} 未返回有效 JSON。`
+          : `${method} ${url} 失败：HTTP ${response.status}，且错误响应不是 JSON。`,
+        response.ok ? "invalid_json_response" : `http_${response.status}`,
       );
+      error.httpStatus = response.status;
+      throw error;
     }
     if (!response.ok) {
       const code =
@@ -2118,9 +2714,23 @@
         typeof payload.error.message === "string"
           ? payload.error.message
           : `HTTP ${response.status}`;
-      throw new ProjectionContractError(`GET ${url} 失败：${message}`, code);
+      const error = new ProjectionContractError(
+        `${method} ${url} 失败：${message}`,
+        code,
+      );
+      error.httpStatus = response.status;
+      throw error;
     }
     return payload;
+  }
+
+  function readJson(fetchImpl, url, signal) {
+    return requestJson(fetchImpl, url, "GET", undefined, signal);
+  }
+
+  function writeJson(fetchImpl, url, payload, signal) {
+    requireRecord(payload, "request payload");
+    return requestJson(fetchImpl, url, "POST", payload, signal);
   }
 
   function hashOptions(locationLike) {
@@ -2138,12 +2748,16 @@
     return new Promise((resolve) => timerApi.setTimeout(resolve, milliseconds));
   }
 
+  // @section:live_and_replay_browser_controller
+
   function createBrowserController(options) {
     const rootElement = options.rootElement;
     contract(rootElement && typeof rootElement === "object", "rootElement 缺失。");
     const fetchImpl = options.fetchImpl ?? globalScope.fetch?.bind(globalScope);
     contract(typeof fetchImpl === "function", "浏览器缺少 fetch。");
     const timerApi = options.timerApi ?? globalScope;
+    const nowImpl = options.nowImpl ?? (() => Date.now());
+    contract(typeof nowImpl === "function", "nowImpl 必须是函数。", "invalid_clock");
     const locationLike = options.locationLike ?? globalScope.location;
     const historyLike = options.historyLike ?? globalScope.history;
     const matchMediaImpl =
@@ -2159,13 +2773,36 @@
       options.pollIntervalMs === undefined
         ? DEFAULT_POLL_INTERVAL_MS
         : requirePositiveInteger(options.pollIntervalMs, "pollIntervalMs");
+    let storageLike = options.storageLike;
+    if (storageLike === undefined) {
+      try {
+        storageLike = globalScope.sessionStorage ?? null;
+      } catch (_error) {
+        storageLike = null;
+      }
+    }
+    const requestIdFactory =
+      options.requestIdFactory ??
+      (() => {
+        contract(
+          globalScope.crypto && typeof globalScope.crypto.randomUUID === "function",
+          "浏览器缺少 crypto.randomUUID，不能安全创建幂等 request ID。",
+          "missing_request_id_factory",
+        );
+        return globalScope.crypto.randomUUID();
+      });
+    const initialMode = options.mode === "replay" ? "legacy_replay" : "live";
 
     let state = null;
     let generation = 0;
     let abortController = null;
     let pollTimer = null;
+    let liveTimer = null;
     // Covers both the page request and every awaited playback frame from that page.
     let pumping = false;
+    let stepping = false;
+    let pendingLiveRequest = null;
+    let pendingCreateRequestId = null;
 
     function currentState() {
       return state === null ? null : cloneJson(state);
@@ -2184,7 +2821,13 @@
         timerApi.clearTimeout(pollTimer);
         pollTimer = null;
       }
+      if (liveTimer !== null) {
+        timerApi.clearTimeout(liveTimer);
+        liveTimer = null;
+      }
       pumping = false;
+      stepping = false;
+      pendingLiveRequest = null;
     }
 
     function fail(error) {
@@ -2194,23 +2837,29 @@
       const normalized =
         error instanceof ProjectionContractError
           ? error
-          : new ProjectionContractError("只读页面发生未预期错误。", "unexpected_error");
+          : new ProjectionContractError("页面发生未预期错误。", "unexpected_error");
       if (state === null) {
         rootElement.innerHTML = `
           <section class="error-card" role="alert" data-testid="fatal-error">
             <p class="section-kicker">启动失败</p>
-            <h2>无法读取权威 snapshot</h2>
+            <h2>无法读取权威世界状态</h2>
             <p>${escapeHtml(normalized.message)}</p>
-            <button type="button" data-action="replay">重新读取 snapshot</button>
+            <button type="button" data-action="retry-boot">重新连接</button>
           </section>
         `;
         return;
       }
-      state.transport.status = "error";
-      state.transport.error = {
-        code: normalized.code,
-        message: normalized.message,
-      };
+      if (state.runtime) {
+        state.runtime.phase = "fatal";
+        state.runtime.error = { code: normalized.code, message: normalized.message };
+        state.runtime.localPaused = true;
+      } else {
+        state.transport.status = "error";
+        state.transport.error = {
+          code: normalized.code,
+          message: normalized.message,
+        };
+      }
       render();
     }
 
@@ -2254,7 +2903,7 @@
       return true;
     }
 
-    function schedulePoll(localGeneration, delayMs) {
+    function scheduleLegacyPoll(localGeneration, delayMs) {
       if (generation !== localGeneration || state === null || state.transport.error) {
         return;
       }
@@ -2263,11 +2912,11 @@
       }
       pollTimer = timerApi.setTimeout(() => {
         pollTimer = null;
-        void pump(localGeneration);
+        void pumpLegacy(localGeneration);
       }, delayMs);
     }
 
-    async function pump(localGeneration = generation) {
+    async function pumpLegacy(localGeneration = generation) {
       if (
         pumping ||
         generation !== localGeneration ||
@@ -2298,7 +2947,7 @@
         if (!completed) {
           return;
         }
-        schedulePoll(
+        scheduleLegacyPoll(
           localGeneration,
           state.transport.hasMore ? 0 : pollIntervalMs,
         );
@@ -2314,7 +2963,7 @@
       }
     }
 
-    async function boot() {
+    async function bootLegacyReplay() {
       generation += 1;
       const localGeneration = generation;
       clearNetworkWork();
@@ -2340,13 +2989,550 @@
         });
         abortController = null;
         render();
-        await pump(localGeneration);
+        await pumpLegacy(localGeneration);
       } catch (error) {
         abortController = null;
         if (generation === localGeneration) {
           fail(error);
         }
       }
+    }
+
+    function reducedMotionPreference() {
+      return (
+        matchMediaImpl !== null &&
+        matchMediaImpl("(prefers-reduced-motion: reduce)").matches === true
+      );
+    }
+
+    function clientOptionsFromCurrent() {
+      const hash = hashOptions(locationLike);
+      return {
+        selectedSceneId:
+          state?.presentation?.selectedSceneId ?? hash.selectedSceneId,
+        reducedMotion:
+          state?.presentation?.reducedMotion ?? reducedMotionPreference(),
+        playing: state?.presentation?.playing ?? true,
+        rate: state?.presentation?.rate ?? 1,
+        camera: state?.presentation?.camera ?? "overview",
+        viewMode: state?.presentation?.viewMode ?? "world",
+      };
+    }
+
+    function stateFromLiveEnvelope(envelope, runtimeOptions = {}) {
+      const session = validateLiveSessionEnvelope(envelope);
+      const client = createClientState(session.snapshot, {
+        ...clientOptionsFromCurrent(),
+        // Live animation is governed by localPaused, not the replay transport toggle.
+        // A paused replay must therefore never strand a live receipt in applying.
+        playing: true,
+      });
+      return attachLiveRuntime(client, session, runtimeOptions);
+    }
+
+    function scheduleLiveStep(localGeneration, delayMs = null) {
+      if (
+        generation !== localGeneration ||
+        state === null ||
+        !state.runtime ||
+        state.runtime.mode !== "live" ||
+        state.runtime.lifecycleState !== "ready" ||
+        state.runtime.localPaused ||
+        state.runtime.phase === "fatal" ||
+        stepping
+      ) {
+        return;
+      }
+      if (liveTimer !== null) {
+        timerApi.clearTimeout(liveTimer);
+      }
+      const waitMs = delayMs ?? state.runtime.stepIntervalMs;
+      liveTimer = timerApi.setTimeout(() => {
+        liveTimer = null;
+        void submitLiveStep(localGeneration);
+      }, waitMs);
+    }
+
+    function remainingLiveCadenceMs(startedAtMs) {
+      const completedAtMs = Number(nowImpl());
+      contract(Number.isFinite(completedAtMs), "实时步时钟必须返回有限数值。", "invalid_clock");
+      const elapsedMs = Math.max(0, completedAtMs - startedAtMs);
+      return Math.max(0, state.runtime.stepIntervalMs - elapsedMs);
+    }
+
+    function completeLiveBoot(envelope, localGeneration, notice = null) {
+      if (generation !== localGeneration) {
+        return;
+      }
+      const session = validateLiveSessionEnvelope(envelope);
+      const stored = writeLiveSessionReference(storageLike, session.session_id);
+      state = stateFromLiveEnvelope(session, {
+        mode: "live",
+        localPaused: false,
+        notice:
+          notice ??
+          (stored
+            ? null
+            : "sessionStorage 不可用；本页仍可运行，但刷新后不能自动恢复。"),
+      });
+      abortController = null;
+      pendingCreateRequestId = null;
+      render();
+      scheduleLiveStep(localGeneration);
+    }
+
+    async function createLiveSession(localGeneration, notice = null) {
+      if (generation !== localGeneration) {
+        return;
+      }
+      pendingCreateRequestId = pendingCreateRequestId ?? requestIdFactory();
+      requireString(pendingCreateRequestId, "create request_id");
+      abortController = new AbortController();
+      try {
+        const envelope = await writeJson(
+          fetchImpl,
+          liveSessionsRequestUrl(),
+          { request_id: pendingCreateRequestId },
+          abortController.signal,
+        );
+        completeLiveBoot(envelope, localGeneration, notice);
+      } catch (error) {
+        abortController = null;
+        if (generation !== localGeneration || error?.name === "AbortError") {
+          return;
+        }
+        if (!(error instanceof ProjectionContractError) || error.httpStatus >= 500) {
+          rootElement.innerHTML = `<section class="loading-card" aria-live="polite"><p class="loading-symbol" aria-hidden="true">✦</p><h2>创建请求尚未确认</h2><p>正在用同一个 request ID 重试，不会重复创建已确认的会话。</p></section>`;
+          liveTimer = timerApi.setTimeout(() => {
+            liveTimer = null;
+            void createLiveSession(localGeneration, notice);
+          }, 1_000);
+          return;
+        }
+        fail(error);
+      }
+    }
+
+    async function startNewLiveSession(notice) {
+      generation += 1;
+      const localGeneration = generation;
+      clearNetworkWork();
+      clearLiveSessionReference(storageLike);
+      pendingCreateRequestId = null;
+      state = null;
+      render();
+      await createLiveSession(localGeneration, notice);
+    }
+
+    async function bootLive() {
+      generation += 1;
+      const localGeneration = generation;
+      clearNetworkWork();
+      state = null;
+      render();
+      const reference = readLiveSessionReference(storageLike);
+      if (reference === null) {
+        await createLiveSession(localGeneration);
+        return;
+      }
+      abortController = new AbortController();
+      try {
+        const envelope = await readJson(
+          fetchImpl,
+          liveSessionRequestUrl(reference.session_id),
+          abortController.signal,
+        );
+        completeLiveBoot(envelope, localGeneration);
+      } catch (error) {
+        abortController = null;
+        if (generation !== localGeneration || error?.name === "AbortError") {
+          return;
+        }
+        if (
+          error instanceof ProjectionContractError &&
+          (error.httpStatus === 404 || error.httpStatus === 410)
+        ) {
+          clearLiveSessionReference(storageLike);
+          await createLiveSession(
+            localGeneration,
+            "旧会话已随服务进程结束或过期；已创建新的独立矿场世界。",
+          );
+          return;
+        }
+        fail(error);
+      }
+    }
+
+    async function resyncLive(localGeneration, notice) {
+      if (!state?.runtime || generation !== localGeneration) {
+        return;
+      }
+      const sessionId = state.runtime.sessionId;
+      const localPaused = state.runtime.localPaused;
+      state.runtime.phase = "resyncing";
+      state.runtime.notice = notice;
+      render();
+      abortController = new AbortController();
+      try {
+        const envelope = await readJson(
+          fetchImpl,
+          liveSessionRequestUrl(sessionId),
+          abortController.signal,
+        );
+        if (generation !== localGeneration) {
+          return;
+        }
+        state = stateFromLiveEnvelope(envelope, {
+          mode: "live",
+          localPaused,
+          notice,
+        });
+        abortController = null;
+        pendingLiveRequest = null;
+        render();
+        scheduleLiveStep(localGeneration);
+      } catch (error) {
+        abortController = null;
+        if (generation === localGeneration) {
+          fail(error);
+        }
+      }
+    }
+
+    async function submitLiveStep(localGeneration = generation) {
+      if (
+        stepping ||
+        generation !== localGeneration ||
+        state === null ||
+        !state.runtime ||
+        state.runtime.mode !== "live" ||
+        state.runtime.lifecycleState !== "ready" ||
+        state.runtime.localPaused ||
+        state.runtime.phase === "fatal"
+      ) {
+        return;
+      }
+      if (pendingLiveRequest === null) {
+        contract(state.runtime.pendingIntent !== null, "当前没有可提交的玩家意图。", "missing_live_intent");
+        pendingLiveRequest = {
+          requestId: requestIdFactory(),
+          expectedWorldStep: state.runtime.worldStep,
+          intent: cloneJson(state.runtime.pendingIntent),
+          intentRevision: state.runtime.intentRevision,
+        };
+      }
+      const request = cloneJson(pendingLiveRequest);
+      requireString(request.requestId, "step request_id");
+      const stepStartedAtMs = Number(nowImpl());
+      contract(Number.isFinite(stepStartedAtMs), "实时步时钟必须返回有限数值。", "invalid_clock");
+      stepping = true;
+      state.runtime.phase = "step_pending";
+      state.runtime.inFlightRequestId = request.requestId;
+      state.runtime.error = null;
+      render();
+      abortController = new AbortController();
+      try {
+        const receipt = await writeJson(
+          fetchImpl,
+          liveStepRequestUrl(state.runtime.sessionId),
+          {
+            request_id: request.requestId,
+            expected_world_step: request.expectedWorldStep,
+            intent: cloneJson(request.intent),
+          },
+          abortController.signal,
+        );
+        if (generation !== localGeneration) {
+          return;
+        }
+        const planned = planLiveStepReceipt(state, receipt, request);
+        state.runtime.phase = "applying";
+        render();
+        abortController = null;
+        const completed = await playPlan(planned.plan, localGeneration);
+        if (!completed) {
+          return;
+        }
+        const localPaused = state.runtime.localPaused;
+        const queuedForNextStep =
+          state.runtime.intentRevision > request.intentRevision
+            ? cloneJson(state.runtime.pendingIntent)
+            : { kind: "wait" };
+        const nextIntentRevision = state.runtime.intentRevision;
+        state.runtime = createLiveRuntime(planned.session, {
+          mode: "live",
+          localPaused,
+          pendingIntent: queuedForNextStep,
+          intentRevision: nextIntentRevision,
+        });
+        pendingLiveRequest = null;
+        stepping = false;
+        render();
+        scheduleLiveStep(localGeneration, remainingLiveCadenceMs(stepStartedAtMs));
+      } catch (error) {
+        abortController = null;
+        if (generation !== localGeneration || error?.name === "AbortError") {
+          return;
+        }
+        stepping = false;
+        if (
+          !(error instanceof ProjectionContractError) ||
+          (Number.isInteger(error.httpStatus) &&
+            (error.httpStatus >= 500 || error.httpStatus === 429))
+        ) {
+          state.runtime.phase = "recovering";
+          state.runtime.notice = "结算响应尚未确认；将复用同一个 request ID。";
+          render();
+          liveTimer = timerApi.setTimeout(() => {
+            liveTimer = null;
+            if (state?.runtime) {
+              state.runtime.phase = "ready";
+            }
+            void submitLiveStep(localGeneration);
+          }, 1_000);
+          return;
+        }
+        if (error.httpStatus === 409) {
+          pendingLiveRequest = null;
+          await resyncLive(
+            localGeneration,
+            "服务端拒绝了过期或并发 step；已读取当前权威头，没有乐观推进。",
+          );
+          return;
+        }
+        if (error.httpStatus === 404 || error.httpStatus === 410) {
+          await startNewLiveSession(
+            "原实时会话已随服务进程结束、过期或被回收；已创建新的独立矿场世界。",
+          );
+          return;
+        }
+        if (error.httpStatus === 422) {
+          pendingLiveRequest = null;
+          state.runtime.phase = "ready";
+          state.runtime.inFlightRequestId = null;
+          state.runtime.pendingIntent = state.runtime.availableIntents[0]
+            ? cloneJson(state.runtime.availableIntents[0])
+            : null;
+          state.runtime.notice = "所选行动已被服务端判定为非法；世界没有推进。";
+          render();
+          scheduleLiveStep(localGeneration);
+          return;
+        }
+        fail(error);
+      } finally {
+        if (generation === localGeneration) {
+          abortController = null;
+        }
+      }
+    }
+
+    function scheduleSessionReplay(localGeneration, delayMs) {
+      if (
+        generation !== localGeneration ||
+        !state?.runtime ||
+        state.runtime.mode !== "replay" ||
+        state.runtime.phase === "fatal"
+      ) {
+        return;
+      }
+      if (pollTimer !== null) {
+        timerApi.clearTimeout(pollTimer);
+      }
+      pollTimer = timerApi.setTimeout(() => {
+        pollTimer = null;
+        void pumpSessionReplay(localGeneration);
+      }, delayMs);
+    }
+
+    function clipReplayPageToAnchor(rawPage) {
+      const page = cloneJson(rawPage);
+      validateEventsPage(state, page);
+      const runtime = state.runtime;
+      contract(
+        page.head_sequence >= runtime.replayAnchorSequence,
+        "服务端历史头早于本次回放锚点。",
+        "replay_anchor_missing",
+      );
+      const nextSequence = Math.min(
+        page.next_sequence,
+        runtime.replayAnchorSequence,
+      );
+      return {
+        ...page,
+        events: page.events.filter(
+          (event) => event.sequence <= runtime.replayAnchorSequence,
+        ),
+        next_sequence: nextSequence,
+        head_sequence: runtime.replayAnchorSequence,
+        head_world_step: runtime.replayAnchorWorldStep,
+        head_state_hash: runtime.replayAnchorStateHash,
+        has_more: nextSequence < runtime.replayAnchorSequence,
+      };
+    }
+
+    function verifyReplayAnchor() {
+      const runtime = state.runtime;
+      contract(
+        state.transport.cursorSequence === runtime.replayAnchorSequence &&
+          state.authoritative.appliedWorldStep === runtime.replayAnchorWorldStep &&
+          state.transport.availableHeadStateHash === runtime.replayAnchorStateHash,
+        "回放终点与进入回放时的权威 head 不一致。",
+        "replay_anchor_mismatch",
+      );
+      contract(
+        settledProjectionFingerprint(state.authoritative) ===
+          runtime.replayAnchorProjectionFingerprint,
+        "回放后的实体投影与进入回放时的权威 snapshot 不一致。",
+        "replay_projection_mismatch",
+      );
+    }
+
+    async function pumpSessionReplay(localGeneration = generation) {
+      if (
+        pumping ||
+        generation !== localGeneration ||
+        !state?.runtime ||
+        state.runtime.mode !== "replay" ||
+        state.transport.error !== null
+      ) {
+        return;
+      }
+      pumping = true;
+      state.runtime.phase = "replay_loading";
+      state.transport.status = "fetching";
+      render();
+      abortController = new AbortController();
+      try {
+        const page = await readJson(
+          fetchImpl,
+          liveEventsRequestUrl(
+            state.runtime.sessionId,
+            state.transport.cursorSequence,
+            state.transport.pageLimit,
+          ),
+          abortController.signal,
+        );
+        if (generation !== localGeneration) {
+          return;
+        }
+        const plan = planEventsPage(state, clipReplayPageToAnchor(page));
+        state.runtime.phase = "replay_playing";
+        abortController = null;
+        const completed = await playPlan(plan, localGeneration);
+        if (!completed) {
+          return;
+        }
+        if (state.transport.hasMore) {
+          scheduleSessionReplay(localGeneration, 0);
+        } else {
+          verifyReplayAnchor();
+          state.runtime.phase = state.presentation.playing
+            ? "replay_caught_up"
+            : "replay_paused";
+          render();
+        }
+      } catch (error) {
+        if (generation === localGeneration) {
+          fail(error);
+        }
+      } finally {
+        if (generation === localGeneration) {
+          pumping = false;
+          abortController = null;
+        }
+      }
+    }
+
+    async function startSessionReplay() {
+      if (!state?.runtime || stepping) {
+        return;
+      }
+      const sessionId = state.runtime.sessionId;
+      const presentation = clientOptionsFromCurrent();
+      generation += 1;
+      const localGeneration = generation;
+      clearNetworkWork();
+      state.runtime.mode = "replay";
+      state.runtime.localPaused = true;
+      state.runtime.phase = "replay_loading";
+      render();
+      abortController = new AbortController();
+      try {
+        const envelope = validateLiveSessionEnvelope(
+          await readJson(
+            fetchImpl,
+            liveSessionRequestUrl(sessionId),
+            abortController.signal,
+          ),
+        );
+        const snapshot = await readJson(
+          fetchImpl,
+          liveSnapshotRequestUrl(sessionId, DEFAULT_START_STEP),
+          abortController.signal,
+        );
+        validateSnapshot(snapshot);
+        contract(snapshot.run_id === envelope.run_id, "回放 snapshot run 不匹配。", "run_mismatch");
+        if (generation !== localGeneration) {
+          return;
+        }
+        state = createClientState(snapshot, {
+          ...presentation,
+          playing: true,
+        });
+        state.runtime = createLiveRuntime(envelope, {
+          mode: "replay",
+          localPaused: true,
+          replayAnchorSequence: envelope.head_sequence,
+        });
+        state.runtime.phase = "replay_loading";
+        abortController = null;
+        render();
+        await pumpSessionReplay(localGeneration);
+      } catch (error) {
+        abortController = null;
+        if (generation === localGeneration) {
+          fail(error);
+        }
+      }
+    }
+
+    async function returnToLive() {
+      if (!state?.runtime) {
+        return;
+      }
+      const sessionId = state.runtime.sessionId;
+      generation += 1;
+      const localGeneration = generation;
+      clearNetworkWork();
+      state.runtime.phase = "resuming";
+      render();
+      abortController = new AbortController();
+      try {
+        const envelope = await readJson(
+          fetchImpl,
+          liveSessionRequestUrl(sessionId),
+          abortController.signal,
+        );
+        if (generation !== localGeneration) {
+          return;
+        }
+        state = stateFromLiveEnvelope(envelope, {
+          mode: "live",
+          localPaused: true,
+          notice: "已返回实时权威头；本页仍保持暂停，确认后再恢复自动推进。",
+        });
+        abortController = null;
+        render();
+      } catch (error) {
+        abortController = null;
+        if (generation === localGeneration) {
+          fail(error);
+        }
+      }
+    }
+
+    function boot() {
+      return initialMode === "legacy_replay" ? bootLegacyReplay() : bootLive();
     }
 
     function updateHash(sceneId) {
@@ -2370,8 +3556,16 @@
         return;
       }
       const action = target.getAttribute("data-action");
-      if (action === "replay") {
+      if (action === "retry-boot") {
         void boot();
+        return;
+      }
+      if (action === "replay") {
+        if (state?.runtime) {
+          void startSessionReplay();
+        } else {
+          void bootLegacyReplay();
+        }
         return;
       }
       if (state === null || state.transport.error !== null) {
@@ -2393,9 +3587,46 @@
         render();
       } else if (action === "toggle-play") {
         state = withPlaying(state, !state.presentation.playing);
+        if (state.runtime?.mode === "replay") {
+          state.runtime.phase = state.presentation.playing
+            ? state.transport.hasMore
+              ? "replay_playing"
+              : "replay_caught_up"
+            : "replay_paused";
+        }
         render();
         if (state.presentation.playing) {
-          void pump(generation);
+          if (state.runtime?.mode === "replay") {
+            void pumpSessionReplay(generation);
+          } else {
+            void pumpLegacy(generation);
+          }
+        }
+      } else if (action === "toggle-live-pause") {
+        state = withLocalLivePause(state, !state.runtime.localPaused);
+        if (state.runtime.localPaused && liveTimer !== null) {
+          timerApi.clearTimeout(liveTimer);
+          liveTimer = null;
+        }
+        render();
+        if (!state.runtime.localPaused) {
+          scheduleLiveStep(generation);
+        }
+      } else if (action === "queue-intent") {
+        const kind = target.getAttribute("data-intent-kind");
+        const intent = kind === "move"
+          ? { kind: "move", to_scene_id: target.getAttribute("data-to-scene-id") }
+          : { kind: "wait" };
+        state = withPendingLiveIntent(state, intent);
+        render();
+      } else if (action === "new-live-session") {
+        void startNewLiveSession("已创建新的独立矿场世界。");
+      } else if (action === "set-runtime-mode") {
+        const runtimeMode = target.getAttribute("data-runtime-mode");
+        if (runtimeMode === "replay" && state.runtime?.mode !== "replay") {
+          void startSessionReplay();
+        } else if (runtimeMode === "live" && state.runtime?.mode !== "live") {
+          void returnToLive();
         }
       } else if (action === "toggle-camera") {
         state = withCamera(
@@ -2425,8 +3656,18 @@
 
     return {
       boot,
-      replay: boot,
-      pump,
+      replay() {
+        return state?.runtime ? startSessionReplay() : bootLegacyReplay();
+      },
+      pump() {
+        if (state?.runtime?.mode === "live") {
+          return submitLiveStep(generation);
+        }
+        if (state?.runtime?.mode === "replay") {
+          return pumpSessionReplay(generation);
+        }
+        return pumpLegacy(generation);
+      },
       getState: currentState,
       stop() {
         generation += 1;
@@ -2434,6 +3675,8 @@
       },
     };
   }
+
+  // @section:browser_bootstrap
 
   function bootstrapBrowser() {
     const rootElement = globalScope.document?.querySelector("[data-game-root]");
@@ -2448,15 +3691,28 @@
   const publicApi = Object.freeze({
     SCHEMA_VERSION,
     PROJECTION_VERSION,
+    LIVE_SESSION_SCHEMA_VERSION,
+    LIVE_STEP_SCHEMA_VERSION,
+    LIVE_SESSION_STORAGE_KEY,
     WORLD_PRESENTATION,
     ProjectionContractError,
     validateSnapshot,
     validateAuthoritativeProjection,
+    validateLiveIntent,
+    expectedLiveIntents,
+    validateLiveSessionEnvelope,
+    validateLiveSessionReference,
     createClientState,
     validateEventsPage,
     planEventsPage,
     applyEventsPage,
     authoritativeFingerprint,
+    settledProjectionFingerprint,
+    createLiveRuntime,
+    attachLiveRuntime,
+    withPendingLiveIntent,
+    withLocalLivePause,
+    planLiveStepReceipt,
     withSelectedScene,
     withSelectedEntity,
     withPlaying,
@@ -2465,6 +3721,14 @@
     withViewMode,
     snapshotRequestUrl,
     eventsRequestUrl,
+    liveSessionsRequestUrl,
+    liveSessionRequestUrl,
+    liveStepRequestUrl,
+    liveSnapshotRequestUrl,
+    liveEventsRequestUrl,
+    readLiveSessionReference,
+    writeLiveSessionReference,
+    clearLiveSessionReference,
     renderMarkup,
     renderInto,
     createBrowserController,

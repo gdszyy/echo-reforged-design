@@ -1,6 +1,6 @@
 # prototype/mcsk_ecosystem/mcsk_ecosystem/server.py 函数索引
 
-> 确定性生成 | 总行数: 681 | 定义数: 50 | 语言: python
+> 确定性生成 | 总行数: 918 | 定义数: 58 | 语言: python
 > **本文件由仓库内 code-indexer 脚本自动生成，严禁手动编辑。**
 
 **巨型函数警告**：本文件包含 1 个实际范围超过 200 行的调用对象。
@@ -26,6 +26,12 @@
 | `ObserverService.report_event_detail` | method | `ObserverService.report_event_detail(self, run_id: str, event_id: str, viewer_mode: str, *, knowledge_anchor_event_id: str \| None=None) -> Any` |  |
 | `ObserverService.compare` | method | `ObserverService.compare(self, left: Mapping[str, Any], right: Mapping[str, Any]) -> Any` |  |
 | `ObserverService.control` | method | `ObserverService.control(self, action: str, value: int) -> Any` |  |
+| `LiveSessionService` | class | `class LiveSessionService(Protocol)` |  |
+| `LiveSessionService.live_create_session` | method | `LiveSessionService.live_create_session(self, request_id: str) -> Any` |  |
+| `LiveSessionService.live_get_session` | method | `LiveSessionService.live_get_session(self, session_id: str) -> Any` |  |
+| `LiveSessionService.live_game_snapshot` | method | `LiveSessionService.live_game_snapshot(self, session_id: str, scene_id: str \| None, step: int \| None) -> Any` |  |
+| `LiveSessionService.live_game_events` | method | `LiveSessionService.live_game_events(self, session_id: str, after_sequence: int, limit: int) -> Any` |  |
+| `LiveSessionService.live_step_session` | method | `LiveSessionService.live_step_session(self, session_id: str, *, request_id: str, expected_world_step: int, intent: Mapping[str, Any]) -> Any` |  |
 | `_subject_view` | function | `_subject_view(actor_id: str) -> dict[str, str]` |  |
 | `ObserverHTTPServer` | class | `class ObserverHTTPServer(ThreadingHTTPServer)` |  |
 | `ObserverHTTPServer.__init__` | method | `ObserverHTTPServer.__init__(self, server_address: tuple[str, int], service: ObserverService, static_dir: Path) -> None` |  |
@@ -45,6 +51,7 @@
 | `ObserverRequestHandler._parse_target` | method | `ObserverRequestHandler._parse_target(self) -> tuple[str, dict[str, str]]` |  |
 | `ObserverRequestHandler._handle_api` | method | `ObserverRequestHandler._handle_api(self, method: str, path: str, query: dict[str, str]) -> None` | ⚠️ 巨型函数，见 @section 导航 |
 | `ObserverRequestHandler._handle_control` | method | `ObserverRequestHandler._handle_control(self) -> None` |  |
+| `ObserverRequestHandler._read_json_object` | method | `ObserverRequestHandler._read_json_object(self, label: str, *, non_object_error: tuple[str, str] \| None=None) -> dict[str, Any]` |  |
 | `ObserverRequestHandler._handle_static` | method | `ObserverRequestHandler._handle_static(self, path: str, query: dict[str, str], *, head_only: bool) -> None` |  |
 | `ObserverRequestHandler._method_not_allowed` | method | `ObserverRequestHandler._method_not_allowed(self) -> None` |  |
 | `ObserverRequestHandler._invoke` | method | `ObserverRequestHandler._invoke(self, method_name: str, *args: Any, **kwargs: Any) -> Any` |  |
@@ -52,7 +59,8 @@
 | `ObserverRequestHandler._expect_query` | method | `ObserverRequestHandler._expect_query(query: Mapping[str, str], allowed: set[str]) -> None` |  |
 | `ObserverRequestHandler._required_integer` | method | `ObserverRequestHandler._required_integer(self, query: Mapping[str, str], name: str) -> int` |  |
 | `ObserverRequestHandler._optional_integer` | method | `ObserverRequestHandler._optional_integer(self, query: Mapping[str, str], name: str) -> int \| None` |  |
-| `ObserverRequestHandler._identifier` | method | `ObserverRequestHandler._identifier(value: str, name: str) -> str` |  |
+| `ObserverRequestHandler._json_non_negative_integer` | method | `ObserverRequestHandler._json_non_negative_integer(value: Any, name: str) -> int` |  |
+| `ObserverRequestHandler._identifier` | method | `ObserverRequestHandler._identifier(value: Any, name: str) -> str` |  |
 | `ObserverRequestHandler._send_view` | method | `ObserverRequestHandler._send_view(self, data: Any, view: Mapping[str, str]) -> None` |  |
 | `ObserverRequestHandler._send_json` | method | `ObserverRequestHandler._send_json(self, status: HTTPStatus, value: Any) -> None` |  |
 | `ObserverRequestHandler._send_error` | method | `ObserverRequestHandler._send_error(self, status: HTTPStatus, code: str, message: str) -> None` |  |
