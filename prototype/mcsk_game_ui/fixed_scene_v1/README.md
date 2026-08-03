@@ -27,7 +27,8 @@
 fixed_scene_v1/
 ├─ README.md
 ├─ browser_receipts/
-│  └─ R4.json
+│  ├─ R4.json
+│  └─ GAME_STAGE_20260803.json
 ├─ static/
 │  ├─ index.html
 │  ├─ app.js
@@ -86,6 +87,12 @@ fail-closed，当前共 72 组断言。
 继续、从 snapshot 重播、4× 速度、三个场景 tab、逐节点到达、R1 公开表达与物品转移均
 可见；两种视口都无文档级横向溢出或 console warning/error。完整只读收据见
 [R4 browser receipt](browser_receipts/R4.json)。
+
+2026-08-03 的抽象小世界改版已在现有 Railway 公网服务完成桌面与 `390×844` 手机验收：
+三个地点按 Origin → Route midpoint → Destination 排列，故事回放至 World Step 7，底部
+播放卡在手机视口可见，开发者视图默认关闭，且两种视口均无横向溢出或 console
+warning/error。完整证据见
+[visual game-stage browser receipt](browser_receipts/GAME_STAGE_20260803.json)。
 
 ## Railway 发布包装
 

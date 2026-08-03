@@ -1,9 +1,9 @@
 # REQ-20260803-visual-game-stage：抽象 2D 微型世界游戏界面
 
-状态：Implementing
+状态：Done / Published / Archived
 负责人：Codex
 最后更新：2026-08-03
-当前里程碑：M5
+当前里程碑：M5 / Complete
 
 ## 目标
 
@@ -57,7 +57,7 @@
 - [x] M2 实现完成：HTML/CSS/JS 与测试更新
 - [x] M3 本地验证：专项测试、quick、桌面/移动浏览器通过
 - [x] M4 证据同步：code hash/实验与 README 已更新（公网浏览器收据在发布后补齐）
-- [ ] M5 发布收口：推送 GitHub main、Railway Active、公网页面复验、REQ 归档
+- [x] M5 发布收口：推送 GitHub main、Railway Active、公网页面复验、REQ 归档
 
 ## 验收标准
 
@@ -77,12 +77,14 @@
 | 2026-08-03 | Implementation | 将技术页重构为三地点纸上剧场，增加人物/物件 token、公开表达气泡、故事卡、时间轴和手机底部控制；技术页折叠保留 | 只读数据加载、schema 校验与 controller 未变；app.js 已有稳定 `@section` 且现为 2,000+ 行 | 执行 quick、索引与实验刷新 |
 | 2026-08-03 | Local browser | 真实 Chrome 检查桌面与手机断点并播放至 sequence 156 / World Step 7 | 地点顺序 A → R1 → B；最终两名人物分别在 R1/B；无横向溢出，console warning/error 0 | 固化证据并发布 |
 | 2026-08-03 | Verification | 执行专项测试、`verify quick`、全量代码索引生成、`experiments --all` 与独立 `experiments status` | DOM harness 72 组；quick 的 278+22+5 tests 全绿；代码索引 29 indexed/31 skipped/0 warnings；E01～E15 全部 PASS；新 code hash `5548cd2acfcccb44e59c60f80111bf1a9a18d87d7c3a44bab2938e8167bb39c1` | 提交并等待 Railway Active |
+| 2026-08-03 | Publication | 快进推送 content commit `c695a7e83d3ea022b0cc6a32e8ae1cb7fef62fed` 到 GitHub main，核对 Railway service 与公网页面 | Railway deployment `4b790447-9436-47a3-889c-ef313c72ce2e` 为 Active；桌面/手机公网回放至 sequence 156 / World Step 7，console warning/error 0 | 写入浏览器收据并封口 |
+| 2026-08-03 | Evidence closure | 新增 `GAME_STAGE_20260803.json` 后再次运行 `experiments --all` 与 `experiments status` | E01～E15 全部 PASS；最终 code hash `109652e7151b036cde26cd7da630231d6d7eab67b4cd52ff722cbc3ec203d73f` | 归档并推送最终证据提交 |
 
 ## 收口清单
 
-- [ ] 无未归属临时文件
-- [ ] 无错误或过期活跃入口
-- [ ] auto index、模块文档与实验刷新已完成或明确不涉及
-- [ ] 专项、quick 与公网浏览器证据已记录
-- [ ] GitHub/Railway 外部状态已核对
-- [ ] REQ 已归档且最终证据已推送
+- [x] 无未归属临时文件
+- [x] 无错误或过期活跃入口
+- [x] auto index、模块文档与实验刷新已完成或明确不涉及
+- [x] 专项、quick 与公网浏览器证据已记录
+- [x] GitHub/Railway 外部状态已核对
+- [x] REQ 已归档；最终证据提交在本卡归档后推送

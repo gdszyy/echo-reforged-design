@@ -1,0 +1,78 @@
+{
+  "schema_version": "mcsk-visual-game-stage-browser-receipt-v1",
+  "request_id": "REQ-20260803-visual-game-stage",
+  "recorded_at": "2026-08-03T09:15:41.2867701+08:00",
+  "producer": {
+    "kind": "independent-browser-control",
+    "browser": "Chrome",
+    "surface": "Codex browser plugin"
+  },
+  "publication": {
+    "github_repository": "https://github.com/gdszyy/echo-reforged-design",
+    "github_commit": "c695a7e83d3ea022b0cc6a32e8ae1cb7fef62fed",
+    "railway_project_id": "de28faec-a2ea-4012-8302-7a1a5dba8db0",
+    "railway_service_id": "d09b189c-5d85-4f4c-bd86-2641ec483a99",
+    "railway_deployment_id": "4b790447-9436-47a3-889c-ef313c72ce2e",
+    "railway_status": "Active",
+    "url": "https://echo-reforged-design-production.up.railway.app/"
+  },
+  "authoritative_projection": {
+    "run_id": "mcsk-r4-acceptance-v1",
+    "final_world_step": 7,
+    "final_head_sequence": 156,
+    "client_mutation_endpoints_called": false,
+    "client_state_hash_recomputed": false
+  },
+  "viewports": [
+    {
+      "name": "desktop",
+      "observed_client_width": 2048,
+      "observed_scroll_width": 2048,
+      "assertions": {
+        "title_is_visual_world_stage": true,
+        "scene_order": ["Origin", "Route midpoint", "Destination"],
+        "three_place_nodes_rendered": true,
+        "final_actor_counts_by_scene": {"A": 0, "R1": 1, "B": 1},
+        "final_story": "Resident 01抵达了Destination。",
+        "story_reached_world_step_7": true,
+        "playback_rate": 4,
+        "developer_view_default_closed": true,
+        "horizontal_overflow": false,
+        "console_warnings": 0,
+        "console_errors": 0
+      }
+    },
+    {
+      "name": "mobile",
+      "requested_width": 390,
+      "requested_height": 844,
+      "observed_inner_width": 390,
+      "observed_inner_height": 844,
+      "observed_client_width": 375,
+      "observed_scroll_width": 375,
+      "assertions": {
+        "three_place_nodes_rendered": true,
+        "two_actor_tokens_rendered": true,
+        "story_deck_visible_in_viewport": true,
+        "all_playback_controls_within_viewport": true,
+        "developer_view_default_closed": true,
+        "story_reached_world_step_7": true,
+        "horizontal_overflow": false,
+        "console_warnings": 0,
+        "console_errors": 0
+      }
+    }
+  ],
+  "truth_boundary": {
+    "presentation_only": [
+      "abstract coordinates",
+      "token shapes",
+      "camera",
+      "story sentence",
+      "timeline",
+      "pause and playback rate"
+    ],
+    "authoritative_source": "validated mcsk-game-read-v1 snapshot and settled events",
+    "ui_is_godot_production": false
+  }
+}
