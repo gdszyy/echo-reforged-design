@@ -130,8 +130,8 @@
     },
     {
       "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/service.py",
-      "lines": 1645,
-      "funcs": 53,
+      "lines": 1662,
+      "funcs": 54,
       "sections": 0,
       "mega_funcs": 1,
       "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_mcsk_ecosystem_service_py_index.md"
@@ -225,6 +225,14 @@
       "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_tests_test_world_step_movement_runtime_py_index.md"
     },
     {
+      "file": "prototype/mcsk_game_ui/fixed_scene_v1/static/app.js",
+      "lines": 2484,
+      "funcs": 113,
+      "sections": 9,
+      "mega_funcs": 1,
+      "index_path": ".cursor/rules/auto_index/prototype_mcsk_game_ui_fixed_scene_v1_static_app_js_index.md"
+    },
+    {
       "file": "scripts/generate_code_index.py",
       "lines": 914,
       "funcs": 36,
@@ -275,6 +283,12 @@
       "lines": 234,
       "funcs": 12,
       "reason": "未达阈值 (行数=234<=500, 定义数=12<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/mine_world_fixture.py",
+      "lines": 351,
+      "funcs": 12,
+      "reason": "未达阈值 (行数=351<=500, 定义数=12<=20)"
     },
     {
       "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/movement.py",
@@ -365,6 +379,12 @@
       "lines": 186,
       "funcs": 6,
       "reason": "未达阈值 (行数=186<=500, 定义数=6<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_mine_world_fixture.py",
+      "lines": 464,
+      "funcs": 8,
+      "reason": "未达阈值 (行数=464<=500, 定义数=8<=20)"
     },
     {
       "file": "prototype/mcsk_ecosystem/tests/test_observation_layers.py",

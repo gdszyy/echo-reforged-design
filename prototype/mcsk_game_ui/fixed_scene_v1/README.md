@@ -1,25 +1,33 @@
 # MCSK Fixed Scene V1
 
-`fixed_scene_v1` 是 `mcsk-game-read-v1` 的独立、只读小世界剧场。玩家首屏以三个地点、
-道路、人物、携带物、公开表达和故事旁白理解已发生的世界变化；原始场景卡、事件与 hash
-默认收进折叠的开发者视图。它使用 vanilla HTML/CSS/JavaScript，不依赖构建链，也不
-复用或修改 `archive/observer_v1`。
+`fixed_scene_v1` 是 `mcsk-game-read-v1` 的独立、只读矿场世界剧场。当前公网内容使用
+`mcsk-mine-world-v1`：5 个地表地点、2 个内部空间、8 名居民与 12 件原始物件。玩家首屏
+以俯视微缩地图、真实出口拓扑、人物、容器内外物件、公开表达和按 World Step 合帧的故事
+理解已发生的变化；原始场景卡、逐事件记录与 hash 默认收进开发者视图。应用使用 vanilla
+HTML/CSS/JavaScript，不依赖构建链，也不复用或修改 `archive/observer_v1`。
 
 ## 证据边界
 
 - 模拟器 journal/reducer 与游戏只读投影是人物位置、时间、行动结果、表达和物品归属的唯一真值。
 - 页面只能用 snapshot 初始化，再按 sequence 读取 settled events。
 - 场景切换、URL hash、播放暂停、播放速度、镜头和动画都只是本地表现状态。
+- 中文人名、地点别名、地貌、图标和地图坐标来自 `world_presentation`，不会写回世界状态；
+  `current_scene_id`、出口、行动、持有、容器、开合与移动进度仍只认服务端投影。
 - 页面不调用 `/api/control`、旧 observer API 或逐事件详情接口。
 - 这是 Python 参考模拟器的验收 UI，不是 Godot production。
 
-## 玩家视图与开发者视图
+## 三层视图
 
-- 玩家视图同时摆放 Origin、Route midpoint 与 Destination，不再要求先理解 tab 或事件表；
-- 人物只出现在投影声明的 `current_scene_id`，携带物只跟随服务端 holder/location；
-- 移动条、气泡、故事句、镜头和底部时间轴均是表现层，不参与结算；
-- 故事句只改写当前公开 event kind、actor、scene、expression 和 reason，不补写私有动机；
-- 手机断点使用纵向地图与固定底部播放卡，开发者视图仍默认关闭。
+- 世界视图：以石坳镇、北坡农田、板岩矿场、河湾、南方商站、雪松屋内和已采掘矿室构成
+  可点击地图；道路完全由 `scene.exits` 生成，人物只出现在权威 `current_scene_id`。
+- 判断视图：核对存活人口、唯一位置、出口数、门道数、物件状态与移动状态；明确提示 v1
+  尚不能判断食物、矿石库存、职业、私人关系或动机。
+- 开发者视图：保留原始 ID、事件、场景、hash 与分页状态，默认关闭。
+- 实体检查器：8 名居民和 12 件物品都能下钻；袋/箱中的物件显示为“内含”，不会伪装成
+  地面散物。展示称谓不等于永久职业。
+- 故事按 World Step 合帧，但每句话仍来自公开 actor、scene、expression、reason 和实体变更；
+  同一步发生的移动与警铃只并列叙述，不把 journal 顺序冒充因果。
+- 手机断点保留同一张地图并使用流式底部检查器，不把 7 个地点堆成纵向卡片长页。
 
 ## 文件
 
@@ -28,7 +36,8 @@ fixed_scene_v1/
 ├─ README.md
 ├─ browser_receipts/
 │  ├─ R4.json
-│  └─ GAME_STAGE_20260803.json
+│  ├─ GAME_STAGE_20260803.json
+│  └─ SEMANTIC_MINE_WORLD_20260803.json
 ├─ static/
 │  ├─ index.html
 │  ├─ app.js
@@ -50,7 +59,7 @@ GET /api/game/snapshot?step=0
 GET /api/game/events?after_sequence=<cursor>&limit=<limit>
 ```
 
-固定验收回放从 step 0 开始。URL hash 只保存本地镜头选择，不改变 snapshot step 或权威
+冻结回放从 step 0 开始。URL hash 只保存本地场景选择，不改变 snapshot step 或权威
 投影。snapshot 的 `head_sequence` 是初始 cursor；events 允许可见 sequence
 有间隔，但必须严格递增。`next_sequence` 表示该页已扫描到的最高 raw journal sequence，
 因此可以晚于最后一条可见事件；空的最终页也可以把 cursor 推进到 head。整页的 schema、
@@ -58,15 +67,16 @@ run、before/after 和 cursor 全部校验成功后，客户端才提交该页�
 `next_sequence`。校验失败时页面停在最后一个已验证帧，不尝试
 从动画、event kind、holder、location 或 space 推导替代状态。
 
-本地运行时，应使用核心项目提供的专用 config-v3 / `world_step_v1` 验收 fixture factory，
-并显式注入本目录：
+本地运行当前矿场世界时，应使用独立的 config-v3 / `world_step_v1` fixture factory，并
+显式注入本目录：
 
 ```text
-python -B prototype/mcsk_ecosystem/run.py serve --host 127.0.0.1 --port 8000 --factory mcsk_ecosystem.service:create_game_acceptance_service --static-dir prototype/mcsk_game_ui/fixed_scene_v1/static
+python -B prototype/mcsk_ecosystem/run.py serve --host 127.0.0.1 --port 8000 --factory mcsk_ecosystem.service:create_mine_world_service --static-dir prototype/mcsk_game_ui/fixed_scene_v1/static
 ```
 
-`create_game_acceptance_service` 必须保持为核心集成线程冻结的零参数 config-v3 fixture
-factory；不得用 legacy 默认 service 或 E15 observer demo 冒充游戏 fixture。
+`mcsk_ecosystem.service:create_game_acceptance_service` 仍保持为冻结的两居民、三场景、一物品 R4 回归 factory，
+并继续由自动化测试覆盖；它没有被矿场 fixture 覆盖或删除。不得用 legacy 默认 service、
+E15 observer demo 或未实现的 K3 72 人纸面夹具冒充当前游戏世界。
 
 ## 专项验证
 
@@ -77,10 +87,16 @@ node --check prototype/mcsk_game_ui/fixed_scene_v1/static/app.js
 python -B -m unittest discover -s prototype/mcsk_game_ui/fixed_scene_v1/tests -p "test_*.py" -v
 ```
 
-DOM harness 使用测试专用的冻结 contract payload，覆盖三地点世界舞台、故事卡、默认折叠
-开发者视图、慢速移动、对话暂停、逐节点到达、
-公开表达、物品拾取、分页等价、重播/速度等价、暂停后继续的单播放链与负向
-fail-closed，当前共 72 组断言。
+DOM harness 同时覆盖旧三场景 payload 与 7 scene / 8 actor / 12 object 矿场 payload：
+真实出口 SVG、全实体检查器、容器内物、三层视图、World Step 故事合帧、默认石坳镇、
+200-event 分页、重播/速度等价、暂停后继续的单播放链与负向 fail-closed，当前共 126 组
+断言。
+
+2026-08-03 已用真实 `create_mine_world_service` 完成本地浏览器验收：桌面
+`1280×800` 与移动 `390×844` 都渲染 7 个场景、8 名居民、12 件唯一物件和 7 条去重
+出口边；世界/判断/开发者视图、角色下钻、从 step 0 重播、暂停、继续到 World Step 4
+均通过，控制台 warning/error 为 0，两个视口都没有文档级横向溢出。完整证据见
+[semantic mine-world browser receipt](browser_receipts/SEMANTIC_MINE_WORLD_20260803.json)。
 
 2026-08-02 已用真实 `create_game_acceptance_service` 执行浏览器 smoke：桌面
 `1280×800` 与移动 `390×844` 均从 step 0 播放到 sequence 156 / World Step 7；暂停、
@@ -96,8 +112,9 @@ warning/error。完整证据见
 
 ## Railway 发布包装
 
-可复现的容器入口位于 [Railway deployment packaging](../railway/README.md)。它只部署冻结
-acceptance fixture 与本页面，使用 Railway 注入的 `PORT`，并保持 `allow_advance=False`。
+可复现的容器入口位于 [Railway deployment packaging](../railway/README.md)。它部署冻结的
+`create_mine_world_service` 与本页面，使用 Railway 注入的 `PORT`，并保持
+`allow_advance=False`。旧 acceptance factory 继续留在测试面，不再是公网默认内容。
 公网部署仍是 Python reference 展示，不是 Godot production，也不提供应用层身份认证或
 多租户安全边界。
 

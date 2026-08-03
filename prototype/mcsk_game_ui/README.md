@@ -12,8 +12,8 @@
 ```text
 prototype/mcsk_game_ui/
 ├─ README.md
-├─ fixed_scene_v1/        # 当前 mcsk-game-read-v1 验收 UI
-│  ├─ browser_receipts/   # R4 桌面/移动真实浏览器收据
+├─ fixed_scene_v1/        # 当前 mcsk-game-read-v1 具象矿场 UI
+│  ├─ browser_receipts/   # 桌面/移动真实浏览器收据
 │  ├─ static/
 │  └─ tests/
 ├─ archive/
@@ -23,7 +23,7 @@ prototype/mcsk_game_ui/
    └─ archive/           # 已收口需求卡
 ```
 
-`observer_v1` 是冻结的研究/证据观察器，不是固定场景游戏界面的设计承诺，也不会被改写成新游戏壳。`fixed_scene_v1` 是独立活动应用：它用抽象 2D 世界舞台同时呈现地点、道路、人物、物件、公开表达和人类可读旁白，只消费 `mcsk-game-read-v1`，不复用 archive 页面，不调用旧 observer 或控制 API。原始事件与 hash 默认隐藏在开发者视图。
+`observer_v1` 是冻结的研究/证据观察器，不是当前游戏界面的设计承诺，也不会被改写成新游戏壳。`fixed_scene_v1` 是独立活动应用：它用具象的矿区微缩地图同时呈现地点、真实出口拓扑、人物、物件、公开表达和人类可读故事，只消费 `mcsk-game-read-v1`，不复用 archive 页面，不调用旧 observer 或控制 API。地图坐标、地貌、中文别名和动画属于表现清单；原始事件与 hash 默认隐藏在开发者视图。
 
 ## 当前集成方式
 
@@ -33,11 +33,14 @@ prototype/mcsk_game_ui/
 python -B prototype/mcsk_ecosystem/run.py serve --host 127.0.0.1 --port 8000 --factory mcsk_ecosystem.service:create_civilization_demo_service --static-dir prototype/mcsk_game_ui/archive/observer_v1/static
 ```
 
-当前固定场景验收 UI 使用专用 config-v3 fixture factory：
+当前公网矿场 UI 使用独立的 config-v3 完整矿区 fixture factory：
 
 ```text
-python -B prototype/mcsk_ecosystem/run.py serve --host 127.0.0.1 --port 8000 --factory mcsk_ecosystem.service:create_game_acceptance_service --static-dir prototype/mcsk_game_ui/fixed_scene_v1/static
+python -B prototype/mcsk_ecosystem/run.py serve --host 127.0.0.1 --port 8000 --factory mcsk_ecosystem.service:create_mine_world_service --static-dir prototype/mcsk_game_ui/fixed_scene_v1/static
 ```
+
+旧 `create_game_acceptance_service` 仍冻结保留，用于两居民、三场景、一物品的 R4 API 与
+回放回归；它不再是公网默认世界，也没有被新 fixture 覆盖。
 
 页面以 `GET /api/game/snapshot?step=0` 初始化，再按 raw journal cursor 轮询
 `GET /api/game/events`；镜头、tab、动画、暂停和速度只属于表现层。核心 reducer/journal

@@ -37,10 +37,13 @@ class FixedSceneUITest(unittest.TestCase):
         self.assertGreaterEqual(summary["pagination_assertions"], 6)
         self.assertGreaterEqual(summary["presentation_replay_assertions"], 3)
         self.assertGreaterEqual(summary["negative_page_assertions"], 12)
-        self.assertGreaterEqual(summary["api_accessibility_assertions"], 17)
+        self.assertGreaterEqual(summary["api_accessibility_assertions"], 24)
+        self.assertGreaterEqual(summary["mine_graph_assertions"], 38)
+        self.assertGreaterEqual(summary["story_frame_assertions"], 6)
         self.assertGreaterEqual(summary["exit_contract_assertions"], 2)
-        self.assertGreaterEqual(summary["controller_api_assertions"], 8)
-        self.assertGreaterEqual(summary["total_assertion_groups"], 59)
+        self.assertGreaterEqual(summary["controller_api_assertions"], 12)
+        self.assertGreaterEqual(summary["controller_pause_resume_assertions"], 8)
+        self.assertGreaterEqual(summary["total_assertion_groups"], 131)
 
     @unittest.skipUnless(NODE, "node is required for JavaScript syntax validation")
     def test_javascript_is_valid_and_uses_only_game_read_get_urls(self) -> None:
@@ -58,6 +61,7 @@ class FixedSceneUITest(unittest.TestCase):
         source = app_path.read_text(encoding="utf-8")
         self.assertIn("/api/game/snapshot?step=", source)
         self.assertIn("/api/game/events?after_sequence=", source)
+        self.assertNotIn("style=", source)
         for forbidden in (
             "/api/control",
             "/api/people",
@@ -80,7 +84,8 @@ class FixedSceneUITest(unittest.TestCase):
         self.assertIn('aria-busy="true"', html)
         self.assertIn('src="/app.js"', html)
         self.assertIn('href="/styles.css"', html)
-        self.assertIn("小世界剧场", html)
+        self.assertIn("石坳镇矿场世界", html)
+        self.assertIn("石坳镇：矿门之下", html)
         self.assertNotIn("<style", html.lower())
         self.assertNotIn("onclick=", html.lower())
         self.assertNotIn("onchange=", html.lower())
@@ -100,10 +105,17 @@ class FixedSceneUITest(unittest.TestCase):
         self.assertIn(".world-map", css)
         self.assertIn(".story-deck", css)
         self.assertIn(".developer-view", css)
+        self.assertIn(".world-layout", css)
+        self.assertIn(".world-inspector", css)
+        self.assertIn(".world-edge", css)
+        self.assertIn(".view-switcher", css)
+        self.assertIn(".judgment-panel", css)
+        self.assertIn(".story-timeline", css)
 
     def test_readme_freezes_boundary_factory_and_verification(self) -> None:
         readme = (APP_ROOT / "README.md").read_text(encoding="utf-8")
         self.assertIn("mcsk-game-read-v1", readme)
+        self.assertIn("mcsk_ecosystem.service:create_mine_world_service", readme)
         self.assertIn("mcsk_ecosystem.service:create_game_acceptance_service", readme)
         self.assertIn("--static-dir prototype/mcsk_game_ui/fixed_scene_v1/static", readme)
         self.assertIn("不是 Godot production", readme)

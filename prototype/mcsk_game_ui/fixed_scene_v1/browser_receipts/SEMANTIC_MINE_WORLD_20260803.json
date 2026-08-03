@@ -1,0 +1,96 @@
+{
+  "schema_version": "mcsk-semantic-mine-world-browser-receipt-v1",
+  "request_id": "REQ-20260803-semantic-mining-world",
+  "recorded_at": "2026-08-03T13:18:23.9729646+08:00",
+  "producer": {
+    "kind": "independent-browser-control",
+    "browser": "Codex In-app Browser",
+    "surface": "browser plugin"
+  },
+  "page": {
+    "url": "http://127.0.0.1:8766/",
+    "service_factory": "mcsk_ecosystem.service:create_mine_world_service",
+    "static_directory": "prototype/mcsk_game_ui/fixed_scene_v1/static",
+    "content_security_policy": "default-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data:; connect-src 'self'; script-src 'self'; style-src 'self'"
+  },
+  "authoritative_anchor": {
+    "run_id": "mcsk-mine-world-v1",
+    "snapshot_world_step": 0,
+    "snapshot_head_sequence": 30,
+    "final_world_step": 4,
+    "final_head_sequence": 306,
+    "final_head_event_id": "e000000306:92312a9db400e463",
+    "final_state_hash": "7b826bc9ad4a4350a67a06a0cf5d911d5c41243996f48c95e010610209d68ddc",
+    "scene_count": 7,
+    "actor_count": 8,
+    "object_count": 12,
+    "public_expression_count": 4
+  },
+  "viewports": [
+    {
+      "name": "desktop",
+      "requested_width": 1280,
+      "requested_height": 800,
+      "observed_client_width": 1265,
+      "observed_scroll_width": 1265,
+      "assertions": {
+        "seven_scene_nodes_rendered": true,
+        "eight_actor_tokens_rendered": true,
+        "twelve_unique_map_objects_rendered": true,
+        "seven_unique_exit_edges_rendered": true,
+        "default_inspector_scene": "settlement",
+        "final_story": "米拉回应：‘我听见警告了。我会在矿门外等待。’",
+        "story_reached_world_step_4": true,
+        "horizontal_overflow": false
+      }
+    },
+    {
+      "name": "mobile",
+      "requested_width": 390,
+      "requested_height": 844,
+      "observed_client_width": 375,
+      "observed_scroll_width": 375,
+      "world_stage_width": 358,
+      "world_stage_height": 440,
+      "inspector_width": 346,
+      "assertions": {
+        "same_seven_node_map_retained": true,
+        "scene_nodes_not_replaced_by_vertical_card_stack": true,
+        "twelve_unique_map_objects_rendered": true,
+        "entity_inspector_follows_map": true,
+        "horizontal_overflow": false
+      }
+    }
+  ],
+  "verified_interactions": {
+    "actor_p004_inspector_heading": "罗克",
+    "judgment_view_alive_actor_count": 8,
+    "judgment_view_directed_exit_count": 14,
+    "judgment_view_portal_exit_count": 4,
+    "judgment_view_object_count": 12,
+    "developer_view_opened": true,
+    "developer_view_world_layout_display": "none",
+    "replay_restarted_at_world_step": 0,
+    "pause_held_world_step": 0,
+    "resume_reached_world_step": 4,
+    "console_warnings": 0,
+    "console_errors": 0
+  },
+  "truth_boundary": {
+    "presentation_only": [
+      "Chinese display names",
+      "character descriptors",
+      "map coordinates",
+      "biomes and building shapes",
+      "icons and token colors",
+      "camera and animation",
+      "coalesced story layout"
+    ],
+    "authoritative_source": "validated mcsk-game-read-v1 snapshot and settled events",
+    "same_step_movement_implies_bell_causality": false,
+    "client_mutation_endpoints_called": false,
+    "client_state_hash_recomputed": false,
+    "k3_72_person_fixture_implemented": false,
+    "ui_is_godot_production": false
+  }
+}

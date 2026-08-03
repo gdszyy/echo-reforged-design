@@ -137,6 +137,179 @@ function snapshotFixture() {
   };
 }
 
+function mineExit(fromSceneId, toSceneId, exitKind = "movement", portalObjectId = null) {
+  return {
+    exit_id: `${fromSceneId}->${toSceneId}`,
+    to_scene_id: toSceneId,
+    exit_kind: exitKind,
+    required_work_u64: exitKind === "portal" ? 0 : 100,
+    portal_object_id: portalObjectId,
+  };
+}
+
+function mineActor(actorId, currentSceneId, stage = "adult") {
+  const displayNumber = Number(actorId.slice(1)) + 1;
+  return {
+    actor_id: actorId,
+    display_name: `Resident ${String(displayNumber).padStart(2, "0")}`,
+    alive: true,
+    stage,
+    body: { stress: displayNumber % 3, carry_capacity_u64: actorId === "p007" ? 10 : 6 },
+    current_scene_id: currentSceneId,
+    current_action: null,
+    pending_move: null,
+  };
+}
+
+function mineObject({
+  objectId,
+  displayName,
+  objectKind,
+  currentSceneId,
+  holderActorId = null,
+  custodianActorId = null,
+  containerObjectId = null,
+  open = null,
+  locked = null,
+}) {
+  return {
+    object_id: objectId,
+    display_name: displayName,
+    object_kind: objectKind,
+    current_scene_id: currentSceneId,
+    holder_actor_id: holderActorId,
+    custodian_actor_id: custodianActorId,
+    container_object_id: containerObjectId,
+    open,
+    locked,
+  };
+}
+
+function mineSnapshotFixture() {
+  const cedarObjects = [
+    "object:travelling-bag",
+    "object:carved-keepsake",
+    "object:cedar-key",
+    "object:cedar-chest",
+    "object:stored-lantern",
+    "object:response-record",
+    "object:keepsake-response-record",
+  ];
+  const mineObjects = [
+    "object:mine-gate",
+    "object:mine-warning-mark",
+    "object:mine-bell",
+  ];
+  return {
+    schema_version: "mcsk-game-read-v1",
+    projection_version: "mcsk-game-projection-v1",
+    run_id: "mcsk-mine-world-v1",
+    as_of_world_step: 0,
+    head_sequence: 7,
+    head_event_id: "evt:mine-initial-state",
+    state_hash: "b".repeat(64),
+    selected_scene_id: "field",
+    scenes: [
+      {
+        scene_id: "settlement",
+        display_name: "Stone Hollow",
+        scene_type: "persistent",
+        parent_scene_id: null,
+        exits: [
+          mineExit("settlement", "field"),
+          mineExit("settlement", "mine"),
+          mineExit("settlement", "outpost"),
+          mineExit("settlement", "space:cedar-house", "portal", "object:cedar-door"),
+        ],
+        occupant_actor_ids: ["p001", "p002", "p003", "p005", "p006"],
+        object_ids: ["object:cedar-door", "object:entry-record"],
+      },
+      {
+        scene_id: "field",
+        display_name: "North Field",
+        scene_type: "persistent",
+        parent_scene_id: null,
+        exits: [mineExit("field", "settlement"), mineExit("field", "river")],
+        occupant_actor_ids: [],
+        object_ids: [],
+      },
+      {
+        scene_id: "mine",
+        display_name: "Slate Mine",
+        scene_type: "persistent",
+        parent_scene_id: null,
+        exits: [
+          mineExit("mine", "settlement"),
+          mineExit("mine", "space:mine-chamber", "portal", "object:mine-gate"),
+        ],
+        occupant_actor_ids: ["p004"],
+        object_ids: mineObjects,
+      },
+      {
+        scene_id: "river",
+        display_name: "River Bend",
+        scene_type: "persistent",
+        parent_scene_id: null,
+        exits: [mineExit("river", "field"), mineExit("river", "outpost")],
+        occupant_actor_ids: [],
+        object_ids: [],
+      },
+      {
+        scene_id: "outpost",
+        display_name: "South Outpost",
+        scene_type: "persistent",
+        parent_scene_id: null,
+        exits: [mineExit("outpost", "settlement"), mineExit("outpost", "river")],
+        occupant_actor_ids: [],
+        object_ids: [],
+      },
+      {
+        scene_id: "space:cedar-house",
+        display_name: "cedar house interior",
+        scene_type: "persistent",
+        parent_scene_id: "settlement",
+        exits: [mineExit("space:cedar-house", "settlement", "portal", "object:cedar-door")],
+        occupant_actor_ids: ["p000", "p007"],
+        object_ids: cedarObjects,
+      },
+      {
+        scene_id: "space:mine-chamber",
+        display_name: "worked mine chamber",
+        scene_type: "persistent",
+        parent_scene_id: "mine",
+        exits: [mineExit("space:mine-chamber", "mine", "portal", "object:mine-gate")],
+        occupant_actor_ids: [],
+        object_ids: [],
+      },
+    ],
+    actors: [
+      mineActor("p000", "space:cedar-house", "child"),
+      mineActor("p001", "settlement", "youth"),
+      mineActor("p002", "settlement"),
+      mineActor("p003", "settlement"),
+      mineActor("p004", "mine"),
+      mineActor("p005", "settlement"),
+      mineActor("p006", "settlement"),
+      mineActor("p007", "space:cedar-house"),
+    ],
+    objects: [
+      mineObject({ objectId: "object:travelling-bag", displayName: "waxed travelling bag", objectKind: "container", currentSceneId: "space:cedar-house", holderActorId: "p007", custodianActorId: "p007", open: true, locked: false }),
+      mineObject({ objectId: "object:carved-keepsake", displayName: "small carved keepsake", objectKind: "item", currentSceneId: "space:cedar-house", holderActorId: "p007", custodianActorId: "p007", containerObjectId: "object:travelling-bag" }),
+      mineObject({ objectId: "object:cedar-door", displayName: "cedar house door", objectKind: "portal", currentSceneId: "settlement", open: true, locked: false }),
+      mineObject({ objectId: "object:cedar-key", displayName: "iron cedar-door key", objectKind: "item", currentSceneId: "space:cedar-house", holderActorId: "p007", custodianActorId: "p007" }),
+      mineObject({ objectId: "object:cedar-chest", displayName: "cedar storage chest", objectKind: "container", currentSceneId: "space:cedar-house", custodianActorId: "p007", open: false, locked: true }),
+      mineObject({ objectId: "object:stored-lantern", displayName: "stored brass lantern", objectKind: "item", currentSceneId: "space:cedar-house", custodianActorId: "p007", containerObjectId: "object:cedar-chest" }),
+      mineObject({ objectId: "object:entry-record", displayName: "weathered entry record", objectKind: "record", currentSceneId: "settlement" }),
+      mineObject({ objectId: "object:response-record", displayName: "charcoal response marks", objectKind: "record", currentSceneId: "space:cedar-house" }),
+      mineObject({ objectId: "object:keepsake-response-record", displayName: "small hand-marked keeping note", objectKind: "record", currentSceneId: "space:cedar-house" }),
+      mineObject({ objectId: "object:mine-gate", displayName: "timber mine gate", objectKind: "portal", currentSceneId: "mine", open: true, locked: false }),
+      mineObject({ objectId: "object:mine-warning-mark", displayName: "red scored warning post", objectKind: "marker", currentSceneId: "mine" }),
+      mineObject({ objectId: "object:mine-bell", displayName: "threshold warning bell", objectKind: "fixture", currentSceneId: "mine" }),
+    ],
+    public_expressions: [],
+  };
+}
+
 function eventEnvelope({
   eventId,
   sequence,
@@ -324,7 +497,7 @@ function lifecycleEvents() {
       eventId: "evt:public-expression",
       sequence: 24,
       worldStep: 4,
-      kind: "expression_emitted",
+      kind: "signal_emitted",
       actorId: "p000",
       sceneId: "R1",
       reason: "居民发布了一条场景公开表达。",
@@ -544,6 +717,49 @@ function paginationScenario() {
   return 6;
 }
 
+function storyFrameScenario() {
+  const events = lifecycleEvents().slice(0, 2);
+  events[1].world_step = events[0].world_step;
+  const state = UI.createClientState(snapshotFixture(), { pageLimit: 200 });
+  const plan = UI.planEventsPage(
+    state,
+    page(state.transport.cursorSequence, events, true),
+  );
+  assert.equal(plan.frames.length, 1, "events in one World Step must share one player frame");
+  assert.equal(plan.finalAuthoritative.appliedEvents.length, 2);
+  assert.equal(plan.finalAuthoritative.appliedSequence, events[1].sequence);
+  assert.equal(plan.frames[0].authoritative.appliedWorldStep, events[0].world_step);
+  const markup = UI.renderMarkup({ ...state, authoritative: plan.frames[0].authoritative });
+  assert.match(markup, /阿澄正在沿相邻道路前进/);
+  assert.match(markup, /阿岚说：“要不要在路口确认一下交接方式？”/);
+
+  const expressionChange = events[1].payload.changes.find(
+    (item) => item.entity_type === "public_expression",
+  );
+  expressionChange.after.physical_form = "ring-threshold-bell";
+  expressionChange.after.display_text = "The mine bell rings: wait by the red warning post before entering.";
+  const ringPlan = UI.planEventsPage(
+    state,
+    page(state.transport.cursorSequence, events, true),
+  );
+  assert.match(
+    UI.renderMarkup({ ...state, authoritative: ringPlan.frames[0].authoritative }),
+    /阿岚在村口发出警铃信号：“矿门警铃响起：进入前，请在红色警示柱旁等待。”/,
+  );
+
+  expressionChange.after.physical_form = "spoken-threshold-acknowledgement";
+  expressionChange.after.display_text = "I heard the warning. I will wait outside the mine gate.";
+  const acknowledgementPlan = UI.planEventsPage(
+    state,
+    page(state.transport.cursorSequence, events, true),
+  );
+  assert.match(
+    UI.renderMarkup({ ...state, authoritative: acknowledgementPlan.frames[0].authoritative }),
+    /阿岚回应：“我听见警告了。我会在矿门外等待。”/,
+  );
+  return 8;
+}
+
 function presentationReplayScenario() {
   const slow = replayWithPageSize(2, { rate: 0.5 });
   const fast = replayWithPageSize(3, { rate: 4 });
@@ -679,11 +895,18 @@ function apiAndAccessibilityScenario() {
   assert.match(markup, /客户端不重算、覆盖或冒充核心 state hash/);
   assert.match(markup, /class="world-stage"/);
   assert.match(markup, /class="story-deck"/);
-  assert.match(markup, /<details class="developer-view">/);
+  assert.match(markup, /class="developer-view"/);
   assert.equal((markup.match(/class="place-node/g) ?? []).length, 3);
-  assert.match(markup, /阿澄踏上道路，旅程仍在继续/);
+  assert.match(markup, /阿澄正在沿相邻道路前进/);
   assert.match(markup, /data-actor-id="p000"/);
   assert.match(markup, /data-object-id="object:handoff-token"/);
+  assert.match(markup, /class="road-network"/);
+  assert.match(markup, /class="world-edge movement-edge"/);
+  assert.match(markup, /data-action="inspect-entity"/);
+  assert.match(markup, /data-action="set-view"/);
+  assert.match(markup, /class="world-inspector"/);
+  assert.match(markup, /class="judgment-panel"/);
+  assert.match(markup, /class="story-timeline"/);
 
   const systemEvent = {
     event_id: "evt:system-clock",
@@ -712,7 +935,103 @@ function apiAndAccessibilityScenario() {
   );
   assert.match(UI.renderMarkup(systemState), /未提供公开原因/);
   assert.equal(systemState.transport.cursorSequence, 6);
-  return 17;
+  return 24;
+}
+
+function mineGraphScenario() {
+  const state = UI.createClientState(mineSnapshotFixture(), { playing: false });
+  const before = UI.authoritativeFingerprint(state);
+  assert.equal(state.presentation.selectedSceneId, "settlement");
+  let markup = UI.renderMarkup(state);
+  assert.match(
+    markup,
+    /data-scene-id="settlement"[^>]*data-selected="true"/,
+  );
+  assert.match(markup, /data-world-kind="mine"/);
+  assert.equal((markup.match(/class="place-node/g) ?? []).length, 7);
+  assert.equal((markup.match(/class="world-actor entity-token"/g) ?? []).length, 8);
+  const mapObjectIds = [...markup.matchAll(
+    /<button\b[^>]*class="[^"]*\bmap-object\b[^"]*"[^>]*data-object-id="([^"]+)"/g,
+  )].map((match) => match[1]);
+  const expectedObjectIds = mineSnapshotFixture().objects
+    .map((objectRecord) => objectRecord.object_id)
+    .sort();
+  assert.equal(mapObjectIds.length, 12, "the map must render one token per object");
+  assert.equal(new Set(mapObjectIds).size, 12, "map object tokens must have unique IDs");
+  assert.deepEqual([...mapObjectIds].sort(), expectedObjectIds);
+  assert.equal((markup.match(/class="world-edge /g) ?? []).length, 7);
+  assert.equal((markup.match(/portal-edge/g) ?? []).length, 2);
+  assert.equal((markup.match(/class="contained-items"/g) ?? []).length, 2);
+  assert.match(markup, /class="contained-object entity-token map-object"[^>]*data-entity-id="object:carved-keepsake"/);
+  assert.doesNotMatch(markup, /class="carried-object entity-token map-object"[^>]*data-entity-id="object:carved-keepsake"/);
+  assert.match(markup, /class="contained-object entity-token map-object"[^>]*data-entity-id="object:stored-lantern"/);
+  assert.doesNotMatch(markup, /class="ground-object entity-token map-object"[^>]*data-entity-id="object:stored-lantern"/);
+  assert.doesNotMatch(markup, /style=/);
+  for (const label of [
+    "石坳镇",
+    "北坡农田",
+    "板岩矿场",
+    "河湾",
+    "南方商站",
+    "雪松屋内",
+    "已采掘矿室",
+  ]) {
+    assert.match(markup, new RegExp(label));
+  }
+  for (const actorId of ["p000", "p001", "p002", "p003", "p004", "p005", "p006", "p007"]) {
+    assert.match(markup, new RegExp(`data-actor-id="${actorId}"`));
+  }
+  for (const objectRecord of mineSnapshotFixture().objects) {
+    assert.match(markup, new RegExp(`data-object-id="${objectRecord.object_id}"`));
+  }
+  assert.match(markup, /data-parent-scene="settlement"/);
+  assert.match(markup, /data-parent-scene="mine"/);
+  assert.match(markup, /world_presentation/);
+  assert.match(markup, /世界视图/);
+  assert.match(markup, /判断视图/);
+  assert.match(markup, /开发者视图/);
+
+  const actorSelected = UI.withSelectedEntity(state, "actor", "p004");
+  assert.equal(actorSelected.presentation.selectedSceneId, "mine");
+  markup = UI.renderMarkup(actorSelected);
+  assert.match(markup, /data-entity-type="actor" aria-label="世界实体检查器"/);
+  assert.match(markup, /罗克/);
+  assert.match(markup, /Resident 05/);
+
+  const objectSelected = UI.withSelectedEntity(state, "object", "object:mine-bell");
+  assert.equal(objectSelected.presentation.selectedSceneId, "mine");
+  markup = UI.renderMarkup(objectSelected);
+  assert.match(markup, /矿门警铃/);
+  assert.match(markup, /threshold warning bell/);
+
+  const judgment = UI.withViewMode(state, "judgment");
+  assert.equal(UI.authoritativeFingerprint(judgment), before);
+  markup = UI.renderMarkup(judgment);
+  assert.match(markup, /data-view-mode="judgment"/);
+  assert.match(markup, /7 个有向出口|14 个有向出口/);
+  assert.match(markup, /v1 没有公开食物、矿石库存、职业、私人关系或动机/);
+
+  const developer = UI.withViewMode(state, "developer");
+  assert.equal(UI.authoritativeFingerprint(developer), before);
+  assert.match(UI.renderMarkup(developer), /class="developer-view" open/);
+  expectContractCode(
+    () => UI.withSelectedEntity(state, "private_memory", "hidden"),
+    "unknown_inspector_entity_type",
+  );
+  expectContractCode(
+    () => UI.withViewMode(state, "omniscient"),
+    "invalid_view_mode",
+  );
+  const actionSnapshot = mineSnapshotFixture();
+  actionSnapshot.actors[2].current_action = currentAction(
+    "remain",
+    "COMPLETED",
+    "physical-preconditions-met",
+    0,
+    "evt:mine-initial-state",
+  );
+  assert.match(UI.renderMarkup(UI.createClientState(actionSnapshot)), /留在原地/);
+  return 38;
 }
 
 function exitContractScenario() {
@@ -832,7 +1151,7 @@ async function controllerApiScenario() {
     calls.map((call) => call.url),
     [
       "/api/game/snapshot?step=0",
-      "/api/game/events?after_sequence=5&limit=3",
+      "/api/game/events?after_sequence=5&limit=200",
     ],
   );
   calls.forEach((call) => {
@@ -841,6 +1160,28 @@ async function controllerApiScenario() {
   });
   assert.match(root.innerHTML, /sequence 40/);
 
+  function clickWithAttributes(attributes) {
+    const target = {
+      closest() {
+        return target;
+      },
+      getAttribute(name) {
+        return Object.hasOwn(attributes, name) ? attributes[name] : null;
+      },
+    };
+    root.listeners.click({ target });
+  }
+
+  clickWithAttributes({
+    "data-action": "inspect-entity",
+    "data-entity-type": "actor",
+    "data-entity-id": "p000",
+  });
+  assert.equal(controller.getState().presentation.selectedEntityType, "actor");
+  assert.equal(controller.getState().presentation.selectedEntityId, "p000");
+  clickWithAttributes({ "data-action": "set-view", "data-view-mode": "judgment" });
+  assert.equal(controller.getState().presentation.viewMode, "judgment");
+
   await controller.replay();
   state = controller.getState();
   assert.equal(state.authoritative.appliedSequence, FINAL_HEAD_SEQUENCE);
@@ -848,9 +1189,9 @@ async function controllerApiScenario() {
     calls.map((call) => call.url),
     [
       "/api/game/snapshot?step=0",
-      "/api/game/events?after_sequence=5&limit=3",
+      "/api/game/events?after_sequence=5&limit=200",
       "/api/game/snapshot?step=0",
-      "/api/game/events?after_sequence=5&limit=3",
+      "/api/game/events?after_sequence=5&limit=200",
     ],
   );
   assert.equal(
@@ -858,7 +1199,7 @@ async function controllerApiScenario() {
     false,
   );
   controller.stop();
-  return 8;
+  return 12;
 }
 
 async function controllerPauseResumeScenario() {
@@ -967,18 +1308,26 @@ async function controllerPauseResumeScenario() {
   }
   await bootPromise;
   assert.equal(calls.length, 2);
+  assert.equal(
+    calls.filter((call) => call.url.startsWith("/api/game/events?")).length,
+    1,
+    "one multi-frame page must be fetched exactly once",
+  );
   assert.equal(controller.getState().transport.status, "caught_up");
+  assert.equal(controller.getState().transport.error, null);
   controller.stop();
-  return 6;
+  return 8;
 }
 
 const summary = {
   schema_version: "mcsk-fixed-scene-dom-harness-v1",
   lifecycle_assertions: lifecycleDomScenario(),
   pagination_assertions: paginationScenario(),
+  story_frame_assertions: storyFrameScenario(),
   presentation_replay_assertions: presentationReplayScenario(),
   negative_page_assertions: negativePageScenario(),
   api_accessibility_assertions: apiAndAccessibilityScenario(),
+  mine_graph_assertions: mineGraphScenario(),
   exit_contract_assertions: exitContractScenario(),
   controller_api_assertions: await controllerApiScenario(),
   controller_pause_resume_assertions: await controllerPauseResumeScenario(),

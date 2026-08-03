@@ -1627,6 +1627,22 @@ def create_game_acceptance_service() -> EcosystemObserverService:
     )
 
 
+def create_mine_world_service() -> EcosystemObserverService:
+    """Return the frozen seven-scene executable mining-world game-read run."""
+
+    from .mine_world_fixture import (
+        MINE_WORLD_FINAL_STEP,
+        MINE_WORLD_FIXTURE_ID,
+        create_mine_world_engine,
+    )
+
+    return EcosystemObserverService(
+        create_mine_world_engine(through_step=MINE_WORLD_FINAL_STEP),
+        run_id=MINE_WORLD_FIXTURE_ID,
+        allow_advance=False,
+    )
+
+
 def create_archive_service(
     archive: str | Path | RunArchive, *, resumable: bool = False
 ) -> EcosystemObserverService:
@@ -1641,5 +1657,6 @@ __all__ = [
     "create_archive_service",
     "create_civilization_demo_service",
     "create_game_acceptance_service",
+    "create_mine_world_service",
     "create_service",
 ]

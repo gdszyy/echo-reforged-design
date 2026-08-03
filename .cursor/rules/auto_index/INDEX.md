@@ -3,7 +3,7 @@
 > 确定性生成 | 由仓库内 code-indexer 脚本维护
 > **本文件由脚本自动生成，严禁手动编辑。**
 
-## 已索引文件（29 个）
+## 已索引文件（30 个）
 
 | 文件 | 总行数 | 定义数 | 巨型函数 | @section 标记 | 索引文件 |
 |---|---:|---:|---:|---:|---|
@@ -11,8 +11,9 @@
 | `prototype/mcsk_ecosystem/mcsk_ecosystem/engine.py` | 3223 | 60 | **2** | 20 | [prototype_mcsk_ecosystem_mcsk_ecosystem_engine_py_index.md](prototype_mcsk_ecosystem_mcsk_ecosystem_engine_py_index.md) |
 | `prototype/mcsk_ecosystem/mcsk_ecosystem/civilization.py` | 3061 | 66 | **2** | 24 | [prototype_mcsk_ecosystem_mcsk_ecosystem_civilization_py_index.md](prototype_mcsk_ecosystem_mcsk_ecosystem_civilization_py_index.md) |
 | `prototype/mcsk_ecosystem/mcsk_ecosystem/contracts.py` | 2965 | 21 | **2** | 19 | [prototype_mcsk_ecosystem_mcsk_ecosystem_contracts_py_index.md](prototype_mcsk_ecosystem_mcsk_ecosystem_contracts_py_index.md) |
+| `prototype/mcsk_game_ui/fixed_scene_v1/static/app.js` | 2484 | 113 | **1** | 9 | [prototype_mcsk_game_ui_fixed_scene_v1_static_app_js_index.md](prototype_mcsk_game_ui_fixed_scene_v1_static_app_js_index.md) |
 | `prototype/mcsk_ecosystem/mcsk_ecosystem/state.py` | 1952 | 73 | 0 | 0 | [prototype_mcsk_ecosystem_mcsk_ecosystem_state_py_index.md](prototype_mcsk_ecosystem_mcsk_ecosystem_state_py_index.md) |
-| `prototype/mcsk_ecosystem/mcsk_ecosystem/service.py` | 1645 | 53 | **1** | 0 | [prototype_mcsk_ecosystem_mcsk_ecosystem_service_py_index.md](prototype_mcsk_ecosystem_mcsk_ecosystem_service_py_index.md) |
+| `prototype/mcsk_ecosystem/mcsk_ecosystem/service.py` | 1662 | 54 | **1** | 0 | [prototype_mcsk_ecosystem_mcsk_ecosystem_service_py_index.md](prototype_mcsk_ecosystem_mcsk_ecosystem_service_py_index.md) |
 | `prototype/mcsk_ecosystem/mcsk_ecosystem/civilization_recognition.py` | 1368 | 29 | 0 | 0 | [prototype_mcsk_ecosystem_mcsk_ecosystem_civilization_recognition_py_index.md](prototype_mcsk_ecosystem_mcsk_ecosystem_civilization_recognition_py_index.md) |
 | `prototype/mcsk_ecosystem/mcsk_ecosystem/game_read.py` | 1326 | 27 | 0 | 0 | [prototype_mcsk_ecosystem_mcsk_ecosystem_game_read_py_index.md](prototype_mcsk_ecosystem_mcsk_ecosystem_game_read_py_index.md) |
 | `prototype/mcsk_ecosystem/mcsk_ecosystem/experiments.py` | 1068 | 30 | 0 | 0 | [prototype_mcsk_ecosystem_mcsk_ecosystem_experiments_py_index.md](prototype_mcsk_ecosystem_mcsk_ecosystem_experiments_py_index.md) |
@@ -37,7 +38,7 @@
 | `prototype/mcsk_ecosystem/tests/test_server.py` | 345 | 26 | 0 | 0 | [prototype_mcsk_ecosystem_tests_test_server_py_index.md](prototype_mcsk_ecosystem_tests_test_server_py_index.md) |
 | `prototype/mcsk_ecosystem/tests/test_movement.py` | 336 | 22 | 0 | 0 | [prototype_mcsk_ecosystem_tests_test_movement_py_index.md](prototype_mcsk_ecosystem_tests_test_movement_py_index.md) |
 
-## 未索引文件（31 个）
+## 未索引文件（33 个）
 
 以下文件未达到大文件阈值；可通过 `--force` 强制生成。
 
@@ -45,6 +46,7 @@
 |---|---:|---:|
 | `prototype/mcsk_ecosystem/tests/test_scheduler.py` | 494 | 18 |
 | `prototype/mcsk_ecosystem/tests/test_game_read_events.py` | 468 | 12 |
+| `prototype/mcsk_ecosystem/tests/test_mine_world_fixture.py` | 464 | 8 |
 | `prototype/mcsk_ecosystem/mcsk_ecosystem/acceptance_fixture.py` | 458 | 8 |
 | `prototype/mcsk_ecosystem/tests/test_civilization_diagnostics.py` | 455 | 12 |
 | `prototype/mcsk_ecosystem/mcsk_ecosystem/journal.py` | 454 | 17 |
@@ -55,6 +57,7 @@
 | `prototype/mcsk_ecosystem/tests/test_civilization_service.py` | 385 | 10 |
 | `prototype/mcsk_ecosystem/tests/test_analysis.py` | 368 | 7 |
 | `prototype/mcsk_ecosystem/mcsk_ecosystem/movement.py` | 355 | 14 |
+| `prototype/mcsk_ecosystem/mcsk_ecosystem/mine_world_fixture.py` | 351 | 12 |
 | `prototype/mcsk_ecosystem/tests/test_core.py` | 319 | 16 |
 | `prototype/mcsk_ecosystem/tests/test_contracts.py` | 318 | 12 |
 | `prototype/mcsk_ecosystem/tests/test_storage.py` | 290 | 13 |

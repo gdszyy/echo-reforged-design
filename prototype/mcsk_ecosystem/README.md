@@ -6,7 +6,7 @@
 
 本目录是社会模拟器核心，只保存状态、决策、结算、事件、服务接口、实验和核心测试。现有页面及其专属 UI 验收材料已迁至独立的 [MCSK Game UI 项目](../mcsk_game_ui/README.md)，核心仅通过显式静态目录适配它。
 
-[场景节点、世界步与移动进度规范](../../docs/systems/scene-node-world-step-movement.md) 是场景化改造的目标契约。当前 config-v3 已能在固定地点图上执行全员共同快照、统一结算和单边移动进度；慢速角色留在起点累积工作，主要行动可暂停，死亡先取消，到达仍只跨一个相邻节点。R4 已新增严格只读的 `mcsk-game-read-v1` snapshot/events 投影、确定性三场景验收 fixture 与独立固定场景 UI。
+[场景节点、世界步与移动进度规范](../../docs/systems/scene-node-world-step-movement.md) 是场景化改造的目标契约。当前 config-v3 已能在固定地点图上执行全员共同快照、统一结算和单边移动进度；慢速角色留在起点累积工作，主要行动可暂停，死亡先取消，到达仍只跨一个相邻节点。R4 已新增严格只读的 `mcsk-game-read-v1` snapshot/events 投影、确定性三场景验收 fixture 与独立固定场景 UI。当前公网展示另使用独立的 `mcsk-mine-world-v1` fixture，把同一冻结 read contract 应用于 5 个地表地点、2 个内部空间、8 名居民和 12 件物品；原 R4 fixture 继续保留为回归证据。
 
 完整实施与验收边界见 [World Step 与移动进度内核实施方案](../../docs/systems/world-step-movement-kernel-implementation-plan.md) 和 [归档需求记录](work_items/archive/REQ-20260729-world-step-movement-kernel.md)。R1～R4 均已在 Python 参考实现完成；旧 config-v1/v2 保持 byte-exact，Godot production 仍未实现。
 
@@ -26,6 +26,12 @@ python -B prototype/mcsk_ecosystem/run.py serve --host 127.0.0.1 --port 8000 --f
 
 ```text
 python -B prototype/mcsk_ecosystem/run.py serve --host 127.0.0.1 --port 8000 --factory mcsk_ecosystem.service:create_game_acceptance_service --static-dir prototype/mcsk_game_ui/fixed_scene_v1/static
+```
+
+启动当前具象矿场世界：
+
+```text
+python -B prototype/mcsk_ecosystem/run.py serve --host 127.0.0.1 --port 8000 --factory mcsk_ecosystem.service:create_mine_world_service --static-dir prototype/mcsk_game_ui/fixed_scene_v1/static
 ```
 
 页面只读取 `GET /api/game/snapshot?step=0` 与
@@ -62,6 +68,7 @@ node --check prototype/mcsk_game_ui/fixed_scene_v1/static/app.js
 - v3 普通边工作量默认为 100，`mobility_u64` 每点折算 50；`pending_move`、`move_progressed`、`move_paused`、`move_cancelled` 和进度版 `actor_moved` 可 replay、Audit 和 snapshot resume。单步最多进入一个相邻节点，溢出不结转。
 - `mcsk-game-read-v1` 一次返回唯一 `current_scene_id`、typed exits、alive-only occupants、物品持有/保管、公开行动与表达；events 使用显式公开 allowlist 和 raw-sequence 分页，不把 private/audit 事实泄漏给游戏 UI。
 - `mcsk-r4-acceptance-v1` 以 7 个 World Steps 演示 A→R1→B、两居民、一物品、50/100 慢速移动、对话暂停保留、继续到达、公开表达与 reachable/capacity-checked pickup。该交接不是双边 give/accept、产权、许可或原子交易。
+- `mcsk-mine-world-v1` 使用默认 config-v3 矿区配置的 5 个地表地点、2 个内部空间、8 名居民和 12 件物品，提供独立的确定性只读回放；中文人名、地貌、建筑、地图位置和角色称谓均为 UI 表现语义，不是职业、产权、许可或连续 2D 坐标真值。
 - 物、容器和空间都有真实位置、实际持有/保管关系、访问路径和物理状态。随身物随身体移动并计入统一携带容量；离身存放物在人物离开后仍留在原处。
 - 实际占有、权利主张、个人所知、对他人响应的预期、个人准备采取的行动和公开表达彼此独立。主张或 `owner_id` 不会直接产生权限或物理保护。
 - 住处支持居住、共同居住、进入请求、允许、拒绝、未获许可进入、离开以及门锁/身体阻拦等真实物理约束。社会规则本身不是空气墙。

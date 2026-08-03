@@ -1,6 +1,6 @@
 # prototype/mcsk_ecosystem/mcsk_ecosystem/service.py 函数索引
 
-> 确定性生成 | 总行数: 1645 | 定义数: 53 | 语言: python
+> 确定性生成 | 总行数: 1662 | 定义数: 54 | 语言: python
 > **本文件由仓库内 code-indexer 脚本自动生成，严禁手动编辑。**
 
 **巨型函数警告**：本文件包含 1 个实际范围超过 200 行的调用对象。
@@ -63,4 +63,5 @@
 | `create_service` | function | `create_service() -> EcosystemObserverService` |  |
 | `create_civilization_demo_service` | function | `create_civilization_demo_service() -> EcosystemObserverService` |  |
 | `create_game_acceptance_service` | function | `create_game_acceptance_service() -> EcosystemObserverService` |  |
+| `create_mine_world_service` | function | `create_mine_world_service() -> EcosystemObserverService` |  |
 | `create_archive_service` | function | `create_archive_service(archive: str \| Path \| RunArchive, *, resumable: bool=False) -> EcosystemObserverService` |  |

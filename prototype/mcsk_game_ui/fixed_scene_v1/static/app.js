@@ -1,12 +1,12 @@
 (function attachMCSKFixedScene(globalScope) {
   "use strict";
 
-  // @section Contract constants and scalar guards
+  // @section:contract_constants_and_scalar_guards
 
   const SCHEMA_VERSION = "mcsk-game-read-v1";
   const PROJECTION_VERSION = "mcsk-game-projection-v1";
   const DEFAULT_START_STEP = 0;
-  const DEFAULT_PAGE_LIMIT = 3;
+  const DEFAULT_PAGE_LIMIT = 200;
   const DEFAULT_EVENT_DELAY_MS = 720;
   const DEFAULT_POLL_INTERVAL_MS = 2_000;
   const ALLOWED_ENTITY_TYPES = new Set([
@@ -16,6 +16,8 @@
     "public_expression",
   ]);
   const ALLOWED_RATES = new Set([0.5, 1, 2, 4]);
+  const PRESENTATION_VIEW_MODES = new Set(["world", "judgment", "developer"]);
+  const INSPECTABLE_ENTITY_TYPES = new Set(["scene", "actor", "object"]);
   const ENTITY_COLLECTIONS = {
     scene: "scenes",
     actor: "actors",
@@ -267,7 +269,7 @@
     return stableJson(left) === stableJson(right);
   }
 
-  // @section Frozen record validation
+  // @section:frozen_record_validation
 
   function validateExit(exit, label) {
     requireExactKeys(exit, EXIT_KEYS, label);
@@ -489,7 +491,7 @@
     return snapshot;
   }
 
-  // @section Authoritative projection and cross-record consistency
+  // @section:authoritative_projection_and_consistency
 
   function authoritativeFromSnapshot(snapshot) {
     validateSnapshot(snapshot);
@@ -696,13 +698,18 @@
 
   function createClientState(snapshot, options = {}) {
     const authoritative = authoritativeFromSnapshot(snapshot);
+    const defaultSceneId = MINE_SCENE_IDS.every((sceneId) =>
+      Object.hasOwn(authoritative.scenes.byId, sceneId),
+    )
+      ? "settlement"
+      : snapshot.selected_scene_id;
     const requestedSceneId =
       typeof options.selectedSceneId === "string"
         ? options.selectedSceneId
-        : snapshot.selected_scene_id;
+        : defaultSceneId;
     const selectedSceneId = Object.hasOwn(authoritative.scenes.byId, requestedSceneId)
       ? requestedSceneId
-      : snapshot.selected_scene_id;
+      : defaultSceneId;
     contract(
       Object.hasOwn(authoritative.scenes.byId, selectedSceneId),
       "snapshot.selected_scene_id 不存在于 scenes。",
@@ -731,15 +738,20 @@
       },
       presentation: {
         selectedSceneId,
+        selectedEntityType: "scene",
+        selectedEntityId: selectedSceneId,
         playing,
         rate,
         camera: options.camera === "detail" ? "detail" : "overview",
+        viewMode: PRESENTATION_VIEW_MODES.has(options.viewMode)
+          ? options.viewMode
+          : "world",
         reducedMotion,
       },
     };
   }
 
-  // @section Events page validation and transactional application
+  // @section:events_page_transactional_application
 
   function validateChange(change, label) {
     requireExactKeys(change, CHANGE_KEYS, label);
@@ -964,6 +976,7 @@
     let candidate = cloneJson(state.authoritative);
     const frames = [];
     const newEventIds = [];
+    let representativeEvent = null;
 
     page.events.forEach((event, eventIndex) => {
       event.payload.changes.forEach((change, changeIndex) => {
@@ -978,10 +991,22 @@
       candidate.appliedEvents.push(cloneJson(event));
       validateAuthoritativeProjection(candidate);
       newEventIds.push(event.event_id);
-      frames.push({
-        event: cloneJson(event),
-        authoritative: cloneJson(candidate),
-      });
+      if (
+        representativeEvent === null ||
+        event.payload.changes.length > 0 ||
+        event.kind === "actor_moved" ||
+        event.kind.includes("expression")
+      ) {
+        representativeEvent = event;
+      }
+      const nextEvent = page.events[eventIndex + 1] ?? null;
+      if (nextEvent === null || nextEvent.world_step !== event.world_step) {
+        frames.push({
+          event: cloneJson(representativeEvent ?? event),
+          authoritative: cloneJson(candidate),
+        });
+        representativeEvent = null;
+      }
     });
 
     const finalTransport = {
@@ -1016,7 +1041,7 @@
     return stableJson(state.authoritative);
   }
 
-  // @section Presentation-only transitions
+  // @section:presentation_only_transitions
 
   function withSelectedScene(state, sceneId) {
     requireString(sceneId, "sceneId");
@@ -1027,6 +1052,30 @@
     );
     const next = cloneJson(state);
     next.presentation.selectedSceneId = sceneId;
+    next.presentation.selectedEntityType = "scene";
+    next.presentation.selectedEntityId = sceneId;
+    return next;
+  }
+
+  function withSelectedEntity(state, entityType, entityId) {
+    contract(
+      INSPECTABLE_ENTITY_TYPES.has(entityType),
+      `不支持检查实体类型：${entityType}。`,
+      "unknown_inspector_entity_type",
+    );
+    requireString(entityId, "entityId");
+    const collection = collectionForEntity(state.authoritative, entityType);
+    contract(
+      Object.hasOwn(collection.byId, entityId),
+      `未知 ${entityType}：${entityId}。`,
+      "unknown_inspector_entity",
+    );
+    const next = cloneJson(state);
+    const entity = collection.byId[entityId];
+    next.presentation.selectedEntityType = entityType;
+    next.presentation.selectedEntityId = entityId;
+    next.presentation.selectedSceneId =
+      entityType === "scene" ? entityId : entity.current_scene_id;
     return next;
   }
 
@@ -1056,6 +1105,17 @@
     return next;
   }
 
+  function withViewMode(state, viewMode) {
+    contract(
+      PRESENTATION_VIEW_MODES.has(viewMode),
+      `不支持的视图：${viewMode}。`,
+      "invalid_view_mode",
+    );
+    const next = cloneJson(state);
+    next.presentation.viewMode = viewMode;
+    return next;
+  }
+
   function snapshotRequestUrl(step = DEFAULT_START_STEP) {
     requireNonNegativeInteger(step, "step");
     return `/api/game/snapshot?step=${encodeURIComponent(String(step))}`;
@@ -1069,7 +1129,7 @@
     )}&limit=${encodeURIComponent(String(limit))}`;
   }
 
-  // @section Safe fixed-scene markup
+  // @section:safe_fixed_scene_markup
 
   function escapeHtml(value) {
     return String(value)
@@ -1516,26 +1576,184 @@
     `;
   }
 
-  // @section Visual world-stage markup
+  // @section:world_presentation_manifest_and_graph
+
+  const WORLD_PRESENTATION = Object.freeze({
+    schema_version: "mcsk-world-presentation-v1",
+    scenes: Object.freeze({
+      settlement: { displayName: "石坳镇", description: "山谷聚落与三条道路的交会处。", icon: "🏘", biome: "town", worldPlace: "stone-hollow", x: 44, y: 50, scale: 1.08 },
+      field: { displayName: "北坡农田", description: "位于镇北，连接聚落与河湾的耕作地点。", icon: "🌾", biome: "field", worldPlace: "north-field", x: 19, y: 27, scale: 0.92 },
+      mine: { displayName: "板岩矿场", description: "矿门、红色警示柱与警铃所在的矿场入口。", icon: "⛏", biome: "mine", worldPlace: "slate-mine", x: 75, y: 27, scale: 1.04 },
+      river: { displayName: "河湾", description: "连接北坡农田与南方商站的河畔地点。", icon: "≈", biome: "river", worldPlace: "river-bend", x: 17, y: 73, scale: 0.88 },
+      outpost: { displayName: "南方商站", description: "聚落南侧、靠近河湾的外部接驳点。", icon: "⛺", biome: "outpost", worldPlace: "south-outpost", x: 76, y: 74, scale: 0.94 },
+      "space:cedar-house": { displayName: "雪松屋内", description: "石坳镇中的室内空间，经雪松屋门进出。", icon: "⌂", biome: "house", worldPlace: "cedar-house", x: 48, y: 70, scale: 0.72 },
+      "space:mine-chamber": { displayName: "已采掘矿室", description: "板岩矿场内部，经木制矿门进出。", icon: "▰", biome: "mine", worldPlace: "mine-chamber", x: 87, y: 39, scale: 0.72 },
+    }),
+    actors: Object.freeze({
+      p000: { displayName: "艾拉", descriptor: "雪松屋里的孩子" },
+      p001: { displayName: "托比", descriptor: "镇中少年" },
+      p002: { displayName: "诺恩", descriptor: "镇中居民" },
+      p003: { displayName: "伊莱", descriptor: "来访者" },
+      p004: { displayName: "罗克", descriptor: "矿门附近的居民" },
+      p005: { displayName: "米拉", descriptor: "警示信号学习者" },
+      p006: { displayName: "萨姆", descriptor: "镇中居民" },
+      p007: { displayName: "玛拉", descriptor: "雪松屋与箱柜保管者" },
+    }),
+    objects: Object.freeze({
+      "object:travelling-bag": { displayName: "防水旅行袋", icon: "▣" },
+      "object:carved-keepsake": { displayName: "雕刻小纪念物", icon: "◆" },
+      "object:cedar-door": { displayName: "雪松屋门", icon: "▥" },
+      "object:cedar-key": { displayName: "铁制屋门钥匙", icon: "⚿" },
+      "object:cedar-chest": { displayName: "雪松储物箱", icon: "▤" },
+      "object:stored-lantern": { displayName: "黄铜提灯", icon: "◉" },
+      "object:entry-record": { displayName: "风化的进门记录", icon: "▧" },
+      "object:response-record": { displayName: "木炭回应标记", icon: "▧" },
+      "object:keepsake-response-record": { displayName: "手写保管便笺", icon: "▧" },
+      "object:mine-gate": { displayName: "木制矿门", icon: "▥" },
+      "object:mine-warning-mark": { displayName: "红刻警示柱", icon: "!" },
+      "object:mine-bell": { displayName: "矿门警铃", icon: "◒" },
+    }),
+  });
+
+  const MINE_SCENE_IDS = Object.freeze(Object.keys(WORLD_PRESENTATION.scenes));
+
+  function scenePresentation(scene, index, total) {
+    const configured = WORLD_PRESENTATION.scenes[scene.scene_id];
+    if (configured) {
+      return configured;
+    }
+    if (total === 3) {
+      return { displayName: scene.display_name, description: "服务端公开场景。", icon: "•", biome: scene.scene_type, worldPlace: `generic-${index + 1}`, x: [18, 50, 82][index], y: 52, scale: 1 };
+    }
+    const angle = -Math.PI / 2 + (Math.PI * 2 * index) / Math.max(total, 1);
+    return { displayName: scene.display_name, description: "服务端公开场景。", icon: "•", biome: scene.scene_type, worldPlace: `generic-${index + 1}`, x: 50 + Math.cos(angle) * 34, y: 50 + Math.sin(angle) * 34, scale: scene.parent_scene_id === null ? 1 : 0.76 };
+  }
+
+  function friendlySceneName(authoritative, sceneId) {
+    const scene = authoritative.scenes.byId[sceneId];
+    return WORLD_PRESENTATION.scenes[sceneId]?.displayName ?? scene?.display_name ?? sceneId;
+  }
+
+  function actorPresentation(actor) {
+    const configured = /^Resident \d+$/.test(actor.display_name)
+      ? WORLD_PRESENTATION.actors[actor.actor_id]
+      : null;
+    return configured ?? {
+      displayName: actor.display_name,
+      descriptor: "居民",
+    };
+  }
+
+  function friendlyActorName(authoritative, actorId) {
+    if (actorId === null) {
+      return "无";
+    }
+    const actor = authoritative.actors.byId[actorId];
+    return actor ? actorPresentation(actor).displayName : actorId;
+  }
+
+  function objectPresentation(objectRecord) {
+    return WORLD_PRESENTATION.objects[objectRecord.object_id] ?? {
+      displayName: objectRecord.display_name,
+      icon: "◆",
+    };
+  }
+
+  function friendlyObjectName(authoritative, objectId) {
+    const objectRecord = authoritative.objects.byId[objectId];
+    return objectRecord ? objectPresentation(objectRecord).displayName : objectId;
+  }
+
+  function expressionDisplayText(expression) {
+    const translations = {
+      "The mine bell rings: wait by the red warning post before entering.": "矿门警铃响起：进入前，请在红色警示柱旁等待。",
+      "I heard the warning. I will wait outside the mine gate.": "我听见警告了。我会在矿门外等待。",
+      "Food is needed here.": "这里需要食物。",
+    };
+    return translations[expression.display_text] ?? expression.display_text;
+  }
+
+  function graphPresentation(authoritative) {
+    const positions = {};
+    authoritative.scenes.order.forEach((sceneId, index) => {
+      positions[sceneId] = scenePresentation(
+        authoritative.scenes.byId[sceneId],
+        index,
+        authoritative.scenes.order.length,
+      );
+    });
+    return {
+      kind: MINE_SCENE_IDS.every((sceneId) => Object.hasOwn(authoritative.scenes.byId, sceneId))
+        ? "mine"
+        : "generic",
+      positions,
+    };
+  }
+
+  function renderRoadNetwork(authoritative, positions) {
+    const seen = new Set();
+    const lines = [];
+    authoritative.scenes.order.forEach((fromSceneId) => {
+      const scene = authoritative.scenes.byId[fromSceneId];
+      scene.exits.forEach((exit) => {
+        if (!Object.hasOwn(positions, exit.to_scene_id)) {
+          return;
+        }
+        const pair = [fromSceneId, exit.to_scene_id].sort();
+        const key = `${exit.exit_kind}:${pair[0]}:${pair[1]}`;
+        if (seen.has(key)) {
+          return;
+        }
+        seen.add(key);
+        const from = positions[fromSceneId];
+        const to = positions[exit.to_scene_id];
+        const label = `${friendlySceneName(authoritative, fromSceneId)}至${friendlySceneName(authoritative, exit.to_scene_id)}${exit.exit_kind === "portal" ? "门道" : "道路"}`;
+        lines.push(`
+          <line class="world-edge ${exit.exit_kind === "portal" ? "portal-edge" : "movement-edge"}"
+            x1="${from.x}" y1="${from.y}" x2="${to.x}" y2="${to.y}"
+            data-exit-kind="${escapeHtml(exit.exit_kind)}"
+            data-from-scene="${escapeHtml(fromSceneId)}"
+            data-to-scene="${escapeHtml(exit.to_scene_id)}"><title>${escapeHtml(label)}</title></line>`);
+      });
+    });
+    return `<svg class="road-network" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="由场景出口生成的道路拓扑">${lines.join("")}</svg>`;
+  }
+
+  // @section:semantic_mine_world_markup
 
   function actorInitial(actor) {
-    const displayName = actor.display_name.trim();
-    const displayNumber = displayName.match(/\d+$/);
-    if (displayNumber !== null) {
-      return displayNumber[0].slice(-2);
-    }
+    const displayName = actorPresentation(actor).displayName.trim();
     return displayName ? Array.from(displayName)[0] : "·";
   }
 
   function latestExpressionForScene(authoritative, sceneId, actorId = null) {
     const matches = authoritative.publicExpressions.order
       .map((expressionId) => authoritative.publicExpressions.byId[expressionId])
-      .filter(
-        (expression) =>
-          expression.current_scene_id === sceneId &&
-          (actorId === null || expression.sender_actor_id === actorId),
-      );
+      .filter((expression) => expression.current_scene_id === sceneId && (actorId === null || expression.sender_actor_id === actorId));
     return matches.length > 0 ? matches[matches.length - 1] : null;
+  }
+
+  function expressionForEvent(authoritative, eventId) {
+    return authoritative.publicExpressions.order
+      .map((expressionId) => authoritative.publicExpressions.byId[expressionId])
+      .find((expression) => expression.event_id === eventId) ?? null;
+  }
+
+  function storyExpressionTitle(authoritative, expression) {
+    const sender = expression.sender_actor_id === null
+      ? "世界"
+      : friendlyActorName(authoritative, expression.sender_actor_id);
+    const displayText = `“${expressionDisplayText(expression)}”`;
+    if (expression.physical_form === "ring-threshold-bell") {
+      return `${sender}在${friendlySceneName(authoritative, expression.current_scene_id)}发出警铃信号：${displayText}`;
+    }
+    if (expression.physical_form.startsWith("spoken-threshold-ack")) {
+      return `${sender}回应：${displayText}`;
+    }
+    if (expression.physical_form.startsWith("spoken-")) {
+      return `${sender}说：${displayText}`;
+    }
+    return `${sender}公开表达：${displayText}`;
   }
 
   function objectsForActor(authoritative, actorId) {
@@ -1544,129 +1762,266 @@
       .filter((objectRecord) => objectRecord.holder_actor_id === actorId);
   }
 
-  function storyBeat(authoritative) {
-    const event = authoritative.appliedEvents.at(-1) ?? null;
-    if (event === null) {
-      return {
-        kicker: "序章",
-        title: "世界安静地等待第一件事发生。",
-        detail: "人物、地点与物件已从权威快照中就位。",
-      };
+  function representativeStoryEvent(events) {
+    for (let index = events.length - 1; index >= 0; index -= 1) {
+      if (events[index].payload.changes.length > 0) {
+        return events[index];
+      }
     }
-    const actorRecord = event.actor_id
-      ? authoritative.actors.byId[event.actor_id]
-      : null;
-    const actor = actorRecord?.display_name ?? "世界";
-    const scene = event.scene_id
-      ? authoritative.scenes.byId[event.scene_id]?.display_name ?? event.scene_id
-      : "这个世界";
-    const reason = event.payload.reason ?? "这是一件已经结算的公开事实。";
-    const expression = latestExpressionForScene(
-      authoritative,
-      event.scene_id,
-      event.actor_id,
-    );
-    let title = `${actor}在${scene}完成了一次行动。`;
-    if (event.kind.includes("move_progress")) {
-      title = `${actor}踏上道路，旅程仍在继续。`;
+    return events.at(-1) ?? null;
+  }
+
+  function storyReasonText(reason) {
+    const presentations = {
+      "physical-preconditions-met": "现场条件允许，这项公开行动已经完成。",
+      "movement-progress-commitment-met": "沿当前相邻道路投入的移动工作量达到本步承诺。",
+    };
+    return reason === null
+      ? "这是一件已经结算的公开事实。"
+      : presentations[reason] ?? reason;
+  }
+
+  function storyBeatForEvent(authoritative, event) {
+    if (event === null) {
+      return { worldStep: authoritative.appliedWorldStep, kicker: "序章", title: "石坳镇与周边地区已经就位。", detail: "地图只呈现服务端快照中的地点、人物与物件；中文名称和位置属于展示层。" };
+    }
+    const actor = event.actor_id ? friendlyActorName(authoritative, event.actor_id) : "世界";
+    const scene = event.scene_id ? friendlySceneName(authoritative, event.scene_id) : "整个地区";
+    const expression = expressionForEvent(authoritative, event.event_id);
+    const changedObject = event.payload.changes.find((item) => item.entity_type === "object");
+    let title = `${actor}在${scene}完成了一次公开行动。`;
+    if (expression !== null) {
+      title = storyExpressionTitle(authoritative, expression);
+    } else if (event.kind.includes("move_progress")) {
+      title = `${actor}正在沿相邻道路前进。`;
     } else if (event.kind.includes("move_pause")) {
-      title = `${actor}暂时停下脚步，回应眼前的事。`;
+      title = `${actor}暂停移动，处理眼前的公开行动。`;
     } else if (event.kind === "actor_moved" || event.kind.includes("arriv")) {
-      title = `${actor}抵达了${scene}。`;
+      title = `${actor}抵达${scene}。`;
     } else if (event.kind.includes("object") && event.kind.includes("pick")) {
-      title = `${actor}拿起了身边的物件。`;
-    } else if (event.kind.includes("expression") && expression !== null) {
-      title = `${actor}说：“${expression.display_text}”`;
+      title = `${actor}拿起了${changedObject ? friendlyObjectName(authoritative, changedObject.entity_id) : "身边的物件"}。`;
     } else if (event.kind.includes("time") || event.kind.includes("step")) {
       title = "世界向前推进了一步。";
     }
     return {
-      kicker: `世界步 ${event.world_step} · 事件 ${event.sequence}`,
+      worldStep: event.world_step,
+      kicker: `世界步 ${event.world_step} · 公开事件 ${event.sequence}`,
       title,
-      detail: reason,
+      detail: storyReasonText(event.payload.reason),
     };
   }
 
-  function renderWorldActor(actor, authoritative, sceneId) {
-    const expression = latestExpressionForScene(authoritative, sceneId, actor.actor_id);
-    const carried = objectsForActor(authoritative, actor.actor_id);
-    const pending = actor.pending_move;
-    const movement =
-      pending === null
-        ? ""
-        : `<div class="movement-mini">
-            <progress value="${pending.progress_work_u64}" max="${pending.required_work_u64}"
-              aria-label="${escapeHtml(`${actor.display_name} 的移动进度`)}"></progress>
-            ${pending.progress_work_u64} / ${pending.required_work_u64}
-          </div>`;
-    return `
-      <article class="world-actor" data-actor-id="${escapeHtml(actor.actor_id)}"
-        data-moving="${pending === null ? "false" : "true"}">
-        ${
-          expression === null
-            ? ""
-            : `<p class="actor-bubble"><span aria-hidden="true">${escapeHtml(
-                expression.emoji,
-              )}</span> ${escapeHtml(expression.display_text)}</p>`
+  function storyBeats(authoritative) {
+    const grouped = new Map();
+    authoritative.appliedEvents.forEach((event) => {
+      const group = grouped.get(event.world_step) ?? [];
+      group.push(event);
+      grouped.set(event.world_step, group);
+    });
+    const beats = [...grouped.entries()].map(([worldStep, events]) => {
+      const visibleEvents = events.filter((event) => {
+        if (
+          event.kind === "actor_moved" ||
+          event.kind.includes("move_progress") ||
+          event.kind.includes("move_pause") ||
+          expressionForEvent(authoritative, event.event_id) !== null
+        ) {
+          return true;
         }
-        <div class="actor-token" aria-hidden="true">${escapeHtml(actorInitial(actor))}</div>
-        <strong class="actor-name">${escapeHtml(actor.display_name)}</strong>
-        <span class="actor-action">${escapeHtml(actionLabel(actor.current_action))}</span>
-        ${movement}
-        ${carried
-          .map(
-            (objectRecord) =>
-              `<span class="carried-object" data-object-id="${escapeHtml(
-                objectRecord.object_id,
-              )}">◆ ${escapeHtml(objectRecord.display_name)}</span>`,
-          )
-          .join("")}
+        return event.payload.changes.some(
+          (change) => change.entity_type === "object",
+        );
+      });
+      const selectedEvents = visibleEvents.length > 0
+        ? visibleEvents
+        : [representativeStoryEvent(events)].filter(Boolean);
+      const parts = selectedEvents.map((event) => storyBeatForEvent(authoritative, event));
+      const titles = [...new Set(parts.map((part) => part.title))];
+      const details = [...new Set(parts.map((part) => part.detail))];
+      const joinedTitle = titles
+        .map((title) => title.replace(/[。；]+$/u, ""))
+        .join("；");
+      const combinedTitle = titles.length > 1
+        ? /[。！？…”」』]$/u.test(joinedTitle)
+          ? joinedTitle
+          : `${joinedTitle}。`
+        : titles[0];
+      return {
+        worldStep,
+        kicker: `世界步 ${worldStep} · ${titles.length} 个可见变化`,
+        title: combinedTitle,
+        detail: details.join("；"),
+      };
+    });
+    return beats.length > 0 ? beats.slice(-8) : [storyBeatForEvent(authoritative, null)];
+  }
+
+  function worldActionLabel(actor, authoritative) {
+    if (actor.pending_move !== null) {
+      return `前往${friendlySceneName(authoritative, actor.pending_move.to_scene_id)}`;
+    }
+    if (actor.current_action === null) {
+      return "此刻没有公开行动";
+    }
+    const operations = { move: "移动", remain: "留在原地", emit_signal: "发出公开信号", speak: "公开表达", pick_up_object: "拿取物件" };
+    return operations[actor.current_action.operation] ?? actionLabel(actor.current_action);
+  }
+
+  function renderMapObject(objectRecord, className) {
+    const presentation = objectPresentation(objectRecord);
+    return `<button type="button" class="${className} entity-token map-object"
+      data-action="inspect-entity" data-entity-type="object"
+      data-entity-id="${escapeHtml(objectRecord.object_id)}"
+      data-object-id="${escapeHtml(objectRecord.object_id)}"
+      data-focus-key="object-${escapeHtml(objectRecord.object_id)}"
+      aria-label="查看${escapeHtml(presentation.displayName)}；服务端名称${escapeHtml(objectRecord.display_name)}">
+      <span aria-hidden="true">${escapeHtml(presentation.icon)}</span> ${escapeHtml(presentation.displayName)}</button>`;
+  }
+
+  function renderContainedItems(authoritative, containerObjectId) {
+    const contained = authoritative.objects.order
+      .map((objectId) => authoritative.objects.byId[objectId])
+      .filter((objectRecord) => objectRecord.container_object_id === containerObjectId);
+    if (contained.length === 0) {
+      return "";
+    }
+    return `<span class="contained-items" data-container-object-id="${escapeHtml(containerObjectId)}"><span class="contained-label">内含</span>${contained.map((objectRecord) => renderMapObject(objectRecord, "contained-object")).join("")}</span>`;
+  }
+
+  function renderWorldActor(actor, authoritative, sceneId) {
+    const presentation = actorPresentation(actor);
+    const expression = latestExpressionForScene(authoritative, sceneId, actor.actor_id);
+    const carried = objectsForActor(authoritative, actor.actor_id).filter(
+      (objectRecord) => objectRecord.container_object_id === null,
+    );
+    const pending = actor.pending_move;
+    const movement = pending === null ? "" : `<div class="movement-mini"><progress value="${pending.progress_work_u64}" max="${pending.required_work_u64}" aria-label="${escapeHtml(`${presentation.displayName} 的移动进度`)}"></progress>${pending.progress_work_u64} / ${pending.required_work_u64}</div>`;
+    return `
+      <article class="world-actor entity-token" data-actor-id="${escapeHtml(actor.actor_id)}" data-moving="${pending === null ? "false" : "true"}">
+        ${expression === null ? "" : `<p class="actor-bubble"><span aria-hidden="true">${escapeHtml(expression.emoji)}</span> ${escapeHtml(expressionDisplayText(expression))}</p>`}
+        <button type="button" class="actor-token-button" data-action="inspect-entity"
+          data-entity-type="actor" data-entity-id="${escapeHtml(actor.actor_id)}"
+          data-focus-key="actor-${escapeHtml(actor.actor_id)}" aria-label="查看${escapeHtml(presentation.displayName)}">
+          <span class="actor-token" aria-hidden="true">${escapeHtml(actorInitial(actor))}</span>
+          <strong class="actor-name">${escapeHtml(presentation.displayName)}</strong>
+          <span class="actor-role">${escapeHtml(presentation.descriptor)}</span>
+          <span class="actor-action">${escapeHtml(worldActionLabel(actor, authoritative))}</span>
+          ${movement}
+        </button>
+        <span class="carried-items">${carried.map((objectRecord) => `<span class="carried-object-group">${renderMapObject(objectRecord, "carried-object")}${renderContainedItems(authoritative, objectRecord.object_id)}</span>`).join("")}</span>
       </article>`;
   }
 
-  function renderWorldScene(scene, index, state) {
+  function renderWorldScene(scene, index, state, position) {
     const authoritative = state.authoritative;
-    const actors = scene.occupant_actor_ids.map(
-      (actorId) => authoritative.actors.byId[actorId],
-    );
+    const actors = scene.occupant_actor_ids.map((actorId) => authoritative.actors.byId[actorId]);
     const looseObjects = authoritative.objects.order
       .map((objectId) => authoritative.objects.byId[objectId])
-      .filter(
-        (objectRecord) =>
-          objectRecord.current_scene_id === scene.scene_id &&
-          objectRecord.holder_actor_id === null,
-      );
+      .filter((objectRecord) => objectRecord.current_scene_id === scene.scene_id && objectRecord.holder_actor_id === null && objectRecord.container_object_id === null);
     const selected = state.presentation.selectedSceneId === scene.scene_id;
+    const parent = scene.parent_scene_id ?? "";
     return `
-      <section class="place-node scene-position-${index + 1}"
-        data-kind="${escapeHtml(scene.scene_type)}" data-selected="${selected}"
+      <section class="place-node scene-position-${index + 1}${scene.parent_scene_id === null ? "" : " interior-node"}"
+        data-kind="${escapeHtml(scene.scene_type)}" data-world-place="${escapeHtml(position.worldPlace)}"
+        data-biome="${escapeHtml(position.biome)}" data-scene-id="${escapeHtml(scene.scene_id)}"
+        data-parent-scene="${escapeHtml(parent)}" data-selected="${selected}"
         aria-labelledby="world-scene-title-${escapeHtml(scene.scene_id)}">
-        <button type="button" class="place-label" data-action="select-scene"
-          data-scene-id="${escapeHtml(scene.scene_id)}"
-          data-focus-key="world-scene-${escapeHtml(scene.scene_id)}"
-          aria-label="查看${escapeHtml(scene.display_name)}的技术细节">
-          <span>
-            <span class="place-type">${scene.scene_type === "route" ? "ROUTE" : "PLACE"}</span>
-            <strong id="world-scene-title-${escapeHtml(scene.scene_id)}">${escapeHtml(scene.display_name)}</strong>
-          </span>
+        <button type="button" class="place-label" data-action="inspect-entity"
+          data-entity-type="scene" data-entity-id="${escapeHtml(scene.scene_id)}"
+          data-scene-id="${escapeHtml(scene.scene_id)}" data-focus-key="world-scene-${escapeHtml(scene.scene_id)}"
+          aria-label="查看${escapeHtml(position.displayName)}；服务端场景${escapeHtml(scene.display_name)}">
+          <span class="place-icon" aria-hidden="true">${escapeHtml(position.icon)}</span>
+          <span><span class="place-type">${scene.parent_scene_id !== null ? "内部空间" : scene.scene_type === "route" ? "途径" : "地点"}</span>
+          <strong id="world-scene-title-${escapeHtml(scene.scene_id)}">${escapeHtml(position.displayName)}</strong>
+          <small class="source-name">${escapeHtml(scene.display_name)}</small></span>
           <span class="resident-count">${actors.length} 人</span>
         </button>
         <span class="place-ground">
-          ${
-            actors.length > 0
-              ? actors.map((actor) => renderWorldActor(actor, authoritative, scene.scene_id)).join("")
-              : '<span class="empty-place">此刻无人停留</span>'
-          }
-          ${looseObjects
-            .map(
-              (objectRecord) =>
-                `<span class="ground-object" data-object-id="${escapeHtml(
-                  objectRecord.object_id,
-                )}">◆ ${escapeHtml(objectRecord.display_name)}</span>`,
-            )
-            .join("")}
+          ${actors.length > 0 ? actors.map((actor) => renderWorldActor(actor, authoritative, scene.scene_id)).join("") : '<span class="empty-place">此刻无人停留</span>'}
+          ${looseObjects.map((objectRecord) => `<span class="ground-object-group">${renderMapObject(objectRecord, "ground-object")}${renderContainedItems(authoritative, objectRecord.object_id)}</span>`).join("")}
         </span>
       </section>`;
+  }
+
+  function entityInspectButton(type, id, label, meta = "") {
+    return `<button type="button" class="inspector-card" data-action="inspect-entity"
+      data-entity-type="${escapeHtml(type)}" data-entity-id="${escapeHtml(id)}"
+      data-focus-key="inspect-${escapeHtml(type)}-${escapeHtml(id)}"><strong>${escapeHtml(label)}</strong>${meta ? `<small>${escapeHtml(meta)}</small>` : ""}</button>`;
+  }
+
+  function renderSceneInspector(scene, authoritative) {
+    const presentation = WORLD_PRESENTATION.scenes[scene.scene_id] ?? scenePresentation(scene, 0, 1);
+    const parent = scene.parent_scene_id === null ? "地表地点" : `位于${friendlySceneName(authoritative, scene.parent_scene_id)}内部`;
+    return `<div class="inspector-heading"><span class="inspector-icon" aria-hidden="true">${escapeHtml(presentation.icon)}</span><div><span class="presentation-badge">展示别名</span><h2>${escapeHtml(presentation.displayName)}</h2><p>${escapeHtml(scene.display_name)} · <code>${escapeHtml(scene.scene_id)}</code></p></div></div>
+      <p>${escapeHtml(presentation.description)}</p>
+      <dl class="inspector-facts"><div><dt>空间关系</dt><dd>${escapeHtml(parent)}</dd></div><div><dt>当前居民</dt><dd>${scene.occupant_actor_ids.length}</dd></div><div><dt>当前物件</dt><dd>${scene.object_ids.length}</dd></div></dl>
+      <h3>可达地点</h3><div class="inspector-entity-list">${scene.exits.length ? scene.exits.map((exit) => entityInspectButton("scene", exit.to_scene_id, friendlySceneName(authoritative, exit.to_scene_id), exit.exit_kind === "portal" ? "门道" : `${exit.required_work_u64} 移动工作量`)).join("") : '<p class="empty-state">没有公开出口</p>'}</div>
+      <h3>此刻在这里</h3><div class="inspector-entity-list">${scene.occupant_actor_ids.map((actorId) => entityInspectButton("actor", actorId, friendlyActorName(authoritative, actorId), authoritative.actors.byId[actorId].display_name)).join("") || '<p class="empty-state">没有存活居民</p>'}</div>
+      <h3>场景物件</h3><div class="inspector-entity-list">${scene.object_ids.map((objectId) => entityInspectButton("object", objectId, friendlyObjectName(authoritative, objectId), authoritative.objects.byId[objectId].object_kind)).join("") || '<p class="empty-state">没有物件</p>'}</div>`;
+  }
+
+  function renderActorInspector(actor, authoritative) {
+    const presentation = actorPresentation(actor);
+    const carried = objectsForActor(authoritative, actor.actor_id);
+    const move = actor.pending_move === null ? "没有进行中的移动" : `${friendlySceneName(authoritative, actor.pending_move.from_scene_id)} → ${friendlySceneName(authoritative, actor.pending_move.to_scene_id)}，${actor.pending_move.progress_work_u64}/${actor.pending_move.required_work_u64}`;
+    return `<div class="inspector-heading"><span class="actor-token" aria-hidden="true">${escapeHtml(actorInitial(actor))}</span><div><span class="presentation-badge">展示称谓</span><h2>${escapeHtml(presentation.displayName)}</h2><p>${escapeHtml(actor.display_name)} · <code>${escapeHtml(actor.actor_id)}</code></p></div></div>
+      <p>${escapeHtml(presentation.descriptor)}。这是帮助阅读的展示称谓，不是模拟器中的永久职业或私人动机。</p>
+      <dl class="inspector-facts"><div><dt>当前位置</dt><dd>${escapeHtml(friendlySceneName(authoritative, actor.current_scene_id))}</dd></div><div><dt>生命状态</dt><dd>${actor.alive ? "存活" : "非存活"} · ${escapeHtml(actor.stage)}</dd></div><div><dt>身体压力</dt><dd>${actor.body.stress}</dd></div><div><dt>携带容量</dt><dd>${actor.body.carry_capacity_u64}</dd></div><div><dt>公开行动</dt><dd>${escapeHtml(worldActionLabel(actor, authoritative))}</dd></div><div><dt>移动</dt><dd>${escapeHtml(move)}</dd></div></dl>
+      <h3>实际携带</h3><div class="inspector-entity-list">${carried.map((objectRecord) => entityInspectButton("object", objectRecord.object_id, objectPresentation(objectRecord).displayName, objectRecord.object_kind)).join("") || '<p class="empty-state">没有服务端声明的随身物</p>'}</div>`;
+  }
+
+  function renderObjectInspector(objectRecord, authoritative) {
+    const presentation = objectPresentation(objectRecord);
+    const booleanLabel = (value) => value === null ? "不适用" : value ? "是" : "否";
+    return `<div class="inspector-heading"><span class="inspector-icon" aria-hidden="true">${escapeHtml(presentation.icon)}</span><div><span class="presentation-badge">展示别名</span><h2>${escapeHtml(presentation.displayName)}</h2><p>${escapeHtml(objectRecord.display_name)} · <code>${escapeHtml(objectRecord.object_id)}</code></p></div></div>
+      <dl class="inspector-facts"><div><dt>种类</dt><dd>${escapeHtml(objectRecord.object_kind)}</dd></div><div><dt>当前位置</dt><dd>${escapeHtml(friendlySceneName(authoritative, objectRecord.current_scene_id))}</dd></div><div><dt>实际持有者</dt><dd>${escapeHtml(friendlyActorName(authoritative, objectRecord.holder_actor_id))}</dd></div><div><dt>服务端保管者</dt><dd>${escapeHtml(friendlyActorName(authoritative, objectRecord.custodian_actor_id))}</dd></div><div><dt>所在容器</dt><dd>${objectRecord.container_object_id === null ? "无" : escapeHtml(friendlyObjectName(authoritative, objectRecord.container_object_id))}</dd></div><div><dt>开启 / 上锁</dt><dd>${booleanLabel(objectRecord.open)} / ${booleanLabel(objectRecord.locked)}</dd></div></dl>`;
+  }
+
+  function selectedInspectorEntity(state) {
+    const type = state.presentation.selectedEntityType;
+    const id = state.presentation.selectedEntityId;
+    if (INSPECTABLE_ENTITY_TYPES.has(type)) {
+      const collection = collectionForEntity(state.authoritative, type);
+      if (Object.hasOwn(collection.byId, id)) {
+        return { type, record: collection.byId[id] };
+      }
+    }
+    return { type: "scene", record: state.authoritative.scenes.byId[state.presentation.selectedSceneId] };
+  }
+
+  function renderWorldInspector(state) {
+    const authoritative = state.authoritative;
+    const selected = selectedInspectorEntity(state);
+    const content = selected.type === "actor" ? renderActorInspector(selected.record, authoritative) : selected.type === "object" ? renderObjectInspector(selected.record, authoritative) : renderSceneInspector(selected.record, authoritative);
+    return `<aside class="world-inspector" data-testid="entity-inspector" data-entity-type="${escapeHtml(selected.type)}" aria-label="世界实体检查器">${content}
+      <p class="evidence-note"><strong>证据边界：</strong>地点坐标、图标、中文人名与称谓只属 world_presentation；位置、行动、持有、开合与移动进度只读取 mcsk-game-read-v1。</p>
+      <details class="entity-directory"><summary>全部居民与物件</summary><h3>居民</h3><div class="inspector-entity-list">${authoritative.actors.order.map((actorId) => entityInspectButton("actor", actorId, friendlyActorName(authoritative, actorId), authoritative.actors.byId[actorId].display_name)).join("")}</div><h3>物件</h3><div class="inspector-entity-list">${authoritative.objects.order.map((objectId) => entityInspectButton("object", objectId, friendlyObjectName(authoritative, objectId), authoritative.objects.byId[objectId].object_kind)).join("")}</div></details>
+    </aside>`;
+  }
+
+  function renderJudgmentPanel(authoritative) {
+    const directedExits = authoritative.scenes.order.reduce((sum, sceneId) => sum + authoritative.scenes.byId[sceneId].exits.length, 0);
+    const portalExits = authoritative.scenes.order.reduce((sum, sceneId) => sum + authoritative.scenes.byId[sceneId].exits.filter((exit) => exit.exit_kind === "portal").length, 0);
+    const alive = authoritative.actors.order.filter((actorId) => authoritative.actors.byId[actorId].alive).length;
+    const moving = authoritative.actors.order.filter((actorId) => authoritative.actors.byId[actorId].pending_move !== null).length;
+    const held = authoritative.objects.order.filter((objectId) => authoritative.objects.byId[objectId].holder_actor_id !== null).length;
+    return `<section id="judgment-panel" class="judgment-panel" role="tabpanel" aria-labelledby="view-tab-judgment">
+      <div class="judgment-grid"><article class="judgment-card" data-check="population"><p class="section-kicker">位置一致性</p><h2>${alive} 名存活居民</h2><p>每人只有一个 current_scene_id；场景 occupant 清单已通过严格交叉校验。</p></article>
+      <article class="judgment-card" data-check="topology"><p class="section-kicker">道路拓扑</p><h2>${directedExits} 个有向出口</h2><p>其中 ${portalExits} 个为室内门道。地图连线完全由 scene.exits 生成。</p></article>
+      <article class="judgment-card" data-check="objects"><p class="section-kicker">实体物件</p><h2>${authoritative.objects.order.length} 件 · ${held} 件被实际持有</h2><p>位置、持有者、容器、开合与锁定均来自只读投影。</p></article>
+      <article class="judgment-card" data-check="movement"><p class="section-kicker">移动状态</p><h2>${moving} 人正在路上</h2><p>进度只显示服务端 pending_move；地图动画不会改变世界状态。</p></article></div>
+      <article class="truth-boundary-card"><h2>这一版不能判断什么</h2><p>v1 没有公开食物、矿石库存、职业、私人关系或动机。页面不会根据人物所在地点猜测这些事实；若要判断矿场经济，必须另行版本化 read model。</p></article>
+    </section>`;
+  }
+
+  function renderViewSwitcher(state) {
+    const labels = { world: "世界视图", judgment: "判断视图", developer: "开发者视图" };
+    return `<nav class="view-switcher" role="tablist" aria-label="观察层级">${Object.entries(labels).map(([mode, label]) => `<button id="view-tab-${mode}" type="button" class="view-tab" role="tab" data-action="set-view" data-view-mode="${mode}" data-focus-key="view-${mode}" aria-selected="${state.presentation.viewMode === mode}" aria-controls="${mode === "developer" ? "developer-panel" : `${mode}-panel`}">${label}</button>`).join("")}</nav>`;
+  }
+
+  function renderStoryTimeline(authoritative) {
+    const beats = storyBeats(authoritative);
+    return `<div class="story-timeline" aria-label="按世界步合帧的故事时间线">${beats.map((beat, index) => `<article class="story-beat" data-world-step="${beat.worldStep}" data-active="${index === beats.length - 1}"><strong>第 ${beat.worldStep} 步</strong><span>${escapeHtml(beat.title)}</span></article>`).join("")}</div>`;
   }
 
   function renderMarkup(state) {
@@ -1674,91 +2029,33 @@
       return renderTechnicalMarkup(state);
     }
     const authoritative = state.authoritative;
-    const beat = storyBeat(authoritative);
-    const statusLabel = {
-      ready: "等待故事",
-      fetching: "世界读取中",
-      playing: "故事正在发生",
-      caught_up: "已抵达此刻",
-      error: "世界已暂停",
-    }[state.transport.status] ?? state.transport.status;
-    const availableHead = Math.max(
-      authoritative.appliedSequence,
-      state.transport.availableHeadSequence,
-      1,
-    );
-    const progress = Math.min(
-      100,
-      Math.round((authoritative.appliedSequence / availableHead) * 100),
-    );
-    const routeSceneIds = authoritative.scenes.order.filter(
-      (sceneId) => authoritative.scenes.byId[sceneId].scene_type === "route",
-    );
-    const placeSceneIds = authoritative.scenes.order.filter(
-      (sceneId) => authoritative.scenes.byId[sceneId].scene_type !== "route",
-    );
-    const visualSceneOrder =
-      placeSceneIds.length >= 2
-        ? [placeSceneIds[0], ...routeSceneIds, ...placeSceneIds.slice(1)]
-        : authoritative.scenes.order;
-    const worldScenes = visualSceneOrder
-      .map((sceneId, index) =>
-        renderWorldScene(authoritative.scenes.byId[sceneId], index, state),
-      )
-      .join("");
+    const graph = graphPresentation(authoritative);
+    const beats = storyBeats(authoritative);
+    const beat = beats.at(-1);
+    const statusLabel = { ready: "等待故事", fetching: "世界读取中", playing: "故事正在发生", caught_up: "已抵达此刻", error: "世界已暂停" }[state.transport.status] ?? state.transport.status;
+    const availableHead = Math.max(authoritative.appliedSequence, state.transport.availableHeadSequence, 1);
+    const progress = Math.min(100, Math.round((authoritative.appliedSequence / availableHead) * 100));
+    const worldScenes = authoritative.scenes.order.map((sceneId, index) => renderWorldScene(authoritative.scenes.byId[sceneId], index, state, graph.positions[sceneId])).join("");
+    const viewMode = state.presentation.viewMode ?? "world";
     return `
-      <section class="world-shell" aria-label="抽象小世界回放">
-        <div class="world-hud">
-          <p class="world-title"><span class="live-dot" aria-hidden="true"></span><strong>第 ${
-            authoritative.appliedWorldStep
-          } 步</strong><span>· 小世界实况</span></p>
-          <p class="world-status" role="status" aria-live="polite"
-            data-testid="transport-status"><span>${escapeHtml(statusLabel)}</span><strong>● 只读</strong></p>
+      <section class="world-shell" data-view-mode="${escapeHtml(viewMode)}" aria-label="${graph.kind === "mine" ? "石坳镇矿场世界回放" : "小世界回放"}">
+        <div class="world-hud"><div><p class="world-title"><span class="live-dot" aria-hidden="true"></span><strong>第 ${authoritative.appliedWorldStep} 步</strong><span>· ${graph.kind === "mine" ? "石坳镇实况" : "世界实况"}</span></p><p class="presentation-caption">具象名称与地图位置属于展示层，不写回模拟器。</p></div><p class="world-status" role="status" aria-live="polite" data-testid="transport-status"><span>${escapeHtml(statusLabel)}</span><strong>● 只读</strong></p></div>
+        ${renderViewSwitcher(state)}
+        <div class="world-layout" ${viewMode === "developer" ? "hidden" : ""}>
+          <div class="world-primary">
+            <section id="world-panel" class="world-view-panel" role="tabpanel" aria-labelledby="view-tab-world" ${viewMode === "world" ? "" : "hidden"}>
+              <div class="world-stage" data-camera="${escapeHtml(state.presentation.camera)}" data-testid="scene-stage"><div class="world-map" data-world-kind="${graph.kind}">${renderRoadNetwork(authoritative, graph.positions)}${worldScenes}</div></div>
+            </section>
+            <div ${viewMode === "judgment" ? "" : "hidden"}>${renderJudgmentPanel(authoritative)}</div>
+          </div>
+          ${renderWorldInspector(state)}
         </div>
-        <div class="world-stage" data-camera="${escapeHtml(
-          state.presentation.camera,
-        )}" data-testid="scene-stage">
-          <div class="world-map">
-            <div class="road-network" aria-hidden="true"></div>
-            ${worldScenes}
-          </div>
-        </div>
-        <section class="story-deck" aria-label="故事与播放控制">
-          <div class="story-copy">
-            <p class="section-kicker">${escapeHtml(beat.kicker)}</p>
-            <h2>${escapeHtml(beat.title)}</h2>
-            <p>${escapeHtml(beat.detail)}</p>
-          </div>
-          <div class="control-group">
-            <button type="button" class="primary-control" data-action="toggle-play"
-              data-focus-key="toggle-play" aria-pressed="${state.presentation.playing ? "true" : "false"}">
-              ${state.presentation.playing ? "Ⅱ 暂停" : "▶ 继续"}
-            </button>
-            <button type="button" class="icon-button" data-action="replay"
-              data-focus-key="replay" aria-label="从头重播">↺</button>
-            <button type="button" class="icon-button" data-action="toggle-camera"
-              data-focus-key="camera" aria-pressed="${state.presentation.camera === "detail" ? "true" : "false"}"
-              aria-label="切换世界镜头">${state.presentation.camera === "detail" ? "近" : "远"}</button>
-            <label>速度
-              <select data-action="rate" data-focus-key="rate" aria-label="播放速度">
-                ${[0.5, 1, 2, 4]
-                  .map(
-                    (rate) =>
-                      `<option value="${rate}" ${state.presentation.rate === rate ? "selected" : ""}>${rate}×</option>`,
-                  )
-                  .join("")}
-              </select>
-            </label>
-          </div>
-          <div class="timeline" aria-hidden="true"><span class="timeline-fill"
-            style="--timeline-progress: ${progress}%"></span></div>
+        <section class="story-deck" aria-label="故事与播放控制"><div class="story-copy"><p class="section-kicker">${escapeHtml(beat.kicker)}</p><h2>${escapeHtml(beat.title)}</h2><p>${escapeHtml(beat.detail)}</p></div>
+          <div class="control-group"><button type="button" class="primary-control" data-action="toggle-play" data-focus-key="toggle-play" aria-pressed="${state.presentation.playing ? "true" : "false"}">${state.presentation.playing ? "Ⅱ 暂停" : "▶ 继续"}</button><button type="button" class="icon-button" data-action="replay" data-focus-key="replay" aria-label="从头重播">↺</button><button type="button" class="icon-button" data-action="toggle-camera" data-focus-key="camera" aria-pressed="${state.presentation.camera === "detail" ? "true" : "false"}" aria-label="切换世界镜头">${state.presentation.camera === "detail" ? "近" : "远"}</button><label>速度<select data-action="rate" data-focus-key="rate" aria-label="播放速度">${[0.5, 1, 2, 4].map((rate) => `<option value="${rate}" ${state.presentation.rate === rate ? "selected" : ""}>${rate}×</option>`).join("")}</select></label></div>
+          <div class="timeline" aria-label="回放总进度"><progress class="timeline-fill" value="${progress}" max="100">${progress}%</progress></div>${renderStoryTimeline(authoritative)}
         </section>
       </section>
-      <details class="developer-view">
-        <summary>开发者视图 · 场景、原始事件与校验信息</summary>
-        ${renderTechnicalMarkup(state)}
-      </details>
-    `;
+      <details id="developer-panel" class="developer-view" ${viewMode === "developer" ? "open" : ""}><summary>开发者视图 · 场景、原始事件与校验信息</summary>${renderTechnicalMarkup(state)}</details>`;
   }
 
   function renderInto(rootElement, state) {
@@ -1789,7 +2086,7 @@
     }
   }
 
-  // @section Same-origin read-only browser controller
+  // @section:same_origin_read_only_controller
 
   async function readJson(fetchImpl, url, signal) {
     const response = await fetchImpl(url, {
@@ -1867,6 +2164,7 @@
     let generation = 0;
     let abortController = null;
     let pollTimer = null;
+    // Covers both the page request and every awaited playback frame from that page.
     let pumping = false;
 
     function currentState() {
@@ -2084,6 +2382,15 @@
         state = withSelectedScene(state, sceneId);
         updateHash(sceneId);
         render();
+      } else if (action === "inspect-entity") {
+        const entityType = target.getAttribute("data-entity-type");
+        const entityId = target.getAttribute("data-entity-id");
+        state = withSelectedEntity(state, entityType, entityId);
+        updateHash(state.presentation.selectedSceneId);
+        render();
+      } else if (action === "set-view") {
+        state = withViewMode(state, target.getAttribute("data-view-mode"));
+        render();
       } else if (action === "toggle-play") {
         state = withPlaying(state, !state.presentation.playing);
         render();
@@ -2141,6 +2448,7 @@
   const publicApi = Object.freeze({
     SCHEMA_VERSION,
     PROJECTION_VERSION,
+    WORLD_PRESENTATION,
     ProjectionContractError,
     validateSnapshot,
     validateAuthoritativeProjection,
@@ -2150,9 +2458,11 @@
     applyEventsPage,
     authoritativeFingerprint,
     withSelectedScene,
+    withSelectedEntity,
     withPlaying,
     withRate,
     withCamera,
+    withViewMode,
     snapshotRequestUrl,
     eventsRequestUrl,
     renderMarkup,
