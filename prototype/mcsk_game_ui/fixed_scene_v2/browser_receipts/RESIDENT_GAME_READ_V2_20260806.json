@@ -1,0 +1,170 @@
+{
+  "schema_version": "mcsk-resident-game-read-v2-browser-receipt-v1",
+  "receipt_date": "2026-08-06",
+  "environment": {
+    "browser": "Codex in-app Chromium",
+    "base_urls": {
+      "public": "http://127.0.0.1:8128/#view=public",
+      "self": "http://127.0.0.1:8129/#view=self",
+      "audit": "http://127.0.0.1:8130/#view=audit"
+    },
+    "network_scope": "local-only",
+    "approved_joint_fixture_pack_hash": "cc19cab40a5e900deda4da070a20a46a57c090955932efccd84a340ea4584bc1",
+    "session_ids": "REDACTED",
+    "authorization_values": "REDACTED"
+  },
+  "commands": [
+    "start one local reference factory for each of public, self(p003), and audit",
+    "load each factory with its matching URL hash bootstrap",
+    "exercise resident selection, recognizer rename/hide/show, evidence detail, one-step, and resume",
+    "repeat the public layout gate at 1280x800 and 390x844",
+    "inspect warning and error console records for every view",
+    "stop all three local reference processes"
+  ],
+  "public_desktop": {
+    "viewport": "1280x800",
+    "document_client_width": 1265,
+    "document_scroll_width": 1265,
+    "horizontal_overflow": false,
+    "resident_button_count": 8,
+    "unique_actor_count": 8,
+    "actor_ids": [
+      "p000",
+      "p001",
+      "p002",
+      "p003",
+      "p004",
+      "p005",
+      "p006",
+      "p007"
+    ],
+    "place_count": 5,
+    "route_count": 4,
+    "public_actor_resource_account_count": 0,
+    "public_private_explanation_count": 0,
+    "console_warning_error_count": 0,
+    "canonical_sha256_validation": "passed-before-commit",
+    "evidence_detail": {
+      "evidence_type": "action_settled",
+      "semantic_partition": "WORLD/SETTLED FACT",
+      "has_payload_hash": true,
+      "has_source_ids": true,
+      "private_field_token_matches": []
+    },
+    "view_only_hash_checks": {
+      "resident_selection": {
+        "before": "c8d649b936...9acd41",
+        "after": "c8d649b936...9acd41",
+        "zero_difference": true
+      },
+      "recognizer_rename": {
+        "before": "c8d649b936...9acd41",
+        "after": "c8d649b936...9acd41",
+        "zero_difference": true
+      },
+      "recognizer_hide": {
+        "before": "c8d649b936...9acd41",
+        "after": "c8d649b936...9acd41",
+        "zero_difference": true
+      }
+    },
+    "authoritative_step_check": {
+      "before_world_step": 3,
+      "after_world_step": 4,
+      "before_head_sequence": 599,
+      "after_head_sequence": 762,
+      "before_state_hash": "c8d649b936...9acd41",
+      "after_state_hash": "eb5e3b34b7...c77d29",
+      "exactly_one_world_step": true,
+      "state_hash_changed": true,
+      "returned_to_paused_state": true
+    },
+    "resume_check": {
+      "world_step_unchanged": true,
+      "head_sequence_unchanged": true,
+      "state_hash_unchanged": true,
+      "config_hash_unchanged": true
+    }
+  },
+  "public_mobile": {
+    "viewport": "390x844",
+    "document_client_width": 375,
+    "document_scroll_width": 375,
+    "horizontal_overflow": false,
+    "map_left_px": 12.8,
+    "map_right_px": 362.4,
+    "resident_button_count": 8,
+    "unique_actor_count": 8,
+    "place_count": 5,
+    "route_count": 4,
+    "public_actor_resource_account_count": 0,
+    "public_private_explanation_count": 0,
+    "console_warning_error_count": 0
+  },
+  "self_desktop": {
+    "viewport": "1280x800",
+    "binding": "self/p003",
+    "resident_button_count": 8,
+    "horizontal_overflow": false,
+    "p003_private_body_channel_visible": true,
+    "p003_actor_account_visible": true,
+    "other_actor_private_body_channel_visible_after_select": false,
+    "other_actor_selection_state_hash_unchanged": true,
+    "console_warning_error_count": 0
+  },
+  "audit_desktop": {
+    "viewport": "1280x800",
+    "binding": "audit/all",
+    "resident_button_count": 8,
+    "horizontal_overflow": false,
+    "actor_account_count": 8,
+    "selected_other_actor_private_body_channel_visible": true,
+    "other_actor_selection_state_hash_unchanged": true,
+    "evidence_detail": {
+      "evidence_type": "resident_relation_edge_updated",
+      "semantic_partition": "ACTOR-PRIVATE STATE",
+      "tick": 0,
+      "sequence": 83,
+      "owner_actor_id_present": true,
+      "payload_hash_present": true,
+      "source_ids_present": true
+    },
+    "console_warning_error_count": 0
+  },
+  "recognizer_boundary": {
+    "relation_recognizer": "READ_ONLY_AVAILABLE",
+    "write_authority": false,
+    "unavailable_not_authorized": [
+      "religion",
+      "ritual",
+      "sacred",
+      "legitimacy",
+      "order"
+    ]
+  },
+  "binding_refresh_smoke": {
+    "reason": "Repeated after the joint fixture evidence preregistration changed its content hash.",
+    "public_desktop": {
+      "viewport": "1280x800",
+      "world_step_before": 0,
+      "world_step_after": 1,
+      "state_hash_before": "766310ceb1...165820",
+      "state_hash_after": "6a44746090...9d7f0f",
+      "resident_button_count": 8,
+      "unique_actor_count": 8,
+      "public_actor_resource_account_count": 0,
+      "horizontal_overflow": false,
+      "console_warning_error_count": 0
+    },
+    "public_mobile": {
+      "viewport": "390x844",
+      "world_step": 1,
+      "resident_button_count": 8,
+      "unique_actor_count": 8,
+      "horizontal_overflow": false,
+      "console_warning_error_count": 0
+    }
+  },
+  "result": "PASS_LOCAL_REFERENCE_ONLY",
+  "promotion_boundary": "No 72-resident expansion, Railway deployment, production identity mapping, or production promotion was performed."
+}

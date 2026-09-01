@@ -20,14 +20,43 @@ class CanonicalAndJournalTests(unittest.TestCase):
     def test_same_seed_is_byte_deterministic_and_replay_equivalent(self) -> None:
         left = EcosystemEngine.create()
         right = EcosystemEngine.create()
+        no_copy = EcosystemEngine.create()
         left.advance(80, snapshot_interval=20)
         right.advance(80, snapshot_interval=20)
+        no_copy._advance_in_place(
+            80, snapshot_interval=20, capture_snapshots=False
+        )
 
         self.assertEqual(left.journal.canonical_bytes(), right.journal.canonical_bytes())
+        self.assertEqual(left.journal.canonical_bytes(), no_copy.journal.canonical_bytes())
         self.assertEqual(left.snapshots, right.snapshots)
         self.assertEqual(left.reducer.snapshot_hash(), right.reducer.snapshot_hash())
+        self.assertEqual(left.reducer.snapshot_hash(), no_copy.reducer.snapshot_hash())
+        self.assertEqual(len(no_copy.snapshots), 1)
+        exported = left.journal.export()
+        self.assertEqual(
+            left.journal.export_kind("time_advanced"),
+            [event for event in exported if event["kind"] == "time_advanced"],
+        )
+        indexed_kinds = {"time_advanced", "action_settled"}
+        self.assertEqual(
+            left.journal.export_kinds(indexed_kinds),
+            [event for event in exported if event["kind"] in indexed_kinds],
+        )
+        self.assertEqual(
+            left.journal.export_tick(20),
+            [event for event in exported if event["tick"] == 20],
+        )
+        self.assertEqual(
+            left.journal.export_tick(20, kinds=indexed_kinds),
+            [
+                event
+                for event in exported
+                if event["tick"] == 20 and event["kind"] in indexed_kinds
+            ],
+        )
 
-        replayed = EcosystemEngine.from_events(left.config, left.journal.export())
+        replayed = EcosystemEngine.from_events(left.config, exported)
         self.assertEqual(left.reducer.snapshot_hash(), replayed.reducer.snapshot_hash())
         self.assertEqual(left.journal.head_hash, replayed.journal.head_hash)
 

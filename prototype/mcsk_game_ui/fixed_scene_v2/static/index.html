@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="回声重铸：可实时观看、可判断居民为何行动或等待、并能下钻合法证据的八人矿镇参考页面。"
+    >
+    <meta name="color-scheme" content="dark">
+    <title>回声重铸 · 八人矿镇判断台</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#game-app">进入矿镇判断台</a>
+    <header class="site-header">
+      <div>
+        <p class="eyebrow">ECHO / RESIDENT GAME READ V2</p>
+        <h1>石坳镇：居民判断台</h1>
+      </div>
+      <p class="truth-boundary">
+        八人 Parent v13 联合参考 · 三视角单授权 · M7 证据只读
+      </p>
+    </header>
+
+    <main id="game-app" data-game-root aria-busy="true">
+      <section class="loading-card" aria-live="polite">
+        <span class="loading-mark" aria-hidden="true">矿</span>
+        <p class="eyebrow">SOURCE-BOUND SESSION</p>
+        <h2>正在核对授权、参数包与世界账本</h2>
+        <p>正在核对 config-v13/state-v13/event-v11、M7A→M7B 适配与 M8 v2 参数包；任何绑定缺失都会停止加载。</p>
+      </section>
+    </main>
+
+    <noscript>
+      <p class="noscript-message">该页面需要 JavaScript 才能校验 read-v2 契约并显示证据。</p>
+    </noscript>
+  </body>
+</html>

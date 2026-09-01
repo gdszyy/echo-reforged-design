@@ -34,6 +34,10 @@ from .errors import ContractViolation, ReplayViolation
 from .journal import EventJournal
 from .model import build_initial_payload, validate_config
 from .state import StateReducer
+from .resident_information import (
+    RESIDENT_INFORMATION_CONFIG_SCHEMA_VERSION,
+    RESIDENT_INFORMATION_EVENT_SCHEMA_VERSION,
+)
 
 
 ARCHIVE_SCHEMA_VERSION = "mcsk-ecosystem-run-archive-v1"
@@ -176,6 +180,24 @@ def _same_json(left: Any, right: Any) -> bool:
         return canonical_json_bytes(left) == canonical_json_bytes(right)
     except (TypeError, ValueError):
         return False
+
+
+def _replay_config_bound_journal(
+    events: Iterable[Mapping[str, Any]], config: Mapping[str, Any]
+) -> EventJournal:
+    """Bind config-v14 to event-v12 instead of trusting the first event."""
+
+    event_schema_version = (
+        RESIDENT_INFORMATION_EVENT_SCHEMA_VERSION
+        if config.get("schema_version")
+        == RESIDENT_INFORMATION_CONFIG_SCHEMA_VERSION
+        else None
+    )
+    return EventJournal.replay(
+        events,
+        cycle_ticks=config["cycle_ticks"],
+        event_schema_version=event_schema_version,
+    )
 
 
 def _default_code_hash() -> str:
@@ -470,7 +492,7 @@ def _validate_events(events: list[dict[str, Any]], config: Mapping[str, Any]) ->
         _require(event.get("cycle") == tick // cycle_ticks, f"event cycle mismatch at sequence {sequence}")
         previous_tick = tick
     try:
-        journal = EventJournal.replay(events, cycle_ticks=cycle_ticks)
+        journal = _replay_config_bound_journal(events, config)
         reducer = StateReducer.replay(events)
     except (ContractViolation, ReplayViolation, KeyError, TypeError, ValueError) as exc:
         raise StorageViolation(f"journal validation failed: {exc}") from exc
@@ -955,7 +977,7 @@ class RunArchive:
         target = self._target_tick(loaded, through_tick)
         events = [deepcopy(event) for event in loaded.events if event["tick"] <= target]
         _require(bool(events), "no root event exists at the requested tick")
-        journal = EventJournal.replay(events, cycle_ticks=loaded.config["cycle_ticks"])
+        journal = _replay_config_bound_journal(events, loaded.config)
 
         final_sequence = events[-1]["sequence"]
         eligible = [item for item in loaded.snapshots if item["sequence"] <= final_sequence and item["tick"] <= target]
@@ -993,7 +1015,7 @@ class RunArchive:
         loaded = self._load_verified()
         target = loaded.checkpoint["tick"]
         events = [deepcopy(event) for event in loaded.events]
-        journal = EventJournal.replay(events, cycle_ticks=loaded.config["cycle_ticks"])
+        journal = _replay_config_bound_journal(events, loaded.config)
         final_snapshot = loaded.snapshots[-1]
         reducer = StateReducer.from_verified_snapshot(
             final_snapshot["state"],

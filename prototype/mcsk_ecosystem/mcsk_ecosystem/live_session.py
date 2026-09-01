@@ -280,6 +280,7 @@ class LiveMiningWorldService(EcosystemObserverService):
         snapshot: Mapping[str, Any],
         *,
         lifecycle_state: str,
+        player_action_eligible: bool,
     ) -> list[dict[str, str]]:
         if lifecycle_state != "ready":
             return []
@@ -291,10 +292,13 @@ class LiveMiningWorldService(EcosystemObserverService):
             ),
             None,
         )
-        if player is None or not player["alive"]:
-            return []
         available: list[dict[str, str]] = [{"kind": "wait"}]
-        if player["stage"] != "capable":
+        if (
+            player is None
+            or not player["alive"]
+            or not player_action_eligible
+            or player["stage"] != "capable"
+        ):
             return available
         scene = next(
             (
@@ -364,12 +368,11 @@ class LiveMiningWorldService(EcosystemObserverService):
             and snapshot["as_of_world_step"] >= self._max_session_world_steps
         ):
             session.lifecycle_state = "ended"
-        elif (
-            not player["alive"]
-            or player_state["stress"] >= rules["stress_death_threshold"]
-            or next_age >= rules["maximum_age_ticks"]
-        ):
-            session.lifecycle_state = "ended"
+        player_action_eligible = (
+            player["alive"]
+            and player_state["stress"] < rules["stress_death_threshold"]
+            and next_age < rules["maximum_age_ticks"]
+        )
         envelope = {
             "schema_version": LIVE_SESSION_SCHEMA_VERSION,
             "session_id": session.session_id,
@@ -385,6 +388,7 @@ class LiveMiningWorldService(EcosystemObserverService):
             "available_intents": self._available_intents(
                 snapshot,
                 lifecycle_state=session.lifecycle_state,
+                player_action_eligible=player_action_eligible,
             ),
             "snapshot": snapshot,
         }

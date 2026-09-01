@@ -5,7 +5,7 @@ from __future__ import annotations
 from copy import deepcopy
 from dataclasses import dataclass
 import re
-from typing import Any, Mapping, Protocol
+from typing import Any, Mapping, Protocol, Sequence
 
 from .errors import ContractViolation
 
@@ -45,6 +45,31 @@ class IntentDriver(Protocol):
         """Return one forced candidate/spec pair, or no injected candidate."""
 
 
+@dataclass(frozen=True)
+class CandidateChoiceDirective:
+    """Reference one candidate already produced by the normal agency chain."""
+
+    candidate_signature: str
+    selection_reason: str
+
+
+class CandidateChoiceDriver(Protocol):
+    """Policy-bound player input that cannot add or rewrite candidates."""
+
+    driver_id: str
+    policy_sha256: str
+    player_actor_id: str
+
+    def choice_for(
+        self,
+        *,
+        actor_id: str,
+        public_world_projection: Mapping[str, Any],
+        candidate_options: Sequence[Mapping[str, Any]],
+    ) -> CandidateChoiceDirective | None:
+        """Return one referenced generated candidate, or no player input."""
+
+
 def validate_intent_driver_identity(
     driver: IntentDriver,
     *,
@@ -64,6 +89,55 @@ def validate_intent_driver_identity(
         raise ContractViolation("scripted intent script hash does not match config metadata")
     if not callable(getattr(driver, "intent_for", None)):
         raise ContractViolation("scripted intent driver lacks intent_for")
+
+
+def validate_candidate_choice_driver_identity(
+    driver: CandidateChoiceDriver,
+    *,
+    expected_driver_id: str,
+    expected_policy_sha256: str,
+    expected_player_actor_id: str,
+) -> None:
+    """Fail closed before a World Step writes when a choice driver is wrong."""
+
+    if getattr(driver, "driver_id", None) != expected_driver_id:
+        raise ContractViolation("candidate choice driver ID does not match its M4A pack")
+    supplied_hash = getattr(driver, "policy_sha256", None)
+    if (
+        not isinstance(supplied_hash, str)
+        or _SHA256_PATTERN.fullmatch(supplied_hash) is None
+        or supplied_hash != expected_policy_sha256
+    ):
+        raise ContractViolation("candidate choice policy hash does not match its M4A pack")
+    if getattr(driver, "player_actor_id", None) != expected_player_actor_id:
+        raise ContractViolation("candidate choice player actor does not match its M4A pack")
+    if not callable(getattr(driver, "choice_for", None)):
+        raise ContractViolation("candidate choice driver lacks choice_for")
+
+
+def copy_validated_candidate_choice(value: Any) -> CandidateChoiceDirective | None:
+    """Validate and detach a signature-only choice result."""
+
+    if value is None:
+        return None
+    if not isinstance(value, CandidateChoiceDirective):
+        raise ContractViolation(
+            "candidate choice driver must return CandidateChoiceDirective or None"
+        )
+    for field, field_value in (
+        ("candidate_signature", value.candidate_signature),
+        ("selection_reason", value.selection_reason),
+    ):
+        if (
+            not isinstance(field_value, str)
+            or not field_value
+            or field_value != field_value.strip()
+        ):
+            raise ContractViolation(f"candidate choice {field} is invalid")
+    return CandidateChoiceDirective(
+        candidate_signature=value.candidate_signature,
+        selection_reason=value.selection_reason,
+    )
 
 
 def copy_validated_directive(value: Any) -> IntentDirective | None:

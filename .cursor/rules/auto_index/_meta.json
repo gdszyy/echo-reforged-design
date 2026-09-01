@@ -66,18 +66,18 @@
     },
     {
       "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/contracts.py",
-      "lines": 2965,
-      "funcs": 21,
-      "sections": 19,
+      "lines": 4948,
+      "funcs": 25,
+      "sections": 24,
       "mega_funcs": 2,
       "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_mcsk_ecosystem_contracts_py_index.md"
     },
     {
       "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/engine.py",
-      "lines": 3223,
-      "funcs": 60,
-      "sections": 20,
-      "mega_funcs": 2,
+      "lines": 9697,
+      "funcs": 124,
+      "sections": 26,
+      "mega_funcs": 9,
       "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_mcsk_ecosystem_engine_py_index.md"
     },
     {
@@ -97,8 +97,32 @@
       "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_mcsk_ecosystem_game_read_py_index.md"
     },
     {
+      "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/game_read_v2.py",
+      "lines": 1562,
+      "funcs": 33,
+      "sections": 0,
+      "mega_funcs": 0,
+      "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_mcsk_ecosystem_game_read_v2_py_index.md"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/journal.py",
+      "lines": 628,
+      "funcs": 21,
+      "sections": 0,
+      "mega_funcs": 0,
+      "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_mcsk_ecosystem_journal_py_index.md"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/live_mine_world.py",
+      "lines": 630,
+      "funcs": 27,
+      "sections": 0,
+      "mega_funcs": 0,
+      "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_mcsk_ecosystem_live_mine_world_py_index.md"
+    },
+    {
       "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/live_session.py",
-      "lines": 613,
+      "lines": 617,
       "funcs": 26,
       "sections": 0,
       "mega_funcs": 0,
@@ -106,10 +130,10 @@
     },
     {
       "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/model.py",
-      "lines": 509,
-      "funcs": 8,
+      "lines": 1529,
+      "funcs": 19,
       "sections": 0,
-      "mega_funcs": 0,
+      "mega_funcs": 2,
       "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_mcsk_ecosystem_model_py_index.md"
     },
     {
@@ -121,6 +145,142 @@
       "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_mcsk_ecosystem_narrative_py_index.md"
     },
     {
+      "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/resident_acceptance_audit.py",
+      "lines": 4771,
+      "funcs": 55,
+      "sections": 4,
+      "mega_funcs": 7,
+      "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_mcsk_ecosystem_resident_acceptance_audit_py_index.md"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/resident_adult.py",
+      "lines": 1104,
+      "funcs": 22,
+      "sections": 0,
+      "mega_funcs": 0,
+      "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_mcsk_ecosystem_resident_adult_py_index.md"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/resident_adult_fixture.py",
+      "lines": 605,
+      "funcs": 9,
+      "sections": 0,
+      "mega_funcs": 0,
+      "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_mcsk_ecosystem_resident_adult_fixture_py_index.md"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/resident_agency.py",
+      "lines": 2266,
+      "funcs": 38,
+      "sections": 6,
+      "mega_funcs": 1,
+      "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_mcsk_ecosystem_resident_agency_py_index.md"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/resident_agency_fixture.py",
+      "lines": 795,
+      "funcs": 13,
+      "sections": 0,
+      "mega_funcs": 1,
+      "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_mcsk_ecosystem_resident_agency_fixture_py_index.md"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/resident_body.py",
+      "lines": 1051,
+      "funcs": 29,
+      "sections": 0,
+      "mega_funcs": 0,
+      "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_mcsk_ecosystem_resident_body_py_index.md"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/resident_coordination.py",
+      "lines": 819,
+      "funcs": 18,
+      "sections": 0,
+      "mega_funcs": 1,
+      "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_mcsk_ecosystem_resident_coordination_py_index.md"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/resident_coordination_fixture.py",
+      "lines": 572,
+      "funcs": 13,
+      "sections": 0,
+      "mega_funcs": 0,
+      "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_mcsk_ecosystem_resident_coordination_fixture_py_index.md"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/resident_ecology.py",
+      "lines": 722,
+      "funcs": 27,
+      "sections": 0,
+      "mega_funcs": 0,
+      "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_mcsk_ecosystem_resident_ecology_py_index.md"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/resident_ecology_fixture.py",
+      "lines": 650,
+      "funcs": 13,
+      "sections": 0,
+      "mega_funcs": 0,
+      "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_mcsk_ecosystem_resident_ecology_fixture_py_index.md"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/resident_game_session.py",
+      "lines": 609,
+      "funcs": 28,
+      "sections": 0,
+      "mega_funcs": 0,
+      "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_mcsk_ecosystem_resident_game_session_py_index.md"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/resident_information.py",
+      "lines": 1523,
+      "funcs": 34,
+      "sections": 5,
+      "mega_funcs": 0,
+      "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_mcsk_ecosystem_resident_information_py_index.md"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/resident_joint_fixture.py",
+      "lines": 672,
+      "funcs": 15,
+      "sections": 0,
+      "mega_funcs": 0,
+      "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_mcsk_ecosystem_resident_joint_fixture_py_index.md"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/resident_learning.py",
+      "lines": 1528,
+      "funcs": 31,
+      "sections": 0,
+      "mega_funcs": 0,
+      "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_mcsk_ecosystem_resident_learning_py_index.md"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/resident_parent.py",
+      "lines": 1630,
+      "funcs": 32,
+      "sections": 0,
+      "mega_funcs": 1,
+      "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_mcsk_ecosystem_resident_parent_py_index.md"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/resident_relation.py",
+      "lines": 1471,
+      "funcs": 27,
+      "sections": 0,
+      "mega_funcs": 0,
+      "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_mcsk_ecosystem_resident_relation_py_index.md"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/resident_threat.py",
+      "lines": 638,
+      "funcs": 25,
+      "sections": 0,
+      "mega_funcs": 0,
+      "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_mcsk_ecosystem_resident_threat_py_index.md"
+    },
+    {
       "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/scheduler.py",
       "lines": 485,
       "funcs": 22,
@@ -130,8 +290,8 @@
     },
     {
       "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/server.py",
-      "lines": 918,
-      "funcs": 58,
+      "lines": 1131,
+      "funcs": 64,
       "sections": 0,
       "mega_funcs": 1,
       "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_mcsk_ecosystem_server_py_index.md"
@@ -146,16 +306,16 @@
     },
     {
       "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/state.py",
-      "lines": 1952,
-      "funcs": 73,
-      "sections": 0,
-      "mega_funcs": 0,
+      "lines": 4731,
+      "funcs": 142,
+      "sections": 11,
+      "mega_funcs": 1,
       "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_mcsk_ecosystem_state_py_index.md"
     },
     {
       "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/storage.py",
-      "lines": 1028,
-      "funcs": 46,
+      "lines": 1050,
+      "funcs": 47,
       "sections": 0,
       "mega_funcs": 0,
       "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_mcsk_ecosystem_storage_py_index.md"
@@ -209,6 +369,38 @@
       "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_tests_test_movement_py_index.md"
     },
     {
+      "file": "prototype/mcsk_ecosystem/tests/test_resident_coordination_contract.py",
+      "lines": 807,
+      "funcs": 8,
+      "sections": 0,
+      "mega_funcs": 2,
+      "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_tests_test_resident_coordination_contract_py_index.md"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_resident_parent_integration.py",
+      "lines": 2375,
+      "funcs": 11,
+      "sections": 4,
+      "mega_funcs": 3,
+      "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_tests_test_resident_parent_integration_py_index.md"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_resident_relation_contract.py",
+      "lines": 1092,
+      "funcs": 12,
+      "sections": 0,
+      "mega_funcs": 1,
+      "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_tests_test_resident_relation_contract_py_index.md"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_resident_threat_contract.py",
+      "lines": 637,
+      "funcs": 15,
+      "sections": 0,
+      "mega_funcs": 0,
+      "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_tests_test_resident_threat_contract_py_index.md"
+    },
+    {
       "file": "prototype/mcsk_ecosystem/tests/test_server.py",
       "lines": 359,
       "funcs": 26,
@@ -239,14 +431,6 @@
       "sections": 0,
       "mega_funcs": 0,
       "index_path": ".cursor/rules/auto_index/prototype_mcsk_ecosystem_tests_test_world_step_movement_runtime_py_index.md"
-    },
-    {
-      "file": "prototype/mcsk_game_ui/fixed_scene_v1/static/app.js",
-      "lines": 3748,
-      "funcs": 159,
-      "sections": 13,
-      "mega_funcs": 1,
-      "index_path": ".cursor/rules/auto_index/prototype_mcsk_game_ui_fixed_scene_v1_static_app_js_index.md"
     },
     {
       "file": "scripts/generate_code_index.py",
@@ -284,21 +468,9 @@
     },
     {
       "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/intent.py",
-      "lines": 103,
-      "funcs": 5,
-      "reason": "未达阈值 (行数=103<=500, 定义数=5<=20)"
-    },
-    {
-      "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/journal.py",
-      "lines": 454,
-      "funcs": 17,
-      "reason": "未达阈值 (行数=454<=500, 定义数=17<=20)"
-    },
-    {
-      "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/live_mine_world.py",
-      "lines": 396,
-      "funcs": 17,
-      "reason": "未达阈值 (行数=396<=500, 定义数=17<=20)"
+      "lines": 177,
+      "funcs": 10,
+      "reason": "未达阈值 (行数=177<=500, 定义数=10<=20)"
     },
     {
       "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/memory.py",
@@ -319,10 +491,64 @@
       "reason": "未达阈值 (行数=355<=500, 定义数=14<=20)"
     },
     {
+      "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/resident_action.py",
+      "lines": 254,
+      "funcs": 6,
+      "reason": "未达阈值 (行数=254<=500, 定义数=6<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/resident_action_fixture.py",
+      "lines": 45,
+      "funcs": 2,
+      "reason": "未达阈值 (行数=45<=500, 定义数=2<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/resident_action_read.py",
+      "lines": 422,
+      "funcs": 7,
+      "reason": "未达阈值 (行数=422<=500, 定义数=7<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/resident_body_fixture.py",
+      "lines": 431,
+      "funcs": 7,
+      "reason": "未达阈值 (行数=431<=500, 定义数=7<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/resident_learning_fixture.py",
+      "lines": 430,
+      "funcs": 11,
+      "reason": "未达阈值 (行数=430<=500, 定义数=11<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/resident_parent_fixture.py",
+      "lines": 109,
+      "funcs": 2,
+      "reason": "未达阈值 (行数=109<=500, 定义数=2<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/resident_relation_fixture.py",
+      "lines": 323,
+      "funcs": 9,
+      "reason": "未达阈值 (行数=323<=500, 定义数=9<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/mcsk_ecosystem/resident_threat_fixture.py",
+      "lines": 292,
+      "funcs": 8,
+      "reason": "未达阈值 (行数=292<=500, 定义数=8<=20)"
+    },
+    {
       "file": "prototype/mcsk_ecosystem/run.py",
       "lines": 20,
       "funcs": 0,
       "reason": "未达阈值 (行数=20<=500, 定义数=0<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/__init__.py",
+      "lines": 1,
+      "funcs": 0,
+      "reason": "未达阈值 (行数=1<=500, 定义数=0<=20)"
     },
     {
       "file": "prototype/mcsk_ecosystem/tests/test_analysis.py",
@@ -362,9 +588,9 @@
     },
     {
       "file": "prototype/mcsk_ecosystem/tests/test_core.py",
-      "lines": 319,
+      "lines": 348,
       "funcs": 16,
-      "reason": "未达阈值 (行数=319<=500, 定义数=16<=20)"
+      "reason": "未达阈值 (行数=348<=500, 定义数=16<=20)"
     },
     {
       "file": "prototype/mcsk_ecosystem/tests/test_experiments.py",
@@ -389,6 +615,24 @@
       "lines": 239,
       "funcs": 13,
       "reason": "未达阈值 (行数=239<=500, 定义数=13<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_game_read_v2_contract.py",
+      "lines": 446,
+      "funcs": 12,
+      "reason": "未达阈值 (行数=446<=500, 定义数=12<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_game_read_v2_parent.py",
+      "lines": 286,
+      "funcs": 9,
+      "reason": "未达阈值 (行数=286<=500, 定义数=9<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_game_read_v2_privacy.py",
+      "lines": 87,
+      "funcs": 3,
+      "reason": "未达阈值 (行数=87<=500, 定义数=3<=20)"
     },
     {
       "file": "prototype/mcsk_ecosystem/tests/test_legacy_scheduler_compatibility.py",
@@ -425,6 +669,180 @@
       "lines": 204,
       "funcs": 12,
       "reason": "未达阈值 (行数=204<=500, 定义数=12<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_resident_action_foundation.py",
+      "lines": 278,
+      "funcs": 11,
+      "reason": "未达阈值 (行数=278<=500, 定义数=11<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_resident_action_read.py",
+      "lines": 202,
+      "funcs": 11,
+      "reason": "未达阈值 (行数=202<=500, 定义数=11<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_resident_adult_contract.py",
+      "lines": 421,
+      "funcs": 16,
+      "reason": "未达阈值 (行数=421<=500, 定义数=16<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_resident_adult_integration.py",
+      "lines": 122,
+      "funcs": 6,
+      "reason": "未达阈值 (行数=122<=500, 定义数=6<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_resident_adult_lifecycle.py",
+      "lines": 213,
+      "funcs": 6,
+      "reason": "未达阈值 (行数=213<=500, 定义数=6<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_resident_agency_candidates.py",
+      "lines": 161,
+      "funcs": 7,
+      "reason": "未达阈值 (行数=161<=500, 定义数=7<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_resident_agency_contract.py",
+      "lines": 155,
+      "funcs": 4,
+      "reason": "未达阈值 (行数=155<=500, 定义数=4<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_resident_agency_feasibility.py",
+      "lines": 222,
+      "funcs": 8,
+      "reason": "未达阈值 (行数=222<=500, 定义数=8<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_resident_agency_goal.py",
+      "lines": 270,
+      "funcs": 10,
+      "reason": "未达阈值 (行数=270<=500, 定义数=10<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_resident_agency_lifecycle.py",
+      "lines": 91,
+      "funcs": 4,
+      "reason": "未达阈值 (行数=91<=500, 定义数=4<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_resident_agency_live.py",
+      "lines": 160,
+      "funcs": 7,
+      "reason": "未达阈值 (行数=160<=500, 定义数=7<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_resident_agency_need.py",
+      "lines": 104,
+      "funcs": 7,
+      "reason": "未达阈值 (行数=104<=500, 定义数=7<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_resident_agency_replay.py",
+      "lines": 122,
+      "funcs": 5,
+      "reason": "未达阈值 (行数=122<=500, 定义数=5<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_resident_agency_selection.py",
+      "lines": 201,
+      "funcs": 10,
+      "reason": "未达阈值 (行数=201<=500, 定义数=10<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_resident_body_channels.py",
+      "lines": 325,
+      "funcs": 14,
+      "reason": "未达阈值 (行数=325<=500, 定义数=14<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_resident_body_lifecycle.py",
+      "lines": 314,
+      "funcs": 11,
+      "reason": "未达阈值 (行数=314<=500, 定义数=11<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_resident_ecology_contract.py",
+      "lines": 218,
+      "funcs": 8,
+      "reason": "未达阈值 (行数=218<=500, 定义数=8<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_resident_ecology_lifecycle.py",
+      "lines": 479,
+      "funcs": 15,
+      "reason": "未达阈值 (行数=479<=500, 定义数=15<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_resident_game_parent_session.py",
+      "lines": 136,
+      "funcs": 2,
+      "reason": "未达阈值 (行数=136<=500, 定义数=2<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_resident_game_server.py",
+      "lines": 237,
+      "funcs": 10,
+      "reason": "未达阈值 (行数=237<=500, 定义数=10<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_resident_game_session.py",
+      "lines": 224,
+      "funcs": 10,
+      "reason": "未达阈值 (行数=224<=500, 定义数=10<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_resident_information_lineage_contract.py",
+      "lines": 390,
+      "funcs": 19,
+      "reason": "未达阈值 (行数=390<=500, 定义数=19<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_resident_information_lineage_lifecycle.py",
+      "lines": 369,
+      "funcs": 10,
+      "reason": "未达阈值 (行数=369<=500, 定义数=10<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_resident_information_lineage_privacy.py",
+      "lines": 249,
+      "funcs": 7,
+      "reason": "未达阈值 (行数=249<=500, 定义数=7<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_resident_information_lineage_relay.py",
+      "lines": 410,
+      "funcs": 14,
+      "reason": "未达阈值 (行数=410<=500, 定义数=14<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_resident_joint_fixture.py",
+      "lines": 283,
+      "funcs": 5,
+      "reason": "未达阈值 (行数=283<=500, 定义数=5<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_resident_learning_contract.py",
+      "lines": 250,
+      "funcs": 3,
+      "reason": "未达阈值 (行数=250<=500, 定义数=3<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_resident_learning_integration.py",
+      "lines": 229,
+      "funcs": 8,
+      "reason": "未达阈值 (行数=229<=500, 定义数=8<=20)"
+    },
+    {
+      "file": "prototype/mcsk_ecosystem/tests/test_resident_learning_lifecycle.py",
+      "lines": 264,
+      "funcs": 7,
+      "reason": "未达阈值 (行数=264<=500, 定义数=7<=20)"
     },
     {
       "file": "prototype/mcsk_ecosystem/tests/test_scheduler.py",

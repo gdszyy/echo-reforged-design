@@ -7,16 +7,34 @@ from typing import Any, Iterable, Mapping
 
 from .canonical import canonical_json_bytes, sha256_bytes, sha256_json
 from .contracts import (
+    EVENT_SCHEMA_VERSION_V1,
+    EVENT_SCHEMA_VERSIONS,
     PRIVATE_KINDS,
+    RESIDENT_ACTION_EVENT_SCHEMA_VERSION,
     ROOT_KINDS,
-    SCHEMA_VERSION,
     WORLD_MUTATION_KINDS,
+    expected_event_evidence_type,
     expected_primary_action_fact_kind,
     validate_direct_parent_kinds,
     validate_event_semantics,
     validate_event_shape,
 )
 from .errors import ContractViolation, ReplayViolation
+from .resident_body import RESIDENT_BODY_EVENT_SCHEMA_VERSION
+from .resident_ecology import RESIDENT_ECOLOGY_EVENT_SCHEMA_VERSION
+from .resident_agency import RESIDENT_AGENCY_EVENT_SCHEMA_VERSION
+from .resident_adult import RESIDENT_ADULT_EVENT_SCHEMA_VERSION
+from .resident_learning import RESIDENT_LEARNING_EVENT_SCHEMA_VERSION
+from .resident_relation import RESIDENT_RELATION_EVENT_SCHEMA_VERSION
+from .resident_threat import RESIDENT_THREAT_EVENT_SCHEMA_VERSION
+from .resident_coordination import RESIDENT_COORDINATION_EVENT_SCHEMA_VERSION
+from .resident_parent import RESIDENT_PARENT_EVENT_SCHEMA_VERSION
+from .resident_information import (
+    EVENT_DIRECT_INTERACTION_RECORDED as INFORMATION_DIRECT_INTERACTION_RECORDED,
+    EVENT_MESSAGE_PUBLISHED as INFORMATION_MESSAGE_PUBLISHED,
+    EVENT_MESSAGE_RELAYED as INFORMATION_MESSAGE_RELAYED,
+    RESIDENT_INFORMATION_EVENT_SCHEMA_VERSION,
+)
 
 
 ZERO_HASH = "0" * 64
@@ -26,12 +44,22 @@ MAX_TICK = (1 << 63) - 1
 class EventJournal:
     """The sole append path for every authoritative and private causal event."""
 
-    def __init__(self, *, cycle_ticks: int = 100) -> None:
+    def __init__(
+        self,
+        *,
+        cycle_ticks: int = 100,
+        event_schema_version: str = EVENT_SCHEMA_VERSION_V1,
+    ) -> None:
         if not isinstance(cycle_ticks, int) or isinstance(cycle_ticks, bool) or cycle_ticks <= 0:
             raise ContractViolation("cycle_ticks must be a positive integer")
+        if event_schema_version not in EVENT_SCHEMA_VERSIONS:
+            raise ContractViolation("unsupported journal event schema")
         self.cycle_ticks = cycle_ticks
+        self.event_schema_version = event_schema_version
         self._events: list[dict[str, Any]] = []
         self._by_id: dict[str, dict[str, Any]] = {}
+        self._by_kind: dict[str, list[dict[str, Any]]] = {}
+        self._by_tick: dict[int, list[dict[str, Any]]] = {}
         self._children: dict[str, list[str]] = {}
         self._head_hash = ZERO_HASH
 
@@ -51,6 +79,89 @@ class EventJournal:
             return deepcopy(self._by_id[event_id])
         except KeyError as exc:
             raise ContractViolation(f"unknown event: {event_id}") from exc
+
+    def export_kind(
+        self, kind: str, *, before_tick: int | None = None
+    ) -> list[dict[str, Any]]:
+        """Export only one event kind without copying the full journal."""
+
+        if not isinstance(kind, str) or not kind:
+            raise ContractViolation("journal export kind must be a non-empty string")
+        if before_tick is not None and (
+            not isinstance(before_tick, int)
+            or isinstance(before_tick, bool)
+            or before_tick < 0
+        ):
+            raise ContractViolation(
+                "journal export before_tick must be a non-negative integer"
+            )
+        return [
+            deepcopy(event)
+            for event in self._by_kind.get(kind, ())
+            if before_tick is None or event["tick"] < before_tick
+        ]
+
+    def export_kinds(
+        self,
+        kinds: Iterable[str],
+        *,
+        before_tick: int | None = None,
+    ) -> list[dict[str, Any]]:
+        """Export a small set of kinds in canonical journal order."""
+
+        exact_kinds = set(kinds)
+        if not exact_kinds or not all(
+            isinstance(kind, str) and bool(kind) for kind in exact_kinds
+        ):
+            raise ContractViolation(
+                "journal export kinds must be non-empty strings"
+            )
+        if before_tick is not None and (
+            not isinstance(before_tick, int)
+            or isinstance(before_tick, bool)
+            or before_tick < 0
+        ):
+            raise ContractViolation(
+                "journal export before_tick must be a non-negative integer"
+            )
+        events = [
+            event
+            for kind in exact_kinds
+            for event in self._by_kind.get(kind, ())
+            if before_tick is None or event["tick"] < before_tick
+        ]
+        return [
+            deepcopy(event)
+            for event in sorted(events, key=lambda event: event["sequence"])
+        ]
+
+    def export_tick(
+        self,
+        tick: int,
+        *,
+        kinds: Iterable[str] | None = None,
+    ) -> list[dict[str, Any]]:
+        """Export one tick without copying the growing full journal."""
+
+        if not isinstance(tick, int) or isinstance(tick, bool) or tick < 0:
+            raise ContractViolation(
+                "journal export tick must be a non-negative integer"
+            )
+        exact_kinds = None if kinds is None else set(kinds)
+        if exact_kinds is not None and (
+            not exact_kinds
+            or not all(
+                isinstance(kind, str) and bool(kind) for kind in exact_kinds
+            )
+        ):
+            raise ContractViolation(
+                "journal export tick kinds must be non-empty strings"
+            )
+        return [
+            deepcopy(event)
+            for event in self._by_tick.get(tick, ())
+            if exact_kinds is None or event["kind"] in exact_kinds
+        ]
 
     def children_of(self, event_id: str) -> list[str]:
         return list(self._children.get(event_id, ()))
@@ -119,7 +230,7 @@ class EventJournal:
             parents=parent_records,
         )
         event_core: dict[str, Any] = {
-            "schema_version": SCHEMA_VERSION,
+            "schema_version": self.event_schema_version,
             "sequence": sequence,
             "cycle": tick // self.cycle_ticks,
             "tick": tick,
@@ -133,6 +244,20 @@ class EventJournal:
             "payload": deepcopy(dict(payload)),
             "previous_event_hash": self._head_hash,
         }
+        if self.event_schema_version in {
+            RESIDENT_ACTION_EVENT_SCHEMA_VERSION,
+            RESIDENT_BODY_EVENT_SCHEMA_VERSION,
+            RESIDENT_ECOLOGY_EVENT_SCHEMA_VERSION,
+            RESIDENT_AGENCY_EVENT_SCHEMA_VERSION,
+            RESIDENT_ADULT_EVENT_SCHEMA_VERSION,
+            RESIDENT_LEARNING_EVENT_SCHEMA_VERSION,
+            RESIDENT_RELATION_EVENT_SCHEMA_VERSION,
+            RESIDENT_THREAT_EVENT_SCHEMA_VERSION,
+            RESIDENT_COORDINATION_EVENT_SCHEMA_VERSION,
+            RESIDENT_PARENT_EVENT_SCHEMA_VERSION,
+            RESIDENT_INFORMATION_EVENT_SCHEMA_VERSION,
+        }:
+            event_core["evidence_type"] = expected_event_evidence_type(kind)
         identity_hash = sha256_json(event_core)
         event_id = f"e{sequence:09d}:{identity_hash[:16]}"
         material = {"event_id": event_id, **event_core}
@@ -148,6 +273,8 @@ class EventJournal:
 
         event = deepcopy(dict(supplied))
         validate_event_shape(event)
+        if event["schema_version"] != self.event_schema_version:
+            raise ContractViolation("prepared event schema differs from its journal")
         sequence = len(self._events)
         if event["sequence"] != sequence:
             raise ContractViolation("prepared event sequence is stale")
@@ -181,6 +308,8 @@ class EventJournal:
         self._validate_ledger_context(event, parents)
         self._events.append(event)
         self._by_id[event["event_id"]] = event
+        self._by_kind.setdefault(event["kind"], []).append(event)
+        self._by_tick.setdefault(event["tick"], []).append(event)
         for parent_id in event["parent_event_ids"]:
             self._children.setdefault(parent_id, []).append(event["event_id"])
         self._head_hash = event["event_hash"]
@@ -201,9 +330,18 @@ class EventJournal:
             if scope == "private" and parent["scope"] == "private" and parent["owner_actor_id"] != owner_actor_id:
                 raise ContractViolation("cross-subject private parent access is forbidden")
             if scope != "private" and parent["scope"] == "private":
-                if actor_id != parent["owner_actor_id"]:
+                private_direct_interaction = (
+                    kind == INFORMATION_DIRECT_INTERACTION_RECORDED
+                    and parent["kind"] == "resident_information_receipt_recorded"
+                )
+                if actor_id != parent["owner_actor_id"] and not private_direct_interaction:
                     raise ContractViolation("world/audit event cannot consume another actor's private state")
-                if kind not in {"action_attempted"}:
+                if kind not in {
+                    "action_attempted",
+                    INFORMATION_MESSAGE_PUBLISHED,
+                    INFORMATION_MESSAGE_RELAYED,
+                    INFORMATION_DIRECT_INTERACTION_RECORDED,
+                }:
                     raise ContractViolation(f"{kind} cannot directly consume private state")
         if kind in PRIVATE_KINDS and scope != "private":
             raise ContractViolation(f"{kind} must remain actor-private")
@@ -246,6 +384,8 @@ class EventJournal:
                 )
 
         single_use_parent = {
+            "candidate_feasibility_assessed": "candidates_generated",
+            "candidates_compared": "candidate_feasibility_assessed",
             "candidate_selected": "candidates_generated",
             "action_attempted": "candidate_selected",
             "action_settled": "action_attempted",
@@ -380,6 +520,17 @@ class EventJournal:
     def export(self) -> list[dict[str, Any]]:
         return [deepcopy(event) for event in self._events]
 
+    def export_from(self, start_sequence: int) -> list[dict[str, Any]]:
+        """Return an immutable-copy slice without recopying the prior journal."""
+
+        if (
+            not isinstance(start_sequence, int)
+            or isinstance(start_sequence, bool)
+            or not 0 <= start_sequence <= len(self._events)
+        ):
+            raise ContractViolation("journal export start sequence is invalid")
+        return [deepcopy(event) for event in self._events[start_sequence:]]
+
     def canonical_bytes(self) -> bytes:
         return b"".join(canonical_json_bytes(event) + b"\n" for event in self._events)
 
@@ -405,11 +556,32 @@ class EventJournal:
         return {"root_event_id": event_id, "events": deepcopy(ordered), "causal_edges": edges}
 
     @classmethod
-    def replay(cls, events: Iterable[Mapping[str, Any]], *, cycle_ticks: int = 100) -> "EventJournal":
-        journal = cls(cycle_ticks=cycle_ticks)
-        for supplied in events:
-            event = deepcopy(dict(supplied))
+    def replay(
+        cls,
+        events: Iterable[Mapping[str, Any]],
+        *,
+        cycle_ticks: int = 100,
+        event_schema_version: str | None = None,
+    ) -> "EventJournal":
+        supplied_events = [deepcopy(dict(supplied)) for supplied in events]
+        inferred_schema = (
+            EVENT_SCHEMA_VERSION_V1
+            if not supplied_events
+            else supplied_events[0].get("schema_version")
+        )
+        selected_schema = (
+            inferred_schema
+            if event_schema_version is None
+            else event_schema_version
+        )
+        journal = cls(
+            cycle_ticks=cycle_ticks,
+            event_schema_version=selected_schema,
+        )
+        for event in supplied_events:
             validate_event_shape(event)
+            if event["schema_version"] != journal.event_schema_version:
+                raise ReplayViolation("journal mixes or mismatches event schemas")
             expected_sequence = len(journal._events)
             if event["sequence"] != expected_sequence:
                 raise ReplayViolation(f"sequence mismatch at {expected_sequence}")
@@ -446,6 +618,8 @@ class EventJournal:
                 raise ReplayViolation(f"event ID mismatch at sequence {expected_sequence}")
             journal._events.append(event)
             journal._by_id[event["event_id"]] = event
+            journal._by_kind.setdefault(event["kind"], []).append(event)
+            journal._by_tick.setdefault(event["tick"], []).append(event)
             for parent_id in event["parent_event_ids"]:
                 journal._children.setdefault(parent_id, []).append(event["event_id"])
             journal._head_hash = event["event_hash"]

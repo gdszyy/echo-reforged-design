@@ -11,10 +11,122 @@ from .movement import (
     WORLD_STEP_MOVEMENT_SCHEMA_VERSION,
     directed_edge_id,
 )
+from .resident_action import (
+    ACTOR_PRIVATE_STATE,
+    OBSERVATION_CLAIM_BELIEF,
+    RESIDENT_ACTION_EVENT_SCHEMA_VERSION,
+    WORLD_SETTLED_FACT,
+)
+from .resident_agency import (
+    RESIDENT_AGENCY_EVENT_SCHEMA_VERSION,
+    resolve_resident_agency_pack,
+)
+from .resident_adult import (
+    PACK_KIND_PERSONALITY,
+    PACK_KIND_RULE_SEEDS,
+    RESIDENT_ADULT_EVENT_SCHEMA_VERSION,
+    pack_ref as adult_pack_ref,
+    resolve_resident_adult_packs,
+)
+from .resident_body import (
+    RESIDENT_BODY_EVENT_SCHEMA_VERSION,
+    validate_resident_body_exposure,
+    validate_resident_body_support_fact,
+)
+from .resident_ecology import (
+    RESIDENT_ECOLOGY_EVENT_SCHEMA_VERSION,
+    validate_resident_ecology_exposure,
+    validate_resource_transformation,
+)
+from .resident_learning import (
+    PACK_KIND_MEMORY_LIFECYCLE as PACK_KIND_LEARNING_MEMORY_LIFECYCLE,
+    PACK_KIND_SOURCE_LINEAGE as PACK_KIND_LEARNING_SOURCE_LINEAGE,
+    PACK_KIND_UPDATE_REVISION as PACK_KIND_LEARNING_UPDATE_REVISION,
+    RESIDENT_LEARNING_EVENT_SCHEMA_VERSION,
+    RULE_LIFECYCLE_STATUSES,
+    validate_learning_rule,
+    validate_learning_source,
+)
+from .resident_relation import (
+    RESIDENT_CARE_FACT_SCHEMA_VERSION,
+    RESIDENT_CARE_FACT_SCHEMA_VERSION_V1,
+    PACK_KIND_EVIDENCE_UPDATE as PACK_KIND_RELATION_EVIDENCE_UPDATE,
+    PACK_KIND_CARE_ACTION_COST as PACK_KIND_RELATION_CARE_ACTION_COST,
+    PACK_KIND_LIFECYCLE_HYSTERESIS as PACK_KIND_RELATION_LIFECYCLE_HYSTERESIS,
+    RESIDENT_RELATION_EVENT_SCHEMA_VERSION,
+    relation_component_key,
+    validate_relation_attribution,
+    validate_relation_source,
+)
+from .resident_coordination import (
+    AFFILIATION_TRANSITIONS,
+    ORDINARY_OPERATIONS,
+    OUTCOME_KINDS,
+    PACK_KIND_DELIVERY_RESPONSE as PACK_KIND_COORDINATION_DELIVERY_RESPONSE,
+    PACK_KIND_INTEGRATION as PACK_KIND_COORDINATION_INTEGRATION,
+    PACK_KIND_PARTICIPATION_AFFILIATION as PACK_KIND_COORDINATION_PARTICIPATION_AFFILIATION,
+    RESPONSE_KINDS,
+    RESIDENT_COORDINATION_EVENT_SCHEMA_VERSION,
+    validate_coordination_proposal,
+)
+from .resident_threat import (
+    EVENT_ATTRIBUTION_RECORDED as THREAT_ATTRIBUTION_RECORDED,
+    EVENT_CONTACT_RESOLVED as THREAT_CONTACT_RESOLVED,
+    EVENT_EDGE_UPDATED as THREAT_EDGE_UPDATED,
+    EVENT_INTENT_RECORDED as THREAT_INTENT_RECORDED,
+    EVENT_INTERPRETATION_RECORDED as THREAT_INTERPRETATION_RECORDED,
+    EVENT_LIFECYCLE_CHANGED as THREAT_LIFECYCLE_CHANGED,
+    EVENT_OBSERVATION_RECORDED as THREAT_OBSERVATION_RECORDED,
+    EVENT_OPTIONS_GENERATED as THREAT_OPTIONS_GENERATED,
+    EVENT_RESPONSE_SETTLED as THREAT_RESPONSE_SETTLED,
+    RESIDENT_THREAT_EVENT_SCHEMA_VERSION,
+    THREAT_EVENT_KINDS,
+    validate_resident_threat_event,
+)
+from .resident_parent import (
+    RESIDENT_PARENT_EVENT_SCHEMA_VERSION,
+    resolve_resident_parent_effective_adult_rule_pack,
+    resolve_resident_parent_effective_agency_pack,
+    validate_m7a_coordination_adapter_record,
+)
+from .resident_information import (
+    EVENT_DIRECT_INTERACTION_RECORDED as INFORMATION_DIRECT_INTERACTION_RECORDED,
+    EVENT_FACT_OBSERVED as INFORMATION_FACT_OBSERVED,
+    EVENT_MESSAGE_DELIVERED as INFORMATION_MESSAGE_DELIVERED,
+    EVENT_MESSAGE_PUBLISHED as INFORMATION_MESSAGE_PUBLISHED,
+    EVENT_MESSAGE_RELAYED as INFORMATION_MESSAGE_RELAYED,
+    EVENT_PRIVATE_LIFECYCLE_RECORDED as INFORMATION_PRIVATE_LIFECYCLE_RECORDED,
+    EVENT_PUBLIC_LIFECYCLE_RECORDED as INFORMATION_PUBLIC_LIFECYCLE_RECORDED,
+    EVENT_RECEIPT_RECORDED as INFORMATION_RECEIPT_RECORDED,
+    EVENT_SUBJECT_REVISED as INFORMATION_SUBJECT_REVISED,
+    P1_AUDIT_EVENT_KINDS as INFORMATION_AUDIT_EVENT_KINDS,
+    P1_EVENT_KINDS as INFORMATION_EVENT_KINDS,
+    P1_PRIVATE_EVENT_KINDS as INFORMATION_PRIVATE_EVENT_KINDS,
+    RESIDENT_INFORMATION_EVENT_SCHEMA_VERSION,
+    ROOT_ELIGIBLE_SETTLED_KINDS as INFORMATION_ROOT_ELIGIBLE_SETTLED_KINDS,
+    validate_information_event_payload,
+)
 
 
 # @section:event_schema_and_taxonomy - 事件结构、种类与动作事实分类
 SCHEMA_VERSION = "mcsk-ecosystem-event-v1"
+EVENT_SCHEMA_VERSION_V1 = SCHEMA_VERSION
+EVENT_SCHEMA_VERSIONS = frozenset(
+    {
+        EVENT_SCHEMA_VERSION_V1,
+        RESIDENT_ACTION_EVENT_SCHEMA_VERSION,
+        RESIDENT_BODY_EVENT_SCHEMA_VERSION,
+        RESIDENT_ECOLOGY_EVENT_SCHEMA_VERSION,
+        RESIDENT_AGENCY_EVENT_SCHEMA_VERSION,
+        RESIDENT_ADULT_EVENT_SCHEMA_VERSION,
+        RESIDENT_LEARNING_EVENT_SCHEMA_VERSION,
+        RESIDENT_RELATION_EVENT_SCHEMA_VERSION,
+        RESIDENT_THREAT_EVENT_SCHEMA_VERSION,
+        RESIDENT_COORDINATION_EVENT_SCHEMA_VERSION,
+        RESIDENT_PARENT_EVENT_SCHEMA_VERSION,
+        RESIDENT_INFORMATION_EVENT_SCHEMA_VERSION,
+    }
+)
 WORLD_STEP_RESOLUTION_SCHEMA_VERSION = "mcsk-world-step-resolution-v1"
 WORLD_STEP_RESOLUTION_POLICY = "deterministic-claim-rank-v1"
 MAX_U64 = (1 << 64) - 1
@@ -30,6 +142,10 @@ PHASES = frozenset(
         "remember",
         "q",
         "candidate",
+        "need",
+        "goal",
+        "feasibility",
+        "compare",
         "select",
         "attempt",
         "settle",
@@ -58,6 +174,20 @@ EVENT_FIELDS = frozenset(
         "event_hash",
     }
 )
+EVENT_FIELDS_BY_SCHEMA = {
+    EVENT_SCHEMA_VERSION_V1: EVENT_FIELDS,
+    RESIDENT_ACTION_EVENT_SCHEMA_VERSION: EVENT_FIELDS | {"evidence_type"},
+    RESIDENT_BODY_EVENT_SCHEMA_VERSION: EVENT_FIELDS | {"evidence_type"},
+    RESIDENT_ECOLOGY_EVENT_SCHEMA_VERSION: EVENT_FIELDS | {"evidence_type"},
+    RESIDENT_AGENCY_EVENT_SCHEMA_VERSION: EVENT_FIELDS | {"evidence_type"},
+    RESIDENT_ADULT_EVENT_SCHEMA_VERSION: EVENT_FIELDS | {"evidence_type"},
+    RESIDENT_LEARNING_EVENT_SCHEMA_VERSION: EVENT_FIELDS | {"evidence_type"},
+    RESIDENT_RELATION_EVENT_SCHEMA_VERSION: EVENT_FIELDS | {"evidence_type"},
+    RESIDENT_THREAT_EVENT_SCHEMA_VERSION: EVENT_FIELDS | {"evidence_type"},
+    RESIDENT_COORDINATION_EVENT_SCHEMA_VERSION: EVENT_FIELDS | {"evidence_type"},
+    RESIDENT_PARENT_EVENT_SCHEMA_VERSION: EVENT_FIELDS | {"evidence_type"},
+    RESIDENT_INFORMATION_EVENT_SCHEMA_VERSION: EVENT_FIELDS | {"evidence_type"},
+}
 
 ROOT_KINDS = frozenset({"world_initialized"})
 
@@ -100,6 +230,14 @@ PRIMARY_ACTION_FACT_BY_OPERATION = {
     "set_body_block": "body_block_changed",
     "clear_body_block": "body_block_changed",
     "cancel_move": "move_cancelled",
+    "rest_body": "resident_body_support_applied",
+    "provide_basic_care": "resident_care_settled",
+    "attack_actor": THREAT_CONTACT_RESOLVED,
+    "seize_resource": "resource_transferred",
+    "m7a_coerced_compliance": "resource_transferred",
+    "gather_resource": "resource_transferred",
+    "deposit_resource": "resource_transferred",
+    "transform_resource": "resource_transformed",
     "remain": None,
 }
 
@@ -136,11 +274,17 @@ WORLD_FACT_KINDS = frozenset(
         "world_initialized",
         "time_advanced",
         "resource_transferred",
+        "resource_transformed",
         "actor_moved",
         "move_progressed",
         "move_paused",
         "move_cancelled",
         "body_state_changed",
+        "resident_body_state_changed",
+        "resident_body_support_applied",
+        "resident_care_settled",
+        "resident_body_exposure_recorded",
+        "resident_ecology_exposure_recorded",
         "actor_born",
         "actor_grew",
         "actor_died",
@@ -154,16 +298,21 @@ WORLD_FACT_KINDS = frozenset(
         "object_state_changed",
         "actor_space_changed",
         "body_block_changed",
+        THREAT_CONTACT_RESOLVED,
+        THREAT_RESPONSE_SETTLED,
     }
 )
 
 WORLD_MUTATION_KINDS = frozenset(
     {
         "resource_transferred",
+        "resource_transformed",
         "actor_moved",
         "move_progressed",
         "move_cancelled",
         "body_state_changed",
+        "resident_body_state_changed",
+        "resident_care_settled",
         "actor_born",
         "actor_grew",
         "actor_died",
@@ -194,7 +343,36 @@ PRIVATE_KINDS = frozenset(
         "action_prepared",
         "stance_recorded",
         "actor_profile_seeded",
+        "agency_knowledge_seeded",
+        "adult_personality_seeded",
+        "adult_rules_seeded",
+        "resident_rule_imported",
+        "resident_learning_source_recorded",
+        "resident_rule_formed",
+        "resident_rule_revised",
+        "resident_rule_lifecycle_changed",
+        "resident_rule_recalled",
+        "resident_relation_source_recorded",
+        "resident_relation_attribution_recorded",
+        "resident_relation_edge_updated",
+        "resident_relation_lifecycle_changed",
+        THREAT_INTENT_RECORDED,
+        THREAT_INTERPRETATION_RECORDED,
+        THREAT_OPTIONS_GENERATED,
+        THREAT_OBSERVATION_RECORDED,
+        THREAT_ATTRIBUTION_RECORDED,
+        THREAT_EDGE_UPDATED,
+        THREAT_LIFECYCLE_CHANGED,
+        "resident_coordination_received",
+        "resident_coordination_interpreted",
+        "resident_coordination_response_recorded",
+        "adult_personality_assessed",
+        "need_signals_derived",
+        "goal_transitioned",
+        "candidate_feasibility_assessed",
+        "candidates_compared",
     }
+    | INFORMATION_PRIVATE_EVENT_KINDS
 )
 
 # At least one direct parent must have one of these kinds. Additional parents are
@@ -203,12 +381,160 @@ PRIVATE_KINDS = frozenset(
 DIRECT_PARENT_REQUIREMENTS: dict[str, frozenset[str]] = {
     "time_advanced": frozenset({"world_initialized", "time_advanced"}),
     "decision_boundary_opened": frozenset({"time_advanced"}),
+    "agency_knowledge_seeded": frozenset({"world_initialized"}),
+    "adult_personality_seeded": frozenset({"world_initialized"}),
+    "adult_rules_seeded": frozenset({"world_initialized"}),
+    "resident_rule_imported": frozenset({"adult_rules_seeded"}),
+    "resident_learning_source_recorded": frozenset(
+        WORLD_FACT_KINDS
+        | {
+            "observation_recorded",
+            "candidate_selected",
+            "candidates_generated",
+        }
+    ),
+    "resident_rule_formed": frozenset({"resident_learning_source_recorded"}),
+    "resident_rule_revised": frozenset(
+        {
+            "resident_learning_source_recorded",
+            "resident_rule_imported",
+            "resident_rule_formed",
+            "resident_rule_revised",
+            "resident_rule_lifecycle_changed",
+        }
+    ),
+    "resident_rule_lifecycle_changed": frozenset(
+        {
+            "time_advanced",
+            "resident_rule_imported",
+            "resident_rule_formed",
+            "resident_rule_revised",
+            "resident_rule_lifecycle_changed",
+        }
+    ),
+    "resident_rule_recalled": frozenset(
+        {
+            "goal_transitioned",
+            "resident_rule_imported",
+            "resident_rule_formed",
+            "resident_rule_revised",
+            "resident_rule_lifecycle_changed",
+        }
+    ),
+    "resident_relation_source_recorded": frozenset(
+        WORLD_FACT_KINDS
+        | {
+            "observation_recorded",
+            "resident_relation_source_recorded",
+            "resident_relation_attribution_recorded",
+            "resident_relation_edge_updated",
+        }
+    ),
+    "resident_relation_attribution_recorded": frozenset(
+        {"resident_relation_source_recorded"}
+    ),
+    "resident_relation_edge_updated": frozenset(
+        {
+            "resident_relation_attribution_recorded",
+            "resident_relation_edge_updated",
+            "resident_relation_lifecycle_changed",
+        }
+    ),
+    "resident_relation_lifecycle_changed": frozenset(
+        {
+            "time_advanced",
+            "resident_relation_edge_updated",
+            "resident_relation_lifecycle_changed",
+        }
+    ),
+    THREAT_INTENT_RECORDED: frozenset(
+        {"world_initialized", "time_advanced", THREAT_INTENT_RECORDED}
+    ),
+    THREAT_INTERPRETATION_RECORDED: frozenset({"signal_arrived"}),
+    THREAT_OPTIONS_GENERATED: frozenset({THREAT_INTERPRETATION_RECORDED}),
+    THREAT_CONTACT_RESOLVED: frozenset({"action_settled"}),
+    THREAT_RESPONSE_SETTLED: frozenset(
+        {
+            "resource_transferred",
+            "actor_moved",
+            "signal_emitted",
+            THREAT_CONTACT_RESOLVED,
+        }
+    ),
+    THREAT_OBSERVATION_RECORDED: frozenset(
+        {
+            THREAT_CONTACT_RESOLVED,
+            THREAT_RESPONSE_SETTLED,
+            "resident_body_state_changed",
+            "resource_transferred",
+        }
+    ),
+    THREAT_ATTRIBUTION_RECORDED: frozenset({THREAT_OBSERVATION_RECORDED}),
+    THREAT_EDGE_UPDATED: frozenset(
+        {THREAT_ATTRIBUTION_RECORDED, THREAT_EDGE_UPDATED, THREAT_LIFECYCLE_CHANGED}
+    ),
+    THREAT_LIFECYCLE_CHANGED: frozenset(
+        {"time_advanced", THREAT_EDGE_UPDATED, THREAT_LIFECYCLE_CHANGED}
+    ),
+    "resident_coordination_proposal_recorded": frozenset(
+        {"signal_emitted", "physical_object_seeded"}
+    ),
+    "resident_coordination_received": frozenset(
+        {
+            "resident_coordination_proposal_recorded",
+            "signal_arrived",
+            "observation_recorded",
+            "physical_object_seeded",
+        }
+    ),
+    "resident_coordination_interpreted": frozenset(
+        {"resident_coordination_received"}
+    ),
+    "resident_coordination_response_claimed": frozenset(
+        {
+            "resident_coordination_proposal_recorded",
+            "signal_emitted",
+            "action_settled",
+        }
+    ),
+    "resident_coordination_response_recorded": frozenset(
+        {
+            "resident_coordination_interpreted",
+            "resident_coordination_response_claimed",
+        }
+    ),
+    "resident_coordination_participation_recorded": frozenset(
+        {"resident_coordination_proposal_recorded", "action_settled"}
+    ),
+    "resident_affiliation_claim_recorded": frozenset(
+        {
+            "resident_coordination_proposal_recorded",
+            "signal_emitted",
+            "action_settled",
+        }
+    ),
+    "resident_coordination_outcome_recorded": frozenset(
+        {
+            "resident_coordination_proposal_recorded",
+            "resident_coordination_participation_recorded",
+            "signal_emitted",
+        }
+    ),
+    "adult_personality_assessed": frozenset(
+        {
+            "candidate_feasibility_assessed",
+            "adult_personality_seeded",
+            "adult_rules_seeded",
+        }
+    ),
     "observation_recorded": WORLD_FACT_KINDS,
     "interpretation_formed": frozenset({"observation_recorded"}),
     "belief_updated": frozenset({"interpretation_formed"}),
     "source_memory_recorded": frozenset({"observation_recorded", "belief_updated"}),
     "memory_cause_recorded": frozenset({"source_memory_recorded", "memory_cause_recorded"}),
     "current_q_received": frozenset({"observation_recorded", "interpretation_formed"}),
+    "need_signals_derived": frozenset({"observation_recorded"}),
+    "goal_transitioned": frozenset({"need_signals_derived", "goal_transitioned"}),
     "candidates_generated": frozenset(
         {
             "belief_updated",
@@ -219,22 +545,63 @@ DIRECT_PARENT_REQUIREMENTS: dict[str, frozenset[str]] = {
             "practice_memory_recorded",
             "practice_memory_revised",
             "action_prepared",
+            "goal_transitioned",
+            "resident_rule_recalled",
+            "resident_relation_edge_updated",
+            "resident_relation_lifecycle_changed",
+            THREAT_INTENT_RECORDED,
+            THREAT_INTERPRETATION_RECORDED,
+            THREAT_OPTIONS_GENERATED,
+            THREAT_EDGE_UPDATED,
+            THREAT_LIFECYCLE_CHANGED,
         }
     ),
     "candidate_selected": frozenset({"candidates_generated"}),
+    "candidate_feasibility_assessed": frozenset({"candidates_generated"}),
+    "candidates_compared": frozenset({"candidate_feasibility_assessed"}),
     "action_attempted": frozenset({"candidate_selected"}),
     "world_step_resolved": frozenset({"time_advanced", "action_attempted"}),
     "action_settled": frozenset({"action_attempted", "world_step_resolved"}),
     "resource_transferred": frozenset({"action_settled", "environment_settled", "lifecycle_settled"}),
+    "resource_transformed": frozenset({"action_settled"}),
     "actor_moved": frozenset({"action_settled"}),
     "move_progressed": frozenset({"action_settled"}),
     "move_paused": frozenset({"action_settled"}),
     "move_cancelled": frozenset({"action_settled", "lifecycle_settled"}),
     "body_state_changed": frozenset({"action_settled", "lifecycle_settled"}),
+    "resident_body_state_changed": frozenset({"lifecycle_settled"}),
+    "resident_body_support_applied": frozenset({"action_settled"}),
+    "resident_care_settled": frozenset({"action_settled"}),
+    "resident_body_exposure_recorded": frozenset(
+        {
+            "world_initialized",
+            "time_advanced",
+            "resident_body_state_changed",
+            THREAT_CONTACT_RESOLVED,
+        }
+    ),
+    "resident_ecology_exposure_recorded": frozenset(
+        {
+            "time_advanced",
+            "resource_transferred",
+            "resource_transformed",
+            "actor_moved",
+            "move_progressed",
+        }
+    ),
     "signal_emitted": frozenset({"action_settled"}),
     "signal_arrived": frozenset({"signal_emitted"}),
     "resource_shortage_observed": frozenset({"observation_recorded"}),
-    "lifecycle_condition_detected": frozenset({"time_advanced", "body_state_changed", "actor_born"}),
+    "lifecycle_condition_detected": frozenset(
+        {
+            "time_advanced",
+            "body_state_changed",
+            "resident_body_state_changed",
+            "resident_body_exposure_recorded",
+            "resident_ecology_exposure_recorded",
+            "actor_born",
+        }
+    ),
     "lifecycle_attempted": frozenset({"lifecycle_condition_detected"}),
     "lifecycle_settled": frozenset({"lifecycle_attempted"}),
     "actor_born": frozenset({"lifecycle_settled"}),
@@ -268,6 +635,56 @@ DIRECT_PARENT_REQUIREMENTS: dict[str, frozenset[str]] = {
         }
     ),
     "stance_recorded": frozenset({"interpretation_formed", "practice_memory_recorded", "practice_memory_revised", "stance_recorded"}),
+    INFORMATION_FACT_OBSERVED: frozenset(
+        INFORMATION_ROOT_ELIGIBLE_SETTLED_KINDS
+    ),
+    INFORMATION_MESSAGE_PUBLISHED: frozenset(
+        {INFORMATION_FACT_OBSERVED, "signal_emitted"}
+    ),
+    INFORMATION_MESSAGE_DELIVERED: frozenset(
+        {
+            INFORMATION_MESSAGE_PUBLISHED,
+            INFORMATION_MESSAGE_RELAYED,
+            "signal_arrived",
+        }
+    ),
+    INFORMATION_RECEIPT_RECORDED: frozenset(
+        {INFORMATION_MESSAGE_DELIVERED}
+    ),
+    INFORMATION_MESSAGE_RELAYED: frozenset(
+        {INFORMATION_RECEIPT_RECORDED, "signal_emitted"}
+    ),
+    INFORMATION_DIRECT_INTERACTION_RECORDED: frozenset(
+        INFORMATION_ROOT_ELIGIBLE_SETTLED_KINDS
+        | {INFORMATION_MESSAGE_DELIVERED, INFORMATION_RECEIPT_RECORDED}
+    ),
+    INFORMATION_PUBLIC_LIFECYCLE_RECORDED: frozenset(
+        {
+            INFORMATION_MESSAGE_PUBLISHED,
+            INFORMATION_MESSAGE_RELAYED,
+            INFORMATION_PUBLIC_LIFECYCLE_RECORDED,
+            INFORMATION_SUBJECT_REVISED,
+            "time_advanced",
+        }
+        | INFORMATION_ROOT_ELIGIBLE_SETTLED_KINDS
+    ),
+    INFORMATION_PRIVATE_LIFECYCLE_RECORDED: frozenset(
+        {
+            INFORMATION_FACT_OBSERVED,
+            INFORMATION_RECEIPT_RECORDED,
+            INFORMATION_PRIVATE_LIFECYCLE_RECORDED,
+        }
+        | INFORMATION_ROOT_ELIGIBLE_SETTLED_KINDS
+    ),
+    INFORMATION_SUBJECT_REVISED: frozenset(
+        {
+            INFORMATION_MESSAGE_PUBLISHED,
+            INFORMATION_MESSAGE_RELAYED,
+            INFORMATION_PUBLIC_LIFECYCLE_RECORDED,
+            INFORMATION_SUBJECT_REVISED,
+        }
+        | INFORMATION_ROOT_ELIGIBLE_SETTLED_KINDS
+    ),
 }
 
 KNOWN_EVENT_KINDS = frozenset(ROOT_KINDS | frozenset(DIRECT_PARENT_REQUIREMENTS))
@@ -281,23 +698,64 @@ EVENT_PHASE_BY_KIND: dict[str, str] = {
     "world_initialized": "initial",
     "time_advanced": "time",
     "decision_boundary_opened": "observe",
+    "agency_knowledge_seeded": "initial",
+    "adult_personality_seeded": "initial",
+    "adult_rules_seeded": "initial",
+    "resident_rule_imported": "initial",
+    "resident_learning_source_recorded": "remember",
+    "resident_rule_formed": "remember",
+    "resident_rule_revised": "remember",
+    "resident_rule_lifecycle_changed": "remember",
+    "resident_rule_recalled": "remember",
+    "resident_relation_source_recorded": "remember",
+    "resident_relation_attribution_recorded": "believe",
+    "resident_relation_edge_updated": "remember",
+    "resident_relation_lifecycle_changed": "lifecycle",
+    THREAT_INTENT_RECORDED: "believe",
+    THREAT_INTERPRETATION_RECORDED: "interpret",
+    THREAT_OPTIONS_GENERATED: "candidate",
+    THREAT_CONTACT_RESOLVED: "fact",
+    THREAT_RESPONSE_SETTLED: "fact",
+    THREAT_OBSERVATION_RECORDED: "observe",
+    THREAT_ATTRIBUTION_RECORDED: "believe",
+    THREAT_EDGE_UPDATED: "remember",
+    THREAT_LIFECYCLE_CHANGED: "lifecycle",
+    "resident_coordination_proposal_recorded": "believe",
+    "resident_coordination_received": "observe",
+    "resident_coordination_interpreted": "interpret",
+    "resident_coordination_response_claimed": "believe",
+    "resident_coordination_response_recorded": "remember",
+    "resident_coordination_participation_recorded": "remember",
+    "resident_affiliation_claim_recorded": "believe",
+    "resident_coordination_outcome_recorded": "believe",
+    "adult_personality_assessed": "compare",
     "observation_recorded": "observe",
     "interpretation_formed": "interpret",
     "belief_updated": "believe",
     "source_memory_recorded": "remember",
     "memory_cause_recorded": "remember",
     "current_q_received": "q",
+    "need_signals_derived": "need",
+    "goal_transitioned": "goal",
     "candidates_generated": "candidate",
+    "candidate_feasibility_assessed": "feasibility",
+    "candidates_compared": "compare",
     "candidate_selected": "select",
     "action_attempted": "attempt",
     "world_step_resolved": "settle",
     "action_settled": "settle",
     "resource_transferred": "fact",
+    "resource_transformed": "fact",
     "actor_moved": "fact",
     "move_progressed": "fact",
     "move_paused": "fact",
     "move_cancelled": "fact",
     "body_state_changed": "fact",
+    "resident_body_state_changed": "fact",
+    "resident_body_support_applied": "fact",
+    "resident_care_settled": "fact",
+    "resident_body_exposure_recorded": "environment",
+    "resident_ecology_exposure_recorded": "environment",
     "actor_born": "fact",
     "actor_grew": "fact",
     "actor_died": "fact",
@@ -325,6 +783,15 @@ EVENT_PHASE_BY_KIND: dict[str, str] = {
     "response_expectation_recorded": "believe",
     "action_prepared": "believe",
     "stance_recorded": "believe",
+    INFORMATION_FACT_OBSERVED: "observe",
+    INFORMATION_MESSAGE_PUBLISHED: "believe",
+    INFORMATION_MESSAGE_DELIVERED: "observe",
+    INFORMATION_RECEIPT_RECORDED: "observe",
+    INFORMATION_MESSAGE_RELAYED: "believe",
+    INFORMATION_DIRECT_INTERACTION_RECORDED: "remember",
+    INFORMATION_PUBLIC_LIFECYCLE_RECORDED: "lifecycle",
+    INFORMATION_PRIVATE_LIFECYCLE_RECORDED: "lifecycle",
+    INFORMATION_SUBJECT_REVISED: "lifecycle",
 }
 
 _AUDIT_EVENT_KINDS = frozenset(
@@ -333,6 +800,7 @@ _AUDIT_EVENT_KINDS = frozenset(
         "environment_condition_detected",
         "world_step_resolved",
     }
+    | INFORMATION_AUDIT_EVENT_KINDS
 )
 _WORLD_EVENT_KINDS = frozenset(KNOWN_EVENT_KINDS - PRIVATE_KINDS - _AUDIT_EVENT_KINDS)
 EVENT_SCOPE_BY_KIND: dict[str, str] = {
@@ -349,6 +817,10 @@ SYSTEM_ACTOR_BY_KIND: dict[str, str] = {
     "time_advanced": "system:clock",
     "world_step_resolved": "system:scheduler",
     "signal_arrived": "system:channel",
+    INFORMATION_MESSAGE_DELIVERED: "system:channel",
+    INFORMATION_DIRECT_INTERACTION_RECORDED: "system:information",
+    INFORMATION_PUBLIC_LIFECYCLE_RECORDED: "system:information",
+    INFORMATION_SUBJECT_REVISED: "system:information",
     "lifecycle_condition_detected": "system:lifecycle",
     "lifecycle_attempted": "system:lifecycle",
     "lifecycle_settled": "system:lifecycle",
@@ -358,10 +830,13 @@ SYSTEM_ACTOR_BY_KIND: dict[str, str] = {
     "environment_condition_detected": "system:environment",
     "environment_attempted": "system:environment",
     "environment_settled": "system:environment",
+    "resident_body_exposure_recorded": "system:environment",
+    "resident_ecology_exposure_recorded": "system:environment",
 }
 _ADDITIONAL_SYSTEM_ACTORS_BY_KIND: dict[str, frozenset[str]] = {
     "resource_transferred": frozenset({"system:lifecycle", "system:environment"}),
     "body_state_changed": frozenset({"system:lifecycle"}),
+    "resident_body_state_changed": frozenset({"system:lifecycle"}),
     "move_cancelled": frozenset({"system:lifecycle"}),
 }
 
@@ -369,6 +844,107 @@ if set(EVENT_PHASE_BY_KIND) != set(KNOWN_EVENT_KINDS):
     raise RuntimeError("event phase-role table must cover every known event kind")
 if set(EVENT_SCOPE_BY_KIND) != set(KNOWN_EVENT_KINDS):
     raise RuntimeError("event scope-role table must cover every known event kind")
+
+_OBSERVATION_CLAIM_BELIEF_KINDS = frozenset(
+    {
+        "observation_recorded",
+        "interpretation_formed",
+        "belief_updated",
+        "source_memory_recorded",
+        "current_q_received",
+        "practice_memory_recorded",
+        "practice_memory_revised",
+        "practice_memory_forgotten",
+        "claim_version_recorded",
+        "response_expectation_recorded",
+        "stance_recorded",
+        "signal_emitted",
+        "resident_coordination_proposal_recorded",
+        "resident_coordination_response_claimed",
+        "resident_coordination_participation_recorded",
+        "resident_affiliation_claim_recorded",
+        "resident_coordination_outcome_recorded",
+        THREAT_INTERPRETATION_RECORDED,
+        THREAT_OBSERVATION_RECORDED,
+        THREAT_ATTRIBUTION_RECORDED,
+    }
+    | INFORMATION_EVENT_KINDS
+)
+
+_FORBIDDEN_SETTLED_AUTHORITY_FIELDS = frozenset(
+    {
+        "objective_supernatural_effect",
+        "supernatural_effect",
+        "divine_effect",
+        "miracle_effect",
+        "religion_state",
+        "ritual_state",
+        "sacred_authority",
+        "leader_state",
+        "group_state",
+        "legitimacy_state",
+        "order_state",
+        "recognizer_write",
+        "story_write",
+    }
+)
+
+
+def expected_event_evidence_type(kind: str) -> str:
+    """Return the only evidence partition legal for an event-v2 kind."""
+
+    _require(kind in KNOWN_EVENT_KINDS, f"unknown event kind: {kind}")
+    if kind in _OBSERVATION_CLAIM_BELIEF_KINDS:
+        return OBSERVATION_CLAIM_BELIEF
+    if kind in PRIVATE_KINDS:
+        return ACTOR_PRIVATE_STATE
+    return WORLD_SETTLED_FACT
+
+
+def _mapping_keys(value: Any) -> list[str]:
+    keys: list[str] = []
+    if isinstance(value, Mapping):
+        for key, child in value.items():
+            if isinstance(key, str):
+                keys.append(key)
+            keys.extend(_mapping_keys(child))
+    elif isinstance(value, Sequence) and not isinstance(
+        value, (str, bytes, bytearray)
+    ):
+        for child in value:
+            keys.extend(_mapping_keys(child))
+    return keys
+
+
+def _validate_naturalistic_settled_payload(event: Mapping[str, Any]) -> None:
+    if (
+        event.get("schema_version")
+        not in {
+            RESIDENT_ACTION_EVENT_SCHEMA_VERSION,
+            RESIDENT_BODY_EVENT_SCHEMA_VERSION,
+            RESIDENT_ECOLOGY_EVENT_SCHEMA_VERSION,
+            RESIDENT_AGENCY_EVENT_SCHEMA_VERSION,
+            RESIDENT_ADULT_EVENT_SCHEMA_VERSION,
+            RESIDENT_LEARNING_EVENT_SCHEMA_VERSION,
+            RESIDENT_RELATION_EVENT_SCHEMA_VERSION,
+            RESIDENT_THREAT_EVENT_SCHEMA_VERSION,
+            RESIDENT_COORDINATION_EVENT_SCHEMA_VERSION,
+            RESIDENT_PARENT_EVENT_SCHEMA_VERSION,
+            RESIDENT_INFORMATION_EVENT_SCHEMA_VERSION,
+        }
+        or event.get("evidence_type") != WORLD_SETTLED_FACT
+    ):
+        return
+    forbidden = sorted(
+        set(_mapping_keys(event.get("payload"))).intersection(
+            _FORBIDDEN_SETTLED_AUTHORITY_FIELDS
+        )
+    )
+    _require(
+        not forbidden,
+        "resident-action settled facts must remain naturalistic; forbidden "
+        f"authority fields: {forbidden}",
+    )
 
 OBSERVATION_MODES = frozenset(
     {
@@ -941,6 +1517,14 @@ def _walk_strings(value: Any, path: str = "$") -> list[tuple[str, str]]:
 
 def assert_no_forbidden_generative_semantics(value: Any) -> None:
     for path, text in _walk_strings(value):
+        if text in {
+            "sleep_debt_u64",
+            "sleep_debt_awake_gain_u64",
+            "rest_sleep_debt_recovery_u64",
+        }:
+            # Packet 3A uses the physiological sleep-debt term as an exact
+            # independent body channel, not as social debt or generative rank.
+            continue
         lowered = text.casefold()
         for token in FORBIDDEN_GENERATIVE_TOKENS:
             if token.casefold() in lowered:
@@ -949,8 +1533,13 @@ def assert_no_forbidden_generative_semantics(value: Any) -> None:
 
 # @section:event_envelope_validation - 事件外壳、角色与直接父级校验
 def validate_event_shape(event: Mapping[str, Any]) -> None:
-    _require(set(event) == EVENT_FIELDS, f"event fields must be exact: {sorted(EVENT_FIELDS)}")
-    _require(event["schema_version"] == SCHEMA_VERSION, "unsupported event schema")
+    schema_version = event.get("schema_version")
+    expected_fields = EVENT_FIELDS_BY_SCHEMA.get(schema_version)
+    _require(expected_fields is not None, "unsupported event schema")
+    _require(
+        set(event) == expected_fields,
+        f"event fields must be exact: {sorted(expected_fields)}",
+    )
     for field in ("event_id", "phase", "kind", "actor_id", "scope", "previous_event_hash", "event_hash"):
         _require(isinstance(event[field], str) and bool(event[field]), f"{field} must be a non-empty string")
     for field in ("sequence", "cycle", "tick"):
@@ -984,6 +1573,24 @@ def validate_event_shape(event: Mapping[str, Any]) -> None:
     _require(all(isinstance(item, str) and item for item in event["parent_event_ids"]), "invalid parent event ID")
     _require(len(set(event["parent_event_ids"])) == len(event["parent_event_ids"]), "duplicate parent event ID")
     _require(isinstance(event["payload"], dict), "payload must be an object")
+    if schema_version in {
+        RESIDENT_ACTION_EVENT_SCHEMA_VERSION,
+        RESIDENT_BODY_EVENT_SCHEMA_VERSION,
+        RESIDENT_ECOLOGY_EVENT_SCHEMA_VERSION,
+        RESIDENT_AGENCY_EVENT_SCHEMA_VERSION,
+        RESIDENT_ADULT_EVENT_SCHEMA_VERSION,
+        RESIDENT_LEARNING_EVENT_SCHEMA_VERSION,
+        RESIDENT_RELATION_EVENT_SCHEMA_VERSION,
+        RESIDENT_THREAT_EVENT_SCHEMA_VERSION,
+        RESIDENT_COORDINATION_EVENT_SCHEMA_VERSION,
+        RESIDENT_PARENT_EVENT_SCHEMA_VERSION,
+        RESIDENT_INFORMATION_EVENT_SCHEMA_VERSION,
+    }:
+        _require(
+            event["evidence_type"] == expected_event_evidence_type(event["kind"]),
+            "versioned evidence type does not match its event kind",
+        )
+        _validate_naturalistic_settled_payload(event)
     _require(len(event["previous_event_hash"]) == 64 and len(event["event_hash"]) == 64, "event hashes must be SHA-256")
     if event["scope"] == "private":
         _require(bool(event["owner_actor_id"]), "private event requires owner_actor_id")
@@ -1014,6 +1621,20 @@ def validate_direct_parent_kinds(kind: str, parent_kinds: set[str]) -> None:
         raise ContractViolation(f"{kind} requires a direct parent in {sorted(required)}; got {sorted(parent_kinds)}")
 
 
+def _require_coordination_pack_ref(value: Any, pack_kind: str) -> None:
+    _require(
+        isinstance(value, Mapping)
+        and set(value) == {"pack_kind", "pack_id", "pack_version", "packet_id"}
+        and value.get("pack_kind") == pack_kind
+        and value.get("packet_id") == "M7B"
+        and all(
+            isinstance(value.get(field), str) and bool(value.get(field))
+            for field in ("pack_id", "pack_version")
+        ),
+        f"coordination {pack_kind} pack ref is invalid",
+    )
+
+
 # @section:physical_fact_commitment_validation - 行动结算与物理事实承诺绑定
 def _validate_action_fact_commitment(
     event: Mapping[str, Any], settlement: Mapping[str, Any]
@@ -1030,9 +1651,103 @@ def _validate_action_fact_commitment(
     _require(event["actor_id"] == settlement["actor_id"], "world mutation actor differs from its settlement")
     _require(event["tick"] == settlement["tick"], "action fact must share its settlement tick")
 
-    if event["kind"] == "resource_transferred":
+    if event["kind"] == "resident_care_settled":
+        expected_fields = {
+            "schema_version",
+            "provider_actor_id",
+            "target_actor_id",
+            "location_id",
+            "status",
+            "failure_reason",
+            "risk_draw_u64",
+            "risk_modulus_u64",
+            "risk_threshold_u64",
+            "source_account_id",
+            "resource",
+            "source_before_u64",
+            "source_after_u64",
+            "amount_u64",
+            "provider_channels_before",
+            "provider_channels_after",
+            "target_channels_before",
+            "target_channels_after",
+            "actual_duration_ticks",
+            "opportunity_cost_policy",
+            "relation_event_id",
+            "care_pack_ref",
+        }
+        if payload.get("schema_version") == RESIDENT_CARE_FACT_SCHEMA_VERSION:
+            expected_fields |= {
+                "destination_account_id",
+                "destination_before_u64",
+                "destination_after_u64",
+            }
+        _require(set(payload) == expected_fields, "resident care fact fields must be exact")
+        _require(
+            payload["schema_version"]
+            in {
+                RESIDENT_CARE_FACT_SCHEMA_VERSION_V1,
+                RESIDENT_CARE_FACT_SCHEMA_VERSION,
+            }
+            and operation == "provide_basic_care"
+            and payload["provider_actor_id"] == event["actor_id"]
+            and payload["provider_actor_id"] == commitment.get("provider_actor_id")
+            and payload["target_actor_id"] == commitment.get("target_actor_id")
+            and payload["location_id"] == event["location_id"]
+            and payload["source_account_id"] == commitment.get("source_account_id")
+            and payload["resource"] == commitment.get("resource") == "basic_care"
+            and payload["amount_u64"] == commitment.get("amount")
+            and payload["actual_duration_ticks"] == commitment.get("actual_duration_ticks")
+            and payload["relation_event_id"] == commitment.get("relation_event_id")
+            and payload["care_pack_ref"] == commitment.get("care_pack_ref"),
+            "resident care fact differs from its committed operation",
+        )
+        if payload["schema_version"] == RESIDENT_CARE_FACT_SCHEMA_VERSION:
+            _require(
+                payload["destination_account_id"]
+                == commitment.get("destination_account_id")
+                == "sink:consumed"
+                and payload["destination_after_u64"]
+                == payload["destination_before_u64"] + payload["amount_u64"],
+                "resident care sink settlement differs from its commitment",
+            )
+        _require(
+            isinstance(payload["care_pack_ref"], Mapping)
+            and payload["care_pack_ref"].get("pack_kind")
+            == PACK_KIND_RELATION_CARE_ACTION_COST,
+            "resident care fact pack ref is invalid",
+        )
+        _require(
+            payload["status"] in {"COMPLETED", "FAILED_RESCUE"}
+            and (
+                (payload["status"] == "COMPLETED" and payload["failure_reason"] is None)
+                or (
+                    payload["status"] == "FAILED_RESCUE"
+                    and payload["failure_reason"] == "registered-rescue-risk"
+                )
+            ),
+            "resident care fact outcome is invalid",
+        )
+    elif event["kind"] == "resource_transferred":
         for field in ("resource", "source_account_id", "destination_account_id", "amount"):
             _require(payload.get(field) == commitment.get(field), f"resource mutation {field} differs from commitment")
+    elif event["kind"] == "resource_transformed":
+        validate_resource_transformation(payload)
+        for payload_field, commitment_field in (
+            ("recipe_id", "recipe_id"),
+            ("input_resource", "input_resource"),
+            ("input_account_id", "input_account_id"),
+            ("input_amount_u64", "input_amount_u64"),
+            ("transformed_sink_account_id", "transformed_sink_account_id"),
+            ("output_resource", "output_resource"),
+            ("output_account_id", "output_account_id"),
+            ("output_amount_u64", "output_amount_u64"),
+            ("operation_domain", "operation_domain"),
+        ):
+            _require(
+                payload.get(payload_field) == commitment.get(commitment_field),
+                f"resource transformation {payload_field} differs from commitment",
+            )
     elif event["kind"] == "actor_moved":
         _require(payload.get("actor_id") == event["actor_id"], "movement payload actor differs from settlement actor")
         _require(payload.get("from_location_id") == commitment.get("from_location_id"), "movement source differs from commitment")
@@ -1250,6 +1965,16 @@ def _validate_action_fact_commitment(
         _require(payload.get("target_id") == commitment.get("target_id"), "body block target differs from commitment")
         expected_after = event["actor_id"] if operation == "set_body_block" else None
         _require(payload.get("after_blocker_actor_id") == expected_after, "body block result differs from commitment")
+    elif event["kind"] == "resident_body_support_applied":
+        validate_resident_body_support_fact(payload)
+        _require(
+            operation == "rest_body"
+            and commitment.get("target_actor_id") == event["actor_id"]
+            and commitment.get("operation_domain") == payload.get("operation_domain")
+            and commitment.get("actual_duration_ticks")
+            == payload.get("actual_duration_ticks"),
+            "resident body rest fact differs from its committed operation",
+        )
 
 
 def _root_object_context(root_payload: Mapping[str, Any], object_id: str) -> dict[str, Any]:
@@ -1514,10 +2239,36 @@ def validate_event_semantics(event: Mapping[str, Any], parents: Sequence[Mapping
     parent_kinds = {parent["kind"] for parent in parents}
 
     # @section:clock_world_step_and_seed_events - 时钟、世界步解析与初始物理事实
-    if kind == "time_advanced":
+    if kind in INFORMATION_EVENT_KINDS:
+        validate_information_event_payload(event, parents)
+    elif kind == "time_advanced":
         _require(payload == {"to_tick": event["tick"]}, "time_advanced must name its own tick")
     elif kind == "world_step_resolved":
         _validate_world_step_resolution(event, parents)
+    elif kind == "resident_body_exposure_recorded":
+        validate_resident_body_exposure(payload)
+        _require(
+            len(parents) == 1 and parents[0]["scope"] == "world",
+            "resident body exposure requires exactly one authoritative world cause",
+        )
+        _require(
+            event["location_id"] is not None,
+            "resident body exposure requires its physical location",
+        )
+    elif kind == "resident_ecology_exposure_recorded":
+        validate_resident_ecology_exposure(payload)
+        _require(
+            bool(parents) and all(parent["scope"] == "world" for parent in parents),
+            "resident ecology exposure requires authoritative world causes",
+        )
+        _require(
+            set(payload["direct_cause_event_ids"]) == set(parent_by_id),
+            "resident ecology exposure must name every direct cause exactly",
+        )
+        _require(
+            event["location_id"] == payload["location_id"],
+            "resident ecology exposure location mismatch",
+        )
     elif kind in {
         "physical_actor_seeded",
         "physical_space_seeded",
@@ -1640,6 +2391,1082 @@ def validate_event_semantics(event: Mapping[str, Any], parents: Sequence[Mapping
             payload.get("profile_commitment_sha256") == sha256_json(profile),
             "actor profile commitment differs from its profile",
         )
+    # @section:resident_learning_events - M5 私有来源、规则版本与检索生命周期
+    # @section:resident_coordination_events - M7B per-person evidence chains
+    elif kind == "resident_coordination_proposal_recorded":
+        _require(
+            set(payload) == {"proposal", "pack_refs"},
+            "coordination proposal event fields are invalid",
+        )
+        proposal = validate_coordination_proposal(payload["proposal"])
+        _require(
+            event["schema_version"]
+            in {
+                RESIDENT_COORDINATION_EVENT_SCHEMA_VERSION,
+                RESIDENT_PARENT_EVENT_SCHEMA_VERSION,
+                RESIDENT_INFORMATION_EVENT_SCHEMA_VERSION,
+            }
+            and event["scope"] == "world"
+            and event["actor_id"] == proposal["proposer_actor_id"]
+            and proposal["active_from_tick"] <= event["tick"]
+            <= proposal["expires_after_tick"],
+            "coordination proposal actor, version, or active window is invalid",
+        )
+        _require(
+            set(parent_by_id)
+            == {proposal["carrier_event_id"], *proposal["source_event_ids"]},
+            "coordination proposal parents differ from carrier and sources",
+        )
+        carrier = parent_by_id.get(proposal["carrier_event_id"])
+        _require(
+            carrier is not None
+            and carrier["kind"] in {"signal_emitted", "physical_object_seeded"}
+            and carrier["location_id"] == event["location_id"],
+            "coordination proposal requires a local physical signal or object carrier",
+        )
+        source_actions = [
+            parent
+            for parent in parents
+            if parent["kind"] == "action_settled"
+            and parent["actor_id"] == event["actor_id"]
+            and parent["payload"].get("status") == "COMPLETED"
+        ]
+        _require(
+            (carrier["kind"] == "signal_emitted" and carrier["actor_id"] == event["actor_id"])
+            or bool(source_actions),
+            "an object-carried proposal requires the proposer's settled ordinary action",
+        )
+        _require(
+            isinstance(payload["pack_refs"], Mapping)
+            and set(payload["pack_refs"])
+            == {
+                PACK_KIND_COORDINATION_INTEGRATION,
+                PACK_KIND_COORDINATION_DELIVERY_RESPONSE,
+            },
+            "coordination proposal pack refs are invalid",
+        )
+        for pack_kind, pack in payload["pack_refs"].items():
+            _require_coordination_pack_ref(pack, pack_kind)
+    elif kind == "resident_coordination_received":
+        _require(
+            set(payload)
+            == {
+                "proposal_id",
+                "proposal_event_id",
+                "delivery_event_id",
+                "forced_presence_only",
+                "pack_ref",
+            },
+            "coordination reception fields are invalid",
+        )
+        proposal_event = parent_by_id.get(payload["proposal_event_id"])
+        delivery = parent_by_id.get(payload["delivery_event_id"])
+        _require(
+            proposal_event is not None
+            and proposal_event["kind"] == "resident_coordination_proposal_recorded"
+            and delivery is not None
+            and delivery["kind"]
+            in {"signal_arrived", "observation_recorded", "physical_object_seeded"}
+            and len(parents) == 2,
+            "coordination reception requires exactly its proposal and delivery",
+        )
+        proposal = proposal_event["payload"]["proposal"]
+        delivery_valid = (
+            delivery["kind"] == "signal_arrived"
+            and delivery["payload"].get("recipient_actor_id") == event["actor_id"]
+            and proposal["carrier_event_id"] in delivery["parent_event_ids"]
+        ) or (
+            delivery["kind"] == "observation_recorded"
+            and delivery["actor_id"] == event["actor_id"]
+            and proposal["carrier_event_id"]
+            in delivery["payload"].get("observed_event_ids", [])
+        ) or (
+            delivery["kind"] == "physical_object_seeded"
+            and delivery["event_id"] == proposal["carrier_event_id"]
+            and delivery["location_id"] == event["location_id"]
+        )
+        _require(
+            payload["proposal_id"] == proposal["proposal_id"]
+            and event["actor_id"] == event["owner_actor_id"]
+            and event["actor_id"] in proposal["recipient_actor_ids"]
+            and proposal_event["location_id"] == event["location_id"]
+            and delivery_valid
+            and isinstance(payload["forced_presence_only"], bool),
+            "coordination reception recipient or carrier lineage is invalid",
+        )
+        _require_coordination_pack_ref(
+            payload["pack_ref"], PACK_KIND_COORDINATION_DELIVERY_RESPONSE
+        )
+    elif kind == "resident_coordination_interpreted":
+        _require(
+            set(payload)
+            == {
+                "proposal_id",
+                "proposal_event_id",
+                "received_event_id",
+                "interpretation_code",
+                "belief_head_event_ids",
+                "relation_head_event_ids",
+                "m7a_evidence_event_ids",
+                "m7a_evidence_adapter_records",
+                "pack_ref",
+            },
+            "coordination interpretation fields are invalid",
+        )
+        receipt = parent_by_id.get(payload["received_event_id"])
+        proposal_event = parent_by_id.get(payload["proposal_event_id"])
+        _require(
+            receipt is not None
+            and receipt["kind"] == "resident_coordination_received"
+            and proposal_event is not None
+            and proposal_event["kind"] == "resident_coordination_proposal_recorded"
+            and receipt["actor_id"] == event["actor_id"] == event["owner_actor_id"]
+            and payload["proposal_id"] == receipt["payload"]["proposal_id"],
+            "coordination interpretation owner or proposal lineage is invalid",
+        )
+        _require(
+            isinstance(payload["interpretation_code"], str)
+            and bool(payload["interpretation_code"]),
+            "coordination interpretation code is invalid",
+        )
+        allowed_private_heads = {
+            "belief_updated",
+            "resident_rule_imported",
+            "resident_rule_formed",
+            "resident_rule_revised",
+            "resident_rule_lifecycle_changed",
+        }
+        for field, allowed in (
+            ("belief_head_event_ids", allowed_private_heads),
+            (
+                "relation_head_event_ids",
+                {"resident_relation_edge_updated", "resident_relation_lifecycle_changed"},
+            ),
+        ):
+            ids = payload[field]
+            _require(
+                isinstance(ids, list)
+                and len(ids) == len(set(ids))
+                and all(
+                    event_id in parent_by_id
+                    and parent_by_id[event_id]["kind"] in allowed
+                    and parent_by_id[event_id]["owner_actor_id"] == event["actor_id"]
+                    for event_id in ids
+                ),
+                f"coordination interpretation {field} are invalid",
+            )
+        m7a_ids = payload["m7a_evidence_event_ids"]
+        adapter_records = payload["m7a_evidence_adapter_records"]
+        _require(
+            isinstance(m7a_ids, list)
+            and len(m7a_ids) == len(set(m7a_ids))
+            and isinstance(adapter_records, list)
+            and len(adapter_records) == len(m7a_ids),
+            "M7A evidence adapter declarations are invalid",
+        )
+        if event["schema_version"] == RESIDENT_COORDINATION_EVENT_SCHEMA_VERSION:
+            _require(
+                not m7a_ids and not adapter_records,
+                "standalone M7B must fail closed without the parent adapter",
+            )
+        else:
+            records_by_source = {
+                record.get("source_event_id"): record
+                for record in adapter_records
+                if isinstance(record, Mapping)
+            }
+            _require(
+                len(records_by_source) == len(adapter_records)
+                and set(records_by_source) == set(m7a_ids),
+                "M7A adapter records must bind one-to-one to declared sources",
+            )
+            for source_event_id in m7a_ids:
+                source_event = parent_by_id.get(source_event_id)
+                _require(
+                    source_event is not None,
+                    "M7A adapter source must be a direct parent",
+                )
+                validate_m7a_coordination_adapter_record(
+                    records_by_source[source_event_id],
+                    source_event=source_event,
+                    observer_actor_id=event["actor_id"],
+                )
+        _require(
+            set(parent_by_id)
+            == {
+                payload["proposal_event_id"],
+                payload["received_event_id"],
+                *payload["belief_head_event_ids"],
+                *payload["relation_head_event_ids"],
+                *m7a_ids,
+            },
+            "coordination interpretation parents differ from declared private heads",
+        )
+        _require_coordination_pack_ref(
+            payload["pack_ref"], PACK_KIND_COORDINATION_DELIVERY_RESPONSE
+        )
+    elif kind == "resident_coordination_response_claimed":
+        _require(
+            set(payload)
+            == {
+                "proposal_id",
+                "proposal_event_id",
+                "response_kind",
+                "response_world_evidence_event_id",
+                "public_commitment_sha256",
+            },
+            "coordination public response fields are invalid",
+        )
+        proposal_event = parent_by_id.get(payload["proposal_event_id"])
+        evidence = parent_by_id.get(payload["response_world_evidence_event_id"])
+        _require(
+            proposal_event is not None
+            and proposal_event["kind"] == "resident_coordination_proposal_recorded"
+            and evidence is not None
+            and evidence["kind"] in {"signal_emitted", "action_settled"}
+            and len(parents) == 2,
+            "coordination public response requires proposal and ordinary action evidence",
+        )
+        proposal = proposal_event["payload"]["proposal"]
+        _require(
+            payload["proposal_id"] == proposal["proposal_id"]
+            and event["actor_id"] in proposal["recipient_actor_ids"]
+            and evidence["actor_id"] == event["actor_id"]
+            and evidence["sequence"] > proposal_event["sequence"]
+            and payload["response_kind"] in RESPONSE_KINDS,
+            "coordination public response actor, kind, or timing is invalid",
+        )
+        _require_canonical_sha256(
+            payload["public_commitment_sha256"],
+            "coordination public response commitment",
+        )
+    elif kind == "resident_coordination_response_recorded":
+        _require(
+            set(payload)
+            == {
+                "proposal_id",
+                "proposal_event_id",
+                "interpretation_event_id",
+                "response_claim_event_id",
+                "response_kind",
+                "pack_ref",
+            },
+            "coordination private response fields are invalid",
+        )
+        interpretation = parent_by_id.get(payload["interpretation_event_id"])
+        response = parent_by_id.get(payload["response_claim_event_id"])
+        proposal_event = parent_by_id.get(payload["proposal_event_id"])
+        _require(
+            interpretation is not None
+            and interpretation["kind"] == "resident_coordination_interpreted"
+            and response is not None
+            and response["kind"] == "resident_coordination_response_claimed"
+            and proposal_event is not None
+            and proposal_event["kind"] == "resident_coordination_proposal_recorded"
+            and len(parents) == 3
+            and interpretation["actor_id"] == response["actor_id"]
+            == event["actor_id"] == event["owner_actor_id"]
+            and payload["proposal_id"] == response["payload"]["proposal_id"]
+            and payload["response_kind"] == response["payload"]["response_kind"],
+            "coordination private response lineage is invalid",
+        )
+        _require_coordination_pack_ref(
+            payload["pack_ref"], PACK_KIND_COORDINATION_DELIVERY_RESPONSE
+        )
+    elif kind == "resident_coordination_participation_recorded":
+        _require(
+            set(payload)
+            == {
+                "proposal_id",
+                "proposal_event_id",
+                "ordinary_action_settlement_event_id",
+                "ordinary_fact_event_ids",
+                "operation",
+                "cost_kind",
+                "cost_evidence_event_ids",
+                "pack_ref",
+            },
+            "coordination participation fields are invalid",
+        )
+        proposal_event = parent_by_id.get(payload["proposal_event_id"])
+        settlement = parent_by_id.get(payload["ordinary_action_settlement_event_id"])
+        _require(
+            proposal_event is not None
+            and proposal_event["kind"] == "resident_coordination_proposal_recorded"
+            and settlement is not None
+            and settlement["kind"] == "action_settled"
+            and settlement["actor_id"] == event["actor_id"]
+            and settlement["payload"].get("status") == "COMPLETED"
+            and settlement["payload"].get("operation") == payload["operation"]
+            and payload["operation"] in ORDINARY_OPERATIONS
+            and settlement["sequence"] > proposal_event["sequence"],
+            "coordination participation requires the participant's later settled ordinary action",
+        )
+        fact_ids = payload["ordinary_fact_event_ids"]
+        cost_ids = payload["cost_evidence_event_ids"]
+        _require(
+            isinstance(fact_ids, list)
+            and len(fact_ids) == len(set(fact_ids))
+            and isinstance(cost_ids, list)
+            and len(cost_ids) == len(set(cost_ids))
+            and payload["ordinary_action_settlement_event_id"] in cost_ids
+            and set(fact_ids).issubset(cost_ids)
+            and all(
+                event_id in parent_by_id
+                and parent_by_id[event_id]["scope"] == "world"
+                and parent_by_id[event_id]["actor_id"] == event["actor_id"]
+                for event_id in [*fact_ids, *cost_ids]
+            ),
+            "coordination participation fact or cost lineage is invalid",
+        )
+        _require(
+            set(parent_by_id)
+            == {
+                payload["proposal_event_id"],
+                payload["ordinary_action_settlement_event_id"],
+                *fact_ids,
+                *cost_ids,
+            }
+            and payload["cost_kind"]
+            in {"main-action-time", "resource", "body", "resource-and-body"},
+            "coordination participation parents or cost kind are invalid",
+        )
+        _require_coordination_pack_ref(
+            payload["pack_ref"], PACK_KIND_COORDINATION_PARTICIPATION_AFFILIATION
+        )
+    elif kind == "resident_affiliation_claim_recorded":
+        _require(
+            set(payload)
+            == {
+                "proposal_id",
+                "proposal_event_id",
+                "transition",
+                "world_evidence_event_id",
+                "claim_commitment_sha256",
+                "pack_ref",
+            },
+            "resident affiliation claim fields are invalid",
+        )
+        proposal_event = parent_by_id.get(payload["proposal_event_id"])
+        evidence = parent_by_id.get(payload["world_evidence_event_id"])
+        _require(
+            proposal_event is not None
+            and proposal_event["kind"] == "resident_coordination_proposal_recorded"
+            and evidence is not None
+            and evidence["kind"] in {"signal_emitted", "action_settled"}
+            and evidence["actor_id"] == event["actor_id"]
+            and evidence["sequence"] > proposal_event["sequence"]
+            and len(parents) == 2
+            and payload["transition"] in AFFILIATION_TRANSITIONS,
+            "resident affiliation claim requires the claimant's later signal",
+        )
+        proposal = proposal_event["payload"]["proposal"]
+        _require(
+            payload["proposal_id"] == proposal["proposal_id"]
+            and event["actor_id"] != proposal["proposer_actor_id"],
+            "resident affiliation proposal identity is invalid",
+        )
+        _require_canonical_sha256(
+            payload["claim_commitment_sha256"],
+            "resident affiliation claim commitment",
+        )
+        _require_coordination_pack_ref(
+            payload["pack_ref"], PACK_KIND_COORDINATION_PARTICIPATION_AFFILIATION
+        )
+    elif kind == "resident_coordination_outcome_recorded":
+        _require(
+            set(payload)
+            == {
+                "proposal_id",
+                "proposal_event_id",
+                "outcome_kind",
+                "participation_event_ids",
+                "world_evidence_event_ids",
+                "claim_commitment_sha256",
+                "pack_ref",
+            },
+            "coordination outcome claim fields are invalid",
+        )
+        proposal_event = parent_by_id.get(payload["proposal_event_id"])
+        participation_ids = payload["participation_event_ids"]
+        evidence_ids = payload["world_evidence_event_ids"]
+        _require(
+            proposal_event is not None
+            and proposal_event["kind"] == "resident_coordination_proposal_recorded"
+            and isinstance(participation_ids, list)
+            and bool(participation_ids)
+            and len(participation_ids) == len(set(participation_ids))
+            and isinstance(evidence_ids, list)
+            and bool(evidence_ids)
+            and len(evidence_ids) == len(set(evidence_ids)),
+            "coordination outcome requires proposal, participation, and world evidence",
+        )
+        proposal = proposal_event["payload"]["proposal"]
+        _require(
+            payload["proposal_id"] == proposal["proposal_id"]
+            and event["actor_id"] == proposal["proposer_actor_id"]
+            and payload["outcome_kind"] in OUTCOME_KINDS
+            and all(
+                event_id in parent_by_id
+                and parent_by_id[event_id]["kind"]
+                == "resident_coordination_participation_recorded"
+                and parent_by_id[event_id]["payload"]["proposal_id"]
+                == payload["proposal_id"]
+                for event_id in participation_ids
+            )
+            and all(
+                event_id in parent_by_id
+                and parent_by_id[event_id]["scope"] == "world"
+                and parent_by_id[event_id]["kind"]
+                != "resident_coordination_outcome_recorded"
+                for event_id in evidence_ids
+            )
+            and set(parent_by_id)
+            == {
+                payload["proposal_event_id"],
+                *participation_ids,
+                *evidence_ids,
+            },
+            "coordination outcome actor or evidence lineage is invalid",
+        )
+        _require_canonical_sha256(
+            payload["claim_commitment_sha256"],
+            "coordination outcome claim commitment",
+        )
+        _require_coordination_pack_ref(
+            payload["pack_ref"], PACK_KIND_COORDINATION_PARTICIPATION_AFFILIATION
+        )
+    elif kind == "resident_rule_imported":
+        _require(
+            set(payload)
+            == {"actor_id", "adult_rule_id", "adult_rule_event_id", "rule", "pack_refs"},
+            "resident rule import fields are invalid",
+        )
+        _require(
+            event["schema_version"]
+            in {
+                RESIDENT_LEARNING_EVENT_SCHEMA_VERSION,
+                RESIDENT_RELATION_EVENT_SCHEMA_VERSION,
+                RESIDENT_THREAT_EVENT_SCHEMA_VERSION,
+                RESIDENT_COORDINATION_EVENT_SCHEMA_VERSION,
+                RESIDENT_PARENT_EVENT_SCHEMA_VERSION,
+                RESIDENT_INFORMATION_EVENT_SCHEMA_VERSION,
+            }
+            and event["tick"] == 0
+            and payload["actor_id"] == event["actor_id"] == event["owner_actor_id"],
+            "resident rule import owner, version, or tick is invalid",
+        )
+        adult_parents = [parent for parent in parents if parent["kind"] == "adult_rules_seeded"]
+        _require(
+            len(parents) == 1 and len(adult_parents) == 1,
+            "resident rule import requires exactly one adult-rule parent",
+        )
+        parent = adult_parents[0]
+        _require(
+            parent["actor_id"] == event["actor_id"]
+            and payload["adult_rule_event_id"] == parent["event_id"],
+            "resident rule import parent identity is invalid",
+        )
+        source_rules = parent["payload"].get("rules", [])
+        matches = [
+            rule for rule in source_rules if rule.get("rule_id") == payload["adult_rule_id"]
+        ]
+        _require(len(matches) == 1, "resident rule import source must resolve once")
+        imported = validate_learning_rule(payload["rule"])
+        _require(
+            imported["owner_actor_id"] == event["actor_id"]
+            and imported["source_summary"]["source_event_ids"] == [parent["event_id"]],
+            "resident rule import lineage differs from its M4B parent",
+        )
+        _require(
+            isinstance(payload["pack_refs"], Mapping)
+            and set(payload["pack_refs"])
+            == {
+                PACK_KIND_LEARNING_MEMORY_LIFECYCLE,
+                PACK_KIND_LEARNING_UPDATE_REVISION,
+            },
+            "resident rule import pack refs are invalid",
+        )
+    elif kind == "resident_learning_source_recorded":
+        _require(
+            set(payload) == {"source", "pack_ref"},
+            "resident learning source fields are invalid",
+        )
+        _require(
+            event["schema_version"]
+            in {
+                RESIDENT_LEARNING_EVENT_SCHEMA_VERSION,
+                RESIDENT_RELATION_EVENT_SCHEMA_VERSION,
+                RESIDENT_THREAT_EVENT_SCHEMA_VERSION,
+                RESIDENT_COORDINATION_EVENT_SCHEMA_VERSION,
+                RESIDENT_PARENT_EVENT_SCHEMA_VERSION,
+                RESIDENT_INFORMATION_EVENT_SCHEMA_VERSION,
+            },
+            "resident learning source requires event-v7, event-v8, or event-v9",
+        )
+        source = validate_learning_source(payload["source"])
+        _require(
+            set(source["evidence_event_ids"]).issubset(parent_by_id)
+            and all(parent_by_id[event_id]["scope"] != "audit" for event_id in source["evidence_event_ids"]),
+            "resident learning source evidence must be direct non-audit parents",
+        )
+        _require(
+            isinstance(payload["pack_ref"], Mapping)
+            and payload["pack_ref"].get("pack_kind")
+            == PACK_KIND_LEARNING_SOURCE_LINEAGE,
+            "resident learning source pack ref is invalid",
+        )
+    elif kind in {"resident_rule_formed", "resident_rule_revised"}:
+        _require(
+            set(payload)
+            == {"rule", "source_event_id", "previous_head_event_id", "pack_refs"},
+            f"{kind} fields are invalid",
+        )
+        source_parents = [
+            parent for parent in parents if parent["kind"] == "resident_learning_source_recorded"
+        ]
+        _require(len(source_parents) == 1, f"{kind} requires exactly one source parent")
+        _require(
+            payload["source_event_id"] == source_parents[0]["event_id"],
+            f"{kind} source head differs from its parent",
+        )
+        rule = validate_learning_rule(payload["rule"])
+        _require(
+            rule["owner_actor_id"] == event["actor_id"],
+            f"{kind} rule owner mismatch",
+        )
+        prior_id = payload["previous_head_event_id"]
+        if kind == "resident_rule_formed":
+            _require(prior_id is None, "formed rule cannot name a prior head")
+        else:
+            _require(
+                isinstance(prior_id, str)
+                and prior_id in parent_by_id
+                and parent_by_id[prior_id]["kind"]
+                in {
+                    "resident_rule_imported",
+                    "resident_rule_formed",
+                    "resident_rule_revised",
+                    "resident_rule_lifecycle_changed",
+                },
+                "revised rule must cite its direct current head",
+            )
+        _require(
+            isinstance(payload["pack_refs"], Mapping)
+            and set(payload["pack_refs"])
+            == {
+                PACK_KIND_LEARNING_MEMORY_LIFECYCLE,
+                PACK_KIND_LEARNING_UPDATE_REVISION,
+            },
+            f"{kind} pack refs are invalid",
+        )
+    elif kind == "resident_rule_lifecycle_changed":
+        _require(
+            set(payload)
+            == {"rule", "previous_head_event_id", "transition", "pack_refs"},
+            "resident rule lifecycle fields are invalid",
+        )
+        rule = validate_learning_rule(payload["rule"])
+        prior_id = payload["previous_head_event_id"]
+        _require(
+            rule["owner_actor_id"] == event["actor_id"]
+            and isinstance(prior_id, str)
+            and prior_id in parent_by_id
+            and payload["transition"] in RULE_LIFECYCLE_STATUSES | {"decayed"},
+            "resident rule lifecycle head or transition is invalid",
+        )
+        _require(
+            isinstance(payload["pack_refs"], Mapping)
+            and set(payload["pack_refs"])
+            == {
+                PACK_KIND_LEARNING_MEMORY_LIFECYCLE,
+                PACK_KIND_LEARNING_UPDATE_REVISION,
+            },
+            "resident rule lifecycle pack refs are invalid",
+        )
+    elif kind == "resident_rule_recalled":
+        _require(
+            set(payload)
+            == {"decision_id", "rule_id", "rule_head_event_id", "pack_ref"},
+            "resident rule recall fields are invalid",
+        )
+        head_id = payload["rule_head_event_id"]
+        _require(
+            isinstance(head_id, str)
+            and head_id in parent_by_id
+            and parent_by_id[head_id]["kind"]
+            in {
+                "resident_rule_imported",
+                "resident_rule_formed",
+                "resident_rule_revised",
+                "resident_rule_lifecycle_changed",
+            }
+            and any(parent["kind"] == "goal_transitioned" for parent in parents),
+            "resident rule recall requires goal and current rule-head parents",
+        )
+        _require(
+            isinstance(payload["pack_ref"], Mapping)
+            and payload["pack_ref"].get("pack_kind")
+            == PACK_KIND_LEARNING_MEMORY_LIFECYCLE,
+            "resident rule recall pack ref is invalid",
+        )
+    # @section:adult_prior_and_rule_seed_events - M4B 成人先验、规则与纯调节评估
+    # @section:resident_relation_events - M6 private source, attribution, edge, and lifecycle
+    elif kind == "resident_relation_source_recorded":
+        _require(set(payload) == {"source", "pack_ref"}, "resident relation source fields are invalid")
+        _require(
+            event["schema_version"]
+            in {
+                RESIDENT_RELATION_EVENT_SCHEMA_VERSION,
+                RESIDENT_THREAT_EVENT_SCHEMA_VERSION,
+                RESIDENT_COORDINATION_EVENT_SCHEMA_VERSION,
+                RESIDENT_PARENT_EVENT_SCHEMA_VERSION,
+                RESIDENT_INFORMATION_EVENT_SCHEMA_VERSION,
+            },
+            "resident relation source requires the M6-M7 parent lineage",
+        )
+        source = validate_relation_source(payload["source"])
+        _require(
+            source["owner_actor_id"] == event["actor_id"] == event["owner_actor_id"],
+            "resident relation source owner mismatch",
+        )
+        _require(
+            set(source["evidence_event_ids"]).issubset(parent_by_id)
+            and all(parent_by_id[event_id]["scope"] != "audit" for event_id in source["evidence_event_ids"]),
+            "resident relation source evidence must be direct non-audit parents",
+        )
+        _require(
+            isinstance(payload["pack_ref"], Mapping)
+            and payload["pack_ref"].get("pack_kind") == PACK_KIND_RELATION_EVIDENCE_UPDATE,
+            "resident relation source pack ref is invalid",
+        )
+    elif kind == "resident_relation_attribution_recorded":
+        _require(
+            set(payload) == {"attribution", "source_event_id", "pack_ref"},
+            "resident relation attribution fields are invalid",
+        )
+        attribution = validate_relation_attribution(payload["attribution"])
+        source_parents = [parent for parent in parents if parent["kind"] == "resident_relation_source_recorded"]
+        _require(
+            len(source_parents) == 1
+            and payload["source_event_id"] == source_parents[0]["event_id"]
+            and attribution["source_event_id"] == source_parents[0]["event_id"]
+            and attribution["owner_actor_id"] == event["actor_id"] == event["owner_actor_id"],
+            "resident relation attribution source or owner is invalid",
+        )
+        source = source_parents[0]["payload"]["source"]
+        _require(
+            attribution["target_actor_id"] == source["target_actor_id"]
+            and attribution["root_source_id"] == source["root_source_id"],
+            "resident relation attribution differs from its believed source",
+        )
+        _require(
+            isinstance(payload["pack_ref"], Mapping)
+            and payload["pack_ref"].get("pack_kind") == PACK_KIND_RELATION_EVIDENCE_UPDATE,
+            "resident relation attribution pack ref is invalid",
+        )
+    elif kind == "resident_relation_edge_updated":
+        expected_fields = {
+            "owner_actor_id",
+            "target_actor_id",
+            "component_key",
+            "dimension",
+            "domain",
+            "before_estimate_i64",
+            "requested_delta_i64",
+            "applied_delta_i64",
+            "after_estimate_i64",
+            "hysteresis_reason",
+            "independent_root_source_ids",
+            "source_event_id",
+            "attribution_event_id",
+            "previous_head_event_id",
+            "pack_refs",
+        }
+        _require(set(payload) == expected_fields, "resident relation edge fields are invalid")
+        attribution_parents = [parent for parent in parents if parent["kind"] == "resident_relation_attribution_recorded"]
+        _require(
+            len(attribution_parents) == 1
+            and payload["attribution_event_id"] == attribution_parents[0]["event_id"],
+            "resident relation edge requires exactly one attribution parent",
+        )
+        attribution = attribution_parents[0]["payload"]["attribution"]
+        _require(
+            payload["owner_actor_id"] == attribution["owner_actor_id"] == event["actor_id"] == event["owner_actor_id"]
+            and payload["target_actor_id"] == attribution["target_actor_id"]
+            and payload["dimension"] == attribution["dimension"]
+            and payload["domain"] == attribution["domain"]
+            and payload["requested_delta_i64"] == attribution["delta_i64"]
+            and payload["component_key"] == relation_component_key(attribution["dimension"], attribution["domain"]),
+            "resident relation edge differs from its attribution",
+        )
+        prior_id = payload["previous_head_event_id"]
+        _require(
+            prior_id is None
+            or (
+                isinstance(prior_id, str)
+                and prior_id in parent_by_id
+                and parent_by_id[prior_id]["kind"]
+                in {"resident_relation_edge_updated", "resident_relation_lifecycle_changed"}
+            ),
+            "resident relation edge prior head is invalid",
+        )
+        _require(
+            isinstance(payload["pack_refs"], Mapping)
+            and set(payload["pack_refs"])
+            == {PACK_KIND_RELATION_EVIDENCE_UPDATE, PACK_KIND_RELATION_LIFECYCLE_HYSTERESIS},
+            "resident relation edge pack refs are invalid",
+        )
+    elif kind == "resident_relation_lifecycle_changed":
+        _require(
+            set(payload)
+            == {
+                "owner_actor_id",
+                "target_actor_id",
+                "component_key",
+                "dimension",
+                "domain",
+                "before_estimate_i64",
+                "after_estimate_i64",
+                "previous_head_event_id",
+                "transition",
+                "pack_ref",
+            },
+            "resident relation lifecycle fields are invalid",
+        )
+        prior_id = payload["previous_head_event_id"]
+        _require(
+            payload["owner_actor_id"] == event["actor_id"] == event["owner_actor_id"]
+            and payload["component_key"] == relation_component_key(payload["dimension"], payload["domain"])
+            and payload["transition"] == "decayed-toward-zero"
+            and isinstance(prior_id, str)
+            and prior_id in parent_by_id
+            and parent_by_id[prior_id]["kind"]
+            in {"resident_relation_edge_updated", "resident_relation_lifecycle_changed"},
+            "resident relation lifecycle identity or head is invalid",
+        )
+        _require(
+            isinstance(payload["pack_ref"], Mapping)
+            and payload["pack_ref"].get("pack_kind") == PACK_KIND_RELATION_LIFECYCLE_HYSTERESIS,
+            "resident relation lifecycle pack ref is invalid",
+        )
+    # @section:resident_threat_events - M7A intent/contact/body/resource/observe/attribute separation
+    elif kind in THREAT_EVENT_KINDS:
+        _require(
+            event["schema_version"]
+            in {
+                RESIDENT_THREAT_EVENT_SCHEMA_VERSION,
+                RESIDENT_PARENT_EVENT_SCHEMA_VERSION,
+                RESIDENT_INFORMATION_EVENT_SCHEMA_VERSION,
+            },
+            "resident threat events require standalone event-v9 or parent event-v11",
+        )
+        validate_resident_threat_event(kind, payload)
+        if kind == THREAT_INTENT_RECORDED:
+            _require(set(payload) == {"intent", "pack_ref"}, "threat intent fields are invalid")
+            _require(payload["intent"].get("issuer_actor_id") == event["actor_id"] == event["owner_actor_id"], "threat intent owner is invalid")
+        elif kind == THREAT_INTERPRETATION_RECORDED:
+            _require(set(payload) == {"interpretation", "pack_ref"}, "threat interpretation fields are invalid")
+            arrivals = [parent for parent in parents if parent["kind"] == "signal_arrived"]
+            _require(len(arrivals) == 1 and payload["interpretation"].get("signal_event_id") == arrivals[0]["event_id"], "threat interpretation must cite one arrived signal")
+            _require(payload["interpretation"].get("target_actor_id") == event["actor_id"] == event["owner_actor_id"], "threat interpretation owner is invalid")
+        elif kind == THREAT_OPTIONS_GENERATED:
+            _require(set(payload) == {"interpretation_event_id", "options", "pack_ref"}, "threat option fields are invalid")
+            interpretation_parents = [parent for parent in parents if parent["kind"] == THREAT_INTERPRETATION_RECORDED]
+            _require(len(interpretation_parents) == 1 and payload["interpretation_event_id"] == interpretation_parents[0]["event_id"], "threat options require their private interpretation")
+        elif kind == THREAT_CONTACT_RESOLVED:
+            _require(set(payload) == {"contact", "pack_ref", "observer_actor_ids"}, "threat contact fields are invalid")
+            settlements = [parent for parent in parents if parent["kind"] == "action_settled"]
+            _require(len(settlements) == 1 and payload["contact"].get("action_event_id") == settlements[0]["event_id"], "threat contact requires its action settlement")
+            _require(payload["contact"].get("attacker_actor_id") == event["actor_id"], "threat contact attacker is invalid")
+        elif kind == THREAT_RESPONSE_SETTLED:
+            expected = {"response_kind", "issuer_actor_id", "target_actor_id", "intent_id", "source_fact_event_ids", "resource", "amount_u64", "recognition_claimed", "pack_ref"}
+            _require(set(payload) == expected, "threat response fields are invalid")
+            _require(payload["target_actor_id"] == event["actor_id"] and set(payload["source_fact_event_ids"]).issubset(parent_by_id), "threat response actor or facts are invalid")
+        elif kind == THREAT_OBSERVATION_RECORDED:
+            _require(set(payload) == {"observation", "pack_ref"}, "threat observation fields are invalid")
+            observation = payload["observation"]
+            _require(observation.get("owner_actor_id") == event["actor_id"] == event["owner_actor_id"] and observation.get("source_event_id") in parent_by_id, "threat observation owner or source is invalid")
+        elif kind == THREAT_ATTRIBUTION_RECORDED:
+            _require(set(payload) == {"attribution", "observation_event_id", "pack_ref"}, "threat attribution fields are invalid")
+            observations = [parent for parent in parents if parent["kind"] == THREAT_OBSERVATION_RECORDED]
+            _require(len(observations) == 1 and payload["observation_event_id"] == observations[0]["event_id"] and payload["attribution"].get("owner_actor_id") == event["actor_id"] == event["owner_actor_id"], "threat attribution observation or owner is invalid")
+        elif kind == THREAT_EDGE_UPDATED:
+            expected = {"owner_actor_id", "target_actor_id", "edge_key", "dimension", "before_estimate_i64", "applied_delta_i64", "after_estimate_i64", "source_event_id", "attribution_event_id", "previous_head_event_id", "pack_ref"}
+            _require(set(payload) == expected, "threat edge fields are invalid")
+            attributions = [parent for parent in parents if parent["kind"] == THREAT_ATTRIBUTION_RECORDED]
+            _require(len(attributions) == 1 and payload["attribution_event_id"] == attributions[0]["event_id"] and payload["owner_actor_id"] == event["actor_id"] == event["owner_actor_id"], "threat edge attribution or owner is invalid")
+        elif kind == THREAT_LIFECYCLE_CHANGED:
+            expected = {"owner_actor_id", "target_actor_id", "edge_key", "dimension", "before_estimate_i64", "after_estimate_i64", "previous_head_event_id", "transition", "pack_ref"}
+            _require(set(payload) == expected and payload["owner_actor_id"] == event["actor_id"] == event["owner_actor_id"] and payload["transition"] == "decayed-toward-zero", "threat lifecycle fields are invalid")
+    elif kind in {"adult_personality_seeded", "adult_rules_seeded"}:
+        expected_fields = (
+            {"actor_id", "priors", "pack_ref", "initialization_source"}
+            if kind == "adult_personality_seeded"
+            else {"actor_id", "rules", "pack_ref"}
+        )
+        _require(set(payload) == expected_fields, f"{kind} fields are invalid")
+        _require(
+            len(parents) == 1 and parents[0]["kind"] == "world_initialized",
+            f"{kind} requires exactly the root parent",
+        )
+        _require(
+            event["schema_version"]
+            in {
+                RESIDENT_ADULT_EVENT_SCHEMA_VERSION,
+                RESIDENT_LEARNING_EVENT_SCHEMA_VERSION,
+                RESIDENT_RELATION_EVENT_SCHEMA_VERSION,
+                RESIDENT_THREAT_EVENT_SCHEMA_VERSION,
+                RESIDENT_COORDINATION_EVENT_SCHEMA_VERSION,
+                RESIDENT_PARENT_EVENT_SCHEMA_VERSION,
+                RESIDENT_INFORMATION_EVENT_SCHEMA_VERSION,
+            }
+            and event["tick"] == 0
+            and payload["actor_id"] == event["actor_id"] == event["owner_actor_id"],
+            f"{kind} owner, version, or tick is invalid",
+        )
+        root = parents[0]
+        adult_contract = root["payload"].get("resident_adult")
+        _require(
+            isinstance(adult_contract, Mapping),
+            "adult seed root contract is unavailable",
+        )
+        root_actors = {
+            actor.get("actor_id"): actor
+            for actor in root["payload"].get("actors", [])
+            if isinstance(actor, Mapping)
+        }
+        actor = root_actors.get(event["actor_id"])
+        _require(
+            isinstance(actor, Mapping) and actor.get("stage") == "capable",
+            "adult seeds are legal only for initial capable actors",
+        )
+        selected = resolve_resident_adult_packs(adult_contract)
+        pack_kind = (
+            PACK_KIND_PERSONALITY
+            if kind == "adult_personality_seeded"
+            else PACK_KIND_RULE_SEEDS
+        )
+        parent_contract = root["payload"].get("resident_parent")
+        selected_pack = (
+            resolve_resident_parent_effective_adult_rule_pack(
+                parent_contract, adult_contract
+            )
+            if kind == "adult_rules_seeded"
+            and isinstance(parent_contract, Mapping)
+            else selected[pack_kind]
+        )
+        _require(
+            payload["pack_ref"] == adult_pack_ref(selected_pack),
+            "adult seed pack differs from root execution",
+        )
+        expected = (
+            selected_pack["values"]["priors_by_actor"].get(event["actor_id"])
+            if kind == "adult_personality_seeded"
+            else selected_pack["values"]["rules_by_actor"].get(event["actor_id"])
+        )
+        actual = payload["priors"] if kind == "adult_personality_seeded" else payload["rules"]
+        _require(actual == expected, "adult seed values differ from the selected pack")
+        if kind == "adult_personality_seeded":
+            _require(
+                payload["initialization_source"] == "adult_initialization_prior",
+                "adult personality initialization source is invalid",
+            )
+    elif kind == "adult_personality_assessed":
+        _require(
+            set(payload)
+            == {
+                "decision_id",
+                "personality_event_id",
+                "rule_event_id",
+                "adjustments",
+                "pack_refs",
+            },
+            "adult personality assessment fields are invalid",
+        )
+        _require(
+            event["schema_version"]
+            in {
+                RESIDENT_ADULT_EVENT_SCHEMA_VERSION,
+                RESIDENT_LEARNING_EVENT_SCHEMA_VERSION,
+                RESIDENT_RELATION_EVENT_SCHEMA_VERSION,
+                RESIDENT_THREAT_EVENT_SCHEMA_VERSION,
+                RESIDENT_COORDINATION_EVENT_SCHEMA_VERSION,
+                RESIDENT_PARENT_EVENT_SCHEMA_VERSION,
+                RESIDENT_INFORMATION_EVENT_SCHEMA_VERSION,
+            },
+            "adult personality assessment requires event-v6, event-v7, or event-v8",
+        )
+        personality_parents = [
+            parent for parent in parents if parent["kind"] == "adult_personality_seeded"
+        ]
+        rule_parents = [
+            parent for parent in parents if parent["kind"] == "adult_rules_seeded"
+        ]
+        feasibility_parents = [
+            parent
+            for parent in parents
+            if parent["kind"] == "candidate_feasibility_assessed"
+        ]
+        _require(
+            len(personality_parents) == len(rule_parents) == len(feasibility_parents) == 1,
+            "adult personality assessment requires personality, rule, and feasibility parents",
+        )
+        _require(
+            payload["personality_event_id"] == personality_parents[0]["event_id"]
+            and payload["rule_event_id"] == rule_parents[0]["event_id"]
+            and all(parent["actor_id"] == event["actor_id"] for parent in parents),
+            "adult personality assessment parent identity is invalid",
+        )
+        adjustments = payload["adjustments"]
+        adjustment_keys = set(_mapping_keys(adjustments))
+        _require(
+            isinstance(adjustments, Mapping)
+            and not adjustment_keys.intersection(
+                {"action", "candidate", "candidate_signature", "selected_signature"}
+            ),
+            "adult personality assessment cannot select or create an action",
+        )
+        _require(
+            isinstance(payload["pack_refs"], Mapping)
+            and set(payload["pack_refs"])
+            == {PACK_KIND_PERSONALITY, PACK_KIND_RULE_SEEDS},
+            "adult personality assessment pack refs are invalid",
+        )
+        _require(
+            payload["pack_refs"]
+            == {
+                PACK_KIND_PERSONALITY: personality_parents[0]["payload"][
+                    "pack_ref"
+                ],
+                PACK_KIND_RULE_SEEDS: rule_parents[0]["payload"]["pack_ref"],
+            },
+            "adult personality assessment pack refs differ from seed parents",
+        )
+    elif kind == "agency_knowledge_seeded":
+        _require(
+            set(payload) == {"actor_id", "knowledge_items", "pack_ref"},
+            "agency knowledge seed fields are invalid",
+        )
+        _require(
+            len(parents) == 1 and parents[0]["kind"] == "world_initialized",
+            "agency knowledge seed requires exactly the root parent",
+        )
+        _require(
+            event["tick"] == 0
+            and payload["actor_id"] == event["actor_id"] == event["owner_actor_id"],
+            "agency knowledge seed owner or tick is invalid",
+        )
+        root_contract = parents[0]["payload"].get("resident_agency")
+        _require(isinstance(root_contract, Mapping), "agency knowledge root contract is unavailable")
+        parent_contract = parents[0]["payload"].get("resident_parent")
+        expected_pack = (
+            resolve_resident_parent_effective_agency_pack(
+                parent_contract, root_contract
+            )
+            if isinstance(parent_contract, Mapping)
+            else resolve_resident_agency_pack(root_contract)
+        )
+        _require(
+            payload["pack_ref"]
+            == {
+                "pack_id": expected_pack["pack_id"],
+                "pack_version": expected_pack["pack_version"],
+                "packet_id": expected_pack["packet_id"],
+            },
+            "agency knowledge seed pack differs from root execution",
+        )
+        matching_packs = [
+            pack
+            for pack in root_contract.get("parameter_registry", {}).get("packs", [])
+            if {
+                "pack_id": pack.get("pack_id"),
+                "pack_version": pack.get("pack_version"),
+                "packet_id": pack.get("packet_id"),
+            }
+            == payload["pack_ref"]
+        ]
+        _require(len(matching_packs) == 1, "agency knowledge seed pack must resolve exactly once")
+        expected_items = expected_pack.get("values", {}).get(
+            "knowledge_seeds_by_actor", {}
+        ).get(event["actor_id"])
+        _require(
+            isinstance(expected_items, list)
+            and payload["knowledge_items"] == expected_items,
+            "agency knowledge items differ from the selected pack",
+        )
+    elif kind == "need_signals_derived":
+        _require(
+            set(payload)
+            == {"decision_id", "signals", "body_channels_sha256", "pack_ref"},
+            "need-signals event fields are invalid",
+        )
+        _require(
+            isinstance(payload["signals"], list),
+            "need-signals event requires an explicit signal list",
+        )
+        signal_ids: list[str] = []
+        required_signal_fields = {
+            "schema_version",
+            "signal_id",
+            "actor_id",
+            "domain",
+            "current_condition",
+            "acceptable_range",
+            "direction_and_rate",
+            "estimated_time_to_harm",
+            "reversibility",
+            "certainty_and_evidence",
+            "currently_blocked_by",
+            "source_event_ids",
+        }
+        for signal in payload["signals"]:
+            _require(
+                isinstance(signal, Mapping)
+                and set(signal) == required_signal_fields
+                and signal.get("actor_id") == event["actor_id"],
+                "need signal fields or owner are invalid",
+            )
+            signal_ids.append(signal["signal_id"])
+            _require(
+                set(signal["source_event_ids"]).issubset(parent_by_id),
+                "need signal source must be a direct event parent",
+            )
+        _require(len(signal_ids) == len(set(signal_ids)), "need signal IDs must be unique")
+        _require(
+            any(parent["kind"] == "observation_recorded" for parent in parents),
+            "need signal derivation requires its current observation",
+        )
+    elif kind == "goal_transitioned":
+        _require(
+            set(payload) == {"decision_id", "goals", "pack_ref"},
+            "goal-transition event fields are invalid",
+        )
+        need_parents = [parent for parent in parents if parent["kind"] == "need_signals_derived"]
+        _require(len(need_parents) == 1, "goal transition requires exactly one need parent")
+        _require(
+            payload["decision_id"] == need_parents[0]["payload"].get("decision_id"),
+            "goal transition decision differs from its need parent",
+        )
+        _require(isinstance(payload["goals"], list), "goal transition requires a goal list")
+        goal_ids: list[str] = []
+        for goal in payload["goals"]:
+            _require(
+                isinstance(goal, Mapping)
+                and goal.get("actor_id") == event["actor_id"]
+                and goal.get("status")
+                in {"active", "paused", "completed", "failed", "replaced"},
+                "goal transition record is invalid",
+            )
+            goal_ids.append(goal.get("goal_id"))
+            prior_goal_event_id = goal.get("prior_goal_event_id")
+            if prior_goal_event_id is not None:
+                _require(
+                    prior_goal_event_id in parent_by_id
+                    and parent_by_id[prior_goal_event_id]["kind"] == "goal_transitioned",
+                    "goal prior head must be a direct goal-transition parent",
+                )
+        _require(len(goal_ids) == len(set(goal_ids)), "goal IDs must be unique")
     # @section:observation_evidence_events - 观察投影与直接证据约束
     elif kind == "observation_recorded":
         observed = payload.get("observed_event_ids")
@@ -2148,6 +3975,7 @@ def validate_event_semantics(event: Mapping[str, Any], parents: Sequence[Mapping
                     "memory_cause_recorded",
                     "practice_memory_recorded",
                     "practice_memory_revised",
+                    "resident_rule_recalled",
                 },
                 "activated memory must be a direct memory parent",
             )
@@ -2197,6 +4025,109 @@ def validate_event_semantics(event: Mapping[str, Any], parents: Sequence[Mapping
             )
         else:
             _require(payload.get("decision_target") is None, "unprepared candidate set declares a decision target")
+    elif kind == "candidate_feasibility_assessed":
+        _require(
+            set(payload)
+            == {"decision_id", "candidate_event_id", "assessments", "pack_ref"},
+            "candidate-feasibility event fields are invalid",
+        )
+        candidate_parents = [
+            parent for parent in parents if parent["kind"] == "candidates_generated"
+        ]
+        _require(
+            len(candidate_parents) == 1,
+            "candidate feasibility requires exactly one candidate-set parent",
+        )
+        generated = candidate_parents[0]["payload"]
+        _require(
+            payload["candidate_event_id"] == candidate_parents[0]["event_id"]
+            and payload["decision_id"] == generated.get("decision_id"),
+            "candidate feasibility differs from its candidate set",
+        )
+        signatures = {
+            item["signature"] for item in generated.get("candidates", [])
+        }
+        assessments = payload["assessments"]
+        _require(
+            isinstance(assessments, Mapping) and set(assessments) == signatures,
+            "candidate feasibility must exactly cover generated candidates",
+        )
+        for signature, assessment in assessments.items():
+            _require(
+                isinstance(assessment, Mapping)
+                and assessment.get("status") in {"startable", "known_blocked"},
+                f"candidate feasibility assessment is invalid: {signature}",
+            )
+            blockers = assessment.get("blocker_codes")
+            _require(
+                isinstance(blockers, list)
+                and (
+                    (assessment["status"] == "known_blocked" and bool(blockers))
+                    or (assessment["status"] == "startable" and not blockers)
+                ),
+                f"candidate feasibility blocker evidence is invalid: {signature}",
+            )
+    elif kind == "candidates_compared":
+        _require(
+            set(payload)
+            == {
+                "decision_id",
+                "candidate_event_id",
+                "feasibility_event_id",
+                "comparison",
+                "pack_ref",
+            },
+            "candidate-comparison event fields are invalid",
+        )
+        candidate_parents = [
+            parent for parent in parents if parent["kind"] == "candidates_generated"
+        ]
+        feasibility_parents = [
+            parent
+            for parent in parents
+            if parent["kind"] == "candidate_feasibility_assessed"
+        ]
+        _require(
+            len(candidate_parents) == 1 and len(feasibility_parents) == 1,
+            "candidate comparison requires candidate and feasibility parents",
+        )
+        _require(
+            payload["candidate_event_id"] == candidate_parents[0]["event_id"]
+            and payload["feasibility_event_id"]
+            == feasibility_parents[0]["event_id"]
+            and payload["decision_id"]
+            == candidate_parents[0]["payload"].get("decision_id")
+            == feasibility_parents[0]["payload"].get("decision_id"),
+            "candidate comparison parent identity is invalid",
+        )
+        comparison = payload["comparison"]
+        required_comparison_fields = {
+            "feasible_signatures",
+            "pairwise_relations",
+            "nondominated_frontier",
+            "preserved_unselected",
+            "unresolved_signatures",
+            "tie_break_record",
+            "selected_signature",
+        }
+        _require(
+            isinstance(comparison, Mapping)
+            and set(comparison) == required_comparison_fields,
+            "candidate comparison result fields are invalid",
+        )
+        assessments = feasibility_parents[0]["payload"]["assessments"]
+        startable = {
+            signature
+            for signature, assessment in assessments.items()
+            if assessment["status"] == "startable"
+        }
+        _require(
+            set(comparison["feasible_signatures"]) == startable
+            and set(comparison["nondominated_frontier"]).issubset(startable)
+            and comparison["selected_signature"]
+            in comparison["nondominated_frontier"],
+            "candidate comparison selected or frontier membership is invalid",
+        )
     elif kind == "candidate_selected":
         candidate_parents = [parent for parent in parents if parent["kind"] == "candidates_generated"]
         _require(len(candidate_parents) == 1, "selection requires exactly one candidate-set parent")
@@ -2214,6 +4145,44 @@ def validate_event_semantics(event: Mapping[str, Any], parents: Sequence[Mapping
             == generated.get("candidate_body_effect_commitments", {}).get(selected_signature),
             "selection body effects were not generated for the selected candidate",
         )
+        if event["schema_version"] in {
+            RESIDENT_AGENCY_EVENT_SCHEMA_VERSION,
+            RESIDENT_ADULT_EVENT_SCHEMA_VERSION,
+            RESIDENT_LEARNING_EVENT_SCHEMA_VERSION,
+            RESIDENT_RELATION_EVENT_SCHEMA_VERSION,
+            RESIDENT_THREAT_EVENT_SCHEMA_VERSION,
+            RESIDENT_COORDINATION_EVENT_SCHEMA_VERSION,
+            RESIDENT_PARENT_EVENT_SCHEMA_VERSION,
+            RESIDENT_INFORMATION_EVENT_SCHEMA_VERSION,
+        }:
+            comparison_parents = [
+                parent for parent in parents if parent["kind"] == "candidates_compared"
+            ]
+            _require(
+                len(comparison_parents) == 1,
+                "M4A selection requires exactly one comparison parent",
+            )
+            comparison = comparison_parents[0]["payload"]["comparison"]
+            _require(
+                payload.get("choice_source")
+                in {"autonomous_comparison", "player_input"},
+                "M4A selection choice source is invalid",
+            )
+            if payload["choice_source"] == "autonomous_comparison":
+                _require(
+                    selected_signature == comparison["selected_signature"],
+                    "autonomous M4A selection differs from comparison",
+                )
+            else:
+                _require(
+                    selected_signature in comparison["feasible_signatures"],
+                    "player M4A selection is not startable",
+                )
+            _require(
+                isinstance(payload.get("selection_reason"), str)
+                and bool(payload["selection_reason"]),
+                "M4A selection requires a named reason",
+            )
     # @section:action_attempt_and_settlement_events - 行动尝试、世界步仲裁与结算绑定
     elif kind == "action_attempted":
         selections = [parent for parent in parents if parent["kind"] == "candidate_selected"]
@@ -2426,6 +4395,19 @@ def validate_event_semantics(event: Mapping[str, Any], parents: Sequence[Mapping
             settlement.get("location_id") == pending.get("from_scene_id"),
             "move_paused settlement location must remain its pending origin",
         )
+    elif kind == "resident_body_support_applied":
+        settlements = [
+            parent for parent in parents if parent["kind"] == "action_settled"
+        ]
+        _require(
+            len(parents) == 1 and len(settlements) == 1,
+            "resident body support requires exactly one action settlement",
+        )
+        _require(
+            settlements[0]["payload"].get("status") == "COMPLETED",
+            "rejected rest cannot produce body support",
+        )
+        _validate_action_fact_commitment(event, settlements[0])
     elif kind in WORLD_MUTATION_KINDS:
         settlements = [
             parent
@@ -2963,3 +4945,4 @@ def validate_event_semantics(event: Mapping[str, Any], parents: Sequence[Mapping
         _require(payload.get("physical_commitment") == expected_commitment, "environment settlement commitment mismatch")
         _require(payload.get("status") in {"COMPLETED", "REJECTED"}, "invalid environment settlement status")
         _require(isinstance(payload.get("reason"), str) and bool(payload["reason"]), "environment settlement requires a reason")
+    RESIDENT_CARE_FACT_SCHEMA_VERSION,

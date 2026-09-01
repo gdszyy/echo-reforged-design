@@ -14,23 +14,40 @@ byte-equivalent journals.
 from __future__ import annotations
 
 from copy import deepcopy
-from typing import Any, Mapping
+from typing import Any, Mapping, Sequence
 
 from .canonical import sha256_json
 from .engine import EcosystemEngine
 from .errors import ContractViolation
-from .intent import IntentDirective, copy_validated_directive
+from .intent import (
+    CandidateChoiceDirective,
+    IntentDirective,
+    copy_validated_candidate_choice,
+    copy_validated_directive,
+)
 from .mine_world_fixture import build_mine_world_config
 from .model import (
     WORLD_STEP_CONFIG_SCHEMA_VERSION,
     WORLD_STEP_RUNTIME_MODE,
     validate_config,
 )
+from .resident_agency import RESIDENT_AGENCY_CONFIG_SCHEMA_VERSION
+from .resident_agency_fixture import (
+    M4A_PLAYER_ACTOR_ID,
+    M4A_PLAYER_CHOICE_DRIVER_ID,
+    M4A_PLAYER_CHOICE_POLICY_SHA256,
+    create_resident_agency_fixture,
+)
+from .resident_body import (
+    CALIBRATION_MODE,
+    HOLDOUT_MODE,
+    require_holdout_fixture_authorization,
+)
 
 
 LIVE_MINE_WORLD_PLAYER_ACTOR_ID = "p003"
 LIVE_MINE_WORLD_DRIVER_ID = "mcsk-live-mine-player-intent-v1"
-LIVE_MINE_WORLD_POLICY_SCHEMA_VERSION = "mcsk-live-player-intent-policy-v1"
+LIVE_MINE_WORLD_POLICY_SCHEMA_VERSION = "mcsk-live-player-intent-policy-v2"
 LIVE_MINE_WORLD_POLICY_DESCRIPTOR = {
     "schema_version": LIVE_MINE_WORLD_POLICY_SCHEMA_VERSION,
     "player_actor_id": LIVE_MINE_WORLD_PLAYER_ACTOR_ID,
@@ -38,6 +55,8 @@ LIVE_MINE_WORLD_POLICY_DESCRIPTOR = {
     "move_target_source": "authoritative-adjacent-location-neighbor",
     "portal_movement_enabled": False,
     "session_absence_handling": "normalize-to-wait-before-authoritative-step",
+    "player_ineligible_handling": "observer-wait-without-player-attempt",
+    "player_death_world_handling": "world-continues",
 }
 LIVE_MINE_WORLD_POLICY_SHA256 = sha256_json(LIVE_MINE_WORLD_POLICY_DESCRIPTOR)
 
@@ -372,11 +391,223 @@ def advance_live_mine_world(
     driver = live_engine.intent_driver
     assert isinstance(driver, LivePlayerIntentDriver)
     try:
-        arm_live_player_intent(live_engine, intent)
+        try:
+            _require_player_eligible_next_step(live_engine)
+        except ContractViolation as exc:
+            if not isinstance(intent, Mapping) or dict(intent) != {"kind": "wait"}:
+                raise ContractViolation(
+                    "an ineligible or dead live player may only continue as an observer with wait"
+                ) from exc
+            # The lifecycle barrier will exclude or kill the player before
+            # preparation.  Leaving the one-shot driver unarmed produces no
+            # fabricated player attempt while every other resident still
+            # prepares, settles, and evolves in the same World Step.
+        else:
+            arm_live_player_intent(live_engine, intent)
         return live_engine.advance(1)
     finally:
         # The driver consumes a successful directive itself.  Clearing here
         # also prevents an unused value leaking into a later service request.
+        driver.clear()
+
+
+class ResidentAgencyPlayerChoiceDriver:
+    """One-shot player input that references a normal M4A candidate."""
+
+    driver_id = M4A_PLAYER_CHOICE_DRIVER_ID
+    policy_sha256 = M4A_PLAYER_CHOICE_POLICY_SHA256
+    player_actor_id = M4A_PLAYER_ACTOR_ID
+
+    def __init__(self) -> None:
+        self._armed_world_step: int | None = None
+        self._armed_intent: dict[str, Any] | None = None
+
+    @property
+    def is_armed(self) -> bool:
+        return self._armed_intent is not None
+
+    def arm(self, *, world_step: int, intent: Mapping[str, Any]) -> None:
+        if (
+            not isinstance(world_step, int)
+            or isinstance(world_step, bool)
+            or world_step <= 0
+        ):
+            raise ContractViolation("M4A player choice world step is invalid")
+        if self.is_armed:
+            raise ContractViolation("M4A player choice driver is already armed")
+        supplied = deepcopy(dict(intent))
+        if supplied.get("kind") == "wait":
+            if set(supplied) != _WAIT_INTENT_FIELDS:
+                raise ContractViolation("M4A wait intent fields must be exact")
+        elif supplied.get("kind") == "move":
+            if set(supplied) != _MOVE_INTENT_FIELDS:
+                raise ContractViolation("M4A move intent fields must be exact")
+            target = supplied.get("to_scene_id")
+            if (
+                not isinstance(target, str)
+                or not target
+                or target != target.strip()
+            ):
+                raise ContractViolation("M4A move target is invalid")
+        else:
+            raise ContractViolation("M4A player intent kind must be wait or move")
+        self._armed_world_step = world_step
+        self._armed_intent = supplied
+
+    def clear(self) -> None:
+        self._armed_world_step = None
+        self._armed_intent = None
+
+    def choice_for(
+        self,
+        *,
+        actor_id: str,
+        public_world_projection: Mapping[str, Any],
+        candidate_options: Sequence[Mapping[str, Any]],
+    ) -> CandidateChoiceDirective | None:
+        if actor_id != self.player_actor_id:
+            return None
+        world_step = public_world_projection.get("tick")
+        if (
+            self._armed_intent is None
+            or self._armed_world_step is None
+            or world_step != self._armed_world_step
+        ):
+            raise ContractViolation("M4A player choice is absent or armed for another step")
+        intent = deepcopy(self._armed_intent)
+        operation = "remain" if intent["kind"] == "wait" else "move"
+        matches = []
+        for option in candidate_options:
+            if not isinstance(option, Mapping):
+                raise ContractViolation("M4A candidate choice option is invalid")
+            commitment = option.get("physical_commitment")
+            candidate = option.get("candidate")
+            assessment = option.get("assessment")
+            if (
+                not isinstance(commitment, Mapping)
+                or not isinstance(candidate, Mapping)
+                or not isinstance(assessment, Mapping)
+                or commitment.get("operation") != operation
+            ):
+                continue
+            if operation == "move" and commitment.get("to_location_id") != intent.get(
+                "to_scene_id"
+            ):
+                continue
+            matches.append((candidate, assessment))
+        if len(matches) != 1:
+            raise ContractViolation(
+                "M4A player input does not resolve to exactly one generated candidate"
+            )
+        candidate, assessment = matches[0]
+        if assessment.get("status") != "startable":
+            raise ContractViolation("M4A player input candidate is not startable")
+        signature = candidate.get("signature")
+        if not isinstance(signature, str) or not signature:
+            raise ContractViolation("M4A player input candidate signature is invalid")
+        directive = copy_validated_candidate_choice(
+            CandidateChoiceDirective(
+                candidate_signature=signature,
+                selection_reason=(
+                    "player-requested-wait"
+                    if operation == "remain"
+                    else "player-selected-sourced-candidate"
+                ),
+            )
+        )
+        self.clear()
+        return directive
+
+
+def _require_resident_agency_live_engine(engine: Any) -> EcosystemEngine:
+    if not isinstance(engine, EcosystemEngine):
+        raise ContractViolation("M4A live choice requires an EcosystemEngine")
+    if engine.config.get("schema_version") != RESIDENT_AGENCY_CONFIG_SCHEMA_VERSION:
+        raise ContractViolation("M4A live choice requires config-v7")
+    driver = engine.candidate_choice_driver
+    if not isinstance(driver, ResidentAgencyPlayerChoiceDriver):
+        raise ContractViolation("M4A live engine lacks its player choice driver")
+    return engine
+
+
+def _preflight_resident_agency_player_intent(
+    engine: EcosystemEngine, intent: Mapping[str, Any]
+) -> None:
+    if not isinstance(intent, Mapping):
+        raise ContractViolation("M4A player intent must be an object")
+    state = engine.reducer.state
+    if state is None:
+        raise ContractViolation("M4A live engine has no authoritative state")
+    actor = state.get("actors", {}).get(M4A_PLAYER_ACTOR_ID)
+    if not isinstance(actor, Mapping) or not actor.get("alive"):
+        if dict(intent) == {"kind": "wait"}:
+            return
+        raise ContractViolation("an ineligible M4A player may only continue with wait")
+    supplied = deepcopy(dict(intent))
+    if supplied.get("kind") == "wait":
+        if set(supplied) != _WAIT_INTENT_FIELDS:
+            raise ContractViolation("M4A wait intent fields must be exact")
+        return
+    if supplied.get("kind") != "move" or set(supplied) != _MOVE_INTENT_FIELDS:
+        raise ContractViolation("M4A player intent must be exact wait or move")
+    target = supplied.get("to_scene_id")
+    current = actor.get("location_id")
+    if not isinstance(target, str) or not target or target != target.strip():
+        raise ContractViolation("M4A move target is invalid")
+    location = state.get("locations", {}).get(current)
+    if not isinstance(location, Mapping) or target not in location.get("neighbors", []):
+        raise ContractViolation("M4A move target is not an adjacent exit")
+    agency_actor = state["resident_agency"]["actors"][M4A_PLAYER_ACTOR_ID]
+    known_paths = [
+        item["physical_spec"]
+        for item in agency_actor["knowledge_items"]
+        if item["physical_spec"].get("operation") == "move"
+        and item["physical_spec"].get("from_location_id") == current
+        and item["physical_spec"].get("to_location_id") == target
+    ]
+    if len(known_paths) != 1:
+        raise ContractViolation("M4A move target is not one actor-known path candidate")
+    capability = state["resident_body"]["actors"][M4A_PLAYER_ACTOR_ID][
+        "capabilities"
+    ]["effective"]["movement_work_u64"]
+    if capability <= 0:
+        raise ContractViolation("M4A player body cannot start movement")
+
+
+def create_resident_agency_live_engine(
+    *, mode: str = CALIBRATION_MODE, authorize_holdout: bool = False
+) -> EcosystemEngine:
+    """Create an independent v7 reference live engine with signature-only input."""
+
+    require_holdout_fixture_authorization(
+        mode=mode, authorize_holdout=authorize_holdout
+    )
+    fixture = create_resident_agency_fixture(
+        mode=mode, authorize_holdout=authorize_holdout
+    )
+    return EcosystemEngine.create(
+        fixture.engine.config,
+        candidate_choice_driver=ResidentAgencyPlayerChoiceDriver(),
+    )
+
+
+def advance_resident_agency_live_world(
+    engine: EcosystemEngine, intent: Mapping[str, Any]
+) -> dict[str, Any]:
+    """Advance one v7 step; player input replaces only the selection result."""
+
+    live_engine = _require_resident_agency_live_engine(engine)
+    driver = live_engine.candidate_choice_driver
+    assert isinstance(driver, ResidentAgencyPlayerChoiceDriver)
+    _preflight_resident_agency_player_intent(live_engine, intent)
+    state = live_engine.reducer.state
+    assert state is not None
+    actor = state["actors"][M4A_PLAYER_ACTOR_ID]
+    try:
+        if actor["alive"]:
+            driver.arm(world_step=live_engine.current_tick + 1, intent=intent)
+        return live_engine.advance(1)
+    finally:
         driver.clear()
 
 
@@ -387,10 +618,13 @@ __all__ = [
     "LIVE_MINE_WORLD_POLICY_SCHEMA_VERSION",
     "LIVE_MINE_WORLD_POLICY_SHA256",
     "LivePlayerIntentDriver",
+    "ResidentAgencyPlayerChoiceDriver",
+    "advance_resident_agency_live_world",
     "advance_live_mine_world",
     "arm_live_player_intent",
     "build_live_mine_world_config",
     "build_live_player_intent_directive",
     "create_live_mine_world_engine",
     "create_live_mine_world_intent_driver",
+    "create_resident_agency_live_engine",
 ]

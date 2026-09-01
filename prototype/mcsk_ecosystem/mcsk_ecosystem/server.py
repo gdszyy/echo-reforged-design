@@ -134,6 +134,51 @@ class LiveSessionService(Protocol):
     ) -> Any: ...
 
 
+@runtime_checkable
+class ResidentLiveV2Service(Protocol):
+    """Optional source-bound resident session surface for game-read-v2."""
+
+    def resident_create_session(
+        self,
+        *,
+        request_id: str,
+        read_request: Mapping[str, Any],
+    ) -> Any: ...
+
+    def resident_resume_session(
+        self,
+        session_id: str,
+        *,
+        read_request: Mapping[str, Any],
+    ) -> Any: ...
+
+    def resident_step_session(
+        self,
+        session_id: str,
+        *,
+        request_id: str,
+        expected_world_step: int,
+        read_request: Mapping[str, Any],
+    ) -> Any: ...
+
+    def resident_evidence_page(
+        self,
+        session_id: str,
+        *,
+        read_request: Mapping[str, Any],
+        after_sequence: int,
+        limit: int,
+    ) -> Any: ...
+
+    def resident_evidence_detail(
+        self,
+        session_id: str,
+        *,
+        read_request: Mapping[str, Any],
+        evidence_id: str,
+    ) -> Any: ...
+
+
 AUDIT_VIEW = {
     "mode": "audit",
     "label": "世界事实 / 审计真值",
@@ -284,6 +329,174 @@ class ObserverRequestHandler(BaseHTTPRequestHandler):
         return path, query
 
     def _handle_api(self, method: str, path: str, query: dict[str, str]) -> None:
+        if path == "/api/resident-live/v2/sessions":
+            if method != "POST":
+                self._method_not_allowed()
+                return
+            self._expect_query(query, set())
+            payload = self._read_json_object("resident session create")
+            if set(payload) != {"request_id", "read_request"}:
+                raise RequestFailure(
+                    HTTPStatus.BAD_REQUEST,
+                    "invalid_resident_session_create",
+                    "resident session create fields must be exactly request_id and read_request",
+                )
+            request_id = self._identifier(payload["request_id"], "request_id")
+            read_request = payload["read_request"]
+            if not isinstance(read_request, dict):
+                raise RequestFailure(
+                    HTTPStatus.BAD_REQUEST,
+                    "invalid_resident_read_request",
+                    "read_request must be a JSON object",
+                )
+            self._send_json(
+                HTTPStatus.CREATED,
+                self._invoke(
+                    "resident_create_session",
+                    request_id=request_id,
+                    read_request=read_request,
+                ),
+            )
+            return
+
+        segments = path.strip("/").split("/")
+        if len(segments) >= 4 and segments[:4] == [
+            "api",
+            "resident-live",
+            "v2",
+            "sessions",
+        ]:
+            if len(segments) not in {6, 7}:
+                raise RequestFailure(
+                    HTTPStatus.NOT_FOUND,
+                    "route_not_found",
+                    "resident game API route does not exist",
+                )
+            if method != "POST":
+                self._method_not_allowed()
+                return
+            self._expect_query(query, set())
+            session_id = self._identifier(segments[4], "session_id")
+            operation = segments[5]
+            payload = self._read_json_object(f"resident session {operation}")
+            if operation == "resume" and len(segments) == 6:
+                if set(payload) != {"read_request"}:
+                    raise RequestFailure(
+                        HTTPStatus.BAD_REQUEST,
+                        "invalid_resident_resume",
+                        "resident resume fields must be exactly read_request",
+                    )
+                read_request = payload["read_request"]
+                if not isinstance(read_request, dict):
+                    raise RequestFailure(
+                        HTTPStatus.BAD_REQUEST,
+                        "invalid_resident_read_request",
+                        "read_request must be a JSON object",
+                    )
+                self._send_json(
+                    HTTPStatus.OK,
+                    self._invoke(
+                        "resident_resume_session",
+                        session_id,
+                        read_request=read_request,
+                    ),
+                )
+                return
+            if operation == "steps" and len(segments) == 6:
+                if set(payload) != {
+                    "request_id",
+                    "expected_world_step",
+                    "read_request",
+                }:
+                    raise RequestFailure(
+                        HTTPStatus.BAD_REQUEST,
+                        "invalid_resident_step",
+                        "resident step fields must be exactly request_id, expected_world_step, and read_request",
+                    )
+                request_id = self._identifier(payload["request_id"], "request_id")
+                expected_world_step = self._json_non_negative_integer(
+                    payload["expected_world_step"],
+                    "expected_world_step",
+                )
+                read_request = payload["read_request"]
+                if not isinstance(read_request, dict):
+                    raise RequestFailure(
+                        HTTPStatus.BAD_REQUEST,
+                        "invalid_resident_read_request",
+                        "read_request must be a JSON object",
+                    )
+                self._send_json(
+                    HTTPStatus.OK,
+                    self._invoke(
+                        "resident_step_session",
+                        session_id,
+                        request_id=request_id,
+                        expected_world_step=expected_world_step,
+                        read_request=read_request,
+                    ),
+                )
+                return
+            if operation == "evidence" and len(segments) == 6:
+                if set(payload) != {"read_request", "after_sequence", "limit"}:
+                    raise RequestFailure(
+                        HTTPStatus.BAD_REQUEST,
+                        "invalid_resident_evidence_page",
+                        "resident evidence page fields must be exactly read_request, after_sequence, and limit",
+                    )
+                read_request = payload["read_request"]
+                if not isinstance(read_request, dict):
+                    raise RequestFailure(
+                        HTTPStatus.BAD_REQUEST,
+                        "invalid_resident_read_request",
+                        "read_request must be a JSON object",
+                    )
+                after_sequence = self._json_non_negative_integer(
+                    payload["after_sequence"],
+                    "after_sequence",
+                )
+                limit = self._json_non_negative_integer(payload["limit"], "limit")
+                self._send_json(
+                    HTTPStatus.OK,
+                    self._invoke(
+                        "resident_evidence_page",
+                        session_id,
+                        read_request=read_request,
+                        after_sequence=after_sequence,
+                        limit=limit,
+                    ),
+                )
+                return
+            if operation == "evidence" and len(segments) == 7:
+                if set(payload) != {"read_request"}:
+                    raise RequestFailure(
+                        HTTPStatus.BAD_REQUEST,
+                        "invalid_resident_evidence_detail",
+                        "resident evidence detail fields must be exactly read_request",
+                    )
+                read_request = payload["read_request"]
+                if not isinstance(read_request, dict):
+                    raise RequestFailure(
+                        HTTPStatus.BAD_REQUEST,
+                        "invalid_resident_read_request",
+                        "read_request must be a JSON object",
+                    )
+                evidence_id = self._identifier(segments[6], "evidence_id")
+                self._send_json(
+                    HTTPStatus.OK,
+                    self._invoke(
+                        "resident_evidence_detail",
+                        session_id,
+                        read_request=read_request,
+                        evidence_id=evidence_id,
+                    ),
+                )
+                return
+            raise RequestFailure(
+                HTTPStatus.NOT_FOUND,
+                "route_not_found",
+                "resident game API route does not exist",
+            )
+
         if path == "/api/live/sessions":
             if method != "POST":
                 self._method_not_allowed()

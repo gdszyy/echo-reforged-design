@@ -1,6 +1,6 @@
 # prototype/mcsk_ecosystem/mcsk_ecosystem/contracts.py 函数索引
 
-> 确定性生成 | 总行数: 2965 | 定义数: 21 | 语言: python
+> 确定性生成 | 总行数: 4948 | 定义数: 25 | 语言: python
 > **本文件由仓库内 code-indexer 脚本自动生成，严禁手动编辑。**
 
 **巨型函数警告**：本文件包含 2 个实际范围超过 200 行的调用对象。
@@ -12,6 +12,9 @@
 | 限定名 | 类型 | 签名 | 备注 |
 |---|---|---|---|
 | `expected_primary_action_fact_kind` | function | `expected_primary_action_fact_kind(settlement_payload: Mapping[str, Any]) -> str \| None` |  |
+| `expected_event_evidence_type` | function | `expected_event_evidence_type(kind: str) -> str` |  |
+| `_mapping_keys` | function | `_mapping_keys(value: Any) -> list[str]` |  |
+| `_validate_naturalistic_settled_payload` | function | `_validate_naturalistic_settled_payload(event: Mapping[str, Any]) -> None` |  |
 | `_observable_practice_response_payload` | function | `_observable_practice_response_payload(event: Mapping[str, Any]) -> dict[str, Any]` |  |
 | `_trace_token_values` | function | `_trace_token_values(payload: Mapping[str, Any], prefix: str) -> list[str]` |  |
 | `_require` | function | `_require(condition: bool, message: str) -> None` |  |
@@ -28,6 +31,7 @@
 | `assert_no_forbidden_generative_semantics` | function | `assert_no_forbidden_generative_semantics(value: Any) -> None` |  |
 | `validate_event_shape` | function | `validate_event_shape(event: Mapping[str, Any]) -> None` |  |
 | `validate_direct_parent_kinds` | function | `validate_direct_parent_kinds(kind: str, parent_kinds: set[str]) -> None` |  |
+| `_require_coordination_pack_ref` | function | `_require_coordination_pack_ref(value: Any, pack_kind: str) -> None` |  |
 | `_validate_action_fact_commitment` | function | `_validate_action_fact_commitment(event: Mapping[str, Any], settlement: Mapping[str, Any]) -> None` | ⚠️ 巨型函数，见 @section 导航 |
 | `_root_object_context` | function | `_root_object_context(root_payload: Mapping[str, Any], object_id: str) -> dict[str, Any]` |  |
 | `_validate_world_step_resolution` | function | `_validate_world_step_resolution(event: Mapping[str, Any], parents: Sequence[Mapping[str, Any]]) -> None` |  |
@@ -39,6 +43,11 @@
 |---|---|---|
 | `validate_event_semantics` | `@section:clock_world_step_and_seed_events` | 时钟、世界步解析与初始物理事实 |
 | `validate_event_semantics` | `@section:actor_profile_seed_events` | 居民决策画像的种子承诺 |
+| `validate_event_semantics` | `@section:resident_learning_events` | M5 私有来源、规则版本与检索生命周期 |
+| `validate_event_semantics` | `@section:resident_coordination_events` | M7B per-person evidence chains |
+| `validate_event_semantics` | `@section:adult_prior_and_rule_seed_events` | M4B 成人先验、规则与纯调节评估 |
+| `validate_event_semantics` | `@section:resident_relation_events` | M6 private source, attribution, edge, and lifecycle |
+| `validate_event_semantics` | `@section:resident_threat_events` | M7A intent/contact/body/resource/observe/attribute separation |
 | `validate_event_semantics` | `@section:observation_evidence_events` | 观察投影与直接证据约束 |
 | `validate_event_semantics` | `@section:interpretation_evidence_events` | 私有解释与观察投影的一致性 |
 | `validate_event_semantics` | `@section:belief_memory_and_current_cue_events` | 信念、来源记忆与当前线索约束 |

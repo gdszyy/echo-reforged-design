@@ -8,6 +8,71 @@ from typing import Any, Mapping
 
 from .canonical import keyed_u64, sha256_json
 from .errors import ContractViolation
+from .resident_action import (
+    RESIDENT_ACTION_CONFIG_SCHEMA_VERSION,
+    validate_resident_action_contract,
+)
+from .resident_agency import (
+    RESIDENT_AGENCY_CONFIG_SCHEMA_VERSION,
+    pack_ref as agency_pack_ref,
+    resolve_resident_agency_pack,
+    validate_resident_agency_contract,
+)
+from .resident_adult import (
+    PACK_KIND_INTEGRATION,
+    RESIDENT_ADULT_CONFIG_SCHEMA_VERSION,
+    resolve_resident_adult_packs,
+    validate_resident_adult_contract,
+)
+from .resident_body import (
+    BODY_RESOURCE_FIELDS,
+    RESIDENT_BODY_CONFIG_SCHEMA_VERSION,
+    resolve_resident_body_pack,
+    validate_resident_body_contract,
+)
+from .resident_ecology import (
+    ECOLOGY_RESOURCES,
+    RESIDENT_ECOLOGY_CONFIG_SCHEMA_VERSION,
+    resolve_resident_ecology_pack,
+    validate_resident_ecology_contract,
+)
+from .resident_learning import (
+    PACK_KIND_INTEGRATION as PACK_KIND_LEARNING_INTEGRATION,
+    RESIDENT_LEARNING_CONFIG_SCHEMA_VERSION,
+    pack_ref as learning_pack_ref,
+    resolve_resident_learning_packs,
+    validate_resident_learning_contract,
+)
+from .resident_relation import (
+    PACK_KIND_INTEGRATION as PACK_KIND_RELATION_INTEGRATION,
+    RESIDENT_RELATION_CONFIG_SCHEMA_VERSION,
+    resolve_resident_relation_packs,
+    validate_resident_relation_contract,
+)
+from .resident_coordination import (
+    PACK_KIND_INTEGRATION as PACK_KIND_COORDINATION_INTEGRATION,
+    RESIDENT_COORDINATION_CONFIG_SCHEMA_VERSION,
+    resolve_resident_coordination_packs,
+    validate_resident_coordination_contract,
+)
+from .resident_threat import (
+    PACK_KIND_INTEGRATION as PACK_KIND_THREAT_INTEGRATION,
+    RESIDENT_THREAT_CONFIG_SCHEMA_VERSION,
+    pack_ref as threat_pack_ref,
+    resolve_resident_threat_packs,
+    validate_resident_threat_contract,
+)
+from .resident_parent import (
+    RESIDENT_PARENT_CONFIG_SCHEMA_VERSION,
+    materialize_resident_parent_calibration_contracts,
+    materialize_resident_parent_initial_fixture,
+    validate_resident_parent_initial_fixture_binding,
+    validate_resident_parent_contract,
+)
+from .resident_information import (
+    RESIDENT_INFORMATION_CONFIG_SCHEMA_VERSION,
+    validate_resident_information_contract,
+)
 
 
 CONFIG_SCHEMA_VERSION = "mcsk-ecosystem-config-v1"
@@ -15,6 +80,22 @@ CIVILIZATION_CONFIG_SCHEMA_VERSION = "mcsk-ecosystem-config-v2"
 WORLD_STEP_CONFIG_SCHEMA_VERSION = "mcsk-ecosystem-config-v3"
 WORLD_STEP_RUNTIME_MODE = "world_step_v1"
 GAME_READ_METADATA_SCHEMA_VERSION = "mcsk-game-scene-metadata-v1"
+WORLD_STEP_CONFIG_SCHEMA_VERSIONS = frozenset(
+    {
+        WORLD_STEP_CONFIG_SCHEMA_VERSION,
+        RESIDENT_ACTION_CONFIG_SCHEMA_VERSION,
+        RESIDENT_BODY_CONFIG_SCHEMA_VERSION,
+        RESIDENT_ECOLOGY_CONFIG_SCHEMA_VERSION,
+        RESIDENT_AGENCY_CONFIG_SCHEMA_VERSION,
+        RESIDENT_ADULT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_LEARNING_CONFIG_SCHEMA_VERSION,
+        RESIDENT_RELATION_CONFIG_SCHEMA_VERSION,
+        RESIDENT_THREAT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_COORDINATION_CONFIG_SCHEMA_VERSION,
+        RESIDENT_PARENT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_INFORMATION_CONFIG_SCHEMA_VERSION,
+    }
+)
 
 
 _SHA256_PATTERN = re.compile(r"[0-9a-f]{64}")
@@ -142,6 +223,432 @@ def default_world_step_config(*, seed: int = 20260722, actor_count: int = 8) -> 
     return config
 
 
+def migrate_world_step_config_to_resident_action_v4(
+    config: Mapping[str, Any],
+    *,
+    resident_action_contract: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Create a new step-zero v4 config from an exact v3 config.
+
+    This is deliberately not an archive/state migration.  The supplied v3
+    value is validated and left untouched; callers must provide the complete
+    Packet 2 contract explicitly so no behavior values can appear by default.
+    """
+
+    validate_config(config)
+    if config.get("schema_version") != WORLD_STEP_CONFIG_SCHEMA_VERSION:
+        raise ContractViolation(
+            "resident-action migration requires an exact config-v3 source"
+        )
+    validate_resident_action_contract(resident_action_contract)
+    migrated = deepcopy(dict(config))
+    migrated["schema_version"] = RESIDENT_ACTION_CONFIG_SCHEMA_VERSION
+    migrated["resident_action"] = deepcopy(dict(resident_action_contract))
+    validate_config(migrated)
+    return migrated
+
+
+def migrate_world_step_config_to_resident_body_v5(
+    config: Mapping[str, Any],
+    *,
+    resident_body_contract: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Create a new M3A reference run from an exact config-v3 source.
+
+    v4 remains a frozen FOUNDATION_ONLY contract and is intentionally not an
+    in-place migration source.  The caller supplies the complete body contract
+    and every executable value; this function adds no parameter defaults.
+    """
+
+    validate_config(config)
+    if config.get("schema_version") != WORLD_STEP_CONFIG_SCHEMA_VERSION:
+        raise ContractViolation(
+            "resident-body migration requires an exact config-v3 source"
+        )
+    actor_ids = [f"p{index:03d}" for index in range(config["actor_count"])]
+    location_ids = [item["location_id"] for item in config["locations"]]
+    validate_resident_body_contract(
+        resident_body_contract,
+        actor_ids=actor_ids,
+        location_ids=location_ids,
+        config_seed=config["seed"],
+    )
+    if not BODY_RESOURCE_FIELDS.issubset(config["resources"]):
+        raise ContractViolation(
+            "config-v5 requires explicit food/water/basic_care/thermal_support resources"
+        )
+    migrated = deepcopy(dict(config))
+    migrated["schema_version"] = RESIDENT_BODY_CONFIG_SCHEMA_VERSION
+    migrated["resident_body"] = deepcopy(dict(resident_body_contract))
+    validate_config(migrated)
+    return migrated
+
+
+def migrate_world_step_config_to_resident_ecology_v6(
+    config: Mapping[str, Any],
+    *,
+    resident_body_contract: Mapping[str, Any],
+    resident_ecology_contract: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Create a new M3B reference run from an exact config-v3 source.
+
+    M3B embeds the frozen M3A body contract and adds an independent ecology
+    registry.  Neither v4 nor v5 is downcast or mutated, and no ecology value
+    is synthesized here.
+    """
+
+    validate_config(config)
+    if config.get("schema_version") != WORLD_STEP_CONFIG_SCHEMA_VERSION:
+        raise ContractViolation(
+            "resident-ecology migration requires an exact config-v3 source"
+        )
+    actor_ids = [f"p{index:03d}" for index in range(config["actor_count"])]
+    location_ids = [item["location_id"] for item in config["locations"]]
+    validate_resident_body_contract(
+        resident_body_contract,
+        actor_ids=actor_ids,
+        location_ids=location_ids,
+        config_seed=config["seed"],
+    )
+    validate_resident_ecology_contract(
+        resident_ecology_contract,
+        location_ids=location_ids,
+        resources=config["resources"],
+        config_seed=config["seed"],
+    )
+    if not (BODY_RESOURCE_FIELDS | ECOLOGY_RESOURCES).issubset(
+        config["resources"]
+    ):
+        raise ContractViolation(
+            "config-v6 requires explicit body and ecology resources"
+        )
+    migrated = deepcopy(dict(config))
+    migrated["schema_version"] = RESIDENT_ECOLOGY_CONFIG_SCHEMA_VERSION
+    migrated["resident_body"] = deepcopy(dict(resident_body_contract))
+    migrated["resident_ecology"] = deepcopy(dict(resident_ecology_contract))
+    validate_config(migrated)
+    return migrated
+
+
+def migrate_world_step_config_to_resident_agency_v7(
+    config: Mapping[str, Any],
+    *,
+    resident_body_contract: Mapping[str, Any],
+    resident_ecology_contract: Mapping[str, Any],
+    resident_agency_contract: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Create one opt-in M4A run from an exact config-v3 source."""
+
+    validate_config(config)
+    if config.get("schema_version") != WORLD_STEP_CONFIG_SCHEMA_VERSION:
+        raise ContractViolation(
+            "resident-agency migration requires an exact config-v3 source"
+        )
+    actor_ids = [f"p{index:03d}" for index in range(config["actor_count"])]
+    location_ids = [item["location_id"] for item in config["locations"]]
+    validate_resident_body_contract(
+        resident_body_contract,
+        actor_ids=actor_ids,
+        location_ids=location_ids,
+        config_seed=config["seed"],
+    )
+    validate_resident_ecology_contract(
+        resident_ecology_contract,
+        location_ids=location_ids,
+        resources=config["resources"],
+        config_seed=config["seed"],
+    )
+    validate_resident_agency_contract(
+        resident_agency_contract,
+        actor_ids=actor_ids,
+        config_seed=config["seed"],
+    )
+    if not (BODY_RESOURCE_FIELDS | ECOLOGY_RESOURCES).issubset(config["resources"]):
+        raise ContractViolation(
+            "config-v7 requires explicit body and ecology resources"
+        )
+    migrated = deepcopy(dict(config))
+    migrated["schema_version"] = RESIDENT_AGENCY_CONFIG_SCHEMA_VERSION
+    migrated["resident_body"] = deepcopy(dict(resident_body_contract))
+    migrated["resident_ecology"] = deepcopy(dict(resident_ecology_contract))
+    migrated["resident_agency"] = deepcopy(dict(resident_agency_contract))
+    validate_config(migrated)
+    return migrated
+
+
+def migrate_resident_agency_config_to_resident_adult_v8(
+    config: Mapping[str, Any],
+    *,
+    resident_adult_contract: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Create one opt-in M4B run from an exact, validated config-v7 source."""
+
+    validate_config(config)
+    if config.get("schema_version") != RESIDENT_AGENCY_CONFIG_SCHEMA_VERSION:
+        raise ContractViolation(
+            "resident-adult migration requires an exact config-v7 source"
+        )
+    dependent_count = max(2, min(4, config["actor_count"] // 5))
+    actor_stages = {
+        f"p{index:03d}": "dependent" if index < dependent_count else "capable"
+        for index in range(config["actor_count"])
+    }
+    validate_resident_adult_contract(
+        resident_adult_contract,
+        actor_stages=actor_stages,
+        config_seed=config["seed"],
+    )
+    selected_adult_packs = resolve_resident_adult_packs(resident_adult_contract)
+    selected_agency_pack = resolve_resident_agency_pack(config["resident_agency"])
+    upstream_ref = selected_adult_packs[PACK_KIND_INTEGRATION]["values"][
+        "upstream_agency_pack_ref"
+    ]
+    if upstream_ref != agency_pack_ref(selected_agency_pack):
+        raise ContractViolation(
+            "resident-adult integration pack differs from the selected M4A pack"
+        )
+    migrated = deepcopy(dict(config))
+    migrated["schema_version"] = RESIDENT_ADULT_CONFIG_SCHEMA_VERSION
+    migrated["resident_adult"] = deepcopy(dict(resident_adult_contract))
+    validate_config(migrated)
+    return migrated
+
+
+def migrate_resident_adult_config_to_resident_learning_v9(
+    config: Mapping[str, Any],
+    *,
+    resident_learning_contract: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Create one opt-in M5 run from an exact, validated config-v8 source."""
+
+    validate_config(config)
+    if config.get("schema_version") != RESIDENT_ADULT_CONFIG_SCHEMA_VERSION:
+        raise ContractViolation(
+            "resident-learning migration requires an exact config-v8 source"
+        )
+    validate_resident_learning_contract(
+        resident_learning_contract, config_seed=config["seed"]
+    )
+    selected_learning_packs = resolve_resident_learning_packs(
+        resident_learning_contract
+    )
+    selected_adult_packs = resolve_resident_adult_packs(config["resident_adult"])
+    expected_adult_refs = {
+        kind: {
+            "pack_kind": kind,
+            "pack_id": pack["pack_id"],
+            "pack_version": pack["pack_version"],
+            "packet_id": pack["packet_id"],
+        }
+        for kind, pack in selected_adult_packs.items()
+    }
+    if selected_learning_packs[PACK_KIND_LEARNING_INTEGRATION]["values"][
+        "upstream_adult_pack_refs"
+    ] != expected_adult_refs:
+        raise ContractViolation(
+            "resident-learning integration pack differs from selected M4B packs"
+        )
+    migrated = deepcopy(dict(config))
+    migrated["schema_version"] = RESIDENT_LEARNING_CONFIG_SCHEMA_VERSION
+    migrated["resident_learning"] = deepcopy(dict(resident_learning_contract))
+    validate_config(migrated)
+    return migrated
+
+
+def migrate_resident_learning_config_to_resident_relation_v10(
+    config: Mapping[str, Any],
+    *,
+    resident_relation_contract: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Create one opt-in M6 run from an exact, validated config-v9 source."""
+
+    validate_config(config)
+    if config.get("schema_version") != RESIDENT_LEARNING_CONFIG_SCHEMA_VERSION:
+        raise ContractViolation(
+            "resident-relation migration requires an exact config-v9 source"
+        )
+    validate_resident_relation_contract(
+        resident_relation_contract,
+        config_seed=resident_relation_contract["execution"]["seed"],
+    )
+    selected_relation_packs = resolve_resident_relation_packs(
+        resident_relation_contract
+    )
+    selected_learning_packs = resolve_resident_learning_packs(
+        config["resident_learning"]
+    )
+    expected_learning_refs = {
+        kind: learning_pack_ref(pack)
+        for kind, pack in selected_learning_packs.items()
+    }
+    if selected_relation_packs[PACK_KIND_RELATION_INTEGRATION]["values"][
+        "upstream_learning_pack_refs"
+    ] != expected_learning_refs:
+        raise ContractViolation(
+            "resident-relation integration pack differs from selected M5 packs"
+        )
+    migrated = deepcopy(dict(config))
+    migrated["schema_version"] = RESIDENT_RELATION_CONFIG_SCHEMA_VERSION
+    migrated["resident_relation"] = deepcopy(dict(resident_relation_contract))
+    validate_config(migrated)
+    return migrated
+
+
+def migrate_resident_relation_config_to_resident_threat_v11(
+    config: Mapping[str, Any],
+    *,
+    resident_threat_contract: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Create one opt-in M7A run from an exact, validated config-v10 source."""
+
+    validate_config(config)
+    if config.get("schema_version") != RESIDENT_RELATION_CONFIG_SCHEMA_VERSION:
+        raise ContractViolation(
+            "resident-threat migration requires an exact config-v10 source"
+        )
+    validate_resident_threat_contract(
+        resident_threat_contract,
+        config_seed=resident_threat_contract["execution"]["seed"],
+    )
+    selected_threat_packs = resolve_resident_threat_packs(
+        resident_threat_contract
+    )
+    selected_relation_packs = resolve_resident_relation_packs(
+        config["resident_relation"]
+    )
+    expected_relation_refs = {
+        kind: threat_pack_ref(pack)
+        for kind, pack in selected_relation_packs.items()
+    }
+    if selected_threat_packs[PACK_KIND_THREAT_INTEGRATION]["values"][
+        "upstream_relation_pack_refs"
+    ] != expected_relation_refs:
+        raise ContractViolation(
+            "resident-threat integration pack differs from selected M6 packs"
+        )
+    migrated = deepcopy(dict(config))
+    migrated["schema_version"] = RESIDENT_THREAT_CONFIG_SCHEMA_VERSION
+    migrated["resident_threat"] = deepcopy(dict(resident_threat_contract))
+    validate_config(migrated)
+    return migrated
+
+
+def migrate_resident_relation_config_to_resident_coordination_v12(
+    config: Mapping[str, Any],
+    *,
+    resident_coordination_contract: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Create one opt-in M7B run from an exact, validated config-v10 source."""
+
+    validate_config(config)
+    if config.get("schema_version") != RESIDENT_RELATION_CONFIG_SCHEMA_VERSION:
+        raise ContractViolation(
+            "resident-coordination migration requires an exact config-v10 source"
+        )
+    validate_resident_coordination_contract(
+        resident_coordination_contract,
+        config_seed=resident_coordination_contract["execution"]["seed"],
+    )
+    selected_coordination_packs = resolve_resident_coordination_packs(
+        resident_coordination_contract
+    )
+    selected_relation_packs = resolve_resident_relation_packs(
+        config["resident_relation"]
+    )
+    expected_relation_refs = {
+        kind: {
+            "pack_kind": str(pack["pack_kind"]),
+            "pack_id": str(pack["pack_id"]),
+            "pack_version": str(pack["pack_version"]),
+            "packet_id": str(pack["packet_id"]),
+        }
+        for kind, pack in selected_relation_packs.items()
+    }
+    if selected_coordination_packs[PACK_KIND_COORDINATION_INTEGRATION]["values"][
+        "upstream_relation_pack_refs"
+    ] != expected_relation_refs:
+        raise ContractViolation(
+            "resident-coordination integration pack differs from selected M6 packs"
+        )
+    migrated = deepcopy(dict(config))
+    migrated["schema_version"] = RESIDENT_COORDINATION_CONFIG_SCHEMA_VERSION
+    migrated["resident_coordination"] = deepcopy(
+        dict(resident_coordination_contract)
+    )
+    validate_config(migrated)
+    return migrated
+
+
+def migrate_resident_relation_config_to_resident_parent_v13(
+    config: Mapping[str, Any],
+    *,
+    resident_threat_contract: Mapping[str, Any],
+    resident_coordination_contract: Mapping[str, Any],
+    resident_parent_contract: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Create the non-downcast M7A+M7B parent lineage from exact config-v10."""
+
+    validate_config(config)
+    if config.get("schema_version") != RESIDENT_RELATION_CONFIG_SCHEMA_VERSION:
+        raise ContractViolation(
+            "resident parent migration requires an exact config-v10 source"
+        )
+    validate_resident_parent_contract(
+        resident_parent_contract,
+        config_seed=config["seed"],
+        resident_threat_contract=resident_threat_contract,
+        resident_coordination_contract=resident_coordination_contract,
+    )
+    migrated = deepcopy(dict(config))
+    if resident_parent_contract["calibration_overlay"] is not None:
+        materialized = materialize_resident_parent_calibration_contracts(
+            resident_parent_contract=resident_parent_contract,
+            resident_body_contract=migrated["resident_body"],
+            resident_ecology_contract=migrated["resident_ecology"],
+            resident_agency_contract=migrated["resident_agency"],
+            resident_adult_contract=migrated["resident_adult"],
+            resident_learning_contract=migrated["resident_learning"],
+        )
+        migrated.update(materialized)
+        migrated["civilization"] = materialize_resident_parent_initial_fixture(
+            resident_parent_contract,
+            migrated["civilization"],
+        )
+    migrated["schema_version"] = RESIDENT_PARENT_CONFIG_SCHEMA_VERSION
+    migrated["resident_threat"] = deepcopy(dict(resident_threat_contract))
+    migrated["resident_coordination"] = deepcopy(
+        dict(resident_coordination_contract)
+    )
+    migrated["resident_parent"] = deepcopy(dict(resident_parent_contract))
+    validate_config(migrated)
+    return migrated
+
+
+def migrate_resident_parent_config_to_information_v14(
+    config: Mapping[str, Any],
+    *,
+    resident_information_contract: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Add P1 only to one exact config-v13 parent world."""
+
+    validate_config(config)
+    if config.get("schema_version") != RESIDENT_PARENT_CONFIG_SCHEMA_VERSION:
+        raise ContractViolation(
+            "resident information migration requires an exact config-v13 source"
+        )
+    validate_resident_information_contract(
+        resident_information_contract,
+        resident_parent_contract=config["resident_parent"],
+    )
+    migrated = deepcopy(dict(config))
+    migrated["schema_version"] = RESIDENT_INFORMATION_CONFIG_SCHEMA_VERSION
+    migrated["resident_information"] = deepcopy(
+        dict(resident_information_contract)
+    )
+    validate_config(migrated)
+    return migrated
+
+
 def _validate_game_read_metadata(
     value: Any,
     *,
@@ -243,6 +750,127 @@ def validate_config(config: Mapping[str, Any]) -> None:
         CIVILIZATION_CONFIG_SCHEMA_VERSION: required | {"civilization"},
         WORLD_STEP_CONFIG_SCHEMA_VERSION: required
         | {"civilization", "runtime_mode", "game_read"},
+        RESIDENT_ACTION_CONFIG_SCHEMA_VERSION: required
+        | {
+            "civilization",
+            "runtime_mode",
+            "game_read",
+            "resident_action",
+        },
+        RESIDENT_BODY_CONFIG_SCHEMA_VERSION: required
+        | {
+            "civilization",
+            "runtime_mode",
+            "game_read",
+            "resident_body",
+        },
+        RESIDENT_ECOLOGY_CONFIG_SCHEMA_VERSION: required
+        | {
+            "civilization",
+            "runtime_mode",
+            "game_read",
+            "resident_body",
+            "resident_ecology",
+        },
+        RESIDENT_AGENCY_CONFIG_SCHEMA_VERSION: required
+        | {
+            "civilization",
+            "runtime_mode",
+            "game_read",
+            "resident_body",
+            "resident_ecology",
+            "resident_agency",
+        },
+        RESIDENT_ADULT_CONFIG_SCHEMA_VERSION: required
+        | {
+            "civilization",
+            "runtime_mode",
+            "game_read",
+            "resident_body",
+            "resident_ecology",
+            "resident_agency",
+            "resident_adult",
+        },
+        RESIDENT_LEARNING_CONFIG_SCHEMA_VERSION: required
+        | {
+            "civilization",
+            "runtime_mode",
+            "game_read",
+            "resident_body",
+            "resident_ecology",
+            "resident_agency",
+            "resident_adult",
+            "resident_learning",
+        },
+        RESIDENT_RELATION_CONFIG_SCHEMA_VERSION: required
+        | {
+            "civilization",
+            "runtime_mode",
+            "game_read",
+            "resident_body",
+            "resident_ecology",
+            "resident_agency",
+            "resident_adult",
+            "resident_learning",
+            "resident_relation",
+        },
+        RESIDENT_THREAT_CONFIG_SCHEMA_VERSION: required
+        | {
+            "civilization",
+            "runtime_mode",
+            "game_read",
+            "resident_body",
+            "resident_ecology",
+            "resident_agency",
+            "resident_adult",
+            "resident_learning",
+            "resident_relation",
+            "resident_threat",
+        },
+        RESIDENT_COORDINATION_CONFIG_SCHEMA_VERSION: required
+        | {
+            "civilization",
+            "runtime_mode",
+            "game_read",
+            "resident_body",
+            "resident_ecology",
+            "resident_agency",
+            "resident_adult",
+            "resident_learning",
+            "resident_relation",
+            "resident_coordination",
+        },
+        RESIDENT_PARENT_CONFIG_SCHEMA_VERSION: required
+        | {
+            "civilization",
+            "runtime_mode",
+            "game_read",
+            "resident_body",
+            "resident_ecology",
+            "resident_agency",
+            "resident_adult",
+            "resident_learning",
+            "resident_relation",
+            "resident_threat",
+            "resident_coordination",
+            "resident_parent",
+        },
+        RESIDENT_INFORMATION_CONFIG_SCHEMA_VERSION: required
+        | {
+            "civilization",
+            "runtime_mode",
+            "game_read",
+            "resident_body",
+            "resident_ecology",
+            "resident_agency",
+            "resident_adult",
+            "resident_learning",
+            "resident_relation",
+            "resident_threat",
+            "resident_coordination",
+            "resident_parent",
+            "resident_information",
+        },
     }
     expected = expected_by_schema.get(
         schema_version,
@@ -253,7 +881,7 @@ def validate_config(config: Mapping[str, Any]) -> None:
     if schema_version not in expected_by_schema:
         raise ContractViolation("unsupported ecosystem config")
     if (
-        schema_version == WORLD_STEP_CONFIG_SCHEMA_VERSION
+        schema_version in WORLD_STEP_CONFIG_SCHEMA_VERSIONS
         and config["runtime_mode"] != WORLD_STEP_RUNTIME_MODE
     ):
         raise ContractViolation(
@@ -316,14 +944,14 @@ def validate_config(config: Mapping[str, Any]) -> None:
     }
     expected_rules = (
         world_step_rules
-        if schema_version == WORLD_STEP_CONFIG_SCHEMA_VERSION
+        if schema_version in WORLD_STEP_CONFIG_SCHEMA_VERSIONS
         else legacy_rules
     )
     if set(rules) != expected_rules:
         raise ContractViolation(f"rules fields must be exact: {sorted(expected_rules)}")
     if any(not isinstance(value, int) or isinstance(value, bool) or value <= 0 for value in rules.values()):
         raise ContractViolation("every rule value must be a positive integer")
-    if schema_version == WORLD_STEP_CONFIG_SCHEMA_VERSION:
+    if schema_version in WORLD_STEP_CONFIG_SCHEMA_VERSIONS:
         from .movement import MAX_U64
 
         for field in ("default_edge_work_u64", "mobility_work_unit_u64"):
@@ -335,7 +963,7 @@ def validate_config(config: Mapping[str, Any]) -> None:
         raise ContractViolation("the default source memory must be able to reach its activation threshold")
     if schema_version in {
         CIVILIZATION_CONFIG_SCHEMA_VERSION,
-        WORLD_STEP_CONFIG_SCHEMA_VERSION,
+        *WORLD_STEP_CONFIG_SCHEMA_VERSIONS,
     }:
         from .civilization import validate_civilization_config
 
@@ -344,10 +972,10 @@ def validate_config(config: Mapping[str, Any]) -> None:
             actor_count=config["actor_count"],
             location_ids=location_ids,
             allow_empty_spaces=(
-                schema_version == WORLD_STEP_CONFIG_SCHEMA_VERSION
+                schema_version in WORLD_STEP_CONFIG_SCHEMA_VERSIONS
             ),
         )
-    if schema_version == WORLD_STEP_CONFIG_SCHEMA_VERSION:
+    if schema_version in WORLD_STEP_CONFIG_SCHEMA_VERSIONS:
         _validate_game_read_metadata(
             config["game_read"],
             location_ids=location_ids,
@@ -367,6 +995,243 @@ def validate_config(config: Mapping[str, Any]) -> None:
                 raise ContractViolation(
                     f"positive {stock_field} requires location {location_id!r}"
                 )
+    if schema_version == RESIDENT_ACTION_CONFIG_SCHEMA_VERSION:
+        validate_resident_action_contract(config["resident_action"])
+    if schema_version in {
+        RESIDENT_BODY_CONFIG_SCHEMA_VERSION,
+        RESIDENT_ECOLOGY_CONFIG_SCHEMA_VERSION,
+        RESIDENT_AGENCY_CONFIG_SCHEMA_VERSION,
+        RESIDENT_ADULT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_LEARNING_CONFIG_SCHEMA_VERSION,
+        RESIDENT_RELATION_CONFIG_SCHEMA_VERSION,
+        RESIDENT_THREAT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_COORDINATION_CONFIG_SCHEMA_VERSION,
+        RESIDENT_PARENT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_INFORMATION_CONFIG_SCHEMA_VERSION,
+    }:
+        if not BODY_RESOURCE_FIELDS.issubset(resources):
+            raise ContractViolation(
+                "config-v5 requires explicit food/water/basic_care/thermal_support resources"
+            )
+        validate_resident_body_contract(
+            config["resident_body"],
+            actor_ids=[f"p{index:03d}" for index in range(config["actor_count"])],
+            location_ids=location_ids,
+            config_seed=config["seed"],
+        )
+        for pack in config["resident_body"]["parameter_registry"]["packs"]:
+            if (
+                pack["values"]["death_thresholds"]["age_at_or_above_ticks"]
+                != rules["maximum_age_ticks"]
+            ):
+                raise ContractViolation(
+                    "every body pack age-death threshold must equal the explicit config rule"
+                )
+            for actor_id, profile in pack["values"]["actor_profiles"].items():
+                if (
+                    profile["base_capabilities"]["carry_capacity_u64"]
+                    != config["civilization"]["actor_capacities"][actor_id]
+                ):
+                    raise ContractViolation(
+                        "body base carry capacity must equal the explicit civilization body capacity"
+                    )
+    if schema_version in {
+        RESIDENT_ECOLOGY_CONFIG_SCHEMA_VERSION,
+        RESIDENT_AGENCY_CONFIG_SCHEMA_VERSION,
+        RESIDENT_ADULT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_LEARNING_CONFIG_SCHEMA_VERSION,
+        RESIDENT_RELATION_CONFIG_SCHEMA_VERSION,
+        RESIDENT_THREAT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_COORDINATION_CONFIG_SCHEMA_VERSION,
+        RESIDENT_PARENT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_INFORMATION_CONFIG_SCHEMA_VERSION,
+    }:
+        if not (BODY_RESOURCE_FIELDS | ECOLOGY_RESOURCES).issubset(resources):
+            raise ContractViolation(
+                "config-v6 requires explicit body and ecology resources"
+            )
+        validate_resident_ecology_contract(
+            config["resident_ecology"],
+            location_ids=location_ids,
+            resources=resources,
+            config_seed=config["seed"],
+        )
+        for body_pack in config["resident_body"]["parameter_registry"]["packs"]:
+            if any(
+                environment["thermal_delta_i64"] != 0
+                for environment in body_pack["values"]["environment_by_location"].values()
+            ):
+                raise ContractViolation(
+                    "config-v6 body environment thermal deltas must be zero; ecology owns location exposure"
+                )
+    if schema_version in {
+        RESIDENT_AGENCY_CONFIG_SCHEMA_VERSION,
+        RESIDENT_ADULT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_LEARNING_CONFIG_SCHEMA_VERSION,
+        RESIDENT_RELATION_CONFIG_SCHEMA_VERSION,
+        RESIDENT_THREAT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_COORDINATION_CONFIG_SCHEMA_VERSION,
+        RESIDENT_PARENT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_INFORMATION_CONFIG_SCHEMA_VERSION,
+    }:
+        validate_resident_agency_contract(
+            config["resident_agency"],
+            actor_ids=[f"p{index:03d}" for index in range(config["actor_count"])],
+            config_seed=config["seed"],
+        )
+    if schema_version in {
+        RESIDENT_ADULT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_LEARNING_CONFIG_SCHEMA_VERSION,
+        RESIDENT_RELATION_CONFIG_SCHEMA_VERSION,
+        RESIDENT_THREAT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_COORDINATION_CONFIG_SCHEMA_VERSION,
+        RESIDENT_PARENT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_INFORMATION_CONFIG_SCHEMA_VERSION,
+    }:
+        dependent_count = max(2, min(4, config["actor_count"] // 5))
+        actor_stages = {
+            f"p{index:03d}": "dependent" if index < dependent_count else "capable"
+            for index in range(config["actor_count"])
+        }
+        validate_resident_adult_contract(
+            config["resident_adult"],
+            actor_stages=actor_stages,
+            config_seed=config["seed"],
+        )
+        selected_adult_packs = resolve_resident_adult_packs(
+            config["resident_adult"]
+        )
+        if selected_adult_packs[PACK_KIND_INTEGRATION]["values"][
+            "upstream_agency_pack_ref"
+        ] != agency_pack_ref(resolve_resident_agency_pack(config["resident_agency"])):
+            raise ContractViolation(
+                "config-v8 adult integration must reference its selected M4A pack"
+            )
+    if schema_version in {
+        RESIDENT_LEARNING_CONFIG_SCHEMA_VERSION,
+        RESIDENT_RELATION_CONFIG_SCHEMA_VERSION,
+        RESIDENT_THREAT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_COORDINATION_CONFIG_SCHEMA_VERSION,
+        RESIDENT_PARENT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_INFORMATION_CONFIG_SCHEMA_VERSION,
+    }:
+        validate_resident_learning_contract(
+            config["resident_learning"], config_seed=config["seed"]
+        )
+        selected_learning_packs = resolve_resident_learning_packs(
+            config["resident_learning"]
+        )
+        expected_adult_refs = {
+            kind: {
+                "pack_kind": kind,
+                "pack_id": pack["pack_id"],
+                "pack_version": pack["pack_version"],
+                "packet_id": pack["packet_id"],
+            }
+            for kind, pack in selected_adult_packs.items()
+        }
+        if selected_learning_packs[PACK_KIND_LEARNING_INTEGRATION]["values"][
+            "upstream_adult_pack_refs"
+        ] != expected_adult_refs:
+            raise ContractViolation(
+                "config-v9 learning integration must reference selected M4B packs"
+            )
+    if schema_version in {
+        RESIDENT_RELATION_CONFIG_SCHEMA_VERSION,
+        RESIDENT_THREAT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_COORDINATION_CONFIG_SCHEMA_VERSION,
+        RESIDENT_PARENT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_INFORMATION_CONFIG_SCHEMA_VERSION,
+    }:
+        validate_resident_relation_contract(
+            config["resident_relation"], config_seed=config["seed"]
+        )
+        selected_relation_packs = resolve_resident_relation_packs(
+            config["resident_relation"]
+        )
+        expected_learning_refs = {
+            kind: learning_pack_ref(pack)
+            for kind, pack in selected_learning_packs.items()
+        }
+        if selected_relation_packs[PACK_KIND_RELATION_INTEGRATION]["values"][
+            "upstream_learning_pack_refs"
+        ] != expected_learning_refs:
+            raise ContractViolation(
+                "config-v10 relation integration must reference selected M5 packs"
+            )
+    if schema_version in {
+        RESIDENT_THREAT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_PARENT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_INFORMATION_CONFIG_SCHEMA_VERSION,
+    }:
+        validate_resident_threat_contract(
+            config["resident_threat"], config_seed=config["seed"]
+        )
+        selected_threat_packs = resolve_resident_threat_packs(
+            config["resident_threat"]
+        )
+        expected_relation_refs = {
+            kind: threat_pack_ref(pack)
+            for kind, pack in selected_relation_packs.items()
+        }
+        if selected_threat_packs[PACK_KIND_THREAT_INTEGRATION]["values"][
+            "upstream_relation_pack_refs"
+        ] != expected_relation_refs:
+            raise ContractViolation(
+                "config-v11 threat integration must reference selected M6 packs"
+            )
+    if schema_version in {
+        RESIDENT_COORDINATION_CONFIG_SCHEMA_VERSION,
+        RESIDENT_PARENT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_INFORMATION_CONFIG_SCHEMA_VERSION,
+    }:
+        validate_resident_coordination_contract(
+            config["resident_coordination"], config_seed=config["seed"]
+        )
+        selected_coordination_packs = resolve_resident_coordination_packs(
+            config["resident_coordination"]
+        )
+        expected_relation_refs = {
+            kind: {
+                "pack_kind": str(pack["pack_kind"]),
+                "pack_id": str(pack["pack_id"]),
+                "pack_version": str(pack["pack_version"]),
+                "packet_id": str(pack["packet_id"]),
+            }
+            for kind, pack in selected_relation_packs.items()
+        }
+        if selected_coordination_packs[PACK_KIND_COORDINATION_INTEGRATION][
+            "values"
+        ]["upstream_relation_pack_refs"] != expected_relation_refs:
+            raise ContractViolation(
+                "config-v12 coordination integration must reference selected M6 packs"
+            )
+    if schema_version in {
+        RESIDENT_PARENT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_INFORMATION_CONFIG_SCHEMA_VERSION,
+    }:
+        validate_resident_parent_contract(
+            config["resident_parent"],
+            config_seed=config["seed"],
+            resident_threat_contract=config["resident_threat"],
+            resident_coordination_contract=config["resident_coordination"],
+            resident_body_contract=config["resident_body"],
+            resident_ecology_contract=config["resident_ecology"],
+            resident_agency_contract=config["resident_agency"],
+            resident_adult_contract=config["resident_adult"],
+            resident_learning_contract=config["resident_learning"],
+            require_materialized_calibration=(
+                config["resident_parent"]["calibration_overlay"] is not None
+            ),
+        )
+        validate_resident_parent_initial_fixture_binding(
+            config["resident_parent"], config["civilization"]
+        )
+    if schema_version == RESIDENT_INFORMATION_CONFIG_SCHEMA_VERSION:
+        validate_resident_information_contract(
+            config["resident_information"],
+            resident_parent_contract=config["resident_parent"],
+        )
 
 
 def build_initial_payload(config: Mapping[str, Any]) -> dict[str, Any]:
@@ -412,7 +1277,7 @@ def build_initial_payload(config: Mapping[str, Any]) -> dict[str, Any]:
             "mobility_u64": 2 if stage == "capable" else 1,
             "carry_capacity_u64": 3 if stage == "capable" else 1,
         }
-        if config["schema_version"] == WORLD_STEP_CONFIG_SCHEMA_VERSION:
+        if config["schema_version"] in WORLD_STEP_CONFIG_SCHEMA_VERSIONS:
             actor["pending_move"] = None
         actors.append(actor)
         balances = {resource: 0 for resource in resources}
@@ -470,7 +1335,7 @@ def build_initial_payload(config: Mapping[str, Any]) -> dict[str, Any]:
             marker=stocks["outpost_store_marker"],
         ),
     ]
-    if config["schema_version"] == WORLD_STEP_CONFIG_SCHEMA_VERSION:
+    if config["schema_version"] in WORLD_STEP_CONFIG_SCHEMA_VERSIONS:
         accounts.extend(
             item
             for item in ambient_accounts
@@ -485,6 +1350,73 @@ def build_initial_payload(config: Mapping[str, Any]) -> dict[str, Any]:
             account("sink:transformed", "sink", "transformed", None),
         ]
     )
+    if config["schema_version"] in {
+        RESIDENT_BODY_CONFIG_SCHEMA_VERSION,
+        RESIDENT_ECOLOGY_CONFIG_SCHEMA_VERSION,
+        RESIDENT_AGENCY_CONFIG_SCHEMA_VERSION,
+        RESIDENT_ADULT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_LEARNING_CONFIG_SCHEMA_VERSION,
+        RESIDENT_RELATION_CONFIG_SCHEMA_VERSION,
+        RESIDENT_THREAT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_COORDINATION_CONFIG_SCHEMA_VERSION,
+        RESIDENT_PARENT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_INFORMATION_CONFIG_SCHEMA_VERSION,
+    }:
+        selected_pack = resolve_resident_body_pack(config["resident_body"])
+        profiles = selected_pack["values"]["actor_profiles"]
+        accounts_by_id = {item["account_id"]: item for item in accounts}
+        for actor in actors:
+            actor_id = actor["actor_id"]
+            profile = profiles[actor_id]
+            if profile["initial_channels"]["age_ticks"] != actor["initial_age_ticks"]:
+                raise ContractViolation(
+                    f"body profile age must equal config-derived initial age: {actor_id}"
+                )
+            expected_food = (
+                stocks["capable_actor_food"]
+                if actor["stage"] == "capable"
+                else stocks["dependent_actor_food"]
+            )
+            if profile["initial_body_resources"]["food"] != expected_food:
+                raise ContractViolation(
+                    f"body profile food must equal the explicit legacy stock field: {actor_id}"
+                )
+            actor["carry_capacity_u64"] = profile["base_capabilities"][
+                "carry_capacity_u64"
+            ]
+            account_record = accounts_by_id[actor["account_id"]]
+            for resource, amount in profile["initial_body_resources"].items():
+                account_record["balances"][resource] = amount
+    if config["schema_version"] in {
+        RESIDENT_ECOLOGY_CONFIG_SCHEMA_VERSION,
+        RESIDENT_AGENCY_CONFIG_SCHEMA_VERSION,
+        RESIDENT_ADULT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_LEARNING_CONFIG_SCHEMA_VERSION,
+        RESIDENT_RELATION_CONFIG_SCHEMA_VERSION,
+        RESIDENT_THREAT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_COORDINATION_CONFIG_SCHEMA_VERSION,
+        RESIDENT_PARENT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_INFORMATION_CONFIG_SCHEMA_VERSION,
+    }:
+        selected_ecology_pack = resolve_resident_ecology_pack(
+            config["resident_ecology"]
+        )
+        account_ids = {item["account_id"] for item in accounts}
+        for source in selected_ecology_pack["values"]["sources"]:
+            if source["account_id"] in account_ids:
+                raise ContractViolation(
+                    f"ecology source account duplicates an initialized account: {source['account_id']}"
+                )
+            accounts.append(
+                account(
+                    source["account_id"],
+                    "environment",
+                    source["source_id"],
+                    source["location_id"],
+                    **{source["resource"]: source["initial_amount_u64"]},
+                )
+            )
+            account_ids.add(source["account_id"])
     payload = {
         "config_hash": sha256_json(config),
         "rules_hash": sha256_json(config["rules"]),
@@ -494,13 +1426,101 @@ def build_initial_payload(config: Mapping[str, Any]) -> dict[str, Any]:
     }
     if config["schema_version"] in {
         CIVILIZATION_CONFIG_SCHEMA_VERSION,
-        WORLD_STEP_CONFIG_SCHEMA_VERSION,
+        *WORLD_STEP_CONFIG_SCHEMA_VERSIONS,
     }:
         from .civilization import build_civilization_initial_payload
 
         payload.update(build_civilization_initial_payload(config["civilization"], actors=actors, accounts=accounts))
-    if config["schema_version"] == WORLD_STEP_CONFIG_SCHEMA_VERSION:
+    if config["schema_version"] in WORLD_STEP_CONFIG_SCHEMA_VERSIONS:
         payload["runtime_mode"] = config["runtime_mode"]
+    if config["schema_version"] == RESIDENT_ACTION_CONFIG_SCHEMA_VERSION:
+        payload["resident_action"] = deepcopy(config["resident_action"])
+    if config["schema_version"] in {
+        RESIDENT_BODY_CONFIG_SCHEMA_VERSION,
+        RESIDENT_ECOLOGY_CONFIG_SCHEMA_VERSION,
+        RESIDENT_AGENCY_CONFIG_SCHEMA_VERSION,
+        RESIDENT_ADULT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_LEARNING_CONFIG_SCHEMA_VERSION,
+        RESIDENT_RELATION_CONFIG_SCHEMA_VERSION,
+        RESIDENT_THREAT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_COORDINATION_CONFIG_SCHEMA_VERSION,
+        RESIDENT_PARENT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_INFORMATION_CONFIG_SCHEMA_VERSION,
+    }:
+        payload["resident_body"] = deepcopy(config["resident_body"])
+    if config["schema_version"] in {
+        RESIDENT_ECOLOGY_CONFIG_SCHEMA_VERSION,
+        RESIDENT_AGENCY_CONFIG_SCHEMA_VERSION,
+        RESIDENT_ADULT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_LEARNING_CONFIG_SCHEMA_VERSION,
+        RESIDENT_RELATION_CONFIG_SCHEMA_VERSION,
+        RESIDENT_THREAT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_COORDINATION_CONFIG_SCHEMA_VERSION,
+        RESIDENT_PARENT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_INFORMATION_CONFIG_SCHEMA_VERSION,
+    }:
+        payload["resident_ecology"] = deepcopy(config["resident_ecology"])
+    if config["schema_version"] in {
+        RESIDENT_AGENCY_CONFIG_SCHEMA_VERSION,
+        RESIDENT_ADULT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_LEARNING_CONFIG_SCHEMA_VERSION,
+        RESIDENT_RELATION_CONFIG_SCHEMA_VERSION,
+        RESIDENT_THREAT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_COORDINATION_CONFIG_SCHEMA_VERSION,
+        RESIDENT_PARENT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_INFORMATION_CONFIG_SCHEMA_VERSION,
+    }:
+        payload["resident_agency"] = deepcopy(config["resident_agency"])
+    if config["schema_version"] in {
+        RESIDENT_ADULT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_LEARNING_CONFIG_SCHEMA_VERSION,
+        RESIDENT_RELATION_CONFIG_SCHEMA_VERSION,
+        RESIDENT_THREAT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_COORDINATION_CONFIG_SCHEMA_VERSION,
+        RESIDENT_PARENT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_INFORMATION_CONFIG_SCHEMA_VERSION,
+    }:
+        payload["resident_adult"] = deepcopy(config["resident_adult"])
+    if config["schema_version"] in {
+        RESIDENT_LEARNING_CONFIG_SCHEMA_VERSION,
+        RESIDENT_RELATION_CONFIG_SCHEMA_VERSION,
+        RESIDENT_THREAT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_COORDINATION_CONFIG_SCHEMA_VERSION,
+        RESIDENT_PARENT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_INFORMATION_CONFIG_SCHEMA_VERSION,
+    }:
+        payload["resident_learning"] = deepcopy(config["resident_learning"])
+    if config["schema_version"] in {
+        RESIDENT_RELATION_CONFIG_SCHEMA_VERSION,
+        RESIDENT_THREAT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_COORDINATION_CONFIG_SCHEMA_VERSION,
+        RESIDENT_PARENT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_INFORMATION_CONFIG_SCHEMA_VERSION,
+    }:
+        payload["resident_relation"] = deepcopy(config["resident_relation"])
+    if config["schema_version"] in {
+        RESIDENT_THREAT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_PARENT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_INFORMATION_CONFIG_SCHEMA_VERSION,
+    }:
+        payload["resident_threat"] = deepcopy(config["resident_threat"])
+    if config["schema_version"] in {
+        RESIDENT_COORDINATION_CONFIG_SCHEMA_VERSION,
+        RESIDENT_PARENT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_INFORMATION_CONFIG_SCHEMA_VERSION,
+    }:
+        payload["resident_coordination"] = deepcopy(
+            config["resident_coordination"]
+        )
+    if config["schema_version"] in {
+        RESIDENT_PARENT_CONFIG_SCHEMA_VERSION,
+        RESIDENT_INFORMATION_CONFIG_SCHEMA_VERSION,
+    }:
+        payload["resident_parent"] = deepcopy(config["resident_parent"])
+    if config["schema_version"] == RESIDENT_INFORMATION_CONFIG_SCHEMA_VERSION:
+        payload["resident_information"] = deepcopy(
+            config["resident_information"]
+        )
     return payload
 
 

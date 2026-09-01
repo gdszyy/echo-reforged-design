@@ -1,0 +1,167 @@
+{
+  "schema_version": "mcsk-resident-game-read-v2-parent-browser-receipt-v2",
+  "receipt_date": "2026-08-06",
+  "evidence_state": "READY_LOCAL_INTEGRATED_REFERENCE_ONLY",
+  "environment": {
+    "browser": "Codex in-app Chromium",
+    "base_urls": {
+      "public": "http://127.0.0.1:8765/#view=public",
+      "self": "http://127.0.0.1:8766/#view=self",
+      "audit": "http://127.0.0.1:8767/#view=audit"
+    },
+    "network_scope": "local-only",
+    "lineage": {
+      "config_version": "mcsk-ecosystem-config-v13",
+      "state_version": "mcsk-ecosystem-state-v13",
+      "event_version": "mcsk-ecosystem-event-v11",
+      "read_projection": "mcsk-game-read-v2 / mcsk-game-projection-v2",
+      "social_projection": "mcsk-resident-action-evidence-v10-draft",
+      "adapter": "mcsk-m7a-to-m7b-evidence-adapter-v1"
+    },
+    "initial_source": {
+      "config_hash": "1e0d63ca32d37c94a166c2dd02d49a2e03f71e078685411b0ef97762974a8491",
+      "head_sequence": 1020,
+      "head_event_id": "e000001020:6370a7b9ae81fe83",
+      "head_event_hash": "0bf00c2d93b9ae8e21faa33578bb00bea1bffa927e9f2e1646b9ea427e378045",
+      "state_hash": "e68d9933a34080b1d76793f1f89fb733e45479c2580ec7d6dafc988c1179f9b8"
+    },
+    "approved_pack_refs": {
+      "read_v2_contract": "c9a4fb767b6be2de16bcd875da4f8ffa90b7eb162c9de28e690264ccae18bd23",
+      "joint_fixture_evidence": "4e831cf4cb07983c3545b7c31d906d1cec14040577a5db0539b321b8eb0d9eb0",
+      "session_runtime": "875a7859aaf72aae791e2c92ca76420d9fb277582918f16142430db8becf2eda",
+      "ui_performance": "876f0002b9319fa0645842c69fb0730c94dc62eb04ab76b3134015a816aa5a98"
+    },
+    "session_ids": "REDACTED",
+    "authorization_values": "REDACTED",
+    "visual_evidence": "desktop and mobile viewport screenshots inspected in-session; not persisted"
+  },
+  "actions": [
+    "started one local parent-v13 reference factory for each of public, self(p003), and audit",
+    "loaded each factory with its matching URL hash bootstrap",
+    "validated public desktop rendering, focus, resident selection, recognizer rename/hide, evidence detail, and exactly one World Step",
+    "validated public mobile initial and scrolled/fixed states at 390x844, including nested timeline reachability",
+    "validated self p003 private M7A/M7B projections and audit all-owner projections in the real browser",
+    "reloaded the local audit page after the provenance UI change and verified visible scope/owner/phase",
+    "inspected warning and error console records for every view",
+    "reset the temporary viewport override, finalized the browser tabs, and stopped all three local processes"
+  ],
+  "public_desktop": {
+    "viewport": "1280x800",
+    "document_client_width": 1265,
+    "document_scroll_width": 1265,
+    "horizontal_overflow": false,
+    "judgment_grid_columns": "681.25px 503.55px",
+    "resident_button_count": 8,
+    "unique_actor_count": 8,
+    "actor_ids": [
+      "p000",
+      "p001",
+      "p002",
+      "p003",
+      "p004",
+      "p005",
+      "p006",
+      "p007"
+    ],
+    "keyboard_focus": {
+      "control": "继续实时",
+      "outline_style": "solid",
+      "outline_width": "2.4px"
+    },
+    "evidence_detail": {
+      "kind": "action_settled",
+      "semantic_partition": "WORLD/SETTLED FACT",
+      "has_payload_hash": true,
+      "has_source_ids": true
+    },
+    "authoritative_step": {
+      "before_world_step": 5,
+      "after_world_step": 6,
+      "before_head_sequence": 1020,
+      "after_head_sequence": 1186,
+      "before_state_hash": "e68d9933a34080b1d76793f1f89fb733e45479c2580ec7d6dafc988c1179f9b8",
+      "after_state_hash": "280f7da2f57b5dd72788a71b8856fafb260211191f83d697daf026b5c35d91b6",
+      "config_hash_unchanged": true,
+      "exactly_one_world_step": true,
+      "state_hash_changed": true,
+      "returned_to_paused_state": true
+    },
+    "view_only_hash_checks": {
+      "resident_selection": "280f7da2f57b5dd72788a71b8856fafb260211191f83d697daf026b5c35d91b6",
+      "recognizer_rename": "280f7da2f57b5dd72788a71b8856fafb260211191f83d697daf026b5c35d91b6",
+      "recognizer_hide": "280f7da2f57b5dd72788a71b8856fafb260211191f83d697daf026b5c35d91b6",
+      "evidence_detail": "280f7da2f57b5dd72788a71b8856fafb260211191f83d697daf026b5c35d91b6",
+      "zero_difference": true
+    },
+    "console_warning_error_count": 0
+  },
+  "public_mobile": {
+    "viewport": "390x844",
+    "document_client_width": 375,
+    "document_scroll_width": 375,
+    "horizontal_overflow": false,
+    "judgment_grid_columns": "349.6px",
+    "unique_actor_count": 8,
+    "actor_token_height_px": 44.8,
+    "primary_visible_control_height_px": 44,
+    "fixed_controls_visible_in_viewport": true,
+    "page_tail_reached": true,
+    "timeline_scroll_top_px": 700,
+    "timeline_scroll_height_px": 5639,
+    "timeline_boundary_above_fixed_controls": true,
+    "console_warning_error_count": 0
+  },
+  "self_desktop": {
+    "viewport": "1280x800",
+    "binding": "self/p003",
+    "selected_actor_id": "p003",
+    "private_section_count": 1,
+    "parent_evidence_section_count": 2,
+    "m7a_private_projection_visible": true,
+    "m7b_read_only_certificate_projection_visible": true,
+    "authorization_effect_none_visible": true,
+    "input_read_only_true_visible": true,
+    "state_hash": "e68d9933a34080b1d76793f1f89fb733e45479c2580ec7d6dafc988c1179f9b8",
+    "horizontal_overflow": false,
+    "console_warning_error_count": 0
+  },
+  "audit_desktop": {
+    "viewport": "1280x800",
+    "binding": "audit/all",
+    "actor_account_count": 8,
+    "private_section_count": 1,
+    "parent_evidence_section_count": 2,
+    "full_causal_audit_visible": true,
+    "m7a_private_projection_visible": true,
+    "m7b_read_only_certificate_projection_visible": true,
+    "evidence_detail": {
+      "variant": "audit",
+      "kind": "action_settled",
+      "semantic_partition": "WORLD/SETTLED FACT",
+      "provenance": "scope=world / owner=WORLD / phase=settle",
+      "has_payload_hash": true,
+      "has_source_ids": true
+    },
+    "state_hash": "e68d9933a34080b1d76793f1f89fb733e45479c2580ec7d6dafc988c1179f9b8",
+    "horizontal_overflow": false,
+    "console_warning_error_count": 0
+  },
+  "recognizer_boundary": {
+    "read_only_available": [
+      "relation-reputation",
+      "threat-contact-evidence",
+      "coordination-evidence",
+      "ritual",
+      "legitimacy",
+      "order"
+    ],
+    "unavailable_not_authorized": [
+      "religion",
+      "sacred"
+    ],
+    "every_write_authority": false,
+    "authorization_effect": "none"
+  },
+  "result": "PASS_LOCAL_INTEGRATED_REFERENCE_ONLY",
+  "promotion_boundary": "No 72-resident expansion, Railway deployment, public hosting, production identity mapping, Godot production, product parameter acceptance, group actor, leadership authority, religion state, sacred state, or supernatural world-fact promotion was performed."
+}

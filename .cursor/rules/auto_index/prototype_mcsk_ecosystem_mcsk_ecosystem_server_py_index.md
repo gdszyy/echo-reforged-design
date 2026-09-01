@@ -1,6 +1,6 @@
 # prototype/mcsk_ecosystem/mcsk_ecosystem/server.py 函数索引
 
-> 确定性生成 | 总行数: 918 | 定义数: 58 | 语言: python
+> 确定性生成 | 总行数: 1131 | 定义数: 64 | 语言: python
 > **本文件由仓库内 code-indexer 脚本自动生成，严禁手动编辑。**
 
 **巨型函数警告**：本文件包含 1 个实际范围超过 200 行的调用对象。
@@ -32,6 +32,12 @@
 | `LiveSessionService.live_game_snapshot` | method | `LiveSessionService.live_game_snapshot(self, session_id: str, scene_id: str \| None, step: int \| None) -> Any` |  |
 | `LiveSessionService.live_game_events` | method | `LiveSessionService.live_game_events(self, session_id: str, after_sequence: int, limit: int) -> Any` |  |
 | `LiveSessionService.live_step_session` | method | `LiveSessionService.live_step_session(self, session_id: str, *, request_id: str, expected_world_step: int, intent: Mapping[str, Any]) -> Any` |  |
+| `ResidentLiveV2Service` | class | `class ResidentLiveV2Service(Protocol)` |  |
+| `ResidentLiveV2Service.resident_create_session` | method | `ResidentLiveV2Service.resident_create_session(self, *, request_id: str, read_request: Mapping[str, Any]) -> Any` |  |
+| `ResidentLiveV2Service.resident_resume_session` | method | `ResidentLiveV2Service.resident_resume_session(self, session_id: str, *, read_request: Mapping[str, Any]) -> Any` |  |
+| `ResidentLiveV2Service.resident_step_session` | method | `ResidentLiveV2Service.resident_step_session(self, session_id: str, *, request_id: str, expected_world_step: int, read_request: Mapping[str, Any]) -> Any` |  |
+| `ResidentLiveV2Service.resident_evidence_page` | method | `ResidentLiveV2Service.resident_evidence_page(self, session_id: str, *, read_request: Mapping[str, Any], after_sequence: int, limit: int) -> Any` |  |
+| `ResidentLiveV2Service.resident_evidence_detail` | method | `ResidentLiveV2Service.resident_evidence_detail(self, session_id: str, *, read_request: Mapping[str, Any], evidence_id: str) -> Any` |  |
 | `_subject_view` | function | `_subject_view(actor_id: str) -> dict[str, str]` |  |
 | `ObserverHTTPServer` | class | `class ObserverHTTPServer(ThreadingHTTPServer)` |  |
 | `ObserverHTTPServer.__init__` | method | `ObserverHTTPServer.__init__(self, server_address: tuple[str, int], service: ObserverService, static_dir: Path) -> None` |  |

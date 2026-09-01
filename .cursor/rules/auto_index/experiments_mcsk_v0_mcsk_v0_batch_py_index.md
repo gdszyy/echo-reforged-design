@@ -1,0 +1,27 @@
+# experiments/mcsk_v0/mcsk_v0/batch.py 函数索引
+
+> 确定性生成 | 总行数: 632 | 定义数: 16 | 语言: python
+> **本文件由仓库内 code-indexer 脚本自动生成，严禁手动编辑。**
+
+## 定义列表
+
+> 定位方式：在源文件中搜索限定名或简单名称；索引不保存易失效的源码行号。
+
+| 限定名 | 类型 | 签名 | 备注 |
+|---|---|---|---|
+| `project_simulation_arm` | function | `project_simulation_arm(arm_config: Mapping[str, Any]) -> dict[str, Any]` |  |
+| `manifest_payload_sha256` | function | `manifest_payload_sha256(manifest: Mapping[str, Any]) -> str` |  |
+| `manifest_contract_sha256` | function | `manifest_contract_sha256(manifest: Mapping[str, Any]) -> str` |  |
+| `_ordered_equal` | function | `_ordered_equal(actual: Any, expected: Any) -> bool` |  |
+| `_expected_frozen_paths` | function | `_expected_frozen_paths(repo_root: Path) -> dict[str, Path]` |  |
+| `validate_main_manifest` | function | `validate_main_manifest(manifest: Mapping[str, Any]) -> dict[str, int]` |  |
+| `validate_negative_manifest` | function | `validate_negative_manifest(main_manifest: Mapping[str, Any], negative_manifest: Mapping[str, Any]) -> None` |  |
+| `verify_frozen_files` | function | `verify_frozen_files(manifest: Mapping[str, Any], repo_root: Path) -> None` |  |
+| `_write_staged_json` | function | `_write_staged_json(path: Path, value: Any) -> None` |  |
+| `_reserve_batch` | function | `_reserve_batch(*, experiment_root: Path, batch_key: str, final_raw_dir: Path, final_summary: Path) -> Iterator[None]` |  |
+| `_commit_staged_batch` | function | `_commit_staged_batch(*, experiment_root: Path, batch_key: str, final_raw_dir: Path, final_summary: Path, records: list[tuple[str, Mapping[str, Any]]], summary: Mapping[str, Any]) -> None` |  |
+| `run_f_batch` | function | `run_f_batch(*, manifest: Mapping[str, Any], experiment_root: Path) -> dict[str, Any]` |  |
+| `_committed_f_hashes` | function | `_committed_f_hashes(experiment_root: Path) -> dict[str, str]` |  |
+| `_load_f_pair` | function | `_load_f_pair(manifest: Mapping[str, Any], experiment_root: Path, slot: int, committed_hashes: Mapping[str, str], generator_hash: str) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]` |  |
+| `run_r_batch` | function | `run_r_batch(*, manifest: Mapping[str, Any], experiment_root: Path) -> dict[str, Any]` |  |
+| `run_e4_batch` | function | `run_e4_batch(*, manifest: Mapping[str, Any], negative_manifest: Mapping[str, Any], experiment_root: Path) -> dict[str, Any]` |  |

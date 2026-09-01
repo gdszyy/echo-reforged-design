@@ -1,0 +1,139 @@
+{
+  "schema_version": "mcsk-resident-game-read-v2-owner-playground-browser-receipt-v1",
+  "receipt_date": "2026-08-06",
+  "evidence_state": "READY_FOR_OWNER_REVIEW",
+  "baseline": {
+    "repository_head": "41a1cdc2bb49c1edad588b8cdc3744ec78c8bf08",
+    "lineage": "config-v13/state-v13/event-v11 + M8-v2",
+    "world": "eight-resident parent reference session",
+    "maximum_world_steps": 20,
+    "network_scope": "local-only",
+    "browser": "Codex in-app Chromium",
+    "session_ids": "REDACTED",
+    "authorization_values": "REDACTED",
+    "visual_evidence": "desktop and mobile screenshots inspected in-session; not persisted"
+  },
+  "playground_contract": {
+    "interval_seconds": [
+      2,
+      4,
+      8
+    ],
+    "batch_steps": [
+      3,
+      5,
+      "stop"
+    ],
+    "manual_controls": [
+      "step-once",
+      "new-session",
+      "pause"
+    ],
+    "observation_log_limit": 21,
+    "derived_from": "adjacent browser-validated session envelopes and newly loaded visible evidence",
+    "world_write_route": "POST /api/resident-live/v2/sessions/{session_id}/steps",
+    "actor_intent_supported": false,
+    "journal_or_state_write_from_insight": false,
+    "cross_process_persistence": false
+  },
+  "real_browser": {
+    "public_desktop": {
+      "url": "http://127.0.0.1:8765/#view=public",
+      "viewport": "1280x800",
+      "playback_interval_seconds": 2,
+      "requested_batch_steps": 3,
+      "before_world_step": 5,
+      "after_world_step": 8,
+      "automatically_paused": true,
+      "browser_sample_count": 4,
+      "latest_visible_change_summary": {
+        "changed_actor_count": 1,
+        "movement_count": 0,
+        "changed_ledger_entry_count": 1,
+        "new_visible_evidence_count": 52
+      },
+      "private_section_count": 0,
+      "public_boundary_visible": true,
+      "horizontal_overflow": false,
+      "console_warning_error_count": 0
+    },
+    "public_mobile": {
+      "viewport": "390x844",
+      "document_client_width": 375,
+      "document_scroll_width": 375,
+      "horizontal_overflow": false,
+      "segmented_control_heights_px": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "fixed_step_controls_visible": true,
+      "console_warning_error_count": 0
+    },
+    "self_desktop": {
+      "url": "http://127.0.0.1:8766/#view=self",
+      "binding": "self/p003",
+      "before_world_step": 5,
+      "after_world_step": 6,
+      "browser_sample_count": 2,
+      "private_section_count": 1,
+      "authorized_body_delta_visible": true,
+      "horizontal_overflow": false,
+      "console_warning_error_count": 0
+    },
+    "audit_desktop_mobile": {
+      "url": "http://127.0.0.1:8767/#view=audit",
+      "binding": "audit/all",
+      "before_world_step": 5,
+      "after_world_step": 6,
+      "browser_sample_count": 2,
+      "selected_actor_private_section_count": 1,
+      "authorized_body_delta_visible": true,
+      "evidence_partition_delta_visible": true,
+      "desktop_horizontal_overflow": false,
+      "mobile_document_client_width": 375,
+      "mobile_document_scroll_width": 375,
+      "mobile_horizontal_overflow": false,
+      "mobile_segmented_control_heights_px": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "console_warning_error_count": 0
+    }
+  },
+  "privacy_and_authority": {
+    "public_private_observation_keys_constructed": false,
+    "self_private_scope": "p003 only",
+    "audit_private_scope": "audit grant only",
+    "view_only_fingerprint_excludes_playback_and_observation_log": true,
+    "recognizer_write_authority": false,
+    "symbolic_claim_truth_promotion": false
+  },
+  "verification": {
+    "fixed_scene_v2": "5/5 PASS",
+    "javascript_syntax": "PASS",
+    "dom_harness": "PASS",
+    "quick_components": {
+      "ecosystem": "472/472 PASS",
+      "observer_v1": "22/22 PASS",
+      "fixed_scene_v1": "6/6 PASS"
+    },
+    "experiments_rebuild": "E01-E15 15/15 Overall PASS",
+    "experiments_status": "E01-E15 15/15 Overall PASS",
+    "code_index": "50 indexed / 76 skipped / 0 warnings",
+    "code_index_second_generation": "52 files / drift 0",
+    "git_diff_check": "PASS",
+    "worktree_audit": "174 registered dirty/untracked paths / 0 staged / isolated M7 worktree heads unchanged",
+    "note": "The combined quick runner reached its 600-second tool limit while the 472-test ecosystem component was still running; the same official components were then run separately and all completed PASS. The combined experiment rebuild+status command reached the same outer limit after rebuild had already reported E01-E15 Overall PASS; read-only status was then completed separately. These were outer tool timeouts, not test failures."
+  },
+  "result": "PASS_LOCAL_OWNER_ACCEPTANCE_PLAYGROUND_ONLY",
+  "acceptance_boundary": "The playground is ready for Owner playtest. This receipt does not record Owner acceptance of the Goal.",
+  "promotion_boundary": "No 72-resident expansion, Railway deployment, public hosting, production identity mapping, Godot production, product parameter acceptance, group authority, or supernatural world-fact promotion was performed."
+}

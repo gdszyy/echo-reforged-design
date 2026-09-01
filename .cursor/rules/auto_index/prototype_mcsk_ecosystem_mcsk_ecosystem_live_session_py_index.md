@@ -1,6 +1,6 @@
 # prototype/mcsk_ecosystem/mcsk_ecosystem/live_session.py 函数索引
 
-> 确定性生成 | 总行数: 613 | 定义数: 26 | 语言: python
+> 确定性生成 | 总行数: 617 | 定义数: 26 | 语言: python
 > **本文件由仓库内 code-indexer 脚本自动生成，严禁手动编辑。**
 
 ## 定义列表
@@ -26,7 +26,7 @@
 | `LiveMiningWorldService._locked_session` | method | `LiveMiningWorldService._locked_session(self, session_id: str) -> Iterator[_LiveSession]` |  |
 | `LiveMiningWorldService._observer` | method | `LiveMiningWorldService._observer(session: _LiveSession) -> EcosystemObserverService` |  |
 | `LiveMiningWorldService._engine_commitment` | method | `LiveMiningWorldService._engine_commitment(engine: EcosystemEngine) -> tuple[int, int, str, str]` |  |
-| `LiveMiningWorldService._available_intents` | method | `LiveMiningWorldService._available_intents(snapshot: Mapping[str, Any], *, lifecycle_state: str) -> list[dict[str, str]]` |  |
+| `LiveMiningWorldService._available_intents` | method | `LiveMiningWorldService._available_intents(snapshot: Mapping[str, Any], *, lifecycle_state: str, player_action_eligible: bool) -> list[dict[str, str]]` |  |
 | `LiveMiningWorldService._current_envelope` | method | `LiveMiningWorldService._current_envelope(self, session: _LiveSession, *, remember: bool=True) -> dict[str, Any]` |  |
 | `LiveMiningWorldService._mark_faulted` | method | `LiveMiningWorldService._mark_faulted(self, session: _LiveSession) -> None` |  |
 | `LiveMiningWorldService.live_create_session` | method | `LiveMiningWorldService.live_create_session(self, request_id: str) -> dict[str, Any]` |  |

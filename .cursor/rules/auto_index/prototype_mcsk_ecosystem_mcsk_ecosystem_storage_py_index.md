@@ -1,6 +1,6 @@
 # prototype/mcsk_ecosystem/mcsk_ecosystem/storage.py 函数索引
 
-> 确定性生成 | 总行数: 1028 | 定义数: 46 | 语言: python
+> 确定性生成 | 总行数: 1050 | 定义数: 47 | 语言: python
 > **本文件由仓库内 code-indexer 脚本自动生成，严禁手动编辑。**
 
 ## 定义列表
@@ -19,6 +19,7 @@
 | `_strict_jsonl` | function | `_strict_jsonl(data: bytes, label: str) -> list[Any]` |  |
 | `_strict_gzip_jsonl` | function | `_strict_gzip_jsonl(data: bytes, label: str) -> tuple[bytes, list[Any]]` |  |
 | `_same_json` | function | `_same_json(left: Any, right: Any) -> bool` |  |
+| `_replay_config_bound_journal` | function | `_replay_config_bound_journal(events: Iterable[Mapping[str, Any]], config: Mapping[str, Any]) -> EventJournal` |  |
 | `_default_code_hash` | function | `_default_code_hash() -> str` |  |
 | `_code_hash_inventory` | function | `_code_hash_inventory() -> list[dict[str, str]]` |  |
 | `SnapshotRecord` | class | `class SnapshotRecord` |  |
